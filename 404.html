@@ -1079,7 +1079,7 @@
       }
     }
 
-    /* ================= SCROLL-TRIGGERED FLOATING SALES REPRESENTATIVE ================= */
+    /* ================= PERSISTENT FLOATING SALES REPRESENTATIVE (3S AUTO-SHOW) ================= */
     #salesRepWidget {
       opacity: 0;
       visibility: hidden;
@@ -1595,185 +1595,101 @@
       scrollbar-width: thin;
       scrollbar-color: #2A2A2E #121212;
     }
-    /* ================= IN-CHAT INTERACTIVE CHOICE & SCROLLABLE WHEEL PICKER ================= */
+    /* ================= IN-CHAT HIGH-CONTRAST CLICKABLE OPTION PILLS ================= */
     .kash-chat-inline-wrap {
-      margin-top: 6px;
-      padding-top: 0;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
       width: 100%;
-      max-width: min(92%, 340px);
+      max-width: 100%;
       transition: opacity 180ms ease;
     }
-    .kash-chat-choices-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 5px;
-    }
-    @media (max-width: 380px) {
-      .kash-chat-choices-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    .kash-chat-choice-btn {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(24, 24, 30, 0.92) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 3px 8px rgba(0, 0, 0, 0.35);
-      color: #F4F4F5;
-      border-radius: 8px;
-      padding: 6px 8px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease, color 150ms ease;
-    }
-    .kash-chat-choice-btn:hover {
-      border-color: rgba(227, 24, 24, 0.68);
-      background: linear-gradient(180deg, rgba(227, 24, 24, 0.22) 0%, rgba(22, 22, 28, 0.96) 100%);
-      color: #FFFFFF;
-    }
-    .kash-chat-choice-btn:active {
-      transform: scale(0.97);
-    }
-    .kash-chat-choice-btn.is-selected {
-      background: linear-gradient(135deg, #FF2424 0%, #C81212 100%);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-    }
-    .kash-wheel-box {
-      border-radius: 10px;
-      background: #08080C;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.42);
-      overflow: hidden;
-    }
-    .kash-wheel-header {
-      padding: 5px 9px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(255, 255, 255, 0.025);
+    .kash-pill-picker-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      font-size: 9px;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.07em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #A1A1AA;
     }
-    .kash-wheel-stage {
-      position: relative;
-      height: 120px;
-      background: radial-gradient(circle at 50% 50%, rgba(227, 24, 24, 0.07), transparent 72%);
-    }
-    .kash-wheel-stage::before,
-    .kash-wheel-stage::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      height: 36px;
-      pointer-events: none;
-      z-index: 3;
-    }
-    .kash-wheel-stage::before {
-      top: 0;
-      background: linear-gradient(to bottom, #08080C 18%, rgba(8, 8, 12, 0));
-    }
-    .kash-wheel-stage::after {
-      bottom: 0;
-      background: linear-gradient(to top, #08080C 18%, rgba(8, 8, 12, 0));
-    }
-    .kash-wheel-indicator {
-      position: absolute;
-      left: 6px;
-      right: 6px;
-      top: 50%;
-      height: 32px;
-      transform: translateY(-50%);
-      border-radius: 7px;
-      border: 1px solid rgba(227, 24, 24, 0.48);
-      background: rgba(227, 24, 24, 0.10);
-      box-shadow: 0 0 10px rgba(227, 24, 24, 0.14);
-      pointer-events: none;
-      z-index: 1;
-    }
-    .kash-wheel-scroller {
-      position: relative;
-      z-index: 2;
-      height: 100%;
+    .kash-pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 215px;
       overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      padding: 44px 8px;
+      padding-right: 4px;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       scrollbar-color: #2A2A2E transparent;
     }
-    .kash-wheel-scroller::-webkit-scrollbar {
+    .kash-pill-grid::-webkit-scrollbar {
       width: 4px;
     }
-    .kash-wheel-scroller::-webkit-scrollbar-thumb {
+    .kash-pill-grid::-webkit-scrollbar-thumb {
       background: #2A2A2E;
       border-radius: 9999px;
     }
-    .kash-wheel-option {
-      width: 100%;
-      min-height: 32px;
-      padding: 4px 10px;
-      scroll-snap-align: center;
-      display: flex;
+    .kash-chat-choice-btn,
+    .kash-option-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      border-radius: 7px;
-      font-size: 11.5px;
-      font-weight: 500;
-      color: #A1A1AA;
+      justify-content: center;
+      flex: 0 1 auto;
+      max-width: 100%;
+      background: #141414;
+      border: 1px solid #2A2A2A;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.01em;
       text-align: left;
-      background: transparent;
-      border: none;
+      white-space: normal;
+      word-break: break-word;
       cursor: pointer;
-      transition: color 140ms ease, transform 140ms ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
     }
-    .kash-wheel-option:hover {
-      color: #FFFFFF;
-    }
-    .kash-wheel-option.is-centered {
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-    .kash-wheel-footer {
-      padding: 5px 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      background: rgba(14, 14, 18, 0.96);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .kash-wheel-confirm-btn {
+    .kash-option-pill.is-long-pill {
+      border-radius: 14px;
+      padding: 8px 12px;
       width: 100%;
-      background: linear-gradient(135deg, #E31818 0%, #B81212 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      justify-content: flex-start;
+    }
+    .kash-chat-choice-btn:hover,
+    .kash-chat-choice-btn:focus-visible,
+    .kash-option-pill:hover,
+    .kash-option-pill:focus-visible {
+      background: #E31818;
+      border-color: #E31818;
       color: #FFFFFF;
-      border-radius: 7px;
-      padding: 5px 9px;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: filter 150ms ease, transform 150ms ease;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      outline: none;
     }
-    .kash-wheel-confirm-btn:hover {
-      filter: brightness(1.1);
+    .kash-chat-choice-btn:active,
+    .kash-option-pill:active {
+      background: #C81212;
+      border-color: #FF4D4D;
+      transform: scale(0.97);
     }
-    .kash-wheel-confirm-btn:active {
-      transform: scale(0.98);
+    .kash-chat-choice-btn.is-selected,
+    .kash-option-pill.is-selected {
+      background: #E31818;
+      border-color: #FF4D4D;
+      color: #FFFFFF;
+    }
+    .kash-chat-choices-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
     }
     /* ================= SEAMLESS OBSIDIAN HERO BLEND & MINIMALIST CATALOGUE ================= */
     .hero-plug-masked-wrap {
@@ -3721,11 +3637,25 @@
       return Boolean(checkoutEl && !checkoutEl.hidden);
     }
 
+    let salesLauncherUnlocked = false;
+    let salesLauncherRevealTimer = null;
+
+    function initFloatingSalesLauncher() {
+      if (salesLauncherUnlocked || salesLauncherRevealTimer) return;
+      salesLauncherRevealTimer = window.setTimeout(() => {
+        salesLauncherRevealTimer = null;
+        salesLauncherUnlocked = true;
+        const widget = document.getElementById('salesRepWidget');
+        if (widget) {
+          setSalesWidgetVisible(widget, true);
+        }
+      }, 3000);
+    }
+
     function setSalesWidgetVisible(widgetEl, visible) {
       if (!widgetEl) return;
-      const checkoutActive = isCheckoutPageActive();
-      const shouldShow = Boolean(visible) && !checkoutActive;
-      widgetEl.hidden = checkoutActive;
+      const shouldShow = Boolean(visible || salesLauncherUnlocked);
+      widgetEl.hidden = false;
       if (shouldShow) {
         const wasVisible = widgetEl.classList.contains('is-visible');
         widgetEl.classList.add('is-visible');
@@ -3742,38 +3672,8 @@
     function updateSalesRepVisibility() {
       const widget = document.getElementById('salesRepWidget');
       if (!widget) return;
-
-      if (isCheckoutPageActive()) {
-        if (typeof salesChatState !== 'undefined' && salesChatState && salesChatState.isOpen && typeof closeSalesChat === 'function') {
-          closeSalesChat();
-        }
-        setSalesWidgetVisible(widget, false);
-        return;
-      }
-
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-      const docHeight = Math.max(
-        document.documentElement.scrollHeight,
-        document.body ? document.body.scrollHeight : 0
-      );
-      const maxScroll = docHeight - vh;
-
-      if (scrollY <= 40 || maxScroll <= 40) {
-        setSalesWidgetVisible(widget, false);
-        return;
-      }
-
-      const progress = scrollY / maxScroll;
-      const footerEl = document.querySelector('footer');
-      const nearFooter = footerEl
-        ? footerEl.getBoundingClientRect().top <= vh + 120
-        : false;
-
-      if (progress >= 0.75 || nearFooter) {
+      if (salesLauncherUnlocked) {
         setSalesWidgetVisible(widget, true);
-      } else if (progress < 0.70 && !nearFooter) {
-        setSalesWidgetVisible(widget, false);
       }
     }
 
@@ -3930,6 +3830,12 @@
       const messagesEl = document.getElementById('salesChatMessages');
       if (!chatEl) return;
 
+      salesLauncherUnlocked = true;
+      if (salesLauncherRevealTimer) {
+        window.clearTimeout(salesLauncherRevealTimer);
+        salesLauncherRevealTimer = null;
+      }
+
       salesChatState.savedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
       salesChatState.isOpen = true;
       if (opts.openVin) {
@@ -3947,7 +3853,11 @@
       chatEl.classList.add('is-open');
       document.documentElement.classList.add('sales-chat-open');
       document.body.classList.add('sales-chat-open');
-      if (widgetEl) widgetEl.classList.add('is-chat-open');
+      if (widgetEl) {
+        widgetEl.hidden = false;
+        widgetEl.classList.add('is-visible');
+        widgetEl.classList.add('is-chat-open');
+      }
       if (triggerBtn) triggerBtn.setAttribute('aria-expanded', 'true');
       syncSalesChatViewportHeight();
       scrollSalesChatToBottom(false, 0);
@@ -3975,14 +3885,21 @@
         activeInput.blur();
       }
       salesChatState.isOpen = false;
+      salesLauncherUnlocked = true;
+      if (salesLauncherRevealTimer) {
+        window.clearTimeout(salesLauncherRevealTimer);
+        salesLauncherRevealTimer = null;
+      }
       syncSalesChatViewportHeight();
       chatEl.classList.remove('is-open');
       if (backdropEl) backdropEl.classList.remove('is-open');
       document.documentElement.classList.remove('sales-chat-open');
       document.body.classList.remove('sales-chat-open');
       if (widgetEl) {
+        widgetEl.hidden = false;
+        widgetEl.classList.add('is-visible');
         widgetEl.classList.remove('is-chat-open');
-        if (widgetEl.classList.contains('is-visible') && !salesBubbleDismissed) {
+        if (!salesBubbleDismissed) {
           scheduleSalesBubbleReveal();
         }
       }
@@ -4218,17 +4135,17 @@
       wrap.setAttribute('data-inline-step', 'brand');
 
       const label = document.createElement('div');
-      label.className = 'text-[9px] font-bold uppercase tracking-widest text-zinc-400 mb-1.5 pl-0.5';
+      label.className = 'kash-pill-picker-header';
       label.textContent = (inlineConfig && inlineConfig.label) || 'Select Brand / Plug Line';
       wrap.appendChild(label);
 
       const grid = document.createElement('div');
-      grid.className = 'kash-chat-choices-grid';
+      grid.className = 'kash-pill-grid';
       const brands = (inlineConfig && Array.isArray(inlineConfig.options)) ? inlineConfig.options : CHAT_FLOW_BRANDS;
       brands.forEach(brandName => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'kash-chat-choice-btn';
+        btn.className = 'kash-option-pill';
         btn.textContent = brandName;
         btn.setAttribute('data-brand-choice', brandName);
         btn.addEventListener('click', () => {
@@ -4240,115 +4157,51 @@
       return wrap;
     }
 
-    function createInChatScrollWheel(inlineConfig) {
+    function createInChatPillGrid(inlineConfig) {
       const options = Array.isArray(inlineConfig && inlineConfig.options) ? inlineConfig.options : [];
       if (!options.length) return null;
 
       const wrap = document.createElement('div');
       wrap.className = 'kash-chat-inline-wrap';
-      wrap.setAttribute('data-inline-step', inlineConfig.stepType || 'wheel');
-
-      const box = document.createElement('div');
-      box.className = 'kash-wheel-box';
+      wrap.setAttribute('data-inline-step', inlineConfig.stepType || 'pill-grid');
 
       const header = document.createElement('div');
-      header.className = 'kash-wheel-header';
+      header.className = 'kash-pill-picker-header';
       const titleSpan = document.createElement('span');
-      titleSpan.textContent = inlineConfig.title || 'Scroll & Tap to Select';
-      const hintSpan = document.createElement('span');
-      hintSpan.className = 'text-[9px] text-porscheRed';
-      hintSpan.textContent = `${options.length} options`;
+      titleSpan.textContent = inlineConfig.title || 'Tap an option below';
+      const countSpan = document.createElement('span');
+      countSpan.className = 'text-[9px] text-porscheRed shrink-0';
+      countSpan.textContent = `${options.length} options`;
       header.appendChild(titleSpan);
-      header.appendChild(hintSpan);
-      box.appendChild(header);
+      header.appendChild(countSpan);
+      wrap.appendChild(header);
 
-      const stage = document.createElement('div');
-      stage.className = 'kash-wheel-stage';
+      const grid = document.createElement('div');
+      grid.className = 'kash-pill-grid';
+      grid.setAttribute('role', 'listbox');
+      grid.setAttribute('aria-label', inlineConfig.title || 'Option Selector');
 
-      const indicator = document.createElement('div');
-      indicator.className = 'kash-wheel-indicator';
-      indicator.setAttribute('aria-hidden', 'true');
-      stage.appendChild(indicator);
+      const hasLongLabels = options.some(opt => String(opt).length > 28);
 
-      const scroller = document.createElement('div');
-      scroller.className = 'kash-wheel-scroller';
-      scroller.setAttribute('role', 'listbox');
-      scroller.setAttribute('aria-label', inlineConfig.title || 'Selector Wheel');
+      options.forEach(optText => {
+        const pillBtn = document.createElement('button');
+        pillBtn.type = 'button';
+        pillBtn.className = `kash-option-pill${hasLongLabels ? ' is-long-pill' : ''}`;
+        pillBtn.setAttribute('role', 'option');
+        pillBtn.setAttribute('data-pill-value', optText);
+        pillBtn.textContent = optText;
 
-      let activeIdx = 0;
-      const optionBtns = [];
-
-      const confirmBtn = document.createElement('button');
-      confirmBtn.type = 'button';
-      confirmBtn.className = 'kash-wheel-confirm-btn';
-
-      function syncCenteredVisual(nextIdx) {
-        activeIdx = Math.max(0, Math.min(options.length - 1, nextIdx));
-        optionBtns.forEach((btn, idx) => {
-          btn.classList.toggle('is-centered', idx === activeIdx);
-        });
-        const label = options[activeIdx] || '';
-        const prefix = inlineConfig.confirmPrefix || 'Select';
-        confirmBtn.textContent = `${prefix}: ${label} \u2192`;
-      }
-
-      options.forEach((optText, idx) => {
-        const optBtn = document.createElement('button');
-        optBtn.type = 'button';
-        optBtn.className = `kash-wheel-option${idx === 0 ? ' is-centered' : ''}`;
-        optBtn.setAttribute('role', 'option');
-        optBtn.setAttribute('data-wheel-value', optText);
-        const textSpan = document.createElement('span');
-        textSpan.className = 'truncate';
-        textSpan.textContent = optText;
-        const tapHint = document.createElement('span');
-        tapHint.className = 'text-[10px] font-bold uppercase tracking-wider text-zinc-500 shrink-0';
-        tapHint.textContent = 'Tap';
-        optBtn.appendChild(textSpan);
-        optBtn.appendChild(tapHint);
-
-        optBtn.addEventListener('click', () => {
-          syncCenteredVisual(idx);
+        pillBtn.addEventListener('click', () => {
+          pillBtn.classList.add('is-selected');
           if (typeof inlineConfig.onSelect === 'function') {
             inlineConfig.onSelect(optText);
           }
         });
 
-        optionBtns.push(optBtn);
-        scroller.appendChild(optBtn);
+        grid.appendChild(pillBtn);
       });
 
-      scroller.addEventListener('scroll', () => {
-        const centerY = scroller.scrollTop + (scroller.clientHeight || 120) * 0.5;
-        let closestIdx = 0;
-        let minDist = Infinity;
-        optionBtns.forEach((btn, idx) => {
-          const itemCenter = btn.offsetTop + (btn.offsetHeight || 32) * 0.5;
-          const dist = Math.abs(itemCenter - centerY);
-          if (dist < minDist) {
-            minDist = dist;
-            closestIdx = idx;
-          }
-        });
-        syncCenteredVisual(closestIdx);
-      }, { passive: true });
-
-      stage.appendChild(scroller);
-      box.appendChild(stage);
-
-      const footer = document.createElement('div');
-      footer.className = 'kash-wheel-footer';
-      confirmBtn.addEventListener('click', () => {
-        const chosen = options[activeIdx] || options[0];
-        if (chosen && typeof inlineConfig.onSelect === 'function') {
-          inlineConfig.onSelect(chosen);
-        }
-      });
-      footer.appendChild(confirmBtn);
-      box.appendChild(footer);
-
-      syncCenteredVisual(0);
-      wrap.appendChild(box);
+      wrap.appendChild(grid);
       return wrap;
     }
 
@@ -4357,15 +4210,15 @@
       if (inlineConfig.type === 'brand-grid') {
         return createInChatBrandGrid(inlineConfig);
       }
-      if (inlineConfig.type === 'wheel') {
-        return createInChatScrollWheel(inlineConfig);
+      if (inlineConfig.type === 'pill-grid' || inlineConfig.type === 'wheel') {
+        return createInChatPillGrid(inlineConfig);
       }
       if (inlineConfig.type === 'reset-car') {
         const wrap = document.createElement('div');
         wrap.className = 'kash-chat-inline-wrap flex flex-wrap gap-2';
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'kash-chat-choice-btn text-xs';
+        btn.className = 'kash-option-pill';
         btn.textContent = inlineConfig.label || 'Check Another Car';
         btn.addEventListener('click', () => {
           startNewFlowVehicleQuote();
@@ -4525,15 +4378,16 @@
           bubble.appendChild(ctaWrap);
         }
 
-        contentCol.appendChild(bubble);
-
         if (detailsObj && detailsObj.inlineControl) {
           deactivatePreviousInlinePickers();
           const inlineEl = createInlineActionWrap(detailsObj.inlineControl);
           if (inlineEl) {
-            contentCol.appendChild(inlineEl);
+            bubble.classList.add('w-full');
+            bubble.appendChild(inlineEl);
           }
         }
+
+        contentCol.appendChild(bubble);
 
         row.appendChild(createBotMsgAvatar());
         row.appendChild(contentCol);
@@ -5478,10 +5332,9 @@
             ? `Pick your **${brand}** part number below:`
             : `Continue choosing your **${brand}** model below:`,
           inlineControl: {
-            type: 'wheel',
+            type: 'pill-grid',
             stepType: 'model',
             title: isPlugLine ? `Step 2 of 4 \u2022 ${brand} Plugs` : `Step 2 of 4 \u2022 ${brand} Models`,
-            confirmPrefix: 'Confirm',
             options: getDynamicModelsForFlowBrand(brand),
             onSelect: handleFlowModelSelect
           }
@@ -5491,10 +5344,9 @@
         return {
           text: `Choose the model year for your **${brand} ${model}** below:`,
           inlineControl: {
-            type: 'wheel',
+            type: 'pill-grid',
             stepType: 'year',
             title: `Step 3 of 4 \u2022 ${brand} ${model} Year`,
-            confirmPrefix: 'Confirm',
             options: getFlowYearOptions(),
             onSelect: handleFlowYearSelect
           }
@@ -5504,10 +5356,9 @@
         return {
           text: `Choose engine capacity for your **${year ? `${year} ` : ''}${brand} ${model}** below:`,
           inlineControl: {
-            type: 'wheel',
+            type: 'pill-grid',
             stepType: 'engine',
             title: 'Step 4 of 4 \u2022 Engine Capacity',
-            confirmPrefix: 'Confirm',
             options: getFlowEngineOptions(),
             onSelect: handleFlowEngineSelect
           }
@@ -6391,7 +6242,8 @@
             const lineTag = (item.brand === 'NGK' || item.brand === 'DENSO')
               ? (item.seriesLabel || bLower.toUpperCase())
               : `${item.brand} OEM`;
-            plugOptions.push(`${cleanCode} (${lineTag} \u2022 ${item.priceLabel})`);
+            const stampTag = item.ngkStamping ? `NGK: ${item.ngkStamping} \u2022 ` : '';
+            plugOptions.push(`${cleanCode} (${lineTag} \u2022 ${stampTag}${item.priceLabel})`);
           });
         }
         plugOptions.push('Match by Car Brand Instead');
@@ -6675,10 +6527,9 @@
       scheduleAssistantReply(() => {
         appendSalesChatMessage('assistant', promptText, {
           inlineControl: {
-            type: 'wheel',
+            type: 'pill-grid',
             stepType: 'model',
             title: isPlugLine ? `Step 2 of 4 \u2022 ${brand} Plugs` : `Step 2 of 4 \u2022 ${brand} Models`,
-            confirmPrefix: 'Confirm',
             options: modelOptions,
             onSelect: handleFlowModelSelect
           }
@@ -6721,10 +6572,9 @@
           `**${salesChatState.brand} ${canonical}** noted. What year is it?`,
           {
             inlineControl: {
-              type: 'wheel',
+              type: 'pill-grid',
               stepType: 'year',
               title: `Step 3 of 4 \u2022 ${salesChatState.brand} Year`,
-              confirmPrefix: 'Confirm',
               options: yearOptions,
               onSelect: handleFlowYearSelect
             }
@@ -6750,10 +6600,9 @@
           `**${cleanYear} ${salesChatState.brand} ${salesChatState.model}** noted. Choose your engine capacity below:`,
           {
             inlineControl: {
-              type: 'wheel',
+              type: 'pill-grid',
               stepType: 'engine',
               title: 'Step 4 of 4 \u2022 Engine Capacity',
-              confirmPrefix: 'Confirm',
               options: engineOptions,
               onSelect: handleFlowEngineSelect
             }
@@ -6978,32 +6827,6 @@
         }
       }
 
-      let widgetAction = 0; // 0 = no change, 1 = show, -1 = hide
-      if (cachedSalesWidgetEl) {
-        if (isCheckoutPageActive()) {
-          widgetAction = -1;
-        } else {
-          const docHeight = Math.max(
-            document.documentElement.scrollHeight,
-            document.body ? document.body.scrollHeight : 0
-          );
-          const maxScroll = docHeight - vh;
-          if (scrollY <= 40 || maxScroll <= 40) {
-            widgetAction = -1;
-          } else {
-            const progress = scrollY / maxScroll;
-            const nearFooter = cachedFooterEl
-              ? cachedFooterEl.getBoundingClientRect().top <= vh + 120
-              : false;
-            if (progress >= 0.75 || nearFooter) {
-              widgetAction = 1;
-            } else if (progress < 0.70 && !nearFooter) {
-              widgetAction = -1;
-            }
-          }
-        }
-      }
-
       // ===== PHASE 2: ALL DOM WRITES =====
       if (toReveal.length > 0) {
         for (let i = 0; i < toReveal.length; i++) {
@@ -7018,14 +6841,6 @@
 
       for (let i = 0; i < parallaxUpdates.length; i++) {
         parallaxUpdates[i].el.style.transform = `translate3d(0, ${parallaxUpdates[i].y}px, 0)`;
-      }
-
-      if (cachedSalesWidgetEl) {
-        if (widgetAction === 1) {
-          setSalesWidgetVisible(cachedSalesWidgetEl, true);
-        } else if (widgetAction === -1) {
-          setSalesWidgetVisible(cachedSalesWidgetEl, false);
-        }
       }
     }
 
@@ -10762,6 +10577,9 @@
       renderAllCatalogueGrids();
       if (typeof initCatalogAutoTimers === 'function') {
         initCatalogAutoTimers();
+      }
+      if (typeof initFloatingSalesLauncher === 'function') {
+        initFloatingSalesLauncher();
       }
       const pathRoute = typeof resolvePathnameRoute === 'function' ? resolvePathnameRoute(location.pathname, location.search) : null;
       if (pathRoute) {
