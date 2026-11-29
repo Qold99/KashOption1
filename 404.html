@@ -4012,8 +4012,8 @@
       avatarBox.setAttribute('aria-hidden', 'true');
 
       const img = document.createElement('img');
-      img.src = './salesrep.png';
-      img.alt = '';
+      img.src = '/salesrep.png';
+      img.alt = 'Kash Auto Bot';
       img.width = 28;
       img.height = 28;
       img.className = 'sales-chat-avatar-img';
@@ -4056,7 +4056,7 @@
 
       const typingText = document.createElement('span');
       typingText.className = 'text-xs font-medium text-zinc-300';
-      typingText.textContent = customLabel || 'Kash Auto Bot is typing...';
+      typingText.textContent = customLabel || 'typing...';
 
       const dots = document.createElement('div');
       dots.className = 'sales-typing-dots';
@@ -4134,13 +4134,13 @@
           el.disabled = true;
         });
       }
-      showSalesTypingIndicator(typingLabel || 'Kash Auto Bot is typing...');
+      showSalesTypingIndicator(typingLabel || 'typing...');
       salesTypingTimer = window.setTimeout(() => {
         salesTypingTimer = null;
         if (token !== salesChatTurnToken) return;
         clearSalesTypingIndicator();
         onReady(token);
-      }, typeof delayMs === 'number' ? delayMs : 280);
+      }, typeof delayMs === 'number' ? delayMs : 2000);
     }
 
     function mentionsOemPartNumber(text, detailsObj) {
@@ -4151,7 +4151,55 @@
         });
       }
       const combined = haystacks.join(' ');
-      return /\b(?:SC20HR11|SC16HR11|SK16HR11|SK20HR11|SK20R11|SK16R11|FC16HR-?Q8|SILZKR6B10E|PFR5N(?:-11)?|ILZKAR8J8SY|DILKAR8P8SY|LZKAR6AP11|IZFR6K-?11S|IK20TT|IK16TT|IKH16TT|IKH20TT|IXEH20TT|IXEH22TT|90919-\d{5}|12290-[A-Z0-9-]+|18846-\d{5}|27410-\d{5}|18867-\d{5})\b/i.test(combined);
+      return /\b(?:SC20HR11|SC16HR11|SK16HR11|SK20HR11|SK20R11|SK16R11|FC16HR-?Q8|SILZKR6B10E|SILZKR7B11|SILZKR8E9G|ILZKR8C8G|DILZKAR7C11S|DILKAR7G11GS|DILKAR7H11GS|ILZKR7B11S|PFR5N(?:-11)?|ILZKAR8J8SY|DILKAR8P8SY|LZKAR6AP11|IZFR6K-?11S|IK20TT|IK16TT|IKH16TT|IKH20TT|IXEH20TT|IXEH22TT|90919-\d{5}|12290-[A-Z0-9-]+|18846-\d{5}|27410-\d{5}|18867-\d{5})\b/i.test(combined);
+    }
+
+    function findMentionedCatalogPlugs(text, detailsObj) {
+      const catalogList = typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog)
+        ? plugDetailCatalog
+        : [];
+      if (detailsObj && Array.isArray(detailsObj.recommendedPlugs) && detailsObj.recommendedPlugs.length > 0) {
+        const mapped = [];
+        const seen = new Set();
+        detailsObj.recommendedPlugs.forEach(candidate => {
+          if (!candidate) return;
+          const resolved = candidate.id
+            ? (catalogList.find(p => p.id === candidate.id) || candidate)
+            : candidate;
+          if (resolved && resolved.id && !seen.has(resolved.id)) {
+            seen.add(resolved.id);
+            mapped.push(resolved);
+          }
+        });
+        if (mapped.length > 0) return mapped.slice(0, 3);
+      }
+
+      const raw = String(text || '');
+      if (!raw.trim() || catalogList.length === 0) return [];
+      const lower = raw.toLowerCase();
+      const compact = lower.replace(/[^a-z0-9]/g, '');
+
+      const matched = [];
+      const seenIds = new Set();
+      catalogList.forEach(item => {
+        if (!item || seenIds.has(item.id)) return;
+        const rawTokens = `${item.partCode || ''} ${item.oemNumber || ''} ${item.ngkStamping || ''}`
+          .split(/[\s/,()]+/)
+          .map(t => t.replace(/^#+/, '').trim())
+          .filter(Boolean);
+        const hit = rawTokens.some(tok => {
+          const tl = tok.toLowerCase();
+          if (tl.length < 4 || !/\d/.test(tl) || /^(?:stock|laser|iridium|platinum|19\d\d|20\d\d)$/i.test(tl)) return false;
+          const escaped = tl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const tCompact = tl.replace(/[^a-z0-9]/g, '');
+          return new RegExp(`(?:#|\\b)${escaped}\\b`, 'i').test(lower) || (tCompact.length >= 6 && compact.includes(tCompact));
+        });
+        if (hit) {
+          seenIds.add(item.id);
+          matched.push(item);
+        }
+      });
+      return matched.slice(0, 3);
     }
 
     const CHAT_FLOW_BRANDS = ['Toyota', 'Honda', 'Hyundai', 'Kia', 'NGK', 'Denso'];
@@ -4398,16 +4446,44 @@
         });
         bubble.appendChild(msgPara);
 
+        const mentionedPlugs = findMentionedCatalogPlugs(text, detailsObj);
+        if (mentionedPlugs.length > 0) {
+          const linksWrap = document.createElement('div');
+          linksWrap.className = 'sales-part-links mt-2.5 flex flex-wrap gap-2';
+          mentionedPlugs.forEach(plugItem => {
+            const cleanCode = String(plugItem.partCode || '').replace(/\s*\(B\)$/i, '').trim();
+            const linkHref = typeof getPlugHref === 'function' ? getPlugHref(plugItem) : `?part=${getPlugSeoSlug(plugItem)}`;
+            const prodLink = document.createElement('a');
+            prodLink.href = linkHref;
+            prodLink.className = 'inline-flex items-center gap-1.5 rounded-lg bg-white/[0.08] hover:bg-[#E31818] border border-white/15 hover:border-[#E31818] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors';
+            prodLink.textContent = mentionedPlugs.length === 1
+              ? `View ${cleanCode || 'Product'} \u2192`
+              : `View ${plugItem.brand} ${cleanCode} \u2192`;
+            prodLink.addEventListener('click', e => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+              e.preventDefault();
+              playLuxuryMicroTap();
+              const origin = typeof currentActivePage !== 'undefined' && currentActivePage === 'catalogue' ? 'catalogue' : 'home';
+              if (typeof openPlugDetailModal === 'function') {
+                openPlugDetailModal(plugItem.id, origin);
+              }
+            });
+            linksWrap.appendChild(prodLink);
+          });
+          bubble.appendChild(linksWrap);
+        }
+
         const suppressExtraCaution = Boolean(detailsObj && detailsObj.suppressExtraCaution);
         const hasPartCaution = !suppressExtraCaution && Boolean(
           (detailsObj && detailsObj.includePartCaution) ||
+          mentionedPlugs.length > 0 ||
           mentionsOemPartNumber(text, detailsObj)
         );
 
         if (hasPartCaution) {
           const cautionBox = document.createElement('div');
           cautionBox.className = 'sales-part-caution mt-2 rounded-lg bg-[#E31818]/10 border border-[#E31818]/30 border-l-2 border-l-[#E31818] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200';
-          cautionBox.textContent = 'Note: Final OEM part verification is confirmed via your 17-character Chassis / VIN on WhatsApp before dispatch.';
+          cautionBox.textContent = 'Note: Suggested part numbers are for reference only. Our human sales team will confirm exact VIN/chassis fitment and provide your final order quotation on WhatsApp.';
           bubble.appendChild(cautionBox);
         }
 
@@ -4436,7 +4512,8 @@
           waIcon.setAttribute('aria-hidden', 'true');
 
           const waLabel = document.createElement('span');
-          waLabel.textContent = (detailsObj && detailsObj.whatsappLabel) || 'Complete Order on WhatsApp (024 011 8846)';
+          waLabel.textContent = (detailsObj && detailsObj.whatsappLabel)
+            || (hasPartCaution ? 'Verify Fitment & Order on WhatsApp' : 'Complete Order on WhatsApp (024 011 8846)');
           waInlineLink.appendChild(waIcon);
           waInlineLink.appendChild(waLabel);
 
@@ -4564,7 +4641,7 @@
         ? "Pick your car brand below or drop your 17-character Chassis / VIN to confirm fitment."
         : "Welcome to Kash Auto Bot! Pick your car brand or plug line below to find genuine OEM spark plugs, or ask any store question.";
 
-      showSalesTypingIndicator('Kash Auto Bot is typing...');
+      showSalesTypingIndicator('typing...');
       salesTypingTimer = window.setTimeout(() => {
         salesTypingTimer = null;
         if (token !== salesChatTurnToken) return;
@@ -4577,7 +4654,7 @@
           }
         });
         renderSalesChatControls();
-      }, 450);
+      }, 2000);
     }
 
     let cachedKashKnowledgeIndex = null;
@@ -4614,6 +4691,7 @@
           : [String(detail.brand || '').toLowerCase(), String(detail.makerTag || '').toLowerCase()].filter(Boolean);
         const specs = [
           `OEM Part Number: ${detail.oemNumber}`,
+          detail.ngkStamping ? `NGK Body Stamping: ${detail.ngkStamping}` : '',
           `Thread Size: ${detail.threadSize}`,
           `Reach: ${detail.reach}`,
           `Hex Size: ${detail.hexSize}`,
@@ -4622,13 +4700,14 @@
           `Electrode Material: ${detail.electrodeMaterial}`,
           `Compatible Models: ${detail.models.join(', ')}`,
           `Price: ${detail.priceLabel} (${detail.packLabel})`
-        ];
+        ].filter(Boolean);
         const searchText = [
           detail.brand,
           detail.makerTag,
           detail.oemMaker,
           detail.partCode,
           detail.oemNumber,
+          detail.ngkStamping || '',
           detail.title,
           detail.detailTitle || '',
           detail.detailSummary || '',
@@ -4641,7 +4720,7 @@
         ].join(' ').toLowerCase();
 
         const codeTokens = new Set();
-        const rawCodeTokens = `${detail.partCode || ''} ${detail.oemNumber || ''}`
+        const rawCodeTokens = `${detail.partCode || ''} ${detail.oemNumber || ''} ${detail.ngkStamping || ''}`
           .toLowerCase()
           .split(/[\s/,()]+/)
           .map(t => t.replace(/^#+/, '').trim())
@@ -4663,6 +4742,7 @@
           oemMaker: detail.oemMaker,
           partCode: detail.partCode,
           oemNumber: detail.oemNumber,
+          ngkStamping: detail.ngkStamping || '',
           partLabel: detail.oemNumber,
           priceGhs: detail.priceGhs,
           priceLabel: detail.priceLabel,
@@ -5216,43 +5296,34 @@
           ? `${p.brand} ${cleanPart} (${p.oemNumber})`
           : `${p.brand} ${p.oemNumber || cleanPart}`;
         const modelsPreview = Array.isArray(p.models) && p.models.length > 0
-          ? p.models.slice(0, 7).join(', ') + (p.models.length > 7 ? ', and more' : '')
+          ? p.models.slice(0, 6).join(', ') + (p.models.length > 6 ? ', and more' : '')
           : 'Select vehicles';
-        const specsList = [
-          p.threadSize && !p.threadSize.toLowerCase().includes('factory') ? `${p.threadSize} thread` : '',
-          p.reach && !p.reach.toLowerCase().includes('factory') ? `${p.reach} reach` : '',
-          p.hexSize && !p.hexSize.toLowerCase().includes('factory') ? `${p.hexSize} hex` : '',
-          p.gap && !p.gap.toLowerCase().includes('pre-gapped') ? `${p.gap} gap` : '',
-          p.electrodeMaterial ? p.electrodeMaterial : ''
-        ].filter(Boolean).join(' \u2022 ');
-
-        const lines = [
-          `**${heading}** is **${p.priceLabel}** (${p.packLabel}).`,
-          `Fits ${modelsPreview}. Tap **${cleanPart}** in the catalog or confirm your VIN on WhatsApp (${contact.phone}).`
-        ].filter(Boolean);
+        const stampNote = p.ngkStamping ? ` NGK body stamping: **${p.ngkStamping}**.` : '';
 
         return {
-          text: lines.join('\n'),
+          text: `**${heading}** is **${p.priceLabel}** (${p.packLabel}). Fits ${modelsPreview}.${stampNote}`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          suppressExtraCaution: true,
-          whatsappLabel: 'Order on WhatsApp (024 011 8846)',
+          suppressExtraCaution: false,
+          includePartCaution: true,
+          recommendedPlugs: [p],
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', `${p.partCode} (${p.priceLabel})`, q)
         };
       }
 
       const uniqueCards = [];
+      const uniquePlugObjs = [];
       const seenKeys = new Set();
       matches.forEach(item => {
         const cleanCode = String(item.partCode || '').replace(/\s*\(B\)$/i, '').trim();
         const key = `${item.brand}|${cleanCode}|${item.priceLabel}`;
         if (!seenKeys.has(key)) {
           seenKeys.add(key);
-          const displayLabel = item.oemNumber && (item.oemNumber.includes('Stock #') || item.oemNumber.toLowerCase().includes(cleanCode.toLowerCase()))
-            ? `${item.brand} ${cleanCode}`
-            : `${item.brand} ${cleanCode}`;
-          uniqueCards.push(`${displayLabel} (**${item.priceLabel}**)`);
+          uniquePlugObjs.push(item);
+          const stampSuffix = item.ngkStamping ? ` [NGK: ${item.ngkStamping}]` : '';
+          uniqueCards.push(`${item.brand} ${cleanCode}${stampSuffix} (**${item.priceLabel}**)`);
         }
       });
 
@@ -5264,13 +5335,15 @@
       const topMatchesText = uniqueCards.slice(0, 3).join(', ');
 
       return {
-        text: `Matching options for **${fullVehicleDesc}**: ${topMatchesText}. Confirm exact trim fitment via Chassis / VIN on WhatsApp (${contact.phone}).`,
+        text: `Matching options for **${fullVehicleDesc}**: ${topMatchesText}.`,
         nextStep: 'qa',
         showWhatsAppCta: true,
         isGreenHandoff: true,
-        suppressExtraCaution: true,
-        whatsappLabel: 'Confirm Fitment on WhatsApp',
-        whatsappPrefill: `Hello Kash Option, I need genuine OEM spark plugs for ${q}. Please verify Chassis / VIN fitment and arrange delivery.`
+        suppressExtraCaution: false,
+        includePartCaution: true,
+        recommendedPlugs: uniquePlugObjs.slice(0, 3),
+        whatsappLabel: 'Verify Fitment & Order on WhatsApp',
+        whatsappPrefill: `Hello Kash Option, I need genuine OEM spark plugs for ${q}. Please verify Chassis / VIN fitment and provide final quotation.`
       };
     }
 
@@ -5316,11 +5389,15 @@
       const isWholesale = /\b(wholesale|carton|cartons|40 plugs|200 plugs|master case|bulk|trade|workshop|workshops|garage|garages|dealer|dealers|abossey okai|magazine|vat|stockist)\b/i.test(ql);
       const isHoursContact = /\b(hour|hours|open|opening|close|closing|working hours|when are you open|phone|call|number|email|mail|contact|instagram|tiktok|social)\b/i.test(ql);
       const isPayment = /\b(payment|pay|momo|mobile money|mtn|telecel|vodafone|bank|wire|transfer|cash|cod)\b/i.test(ql);
-      const isAuthFake = /\b(genuine|original|authentic|authenticity|fake|fakes|counterfeit|imitation|jiji|spot counterfeit|denso|ngk|mobis|japan|usa|korea)\b/i.test(ql);
+      const isAuthFake =
+        /\b(genuine|original|authentic|authenticity|fake|fakes|counterfeit|imitation|jiji|spot counterfeit)\b/i.test(ql) ||
+        /\b(real|legit)\b.*\b(denso|ngk|mobis|plug|plugs)\b/i.test(ql) ||
+        /\b(denso|ngk|mobis)\b.*\b(real|legit|made in|origin|japan|usa|korea)\b/i.test(ql);
       const isSymptomTech = /\b(jerk|jerking|jerks|shake|shaking|vibrat|rough idle|hard start|won'?t start|burning fuel|drinking fuel|fuel burn|poor pickup|sluggish|stalling|misfire|misfiring|misfires|fuel|economy|consumption|hesitation|idle|coil|coils|iridium|platinum|copper|heat range|resistor|5\.0|ohmmeter|thread reach|gap|pre-ignition|carbon fouling|detonation|engine)\b/i.test(ql);
       const isVin = /\b(vin|chassis|frame number|how to verify|check fitment|fitment tool|right spark plug|right plug)\b/i.test(ql);
       const isUnrealisticJoke = /\b(fly|flying|spaceship|rocket|moon|mars|teleport|time travel|airplane|aeroplane|jet|wings|submarine|underwater|magic|superpower|1000\s*hp|make it float)\b/i.test(ql);
       const isExplicitOffTopic = /\b(football|soccer|premier league|champions league|messi|ronaldo|chelsea|arsenal|man u|liverpool|black stars|politics|election|president|parliament|government|weather|rain|sunny|forecast|movie|music|song|recipe|food|jollof|waakye|crypto|bitcoin|betting|casino|relationship|love|girlfriend|boyfriend|married|joke|poem|homework|math|capital of|who won|python|javascript|coding|president of|recipe for|cook)\b/i.test(ql);
+      const isNonSparkAutoRepair = /\b(brake|brakes|brake pad|brake disc|rotor|caliper|tyre|tire|wheel alignment|suspension|shock absorber|gearbox|transmission|clutch|radiator|coolant|ac compressor|air condition|windscreen|windshield|headlight|wiper|bumper|oil filter|engine oil|fuel pump|alternator|starter motor|battery)\b/i.test(ql) && !/\b(plug|plugs|spark|sparkplug|ignition)\b/i.test(ql);
       const isPlugOrFitmentPrompt = /\b(plug|plugs|spark|sparkplug|ignition|fitment|fit|toyota|honda|hyundai|kia|nissan|mazda|renault|mercedes|bmw|vw|volkswagen|lexus|suzuki|denso|ngk|mobis|model|car|auto|vehicle|vin|chassis|replace|replacement|tune[- ]?up|catalogue|catalog|stock|kash)\b/i.test(ql);
       const isCasualChat = /^(?:hi|hello|hey|good morning|good afternoon|good evening|greetings|yo|sup|thanks|thank you|thank u|ty|ok|okay|alright|cool|great|nice|yes|yeah|yep|no|nope|sure|help|menu)\b[!.]*$/i.test(ql);
       const isQuestionShape = /\?$/.test(q) || /^(?:who|what|where|when|why|how|can|could|do|does|did|is|are|will|would|tell me|do you|where do)\b/i.test(ql);
@@ -5349,14 +5426,15 @@
         isSymptomTech,
         isVin,
         isUnrealisticJoke,
-        isOffTopic: isExplicitOffTopic,
+        isNonSparkAutoRepair,
+        isOffTopic: isExplicitOffTopic || isNonSparkAutoRepair,
         isCasualChat,
         isQuestionShape,
         hasKnownTopic:
           isHumanHandoff || isIdentity || isHowToOrder || Boolean(unsupportedBrand) || isPricing ||
           isPickupUrgency || isDelivery || isLocation || isKnowledgeGuide || isWhyKash ||
           isDefectReturn || isPrivacy || isWholesale || isHoursContact || isPayment ||
-          isAuthFake || isSymptomTech || isVin || isUnrealisticJoke || isExplicitOffTopic || isCasualChat
+          isAuthFake || isSymptomTech || isVin || isUnrealisticJoke || isNonSparkAutoRepair || isExplicitOffTopic || isCasualChat
       };
     }
 
@@ -5441,8 +5519,10 @@
           text: `Your **${[year, brand, model, engine].filter(Boolean).join(' ')}** quote (**${rangeInfo.priceRangeText}**) is ready on WhatsApp below.`,
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          suppressExtraCaution: true,
-          whatsappLabel: 'Complete Order on WhatsApp (024 011 8846)',
+          suppressExtraCaution: false,
+          includePartCaution: true,
+          recommendedPlugs: (rangeInfo.matches || []).slice(0, 3),
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: buildCompleteOrderWhatsAppText(rangeInfo),
           inlineControl: { type: 'reset-car', label: 'Check Another Car' }
         };
@@ -5455,6 +5535,44 @@
           options: CHAT_FLOW_BRANDS
         }
       };
+    }
+
+    function buildIntelligentOffTopicPivot(q, ql, resumeDetails) {
+      let ack = '';
+      if (/\b(weather|rain|sunny|forecast|hot|heat)\b/i.test(ql)) {
+        ack = "Accra weather keeps us on our toes\u2014especially in traffic, where reliable ignition really matters.";
+      } else if (/\b(football|soccer|premier league|champions league|messi|ronaldo|chelsea|arsenal|man u|liverpool|black stars)\b/i.test(ql)) {
+        ack = "Matchdays always bring great energy, though I'm strictly tuned for spark plugs rather than football scores.";
+      } else if (/\b(politics|election|president|parliament|government)\b/i.test(ql)) {
+        ack = "I stay out of politics and stick to keeping engines running smoothly across Ghana.";
+      } else if (/\b(food|jollof|waakye|recipe|cook)\b/i.test(ql)) {
+        ack = "Good Ghanaian food never misses, though spark plugs are my real specialty.";
+      } else if (/\b(fly|flying|spaceship|rocket|moon|mars|teleport|time travel|airplane|aeroplane|jet|wings|submarine|underwater|magic|superpower|1000\s*hp|make it float)\b/i.test(ql)) {
+        ack = "That would turn heads on the Tema Motorway! For street-driven engines though, I stick strictly to factory-spec ignition.";
+      } else if (/\b(brake|brakes|brake pad|disc|rotor|caliper|tyre|tire|suspension|shock absorber|gearbox|transmission|clutch|radiator|coolant|ac compressor|air condition|oil filter|engine oil|fuel pump|alternator|starter motor|battery)\b/i.test(ql)) {
+        ack = "We focus exclusively on genuine OEM spark plugs here at Kash Option rather than general mechanical parts like brakes, tyres, or suspension.";
+      } else if (/\b(joke|poem)\b/i.test(ql)) {
+        ack = "My only punchline is a clean-firing engine with zero misfires!";
+      } else if (/\b(crypto|bitcoin|betting|casino|python|javascript|coding|math|homework)\b/i.test(ql)) {
+        ack = "I'm built strictly as Kash Option's spark plug specialist, so I leave tech and finance outside my lane.";
+      } else {
+        ack = "That's a bit outside my lane\u2014I'm strictly Kash Option's genuine OEM spark plug specialist.";
+      }
+
+      const stage = salesChatState.flowStage || 'brand';
+      const pivot = (stage !== 'brand' && stage !== 'complete' && resumeDetails && resumeDetails.text)
+        ? `Ready whenever you want to check spark plugs\u2014${resumeDetails.text.charAt(0).toLowerCase()}${resumeDetails.text.slice(1)}`
+        : "Need genuine DENSO, NGK, or Mobis spark plugs checked for your car today?";
+
+      return Object.assign({
+        text: `${ack} ${pivot}`,
+        nextStep: 'qa',
+        showWhatsAppCta: Boolean(resumeDetails && resumeDetails.showWhatsAppCta),
+        isGreenHandoff: Boolean(resumeDetails && resumeDetails.isGreenHandoff),
+        suppressExtraCaution: Boolean(resumeDetails && resumeDetails.suppressExtraCaution),
+        whatsappLabel: resumeDetails && resumeDetails.whatsappLabel,
+        whatsappPrefill: resumeDetails && resumeDetails.whatsappPrefill
+      }, resumeDetails && resumeDetails.inlineControl ? { inlineControl: resumeDetails.inlineControl } : {});
     }
 
     function generateKashAutoBotReply(rawQuery) {
@@ -5615,15 +5733,7 @@
       const matchedProducts = matchCatalogueProducts(ql, index, extracted.brand || '');
 
       if (intent.isUnrealisticJoke || intent.isOffTopic) {
-        return Object.assign({
-          text: `Sorry, we don't support "${q}". I only assist with genuine OEM spark plugs, vehicle fitment, and KASH OPTION orders.\n${resumeDetails.text}`,
-          nextStep: 'qa',
-          showWhatsAppCta: Boolean(resumeDetails.showWhatsAppCta),
-          isGreenHandoff: Boolean(resumeDetails.isGreenHandoff),
-          suppressExtraCaution: Boolean(resumeDetails.suppressExtraCaution),
-          whatsappLabel: resumeDetails.whatsappLabel,
-          whatsappPrefill: resumeDetails.whatsappPrefill
-        }, resumeDetails.inlineControl ? { inlineControl: resumeDetails.inlineControl } : {});
+        return buildIntelligentOffTopicPivot(q, ql, resumeDetails);
       }
 
       if (explicitNonCatalogBrand && matchedProducts.length === 0) {
@@ -5632,7 +5742,7 @@
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Check VIN on WhatsApp',
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: `Hello Kash Option, can you check Chassis / VIN spark plug availability for my ${q}?`
         });
       }
@@ -5641,12 +5751,14 @@
         syncVehicleContextState({ chassis: extracted.vin });
         const previewSummary = matchedProducts.length > 0 ? summarizeMatchedProductsForChat(matchedProducts.slice(0, 2)) : '';
         return withResumeReminder({
-          text: `Chassis / VIN **${extracted.vin}** noted.${previewSummary ? ` Closest stock: ${previewSummary}.` : ''} Tap WhatsApp (**${contact.phone}**) so we confirm exact factory fitment.`,
+          text: `Chassis / VIN **${extracted.vin}** noted.${previewSummary ? ` Closest stock: ${previewSummary}.` : ''}`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          suppressExtraCaution: true,
-          whatsappLabel: 'Verify Fitment on WhatsApp',
+          suppressExtraCaution: false,
+          includePartCaution: matchedProducts.length > 0,
+          recommendedPlugs: matchedProducts.slice(0, 3),
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', previewSummary, q)
         });
       }
@@ -5684,7 +5796,7 @@
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Verify VIN on WhatsApp',
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', '', q)
         });
       }
@@ -5735,15 +5847,7 @@
         }, resumeDetails.inlineControl ? { inlineControl: resumeDetails.inlineControl } : {});
       }
 
-      return Object.assign({
-        text: `Sorry, we don't support "${q}". I only assist with genuine OEM spark plugs, vehicle fitment, and KASH OPTION orders.\n${resumeDetails.text}`,
-        nextStep: 'qa',
-        showWhatsAppCta: Boolean(resumeDetails.showWhatsAppCta),
-        isGreenHandoff: Boolean(resumeDetails.isGreenHandoff),
-        suppressExtraCaution: Boolean(resumeDetails.suppressExtraCaution),
-        whatsappLabel: resumeDetails.whatsappLabel,
-        whatsappPrefill: resumeDetails.whatsappPrefill
-      }, resumeDetails.inlineControl ? { inlineControl: resumeDetails.inlineControl } : {});
+      return buildIntelligentOffTopicPivot(q, ql, resumeDetails);
     }
 
     let salesChatRequestPending = false;
@@ -5824,8 +5928,8 @@
       }
 
       const startedAt = Date.now();
-      const targetThinkingDelayMs = 1550 + Math.floor(Math.random() * 650);
-      showSalesTypingIndicator('Checking catalog & fitment...');
+      const targetThinkingDelayMs = 2000;
+      showSalesTypingIndicator('typing...');
 
       let resolvedReply = null;
       let resolvedOptions = null;
@@ -5883,17 +5987,18 @@
                 const { cleanText, handoffPrefill } = parseWhatsAppHandoffTag(data.reply);
                 if (cleanText) {
                   const resumeDetails = getFlowResumeInstruction();
+                  const mentionedPlugs = findMentionedCatalogPlugs(cleanText);
+                  const suggestsParts = mentionedPlugs.length > 0 || mentionsOemPartNumber(cleanText);
                   resolvedReply = cleanText;
                   resolvedOptions = {
-                    showWhatsAppCta: Boolean(handoffPrefill),
-                    isGreenHandoff: Boolean(handoffPrefill),
-                    whatsappLabel: handoffPrefill ? 'Chat with Sales on WhatsApp (024 011 8846)' : undefined,
-                    whatsappPrefill: handoffPrefill || undefined,
+                    recommendedPlugs: mentionedPlugs,
+                    includePartCaution: suggestsParts,
+                    showWhatsAppCta: Boolean(handoffPrefill) || suggestsParts,
+                    isGreenHandoff: Boolean(handoffPrefill) || suggestsParts,
+                    whatsappLabel: (handoffPrefill || suggestsParts) ? 'Verify Fitment & Order on WhatsApp' : undefined,
+                    whatsappPrefill: handoffPrefill || (suggestsParts ? buildVehicleWhatsAppPrefill('order', cleanText.slice(0, 120), cleanQuestion) : undefined),
                     inlineControl: salesChatState.flowStage !== 'complete' ? resumeDetails.inlineControl : undefined
                   };
-                  if (/^sorry, we don't support/i.test(resolvedReply) && salesChatState.flowStage !== 'complete' && !resolvedReply.includes('continue')) {
-                    resolvedReply = `${resolvedReply}\n\n${resumeDetails.text}`;
-                  }
                 }
               }
             }
@@ -5909,9 +6014,12 @@
             ? localReply.text
             : "Tell me your car make, model & year or OEM part code and I'll check live pricing from our catalog.";
           resolvedOptions = {
+            recommendedPlugs: localReply ? localReply.recommendedPlugs : undefined,
+            includePartCaution: Boolean(localReply && localReply.includePartCaution),
+            suppressExtraCaution: Boolean(localReply && localReply.suppressExtraCaution),
             showWhatsAppCta: Boolean(localReply && localReply.showWhatsAppCta),
             isGreenHandoff: Boolean(localReply && (localReply.isGreenHandoff || localReply.showWhatsAppCta)),
-            whatsappLabel: (localReply && localReply.whatsappLabel) || 'Chat with Sales on WhatsApp (024 011 8846)',
+            whatsappLabel: (localReply && localReply.whatsappLabel) || 'Verify Fitment & Order on WhatsApp',
             whatsappPrefill: (localReply && localReply.whatsappPrefill) || `Hello Kash Option, I need help with: ${cleanQuestion}`,
             inlineControl: localReply ? localReply.inlineControl : undefined
           };
@@ -6678,15 +6786,16 @@
 
       const completionText =
         `Matched **${salesChatState.year} ${salesChatState.brand} ${salesChatState.model} (${cleanEngine})**.\n` +
-        `Live price range: **${rangeInfo.priceRangeText}**${topPartsNote}.\n` +
-        `Tap WhatsApp below to confirm VIN fitment and order on 024 011 8846.`;
+        `Live price range: **${rangeInfo.priceRangeText}**${topPartsNote}.`;
 
       scheduleAssistantReply(() => {
         appendSalesChatMessage('assistant', completionText, {
-          suppressExtraCaution: true,
+          suppressExtraCaution: false,
+          includePartCaution: true,
+          recommendedPlugs: (rangeInfo.matches || []).slice(0, 3),
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Complete Order on WhatsApp (024 011 8846)',
+          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
           whatsappPrefill: buildCompleteOrderWhatsAppText(rangeInfo),
           inlineControl: {
             type: 'reset-car',
@@ -7217,12 +7326,39 @@
       const makerSlug = slugifySeoSegment(plug.makerTag);
       const oemText = String(plug.oemNumber || plug.partCode || plug.id || '');
       const primaryOem = slugifySeoSegment(oemText.split('/')[0]);
-      const stockMatch = oemText.match(/stock\s*#\s*([a-z0-9]+)/i);
       if (makerSlug && brandSlug && makerSlug !== brandSlug) {
         return [brandSlug, makerSlug, primaryOem || slugifySeoSegment(plug.partCode)].filter(Boolean).join('-');
       }
       const partSlug = slugifySeoSegment(plug.partCode) || primaryOem;
-      return [brandSlug || makerSlug, partSlug, stockMatch ? slugifySeoSegment(stockMatch[1]) : ''].filter(Boolean).join('-');
+      return [brandSlug || makerSlug, partSlug].filter(Boolean).join('-');
+    }
+
+    function getLegacyPlugSeoSlug(plug) {
+      if (!plug) return '';
+      const base = getPlugSeoSlug(plug);
+      const oemText = String(plug.oemNumber || plug.partCode || plug.id || '');
+      const stockMatch = oemText.match(/stock\s*#\s*([a-z0-9]+)/i);
+      return stockMatch ? `${base}-${slugifySeoSegment(stockMatch[1])}` : base;
+    }
+
+    function resolvePlugSlugFromCatalog(plug) {
+      if (!plug || typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog)) {
+        return getPlugSeoSlug(plug);
+      }
+      const used = new Set();
+      for (let i = 0; i < plugDetailCatalog.length; i++) {
+        const p = plugDetailCatalog[i];
+        const base = getPlugSeoSlug(p) || slugifySeoSegment(p.id);
+        let candidate = base;
+        let suffix = 2;
+        while (used.has(candidate)) {
+          candidate = `${base}-${suffix}`;
+          suffix++;
+        }
+        used.add(candidate);
+        if (p.id === plug.id) return candidate;
+      }
+      return getPlugSeoSlug(plug);
     }
 
     function getPlugBySeoSlug(slug) {
@@ -7240,7 +7376,7 @@
           suffix++;
         }
         used.add(candidate);
-        if (candidate === clean || slugifySeoSegment(p.id) === clean) {
+        if (candidate === clean || getLegacyPlugSeoSlug(p) === clean || slugifySeoSegment(p.id) === clean) {
           return p;
         }
       }
@@ -7248,23 +7384,34 @@
     }
 
     function getPlugCanonicalPath(plug) {
-      if (!plug || typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog)) {
-        return '/parts/' + getPlugSeoSlug(plug);
+      return `/?part=${resolvePlugSlugFromCatalog(plug)}`;
+    }
+
+    function getPlugHref(plug) {
+      return `?part=${resolvePlugSlugFromCatalog(plug)}`;
+    }
+
+    function buildPlugSeoImageAlt(plug) {
+      if (!plug) return 'Genuine OEM Iridium Spark Plug Ghana - Kash Option';
+      const rawBrand = String(plug.brand || '').trim();
+      const makerRaw = String(plug.makerTag || '').trim().toLowerCase();
+      const makerLabel = makerRaw === 'ngk' ? 'NGK' : (makerRaw === 'denso' ? 'DENSO' : (makerRaw === 'mobis' ? 'Mobis' : ''));
+      const brandPart = makerLabel && rawBrand.toLowerCase() !== makerLabel.toLowerCase()
+        ? `${rawBrand} ${makerLabel}`
+        : rawBrand;
+      const primaryOem = String(plug.oemNumber || '').split('/')[0].trim();
+      const cleanPart = String(plug.partCode || '').replace(/\s*\(B\)$/i, '').trim();
+      const codeParts = [];
+      if (primaryOem) codeParts.push(primaryOem);
+      if (cleanPart && !codeParts.some(c => c.toLowerCase() === cleanPart.toLowerCase())) {
+        codeParts.push(cleanPart);
       }
-      const used = new Set();
-      for (let i = 0; i < plugDetailCatalog.length; i++) {
-        const p = plugDetailCatalog[i];
-        const base = getPlugSeoSlug(p) || slugifySeoSegment(p.id);
-        let candidate = base;
-        let suffix = 2;
-        while (used.has(candidate)) {
-          candidate = `${base}-${suffix}`;
-          suffix++;
-        }
-        used.add(candidate);
-        if (p.id === plug.id) return `/parts/${candidate}`;
-      }
-      return '/parts/' + getPlugSeoSlug(plug);
+      if (plug.ngkStamping) codeParts.push(String(plug.ngkStamping).trim());
+      const series = `${plug.seriesLabel || ''} ${plug.electrodeMaterial || ''} ${plug.title || ''}`.toLowerCase();
+      const plugType = series.includes('laser platinum')
+        ? 'Laser Platinum Spark Plug'
+        : (series.includes('iridium') ? 'Iridium Spark Plug' : 'OEM Spark Plug');
+      return `Genuine ${brandPart} ${codeParts.join(' ')} ${plugType} Ghana - Kash Option`.replace(/\s+/g, ' ').trim();
     }
 
     function getSchemaBrandName(plug) {
@@ -7279,9 +7426,10 @@
       if (!plug) return DEFAULT_SEO_DESCRIPTION;
       const models = Array.isArray(plug.models) ? plug.models.slice(0, 6).join(', ') : '';
       const isVehicleBrand = ['Toyota', 'Honda', 'Hyundai', 'Kia'].includes(plug.brand);
+      const stampText = plug.ngkStamping ? ` | NGK Stamping: ${plug.ngkStamping}` : '';
       const appPrefix = isVehicleBrand
-        ? `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}) for ${plug.brand} ${models}`
-        : `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}) for ${models}`;
+        ? `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}${stampText}) for ${plug.brand} ${models}`
+        : `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}${stampText}) for ${models}`;
       return `${appPrefix} in Ghana \u2014 verified by Chassis/VIN with same-day delivery in Accra & Tema.`;
     }
 
@@ -7312,7 +7460,8 @@
         const plug = payload.plug;
         const skuPath = getPlugCanonicalPath(plug);
         canonicalUrl = `${KASH_SITE_ORIGIN}${skuPath}`;
-        title = `${plug.partCode} Genuine ${plug.brand} OEM Spark Plug (${plug.priceLabel}) | KASH OPTION Ghana`;
+        const stampTitleBit = plug.ngkStamping ? ` (${plug.ngkStamping})` : '';
+        title = `${plug.partCode}${stampTitleBit} Genuine ${plug.brand} OEM Spark Plug (${plug.priceLabel}) | KASH OPTION Ghana`;
         description = getPlugGhanaSeoDescription(plug);
         ogType = 'product';
         ogImage = (Array.isArray(plug.images) && plug.images[0]) || ogImage;
@@ -7327,7 +7476,7 @@
             name: getSchemaBrandName(plug)
           },
           sku: plug.partCode,
-          mpn: primaryMpn,
+          mpn: plug.ngkStamping ? `${primaryMpn} / ${plug.ngkStamping}` : primaryMpn,
           image: Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : [ogImage],
           description: description,
           offers: {
@@ -7524,7 +7673,14 @@
     let activeGuideSlug = KNOWLEDGE_GUIDE_ARTICLES[0].slug;
     let lastCatalogueOrigin = 'home';
 
-    function resolvePathnameRoute(pathname) {
+    function resolvePathnameRoute(pathname, search) {
+      if (typeof URLSearchParams === 'function') {
+        const params = new URLSearchParams(search !== undefined ? search : (typeof location !== 'undefined' ? location.search : ''));
+        const partParam = params.get('part');
+        if (partParam && partParam.trim()) {
+          return { key: `parts/${slugifySeoSegment(partParam.trim())}`, brand: null };
+        }
+      }
       const cleanPath = String(pathname || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
       if (cleanPath.toLowerCase().startsWith('/parts/')) {
         const slug = cleanPath.slice('/parts/'.length).toLowerCase();
@@ -7701,6 +7857,18 @@
         showPage('home', null, true);
         return;
       }
+      if (href.startsWith('?part=') || href.startsWith('/?part=')) {
+        e.preventDefault();
+        const rawPart = href.replace(/^\/?\?part=/, '').split('&')[0];
+        const slug = slugifySeoSegment(decodeURIComponent(rawPart || ''));
+        if (slug) {
+          if (currentActivePage === 'home' || currentActivePage === 'catalogue') {
+            lastCatalogueOrigin = currentActivePage;
+          }
+          showPage(`parts/${slug}`, null, true);
+        }
+        return;
+      }
       if (href.startsWith('/parts/')) {
         e.preventDefault();
         const slug = href.slice('/parts/'.length).replace(/\/+$/, '');
@@ -7735,7 +7903,7 @@
 
     // Browser back/forward navigation support
     window.addEventListener('popstate', function() {
-      const pathRoute = resolvePathnameRoute(location.pathname);
+      const pathRoute = resolvePathnameRoute(location.pathname, location.search);
       if (pathRoute) {
         showPage(pathRoute.key, pathRoute.brand, false);
         return;
@@ -8352,29 +8520,30 @@
         authenticityLabel: 'GENUINE HYUNDAI OEM',
         oemMaker: 'Mobis Korea OEM',
         partCode: '18846-11070',
-        oemNumber: '18846-11070',
+        ngkStamping: 'SILZKR7B11',
+        oemNumber: '18846-11070 / SILZKR7B11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: 'Engine Set',
-        title: 'Genuine Hyundai 18846-11070',
+        title: 'Genuine Hyundai 18846-11070 (NGK SILZKR7B11)',
         shortTitle: 'i30 • Tucson • Veloster • Elantra',
-        seoBlurb: 'Genuine Hyundai 18846-11070 iridium resistor spark plugs for i30, Tucson, Veloster, and Elantra.',
+        seoBlurb: 'Genuine Hyundai 18846-11070 (NGK SILZKR7B11) iridium resistor spark plugs for i30, Tucson, Veloster, and Elantra.',
         images: [
           'https://iili.io/oKCv4b2.jpg',
           'https://iili.io/oKCvrOl.jpg',
           'https://iili.io/oKCvUJf.jpg'
         ],
-        summary: 'Genuine Hyundai Mobis OEM 18846-11070 — i30, Tucson, Veloster, Elantra.',
+        summary: 'Genuine Hyundai Mobis OEM 18846-11070 (SILZKR7B11) — i30, Tucson, Veloster, Elantra.',
         models: ['i30', 'Tucson', 'Veloster', 'Elantra'],
         threadSize: 'M12 x 1.25',
         reach: '26.5 mm',
         hexSize: '16 mm',
         gap: '1.0 mm',
         torque: '20–25 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug',
+        electrodeMaterial: 'NGK SILZKR7B11 iridium center electrode resistor plug',
         antiCounterfeit: [
           'Verify official Hyundai Mobis packaging hologram and crisp 18846-11070 part label.',
-          'Inspect 26.5 mm thread crests for smooth trivalent plating free of burrs.',
+          'Check SILZKR7B11 NGK body stamping and smooth 26.5 mm trivalent thread plating.',
           'Provide your 17-character Chassis / VIN to confirm exact fitment before dispatch.'
         ]
       },
@@ -8418,27 +8587,28 @@
         authenticityLabel: 'GENUINE HYUNDAI OEM',
         oemMaker: 'Mobis Korea OEM',
         partCode: '18867-09095',
-        oemNumber: '18867-09095',
+        ngkStamping: 'SILZKR8E9G / ILZKR8C8G',
+        oemNumber: '18867-09095 / SILZKR8E9G / ILZKR8C8G',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: 'Engine Set',
-        title: 'Hyundai 18867-09095 Genuine Mobis Spark Plug',
+        title: 'Hyundai 18867-09095 Genuine Mobis Spark Plug (SILZKR8E9G / ILZKR8C8G)',
         shortTitle: 'Kona • Elantra • Tucson',
-        seoBlurb: 'Genuine Hyundai 18867-09095 factory-spec ignition plugs for Kona, Elantra, and Tucson.',
+        seoBlurb: 'Genuine Hyundai 18867-09095 (NGK SILZKR8E9G / ILZKR8C8G) factory-spec ignition plugs for Kona, Elantra, and Tucson.',
         images: [
           'https://iili.io/oKCDreS.jpg',
           'https://iili.io/oKCDUdl.jpg'
         ],
-        summary: 'Genuine Hyundai Mobis OEM 18867-09095 — Kona, Elantra, Tucson.',
+        summary: 'Genuine Hyundai Mobis OEM 18867-09095 (SILZKR8E9G / ILZKR8C8G) — Kona, Elantra, Tucson.',
         models: ['Kona', 'Elantra', 'Tucson'],
         threadSize: 'Factory OEM spec (verify via VIN)',
         reach: 'Factory OEM spec (verify via VIN)',
         hexSize: 'Factory OEM spec',
         gap: 'Pre-gapped factory OEM',
         torque: 'Factory torque spec',
-        electrodeMaterial: 'Factory-spec Hyundai Mobis OEM ignition plug',
+        electrodeMaterial: 'NGK SILZKR8E9G / ILZKR8C8G factory-spec Hyundai Mobis OEM plug',
         antiCounterfeit: [
-          'Confirm genuine Hyundai 18867-09095 part label and security hologram.',
+          'Confirm genuine Hyundai 18867-09095 part label, security hologram, and SILZKR8E9G / ILZKR8C8G stamping.',
           'Always verify your 17-character Chassis / VIN with customer service before ordering.',
           'Call or WhatsApp 024 011 8846 for immediate VIN confirmation.'
         ]
@@ -8483,29 +8653,30 @@
         authenticityLabel: 'GENUINE KIA OEM',
         oemMaker: 'Mobis Korea OEM',
         partCode: '18846-11070',
-        oemNumber: '18846-11070',
+        ngkStamping: 'SILZKR7B11',
+        oemNumber: '18846-11070 / SILZKR7B11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: 'Engine Set',
-        title: 'Genuine Kia 18846-11070',
+        title: 'Genuine Kia 18846-11070 (NGK SILZKR7B11)',
         shortTitle: 'Carens • Ceed • Rio • Soul • Sportage',
-        seoBlurb: 'Genuine Kia 18846-11070 iridium resistor spark plugs for Carens, Ceed, Rio, Soul, and Sportage.',
+        seoBlurb: 'Genuine Kia 18846-11070 (NGK SILZKR7B11) iridium resistor spark plugs for Carens, Ceed, Rio, Soul, and Sportage.',
         images: [
           'https://iili.io/oKCv4b2.jpg',
           'https://iili.io/oKCvrOl.jpg',
           'https://iili.io/oKCvUJf.jpg'
         ],
-        summary: 'Genuine Kia Mobis OEM 18846-11070 — Carens, Ceed, Rio, Soul, Sportage.',
+        summary: 'Genuine Kia Mobis OEM 18846-11070 (SILZKR7B11) — Carens, Ceed, Rio, Soul, Sportage.',
         models: ['Carens', 'Ceed', 'Rio', 'Soul', 'Sportage'],
         threadSize: 'M12 x 1.25',
         reach: '26.5 mm',
         hexSize: '16 mm',
         gap: '1.0 mm',
         torque: '20–25 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug',
+        electrodeMaterial: 'NGK SILZKR7B11 iridium center electrode resistor plug',
         antiCounterfeit: [
           'Verify genuine Mobis Kia holographic seal and crisp 18846-11070 part label.',
-          'Inspect 26.5 mm extended reach threads for uniform silver trivalent finish.',
+          'Check SILZKR7B11 NGK body stamping and 26.5 mm extended reach trivalent finish.',
           'Confirm Chassis / VIN with customer service before ordering.'
         ]
       },
@@ -8549,27 +8720,28 @@
         authenticityLabel: 'GENUINE KIA OEM',
         oemMaker: 'Mobis Korea OEM',
         partCode: '18867-09095',
-        oemNumber: '18867-09095',
+        ngkStamping: 'SILZKR8E9G / ILZKR8C8G',
+        oemNumber: '18867-09095 / SILZKR8E9G / ILZKR8C8G',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: 'Engine Set',
-        title: 'Kia 18867-09095 Genuine Mobis Spark Plug',
+        title: 'Kia 18867-09095 Genuine Mobis Spark Plug (SILZKR8E9G / ILZKR8C8G)',
         shortTitle: 'Seltos • Sportage • Soul',
-        seoBlurb: 'Genuine Kia 18867-09095 factory-spec spark plugs for Seltos, Sportage, and Soul.',
+        seoBlurb: 'Genuine Kia 18867-09095 (NGK SILZKR8E9G / ILZKR8C8G) factory-spec spark plugs for Seltos, Sportage, and Soul.',
         images: [
           'https://iili.io/oKCDreS.jpg',
           'https://iili.io/oKCDUdl.jpg'
         ],
-        summary: 'Genuine Kia Mobis OEM 18867-09095 — Seltos, Sportage, Soul.',
+        summary: 'Genuine Kia Mobis OEM 18867-09095 (SILZKR8E9G / ILZKR8C8G) — Seltos, Sportage, Soul.',
         models: ['Seltos', 'Sportage', 'Soul'],
         threadSize: 'Factory OEM spec (verify via VIN)',
         reach: 'Factory OEM spec (verify via VIN)',
         hexSize: 'Factory OEM spec',
         gap: 'Pre-gapped factory OEM',
         torque: 'Factory torque spec',
-        electrodeMaterial: 'Factory-spec Kia Mobis OEM ignition plug',
+        electrodeMaterial: 'NGK SILZKR8E9G / ILZKR8C8G factory-spec Kia Mobis OEM plug',
         antiCounterfeit: [
-          'Inspect authentic 18867-09095 Kia Mobis carton seal and print quality.',
+          'Inspect authentic 18867-09095 Kia Mobis carton seal and SILZKR8E9G / ILZKR8C8G stamping.',
           'Verify Chassis / VIN with customer service before ordering.',
           'Contact 024 011 8846 on WhatsApp for fast VIN verification.'
         ]
@@ -8581,29 +8753,30 @@
         authenticityLabel: 'GENUINE HONDA OEM',
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-542-A01',
-        oemNumber: '12290-542-A01',
+        ngkStamping: 'DILKAR7G11GS / DILKAR7H11GS',
+        oemNumber: '12290-542-A01 / DILKAR7G11GS / DILKAR7H11GS',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: 'Engine Set',
-        title: 'Honda 12290-542-A01 Genuine OEM Spark Plug',
+        title: 'Honda 12290-542-A01 Genuine OEM Spark Plug (DILKAR7G11GS / DILKAR7H11GS)',
         shortTitle: 'Civic • Accord • CR-V • Fit • Jazz • HR-V',
-        seoBlurb: 'Genuine Honda 12290-542-A01 factory-spec ignition plugs for Civic, Accord, CR-V, Fit, Jazz, and HR-V.',
+        seoBlurb: 'Genuine Honda 12290-542-A01 (NGK DILKAR7G11GS / DILKAR7H11GS) factory-spec ignition plugs for Civic, Accord, CR-V, Fit, Jazz, and HR-V.',
         images: [
           'https://iili.io/oKndeUu.jpg',
           'https://iili.io/oKndji7.jpg',
           'https://iili.io/oKndNf9.jpg'
         ],
-        summary: 'Genuine Honda OEM 12290-542-A01 — Civic, Accord, CR-V, Fit, Jazz, HR-V.',
+        summary: 'Genuine Honda OEM 12290-542-A01 (DILKAR7G11GS / DILKAR7H11GS) — Civic, Accord, CR-V, Fit, Jazz, HR-V.',
         models: ['Civic', 'Accord', 'CR-V', 'Fit', 'Jazz', 'HR-V'],
         threadSize: 'Factory Honda OEM spec (verify via VIN)',
         reach: 'Factory Honda OEM spec (verify via VIN)',
         hexSize: 'Factory Honda OEM spec',
         gap: 'Pre-gapped factory OEM',
         torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'Factory-spec Honda NGK OEM ignition plug',
+        electrodeMaterial: 'NGK DILKAR7G11GS / DILKAR7H11GS factory Honda OEM plug',
         antiCounterfeit: [
           'Inspect authentic Honda red/white OEM box label matching 12290-542-A01.',
-          'Check crisp Japan NGK stamping on the metal hex flat.',
+          'Check crisp Japan NGK DILKAR7G11GS / DILKAR7H11GS body stamping on metal hex.',
           'Verify Chassis / VIN with customer service (024 011 8846) before ordering.'
         ]
       },
@@ -8679,28 +8852,29 @@
         authenticityLabel: 'GENUINE HONDA OEM',
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-R70-A01',
-        oemNumber: '12290-R70-A01',
+        ngkStamping: 'ILZKR7B11S',
+        oemNumber: '12290-R70-A01 / ILZKR7B11S',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: 'Engine Set',
-        title: 'Honda 12290-R70-A01 Genuine OEM Spark Plug',
+        title: 'Honda 12290-R70-A01 Genuine OEM Spark Plug (NGK ILZKR7B11S)',
         shortTitle: 'Accord • Odyssey • Pilot • Crosstour',
-        seoBlurb: 'Genuine Honda 12290-R70-A01 factory ignition plugs for Accord, Odyssey, Pilot, and Crosstour.',
+        seoBlurb: 'Genuine Honda 12290-R70-A01 (NGK ILZKR7B11S) factory ignition plugs for Accord, Odyssey, Pilot, and Crosstour.',
         images: [
           'https://iili.io/oKnIaIt.jpg',
           'https://iili.io/oKnI5kN.jpg',
           'https://iili.io/oKnI7pI.jpg'
         ],
-        summary: 'Genuine Honda OEM 12290-R70-A01 — Accord, Odyssey, Pilot, Crosstour.',
+        summary: 'Genuine Honda OEM 12290-R70-A01 (ILZKR7B11S) — Accord, Odyssey, Pilot, Crosstour.',
         models: ['Accord', 'Odyssey', 'Pilot', 'Crosstour'],
         threadSize: 'Factory Honda OEM spec (verify via VIN)',
         reach: 'Factory Honda OEM spec (verify via VIN)',
         hexSize: 'Factory Honda OEM spec',
         gap: 'Pre-gapped factory OEM',
         torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'Factory-spec Honda NGK OEM ignition plug',
+        electrodeMaterial: 'NGK ILZKR7B11S factory Honda OEM ignition plug',
         antiCounterfeit: [
-          'Verify authentic Honda 12290-R70-A01 box marking and stamped metal hex code.',
+          'Verify authentic Honda 12290-R70-A01 box marking and ILZKR7B11S stamped body code.',
           'Confirm required plug count for your vehicle via Chassis / VIN.',
           'WhatsApp 024 011 8846 anytime for rapid VIN confirmation.'
         ]
@@ -8712,28 +8886,29 @@
         authenticityLabel: 'GENUINE HONDA OEM',
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-5R0-003',
-        oemNumber: '12290-5R0-003',
+        ngkStamping: 'DILZKAR7C11S',
+        oemNumber: '12290-5R0-003 / DILZKAR7C11S',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: 'Engine Set',
-        title: 'Honda 12290-5R0-003 Genuine OEM Spark Plug',
+        title: 'Honda 12290-5R0-003 Genuine OEM Spark Plug (NGK DILZKAR7C11S)',
         shortTitle: 'HR-V • Fit • Jazz • City',
-        seoBlurb: 'Genuine Honda 12290-5R0-003 factory petrol ignition plugs for HR-V, Fit, Jazz, and City.',
+        seoBlurb: 'Genuine Honda 12290-5R0-003 (NGK DILZKAR7C11S) factory petrol ignition plugs for HR-V, Fit, Jazz, and City.',
         images: [
           'https://iili.io/oKn5Ys1.jpg',
           'https://iili.io/oKn57WP.jpg',
           'https://iili.io/oKn55zB.jpg'
         ],
-        summary: 'Genuine Honda OEM 12290-5R0-003 — HR-V, Fit, Jazz, City.',
+        summary: 'Genuine Honda OEM 12290-5R0-003 (DILZKAR7C11S) — HR-V, Fit, Jazz, City.',
         models: ['HR-V', 'Fit', 'Jazz', 'City'],
         threadSize: 'Factory Honda OEM spec (verify via VIN)',
         reach: 'Factory Honda OEM spec (verify via VIN)',
         hexSize: 'Factory Honda OEM spec',
         gap: 'Pre-gapped factory OEM',
         torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'Factory-spec Honda NGK petrol ignition plug',
+        electrodeMaterial: 'NGK DILZKAR7C11S Laser Iridium factory Honda petrol plug',
         antiCounterfeit: [
-          'Confirm authentic Honda 12290-5R0-003 OEM label and NGK Japan stamp.',
+          'Confirm authentic Honda 12290-5R0-003 OEM label and NGK DILZKAR7C11S stamp.',
           'Verify your 17-character Chassis / VIN with customer service before ordering.',
           'Call or WhatsApp 024 011 8846 for same-day Accra delivery.'
         ]
@@ -9243,7 +9418,7 @@
         slide.className = 'kash-gallery-slide';
         const img = document.createElement('img');
         img.src = src;
-        img.alt = `${altText} (${idx + 1} of ${imgs.length})`;
+        img.alt = idx === 0 ? altText : `${altText} (${idx + 1} of ${imgs.length})`;
         img.loading = idx === 0 ? 'eager' : 'lazy';
         img.referrerPolicy = 'no-referrer';
         slide.appendChild(img);
@@ -9402,7 +9577,8 @@
     }
 
     function buildCompactProductCard(plug, origin) {
-      const skuPath = getPlugCanonicalPath(plug);
+      const skuPath = getPlugHref(plug);
+      const seoImgAlt = buildPlugSeoImageAlt(plug);
       const card = document.createElement('article');
       card.className = 'product-item kash-product-card hover-lift rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
       card.tabIndex = 0;
@@ -9413,7 +9589,7 @@
       card.setAttribute('data-brand', getPlugFilterTags(plug).join(' '));
       card.setAttribute(
         'data-keywords',
-        `${plug.brand} ${plug.oemMaker} ${plug.partCode} ${plug.oemNumber} ${plug.models.join(' ')} ${plug.priceLabel} ${plug.priceGhs} ${getPlugFilterTags(plug).join(' ')}`.toLowerCase()
+        `${plug.brand} ${plug.oemMaker} ${plug.partCode} ${plug.oemNumber} ${plug.ngkStamping || ''} ${plug.models.join(' ')} ${plug.priceLabel} ${plug.priceGhs} ${getPlugFilterTags(plug).join(' ')}`.toLowerCase()
       );
 
       attachSingleTapHandler(card, () => {
@@ -9430,7 +9606,7 @@
       const topBlock = document.createElement('div');
       topBlock.className = 'flex flex-col';
 
-      const galleryEl = createSwipeGallery(plug.images, `${plug.brand} ${plug.partCode}`, { isDetail: false });
+      const galleryEl = createSwipeGallery(plug.images, seoImgAlt, { isDetail: false });
       topBlock.appendChild(galleryEl);
 
       const content = document.createElement('div');
@@ -9463,6 +9639,16 @@
       });
       partTitle.appendChild(partTitleLink);
 
+      content.appendChild(metaRow);
+      content.appendChild(partTitle);
+
+      if (plug.ngkStamping) {
+        const stampBadge = document.createElement('div');
+        stampBadge.className = 'text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-300';
+        stampBadge.textContent = `NGK Stamp: ${plug.ngkStamping}`;
+        content.appendChild(stampBadge);
+      }
+
       const modelsList = Array.isArray(plug.models) ? plug.models : [];
       const visibleModels = modelsList.length > 5 ? modelsList.slice(0, 5) : modelsList;
       const modelCopy = visibleModels.length > 0 ? `${visibleModels.join(', ')}, etc.` : '';
@@ -9471,8 +9657,6 @@
       fitDesc.className = 'text-[11px] sm:text-xs text-zinc-400 leading-relaxed line-clamp-2';
       fitDesc.textContent = modelCopy;
 
-      content.appendChild(metaRow);
-      content.appendChild(partTitle);
       content.appendChild(fitDesc);
       topBlock.appendChild(content);
 
@@ -9526,7 +9710,7 @@
 
     function buildPlugMoreCard(item) {
       const link = document.createElement('a');
-      link.href = getPlugCanonicalPath(item);
+      link.href = getPlugHref(item);
       link.className = 'plug-more-card w-full text-left rounded-2xl p-3.5 flex items-center gap-3.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]';
       link.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -9538,7 +9722,7 @@
       thumbWrap.className = 'w-14 h-14 rounded-xl bg-porscheBlack border border-white/10 overflow-hidden shrink-0';
       const img = document.createElement('img');
       img.src = (item.images && item.images[0]) || 'https://iili.io/oHVNlFS.png';
-      img.alt = `${item.brand} ${item.partCode}`;
+      img.alt = buildPlugSeoImageAlt(item);
       img.referrerPolicy = 'no-referrer';
       img.className = 'w-full h-full object-cover object-center transition-transform duration-300 group-hover:scale-105';
       thumbWrap.appendChild(img);
@@ -9559,7 +9743,7 @@
 
       const partEl = document.createElement('div');
       partEl.className = 'text-sm font-extrabold uppercase text-white break-words';
-      partEl.textContent = item.partCode;
+      partEl.textContent = item.ngkStamping ? `${item.partCode} (${item.ngkStamping})` : item.partCode;
 
       const metaEl = document.createElement('div');
       metaEl.className = 'text-[11px] text-silverMuted truncate mt-0.5';
@@ -9580,6 +9764,7 @@
 
       bodyEl.innerHTML = '';
 
+      const seoAlt = buildPlugSeoImageAlt(plug);
       const article = document.createElement('article');
       article.className = 'space-y-8';
 
@@ -9587,7 +9772,7 @@
       const mediaWrap = document.createElement('div');
       mediaWrap.id = 'plugDetailGalleryWrap';
       mediaWrap.className = 'max-w-2xl mx-auto w-full';
-      mediaWrap.appendChild(createSwipeGallery(plug.images, `${plug.brand} ${plug.partCode}`, {
+      mediaWrap.appendChild(createSwipeGallery(plug.images, seoAlt, {
         isDetail: true,
         enableLightbox: true,
         lightboxTitle: `${plug.brand} \u2022 ${plug.oemNumber}`
@@ -9625,7 +9810,7 @@
 
       const priceStrip = document.createElement('div');
       priceStrip.className = 'flex flex-wrap items-center gap-3 pt-1';
-      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span><span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-wider text-emerald-300">Ready in Accra</span>`;
+      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span>${plug.ngkStamping ? `<span class="px-3 py-1 rounded-full bg-[#E31818]/15 border border-[#E31818]/35 text-[11px] font-bold uppercase tracking-wider text-zinc-100">NGK Stamp: ${plug.ngkStamping}</span>` : ''}<span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-wider text-emerald-300">Ready in Accra</span>`;
 
       summaryBlock.appendChild(eyebrowRow);
       summaryBlock.appendChild(titleEl);
@@ -9647,13 +9832,14 @@
       specDl.className = 'grid grid-cols-1 md:grid-cols-2 gap-x-10 divide-y divide-white/[0.08] text-xs';
       [
         ['OEM Manufacturer', plug.oemMaker],
+        plug.ngkStamping ? ['NGK Body Stamping', plug.ngkStamping] : null,
         ['Thread Size', plug.threadSize],
         ['Reach', plug.reach],
         ['Hex Size', plug.hexSize],
         ['Gap', plug.gap],
         ['Torque', plug.torque],
         ['Electrode / Design', plug.electrodeMaterial]
-      ].forEach(([label, val]) => {
+      ].filter(Boolean).forEach(([label, val]) => {
         const row = document.createElement('div');
         row.className = 'py-3 flex justify-between items-start gap-4';
         const dt = document.createElement('dt');
@@ -9867,7 +10053,7 @@
       summaryPill.innerHTML = `
         <div class="flex items-center gap-3.5 min-w-0">
           <div class="w-14 h-14 rounded-xl bg-[#050505] border border-white/15 overflow-hidden shrink-0">
-            <img src="${escHtml((plug.images && plug.images[0]) || 'https://iili.io/oHVNlFS.png')}" alt="${escHtml(plug.brand)} ${escHtml(plug.partCode)}" referrerpolicy="no-referrer" class="w-full h-full object-cover">
+            <img src="${escHtml((plug.images && plug.images[0]) || 'https://iili.io/oHVNlFS.png')}" alt="${escHtml(buildPlugSeoImageAlt(plug))}" referrerpolicy="no-referrer" class="w-full h-full object-cover">
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2 mb-0.5">
@@ -10577,7 +10763,7 @@
       if (typeof initCatalogAutoTimers === 'function') {
         initCatalogAutoTimers();
       }
-      const pathRoute = typeof resolvePathnameRoute === 'function' ? resolvePathnameRoute(location.pathname) : null;
+      const pathRoute = typeof resolvePathnameRoute === 'function' ? resolvePathnameRoute(location.pathname, location.search) : null;
       if (pathRoute) {
         showPage(pathRoute.key, pathRoute.brand, false);
         return;
