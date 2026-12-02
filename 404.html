@@ -85,6 +85,9 @@
 
     body {
       max-width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
       overflow-x: clip;
       overscroll-behavior-x: none;
       -webkit-overflow-scrolling: touch;
@@ -96,8 +99,20 @@
       -moz-osx-font-smoothing: grayscale;
     }
 
-    main,
-    footer,
+    main {
+      flex: 1 0 auto;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    footer {
+      flex-shrink: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
     section,
     .page-view {
       max-width: 100%;
@@ -112,7 +127,7 @@
       line-height: 1.4;
     }
 
-    /* GPU-locked fixed / sticky layer stability */
+    /* GPU-locked fixed layer stability */
     header.dynamic-island-header,
     .nav-glass,
     #menuBackdrop,
@@ -123,7 +138,6 @@
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    header.dynamic-island-header,
     .nav-glass,
     #menuBackdrop,
     #salesChatBackdrop {
@@ -328,10 +342,6 @@
           inset 0 1px 0 rgba(255, 255, 255, 0.11);
         transform: translate3d(0, 0, 0);
       }
-    }
-
-    footer#contact {
-      padding-bottom: 100px;
     }
 
     .liquid-glass-btn {
@@ -1276,8 +1286,8 @@
     }
     .sales-speech-bubble {
       position: relative;
-      max-width: min(224px, calc(100vw - 96px));
-      border-radius: 16px;
+      max-width: min(192px, calc(100vw - 92px));
+      border-radius: 14px;
       background: #141518;
       border: 1px solid #2A2D32;
       box-shadow:
@@ -1296,6 +1306,12 @@
         border-color 220ms ease;
       will-change: transform, opacity;
     }
+    @media (min-width: 640px) {
+      .sales-speech-bubble {
+        max-width: 214px;
+        border-radius: 16px;
+      }
+    }
     #salesRepWidget.is-visible:not(.is-chat-open) .sales-speech-bubble.is-bubble-open {
       opacity: 1;
       visibility: visible;
@@ -1308,9 +1324,15 @@
     .sales-speech-bubble-btn {
       display: block;
       width: 100%;
-      padding: 9px 26px 9px 13px;
-      border-radius: 16px;
+      padding: 7px 24px 7px 11px;
+      border-radius: 14px;
       cursor: pointer;
+    }
+    @media (min-width: 640px) {
+      .sales-speech-bubble-btn {
+        padding: 8px 26px 8px 12px;
+        border-radius: 16px;
+      }
     }
     .sales-bubble-dismiss-btn {
       position: absolute;
@@ -2159,8 +2181,8 @@
   <!-- ================= CLICK-OUTSIDE DISMISS BACKDROP FOR DYNAMIC ISLAND DROPDOWN ================= -->
   <div id="menuBackdrop" onclick="closeMenu()" aria-hidden="true"></div>
 
-  <!-- ================= DYNAMIC ISLAND STICKY HEADER & ANCHORED LIQUID GLASS DROPDOWN ================= -->
-  <header class="sticky top-0 z-40 dynamic-island-header pt-3 px-3 sm:px-6 pointer-events-none">
+  <!-- ================= DYNAMIC ISLAND FIXED TOP HEADER & ANCHORED LIQUID GLASS DROPDOWN ================= -->
+  <header class="fixed top-0 left-0 right-0 z-40 dynamic-island-header pt-3 px-3 sm:px-6 pointer-events-none">
     <div class="max-w-5xl mx-auto w-full relative pointer-events-auto">
 
       <!-- Dynamic Island Pill Bar -->
@@ -2303,7 +2325,7 @@
     <div id="home" data-page="home" class="page-view">
 
       <!-- Minimalist Apple-Style Obsidian Hero (Seamless Radial-Masked Spark Plug Blend) -->
-      <section class="relative min-h-[86vh] flex flex-col justify-between pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-hidden overflow-x-hidden">
+      <section class="relative min-h-[94vh] sm:min-h-[96vh] flex flex-col justify-between pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-hidden overflow-x-hidden">
 
         <!-- Seamless Radial-Masked Spark Plug Emerging From Pure #050505 Obsidian Canvas -->
         <div class="hero-plug-masked-wrap absolute inset-0 z-0 pointer-events-none overflow-hidden overflow-x-hidden" aria-hidden="true">
@@ -3889,26 +3911,42 @@
         const measured = bubbleEl && bubbleEl.classList.contains('is-bubble-open')
           ? bubbleEl.getBoundingClientRect()
           : null;
-        const bubbleBox = measured && measured.width > 0 && measured.height > 0
+        const rawBox = measured && measured.width > 0 && measured.height > 0
           ? measured
           : {
-              left: Math.max(12, vw - 296),
+              left: Math.max(12, vw - (vw >= 640 ? 292 : 270)),
               right: Math.max(12, vw - 76),
-              top: Math.max(0, vh - 70),
+              top: Math.max(0, vh - 68),
               bottom: Math.max(0, vh - 18)
             };
+        const bubbleBox = {
+          left: Math.max(0, rawBox.left - 6),
+          right: rawBox.right + 6,
+          top: Math.max(0, rawBox.top - 6),
+          bottom: rawBox.bottom + 6
+        };
         const selectors = [
           '#home:not([hidden]) #heroFindPlugsBtn',
           '.page-view:not([hidden]) a.liquid-cta-primary',
           '.page-view:not([hidden]) button.liquid-cta-primary',
           '.page-view:not([hidden]) a.pill-white-3d',
           '.page-view:not([hidden]) button.pill-white-3d',
-          '#home:not([hidden]) #homeProductGrid .kash-product-card h3',
-          '#home:not([hidden]) #homeProductGrid .kash-product-card p',
-          '#catalogue:not([hidden]) #productGrid .kash-product-card h3',
-          '#catalogue:not([hidden]) #productGrid .kash-product-card p',
+          '.page-view:not([hidden]) form',
+          '.page-view:not([hidden]) input',
+          '.page-view:not([hidden]) select',
+          '.page-view:not([hidden]) .kash-product-card',
+          '.page-view:not([hidden]) .kash-interior-card',
+          '.page-view:not([hidden]) .plug-more-card',
+          '.page-view:not([hidden]) h1',
+          '.page-view:not([hidden]) h2',
+          '.page-view:not([hidden]) h3',
+          '.page-view:not([hidden]) h4',
+          '.page-view:not([hidden]) p',
+          '.page-view:not([hidden]) li',
           'footer#contact a',
-          'footer#contact button'
+          'footer#contact button',
+          'footer#contact p',
+          'footer#contact h4'
         ];
         const nodes = document.querySelectorAll(selectors.join(','));
         for (let i = 0; i < nodes.length; i++) {
@@ -3952,14 +3990,16 @@
 
     function onScrollCheckSalesBubbleClear() {
       const bubbleEl = document.getElementById('salesSpeechBubble');
-      if (bubbleEl && bubbleEl.classList.contains('is-bubble-open') && doesSalesBubbleOverlapFindPlugsCta()) {
+      if (salesBubbleDismissed || isProductOrCheckoutPageActive()) {
         hideSalesBubbleImmediate();
-        unbindSalesBubbleClearListener();
+        if (salesBubbleDismissed && (!bubbleEl || !bubbleEl.classList.contains('is-bubble-open'))) {
+          unbindSalesBubbleClearListener();
+        }
         return;
       }
-      if (salesBubbleDismissed) {
-        if (!bubbleEl || !bubbleEl.classList.contains('is-bubble-open')) {
-          unbindSalesBubbleClearListener();
+      if (doesSalesBubbleOverlapFindPlugsCta()) {
+        if (bubbleEl && bubbleEl.classList.contains('is-bubble-open')) {
+          hideSalesBubbleImmediate();
         }
         return;
       }
@@ -4052,6 +4092,8 @@
         } else if (!wasVisible) {
           playSalesRevealChimeOnce();
           scheduleSalesBubbleReveal();
+        } else {
+          onScrollCheckSalesBubbleClear();
         }
       } else {
         widgetEl.classList.remove('is-visible');
