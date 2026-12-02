@@ -2457,8 +2457,8 @@
           <span aria-hidden="true">&larr;</span>
           <span>Back to Part Specs</span>
         </button>
-        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-silverMuted px-3.5 py-1.5 rounded-full bg-white/5 border border-[#222225]">
-          Step 2 of 2 &bull; Express Checkout
+        <span id="checkoutTopStepPill" class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-silverMuted px-3.5 py-1.5 rounded-full bg-white/5 border border-[#222225]">
+          Step 1 of 2 &bull; Express Checkout
         </span>
       </div>
 
@@ -8010,11 +8010,14 @@
         closeSalesChat();
       }
 
-      // Reset cleanly to top on every route transition (including #wholesale and #wholesale-quote)
+      // Reset cleanly to top on every route transition (including #checkout, #wholesale, and #wholesale-quote)
       window.scrollTo({
         top: 0,
-        behavior: isSamePage && !brandFilter && !matchedProduct && !matchedCheckoutProduct && !matchedGuide ? 'smooth' : 'instant'
+        behavior: isSamePage && !brandFilter && !matchedProduct && !matchedCheckoutProduct && !matchedGuide ? 'smooth' : 'auto'
       });
+      if (validPage === 'checkout') {
+        window.requestAnimationFrame(() => window.scrollTo(0, 0));
+      }
       updateSalesRepVisibility();
 
       // Update browser history using clean indexable paths when served over http(s)
@@ -10407,6 +10410,12 @@
         if (thumbEl) thumbEl.style.backgroundColor = color;
       });
 
+      // Sync top header badge with Step 1 on initial checkout render
+      const topStepPillEl = document.getElementById('checkoutTopStepPill');
+      if (topStepPillEl) {
+        topStepPillEl.textContent = 'Step 1 of 2 \u2022 Express Checkout';
+      }
+
       // Micro-copy header with step progress
       const introCopy = document.createElement('div');
       introCopy.className = 'px-1 flex flex-wrap items-center justify-between gap-3';
@@ -10425,17 +10434,17 @@
       const formCard = document.createElement('form');
       formCard.id = 'checkoutForm';
       formCard.noValidate = true;
-      formCard.className = 'plug-spec-card rounded-2xl p-5 sm:p-7 space-y-6';
+      formCard.className = 'space-y-6';
 
-      const baseInputClass = 'w-full bg-[#09090D] border border-white/15 focus:border-[#E31818] text-white rounded-xl px-3.5 py-3 text-base outline-none transition-colors placeholder:text-zinc-500 placeholder:text-xs';
+      const baseInputClass = 'w-full bg-[#0E0E10] border border-[#222225] focus:border-[#E31818] text-white rounded-xl px-4 py-3 text-base outline-none transition-colors placeholder:text-zinc-500 placeholder:text-xs';
       const baseSelectClass = `${baseInputClass} appearance-none pr-10 cursor-pointer`;
 
       const makeFieldHtml = isLockedVehicleBrand
         ? `<div>
-            <label for="checkoutMake" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Make <span class="text-zinc-400 font-semibold normal-case">(Pre-filled)</span></label>
+            <label for="checkoutMake" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Make</label>
             <div class="relative">
-              <input type="text" id="checkoutMake" value="${escHtml(plug.brand)}" readonly aria-readonly="true" class="w-full bg-[#0C0C12] border border-white/15 text-white font-bold rounded-xl px-3.5 py-3 text-base outline-none cursor-default">
-              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Locked</span>
+              <input type="text" id="checkoutMake" value="${escHtml(plug.brand)}" readonly aria-readonly="true" class="w-full bg-[#0E0E10] border border-[#222225] text-white font-bold rounded-xl px-4 py-3 pr-24 text-base outline-none cursor-default">
+              <span class="absolute right-3.5 top-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Locked</span>
             </div>
           </div>`
         : `<div>
@@ -10484,50 +10493,38 @@
 
       formCard.innerHTML = `
         <!-- Step A: Vehicle Fitment -->
-        <div id="checkoutStepVehicle" class="space-y-5">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
-            <div>
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FF1F1F] block">Step 1 of 2</span>
-              <h4 class="text-sm sm:text-base font-extrabold uppercase text-white tracking-tight">Vehicle Fitment</h4>
+        <div id="checkoutStepVehicle" class="space-y-4">
+          ${makeFieldHtml}
+          ${modelFieldHtml}
+
+          <div>
+            <label for="checkoutYear" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Year <span class="text-[#FF1F1F]">*</span></label>
+            <div class="relative">
+              <select id="checkoutYear" class="${baseSelectClass}">
+                ${yearOptionsHtml}
+              </select>
+              <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-300 text-sm leading-none">&#9662;</span>
             </div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-300 bg-white/5 border border-white/10 px-2.5 py-1 rounded-full">
-              ${isLockedVehicleBrand ? `${escHtml(plug.brand)} Locked` : escHtml(plug.partCode)}
-            </span>
+            <p id="err-checkoutYear" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${makeFieldHtml}
-            ${modelFieldHtml}
-
-            <div>
-              <label for="checkoutYear" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Year <span class="text-[#FF1F1F]">*</span></label>
-              <div class="relative">
-                <select id="checkoutYear" class="${baseSelectClass}">
-                  ${yearOptionsHtml}
-                </select>
-                <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-300 text-sm leading-none">&#9662;</span>
-              </div>
-              <p id="err-checkoutYear" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
+          <div>
+            <label for="checkoutEngine" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Engine Capacity <span class="text-[#FF1F1F]">*</span></label>
+            <div class="relative">
+              <select id="checkoutEngine" class="${baseSelectClass}">
+                ${engineOptionsHtml}
+              </select>
+              <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-300 text-sm leading-none">&#9662;</span>
             </div>
-
-            <div>
-              <label for="checkoutEngine" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Engine Capacity <span class="text-[#FF1F1F]">*</span></label>
-              <div class="relative">
-                <select id="checkoutEngine" class="${baseSelectClass}">
-                  ${engineOptionsHtml}
-                </select>
-                <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-300 text-sm leading-none">&#9662;</span>
-              </div>
-              <p id="err-checkoutEngine" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="checkoutVin" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Chassis / VIN Number <span class="text-zinc-400 font-semibold normal-case">(Optional &mdash; verifies 100% fitment)</span></label>
-              <input type="text" id="checkoutVin" maxlength="17" placeholder="Optional — 17-character VIN (e.g. JTDZR42E60J...)" class="${baseInputClass} uppercase font-mono placeholder:normal-case placeholder:font-sans">
-            </div>
+            <p id="err-checkoutEngine" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
           </div>
 
-          <div class="pt-1">
+          <div>
+            <label for="checkoutVin" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Chassis / VIN Number <span class="text-zinc-400 font-semibold normal-case">(Optional &mdash; verifies 100% fitment)</span></label>
+            <input type="text" id="checkoutVin" maxlength="17" placeholder="Optional — 17-character VIN (e.g. JTDZR42E60J...)" class="${baseInputClass} uppercase font-mono placeholder:normal-case placeholder:font-sans">
+          </div>
+
+          <div class="pt-2">
             <button type="button" id="checkoutContinueToDeliveryBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
               <span>Continue to Delivery</span>
               <span aria-hidden="true">&rarr;</span>
@@ -10536,8 +10533,8 @@
         </div>
 
         <!-- Step B: Delivery & Contact Details -->
-        <div id="checkoutStepDelivery" hidden class="space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#09090D] border border-white/10 px-4 py-3">
+        <div id="checkoutStepDelivery" hidden class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#0E0E10] border border-[#222225] px-4 py-3">
             <div class="min-w-0">
               <span class="block text-[9px] font-bold uppercase tracking-widest text-emerald-400">Vehicle Confirmed</span>
               <span id="checkoutVehicleRecap" class="text-xs sm:text-sm font-bold text-white truncate block"></span>
@@ -10547,46 +10544,39 @@
             </button>
           </div>
 
-          <div class="pb-2.5 border-b border-white/10">
-            <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FF1F1F] block">Step 2 of 2</span>
-            <h4 class="text-sm sm:text-base font-extrabold uppercase text-white tracking-tight">Delivery &amp; Contact Details</h4>
+          <div>
+            <label for="checkoutFullName" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Full Name <span class="text-[#FF1F1F]">*</span></label>
+            <input type="text" id="checkoutFullName" autocomplete="name" placeholder="e.g. Kwame Mensah" class="${baseInputClass}">
+            <p id="err-checkoutFullName" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="checkoutFullName" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Full Name <span class="text-[#FF1F1F]">*</span></label>
-              <input type="text" id="checkoutFullName" autocomplete="name" placeholder="e.g. Kwame Mensah" class="${baseInputClass}">
-              <p id="err-checkoutFullName" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
-            </div>
+          <div>
+            <label for="checkoutPhone" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Phone / WhatsApp Number <span class="text-[#FF1F1F]">*</span></label>
+            <input type="tel" id="checkoutPhone" autocomplete="tel" placeholder="e.g. 024 011 8846" class="${baseInputClass}">
+            <p id="err-checkoutPhone" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
+          </div>
 
-            <div>
-              <label for="checkoutPhone" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Phone / WhatsApp Number <span class="text-[#FF1F1F]">*</span></label>
-              <input type="tel" id="checkoutPhone" autocomplete="tel" placeholder="e.g. 024 011 8846" class="${baseInputClass}">
-              <p id="err-checkoutPhone" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="checkoutAddress" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Delivery Address / City &amp; Landmark <span class="text-[#FF1F1F]">*</span></label>
-              <input type="text" id="checkoutAddress" autocomplete="street-address" placeholder="e.g. East Legon, Accra (near A&amp;C Mall) or Adum, Kumasi" class="${baseInputClass}">
-              <p id="err-checkoutAddress" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
-            </div>
+          <div>
+            <label for="checkoutAddress" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Delivery Address / City &amp; Landmark <span class="text-[#FF1F1F]">*</span></label>
+            <input type="text" id="checkoutAddress" autocomplete="street-address" placeholder="e.g. East Legon, Accra (near A&amp;C Mall) or Adum, Kumasi" class="${baseInputClass}">
+            <p id="err-checkoutAddress" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
           </div>
 
           <!-- Order Summary Before WhatsApp Handoff -->
-          <div id="checkoutOrderSummaryCard" class="rounded-2xl bg-[#09090D] border border-white/15 p-4 sm:p-5 space-y-3.5">
+          <div id="checkoutOrderSummaryCard" class="rounded-2xl bg-[#0E0E10] border border-[#222225] p-4 sm:p-5 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-white/10">
               <span class="text-xs font-extrabold uppercase tracking-widest text-white">ORDER SUMMARY</span>
               <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-300">Ready for fitment verification</span>
             </div>
 
-            <dl class="space-y-2 text-xs">
+            <dl class="space-y-2.5 text-xs">
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Product:</dt>
-                <dd class="font-semibold text-white text-right">${escHtml(plug.title)} &bull; OEM ${escHtml(plug.oemNumber)}${plug.ngkStamping ? ` &bull; NGK Stamping: ${escHtml(plug.ngkStamping)}` : ''}</dd>
+                <dd class="font-semibold text-white text-right">${escHtml(plug.brand)} ${escHtml(plug.oemNumber)}</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Vehicle:</dt>
-                <dd id="summaryVehicleVal" class="font-semibold text-white text-right">${escHtml(plug.brand)}</dd>
+                <dd id="summaryVehicleVal" class="font-semibold text-white text-right">Not selected yet</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Quantity:</dt>
@@ -10598,17 +10588,13 @@
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Delivery:</dt>
-                <dd class="text-zinc-200 text-right">Confirmed separately &mdash; Accra/Tema same-day &bull; Nationwide next-day</dd>
+                <dd class="text-zinc-200 text-right">30&ndash;45 mins in Accra &amp; Tema; same-day nationwide or same-night station pickup</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
-                <dt class="text-silverMuted shrink-0">Payment Methods:</dt>
-                <dd class="text-zinc-200 text-right">MoMo / Bank Transfer / Cash on Delivery in Accra &amp; Tema</dd>
+                <dt class="text-silverMuted shrink-0">Payment:</dt>
+                <dd class="text-zinc-200 text-right">MoMo, Bank, Card, or Cash on Delivery (Accra &amp; Tema)</dd>
               </div>
             </dl>
-
-            <p class="pt-2.5 border-t border-white/[0.08] text-[11px] text-silverMuted leading-relaxed">
-              Your order is confirmed once VIN/chassis fitment and delivery fee are verified on WhatsApp.
-            </p>
           </div>
 
           <div class="pt-1 space-y-3">
@@ -10624,7 +10610,7 @@
           </div>
         </div>
 
-        <div id="checkoutGatewayStatus" hidden class="rounded-xl border border-white/15 bg-[#09090D] px-4 py-3 text-xs text-silverMuted"></div>
+        <div id="checkoutGatewayStatus" hidden class="rounded-xl border border-[#222225] bg-[#0E0E10] px-4 py-3 text-xs text-silverMuted"></div>
       `;
 
       const orderConfirmMount = document.createElement('div');
@@ -10661,8 +10647,14 @@
         const yr = yearInput && yearInput.value ? yearInput.value.trim() : '';
         const eng = engineInput && engineInput.value ? engineInput.value.trim() : '';
         const vn = vinInput && vinInput.value ? vinInput.value.trim().toUpperCase() : '';
-        const vehicleParts = [`${mk}${md ? ` ${md}` : ''}`, yr, eng, vn ? `VIN ${vn}` : ''].filter(Boolean);
-        if (summaryVehicleValEl) summaryVehicleValEl.textContent = vehicleParts.join(' \u2022 ');
+        if (summaryVehicleValEl) {
+          if (!md && !yr && !eng && !vn) {
+            summaryVehicleValEl.textContent = 'Not selected yet';
+          } else {
+            const vehicleParts = [`${mk}${md ? ` ${md}` : ''}`, yr, eng, vn ? `VIN ${vn}` : ''].filter(Boolean);
+            summaryVehicleValEl.textContent = vehicleParts.join(' \u2022 ');
+          }
+        }
         if (summaryQtyValEl) summaryQtyValEl.textContent = `${qty} ${qty === 1 ? 'set' : 'sets'} (${qty * 4} pcs)`;
         if (summaryPartsTotalValEl) summaryPartsTotalValEl.textContent = formattedTotal;
       };
@@ -10719,7 +10711,7 @@
         gatewayStatusEl.hidden = false;
         gatewayStatusEl.className = isError
           ? 'rounded-xl border border-[#E31818]/60 bg-[#E31818]/12 px-4 py-3 text-xs font-semibold text-red-200'
-          : 'rounded-xl border border-white/15 bg-[#09090D] px-4 py-3 text-xs text-silverMuted';
+          : 'rounded-xl border border-[#222225] bg-[#0E0E10] px-4 py-3 text-xs text-silverMuted';
         gatewayStatusEl.textContent = msg;
       };
 
@@ -10795,7 +10787,7 @@
         if (!rule || !rule.el) return;
         const resetClass = rule.baseClass || baseInputClass;
         if (hasError) {
-          rule.el.className = `${resetClass} border-[#E31818] ring-2 ring-[#E31818]/35`;
+          rule.el.className = `${resetClass.replace('border-[#222225]', 'border-[#E31818]')} ring-2 ring-[#E31818]/35`;
           rule.el.setAttribute('aria-invalid', 'true');
           if (rule.errEl) {
             rule.errEl.textContent = rule.message;
@@ -10818,6 +10810,7 @@
           if (rule.validate(rule.el.value || '')) {
             setFieldError(rule, false);
           }
+          syncOrderSummaryCard();
         });
       });
 
@@ -10866,6 +10859,7 @@
           if (stepSublineEl) stepSublineEl.textContent = `Enter your recipient and delivery landmark to complete your ${chosenMake} order on WhatsApp.`;
           if (badgeStep1El) badgeStep1El.className = 'px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300';
           if (badgeStep2El) badgeStep2El.className = 'px-3 py-1 rounded-full bg-[#E31818] text-white';
+          if (topStepPillEl) topStepPillEl.textContent = 'Step 2 of 2 \u2022 Express Checkout';
           window.scrollTo({ top: 0, behavior: 'smooth' });
           if (fullNameEl && typeof fullNameEl.focus === 'function') {
             fullNameEl.focus({ preventScroll: true });
@@ -10875,6 +10869,8 @@
           if (stepSublineEl) stepSublineEl.textContent = `Select your exact ${isLockedVehicleBrand ? plug.brand : 'vehicle'} model, year, and engine before entering delivery details.`;
           if (badgeStep1El) badgeStep1El.className = 'px-3 py-1 rounded-full bg-[#E31818] text-white';
           if (badgeStep2El) badgeStep2El.className = 'px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-400';
+          if (topStepPillEl) topStepPillEl.textContent = 'Step 1 of 2 \u2022 Express Checkout';
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         }
         hideGatewayStatus();
       };
