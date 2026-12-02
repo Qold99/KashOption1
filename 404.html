@@ -199,32 +199,37 @@
       transform: scale(0.99) translate3d(0, 0, 0);
     }
 
-    /* Recessed Matte Dark Inset Container for Nested Comparison Cards */
+    /* Unified Non-Homepage Interior Card Surface (Crimson Left-Edge Accent + Ambient Light) */
+    main .kash-interior-card,
     main .risk-inset-card {
       position: relative;
-      background: #0A0A0C;
-      background-image: none;
+      background-color: #0E0E10;
+      background-image:
+        radial-gradient(ellipse 38% 85% at 0% 50%, rgba(227, 24, 24, 0.08) 0%, transparent 72%),
+        linear-gradient(105deg, rgba(227, 24, 24, 0.09) 0%, rgba(227, 24, 24, 0.02) 32%, rgba(14, 14, 16, 1) 75%);
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border: 1px solid #222225;
-      border-left: 2px solid #E31818;
-      box-shadow: none;
+      border-left: 3px solid #E31818;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
       transform: translate3d(0, 0, 0);
       transition:
         border-color 240ms ease,
-        background-color 240ms ease;
+        box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
     }
+    main .kash-interior-card::before,
     main .risk-inset-card::before {
       content: none;
       display: none;
     }
-    main .risk-inset-card:hover,
-    main .risk-inset-card:active {
-      background: #0E0E12;
-      border-color: #323238;
-      border-left-color: #E31818;
-      transform: translate3d(0, 0, 0);
-      box-shadow: none;
+    @media (hover: hover) and (pointer: fine) {
+      main .kash-interior-card:hover,
+      main .risk-inset-card:hover {
+        border-color: #323238;
+        border-left-color: #E31818;
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
+        transform: translate3d(0, 0, 0);
+      }
     }
 
     footer#contact {
@@ -528,11 +533,33 @@
 
     /* Dynamic Island Navigation Pill (Liquid Glass) */
     .nav-glass {
+      position: relative;
+      overflow: hidden;
       background: rgba(14, 14, 18, 0.78);
       backdrop-filter: blur(26px) saturate(170%);
       -webkit-backdrop-filter: blur(26px) saturate(170%);
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 40px rgba(0, 0, 0, 0.65);
+    }
+    .header-scroll-progress-track {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 0;
+      height: 2px;
+      overflow: hidden;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .header-scroll-progress {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #B80F0F 0%, #E31818 55%, #FF2A2A 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
     }
 
     /* Persistent Crimson Circular Icon Ring for Dynamic Island Ends */
@@ -883,46 +910,52 @@
       overflow-x: clip;
     }
 
-    /* ================= GLOBAL FAST-SCROLL GPU REVEAL ANIMATIONS ================= */
+    /* ================= PORSCHE-INSPIRED FAST-SCROLL GPU REVEAL SYSTEM ================= */
     .scroll-reveal {
       opacity: 0;
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 18px, 0) scale(0.985);
+      will-change: transform, opacity;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
-        opacity 340ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 340ms cubic-bezier(0.22, 1, 0.36, 1);
-      transition-delay: 0ms;
+        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--reveal-delay, 0ms);
     }
     .scroll-reveal[data-reveal="fade-up"],
     .scroll-reveal[data-reveal="hero"],
     .scroll-reveal[data-reveal="headline"] {
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 18px, 0) scale(0.985);
     }
     .scroll-reveal.is-revealed {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
+      will-change: auto;
       transition-delay: var(--reveal-delay, 0ms);
     }
-    @media (max-width: 767px), (hover: none) and (pointer: coarse) {
-      .scroll-reveal,
-      .scroll-reveal[data-reveal="fade-up"],
-      .scroll-reveal[data-reveal="hero"],
-      .scroll-reveal[data-reveal="headline"],
-      .scroll-reveal.is-revealed {
-        opacity: 1 !important;
-        transform: translate3d(0, 0, 0) !important;
-        transition: none !important;
-        transition-delay: 0ms !important;
+    .scroll-reveal.kash-product-card {
+      will-change: transform, opacity, box-shadow;
+      transition:
+        opacity 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 520ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        background-color 240ms ease,
+        border-color 240ms ease,
+        box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .scroll-reveal.kash-product-card.is-revealed:hover {
+        transition-delay: 0ms;
+        transition-duration: 280ms;
+        transform: translate3d(0, -5px, 0);
       }
-      [data-parallax] {
-        transform: translate3d(0, 0, 0);
-        transition: none !important;
-        will-change: auto;
-      }
+    }
+    .scroll-reveal.kash-product-card.is-revealed:active {
+      transition-delay: 0ms;
+      transform: scale(0.99) translate3d(0, 0, 0);
     }
     [data-parallax] {
       transform: translate3d(0, 0, 0);
+      will-change: transform;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
@@ -931,12 +964,17 @@
         scroll-behavior: auto;
       }
       .scroll-reveal,
+      .scroll-reveal.kash-product-card,
       [data-parallax] {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
         transition: none !important;
+        transition-delay: 0ms !important;
         will-change: auto;
+      }
+      .header-scroll-progress-track {
+        display: none !important;
       }
     }
 
@@ -2073,6 +2111,11 @@
           </button>
         </div>
 
+        <!-- Subtle 2px Crimson Scroll Telemetry Progress Line -->
+        <div class="header-scroll-progress-track" aria-hidden="true">
+          <div id="headerScrollProgress" class="header-scroll-progress"></div>
+        </div>
+
       </div>
 
       <!-- Sculpted 3D Liquid Glass Dropdown Card Directly Beneath Dynamic Island -->
@@ -2188,9 +2231,9 @@
         <div class="hero-plug-masked-wrap absolute inset-0 z-0 pointer-events-none overflow-hidden overflow-x-hidden" aria-hidden="true">
           <div class="hero-crimson-ambient-glow absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_76%_44%,rgba(255,31,31,0.22)_0%,rgba(227,24,24,0.12)_38%,rgba(120,10,10,0.05)_58%,transparent_78%)]"></div>
           <div class="absolute right-[-14%] sm:right-[-4%] lg:right-[2%] top-[-4%] sm:top-[2%] w-[92vw] sm:w-[62vw] lg:w-[48vw] max-w-[660px] h-[52vh] sm:h-[70vh] lg:h-[82vh] flex items-center justify-center opacity-55 sm:opacity-80 lg:opacity-90">
-            <div data-parallax="0.14" class="w-full h-full flex items-center justify-center">
+            <div id="heroPlugParallaxWrap" data-parallax="0.14" data-parallax-hero="true" class="w-full h-full flex items-center justify-center">
               <div class="hero-plug-motion w-full h-full flex items-center justify-center">
-                <img src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" class="hero-plug-masked-img w-full h-full object-contain object-center">
+                <img id="heroPlugImg" src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" class="hero-plug-masked-img w-full h-full object-contain object-center">
               </div>
             </div>
           </div>
@@ -2238,9 +2281,9 @@
 
       </section>
 
-      <!-- Compact Mobile-First E-Commerce Storefront Catalogue (4 Shuffled Items — 1 Per Brand — by Default) -->
+      <!-- Compact Mobile-First E-Commerce Storefront Catalogue (6 Shuffled Items Across Manufacturers by Default) -->
       <section id="homeCatalogueSection" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4 scroll-reveal" data-reveal="headline">
           <div>
             <div class="flex items-center gap-2 mb-2">
               <span class="accent-indicator"></span>
@@ -2256,7 +2299,7 @@
         </div>
 
         <!-- Storefront Search & Brand Filter Toolbar -->
-        <div class="bg-[#0E0E10] border border-[#222225] p-3 sm:p-4 rounded-2xl mb-5 sm:mb-7 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-3 sm:p-4 rounded-2xl mb-5 sm:mb-7 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3" data-reveal="fade-up" data-reveal-delay="55">
           <div class="relative flex-1">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/60 text-xs"></i>
             <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, Sportage, SC20HR11, 18846-10060)..." class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl pl-9 pr-4 py-2 text-base outline-none transition-colors placeholder:text-silverMuted/50 placeholder:text-xs">
@@ -2274,10 +2317,10 @@
           </div>
         </div>
 
-        <!-- 2-Column Mobile / 4-Column Desktop Compact Grid (4 Curated Items on Default View) -->
-        <div id="homeProductGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+        <!-- 2x3 Mobile / 3x2 Desktop Compact Grid (6 Curated Items Across Brands on Default View) -->
+        <div id="homeProductGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5"></div>
 
-        <div class="mt-6 sm:mt-8 flex justify-center">
+        <div class="mt-6 sm:mt-8 flex justify-center scroll-reveal" data-reveal="fade-up">
           <a href="#catalogue" class="pill-white-3d text-xs font-extrabold uppercase tracking-wider px-6 py-3 inline-flex items-center gap-2">
             <span>View All OEM Spark Plugs</span>
             <span aria-hidden="true">&rarr;</span>
@@ -2295,7 +2338,7 @@
 
       <!-- Architectural Commercial B2B Wholesale Callout -->
       <section class="pb-16 sm:pb-24 pt-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="bg-[#0E0E10] border border-[#222225] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-reveal="fade-up">
           <div class="max-w-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#E31818] block mb-2">Trade &amp; Wholesale Supply</span>
             <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white mb-2">
@@ -2444,7 +2487,7 @@
               Vehicles sharing identical model names often require distinct spark plug reach, heat range, or gap settings depending on the assembly market. Enter your chassis details below; our engineering desk verifies the exact OEM part number before dispatch.
             </p>
 
-            <form id="fitmentSearchForm" onsubmit="handleFitmentVerification(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
+            <form id="fitmentSearchForm" onsubmit="handleFitmentVerification(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 kash-interior-card p-6 sm:p-8 rounded-2xl">
               <div>
                 <label for="fitMake" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">1. Vehicle Manufacturer</label>
                 <div class="relative">
@@ -2490,7 +2533,7 @@
 
           <!-- Right: Authentic Studio Display featuring the hosted image -->
           <div class="lg:col-span-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="120">
-            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl relative overflow-hidden text-center">
+            <div class="kash-interior-card p-6 sm:p-8 rounded-2xl relative overflow-hidden text-center">
               <span class="oem-eyebrow text-[10px] font-extrabold uppercase tracking-widest text-porscheRed block mb-2">Direct Authorized Supply</span>
               <h3 class="text-lg font-bold uppercase text-white mb-4">Precision OEM Spark Plugs</h3>
 
@@ -2533,28 +2576,28 @@
 
         <!-- Trade Qualification, Brands, Restock & Distribution Overview -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10 text-xs">
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+          <div class="kash-interior-card p-6 rounded-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Who Qualifies</span>
             <h3 class="text-sm font-extrabold uppercase text-white mb-2">Workshops, Mechanics &amp; Fleets</h3>
             <p class="text-silverMuted leading-relaxed">
               Auto shops and mobile mechanics, ride-hailing/corporate fleet depots, and spare-parts retailers stocking high-turnover OEM lines.
             </p>
           </div>
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+          <div class="kash-interior-card p-6 rounded-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">OEM Brands Stocked</span>
             <h3 class="text-sm font-extrabold uppercase text-white mb-2">NGK, DENSO &amp; MOBIS</h3>
             <p class="text-silverMuted leading-relaxed">
               Direct factory lines from NGK Japan, DENSO Global (Iridium OEM &amp; TT series), and Hyundai/Kia MOBIS Korea. Mixed-brand trade cartons welcome.
             </p>
           </div>
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+          <div class="kash-interior-card p-6 rounded-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Repeat-Order Plans</span>
             <h3 class="text-sm font-extrabold uppercase text-white mb-2">Scheduled Restock Support</h3>
             <p class="text-silverMuted leading-relaxed">
               Standing weekly or monthly restock reservations, consistent batch traceability, VIN fitment support, and formal trade invoicing for repeat accounts.
             </p>
           </div>
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+          <div class="kash-interior-card p-6 rounded-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Nationwide Distribution</span>
             <h3 class="text-sm font-extrabold uppercase text-white mb-2">Accra Same-Day &amp; Regional</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -2567,7 +2610,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="bg-[#0E0E10] border border-[#222225] border-t-2 border-t-[#E31818] hover:border-[#323238] hover:border-t-[#E31818] transition-colors p-6 rounded-2xl flex flex-col justify-between h-full">
+            <div class="kash-interior-card p-6 rounded-2xl flex flex-col justify-between h-full">
               <div>
                 <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Tier 01 &bull; Most Popular Trade MOQ</span>
                 <h3 class="text-xl font-bold uppercase text-white mb-2">Workshop Supply &mdash; 10 Sets (40 Pieces)</h3>
@@ -2587,7 +2630,7 @@
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 rounded-2xl flex flex-col justify-between h-full">
+            <div class="kash-interior-card p-6 rounded-2xl flex flex-col justify-between h-full">
               <div>
                 <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Tier 02 &bull; Distributor Supply</span>
                 <h3 class="text-xl font-bold uppercase text-white mb-2">Distributor Supply &mdash; 25 Sets (100 Pieces)</h3>
@@ -2610,7 +2653,7 @@
 
         <!-- Interactive Wholesale Quotation Form -->
         <div class="scroll-reveal" data-reveal="fade-up" data-reveal-delay="100">
-          <div id="wholesale-quote" class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
+          <div id="wholesale-quote" class="kash-interior-card p-6 sm:p-8 rounded-2xl">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Direct Trade Desk</span>
             <h3 class="text-lg sm:text-xl font-bold uppercase text-white mb-1.5">Instant Trade Quotation Request</h3>
             <p class="text-xs text-silverMuted mb-6 pb-5 border-b border-[#222225]">Select your required OEM brand line and carton volume to send a bulk trade inquiry straight to our WhatsApp trade desk.</p>
@@ -2683,7 +2726,7 @@
       <!-- 5 Core Pillars -->
       <div class="grid grid-cols-1 md:grid-cols-5 gap-5 mb-14">
 
-        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+        <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">01 &bull; Factory Sealed</span>
           <h3 class="text-sm font-bold uppercase text-white mb-2">Genuine OEM Products</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
@@ -2691,7 +2734,7 @@
           </p>
         </div>
 
-        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="100">
+        <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="55">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">02 &bull; Exact Specs</span>
           <h3 class="text-sm font-bold uppercase text-white mb-2">Chassis Fitment</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
@@ -2699,7 +2742,7 @@
           </p>
         </div>
 
-        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="200">
+        <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="110">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">03 &bull; Verified Origin</span>
           <h3 class="text-sm font-bold uppercase text-white mb-2">Japan &amp; USA Sourcing</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
@@ -2707,7 +2750,7 @@
           </p>
         </div>
 
-        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="300">
+        <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="165">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">04 &bull; Fair Margin</span>
           <h3 class="text-sm font-bold uppercase text-white mb-2">Competitive Pricing</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
@@ -2715,7 +2758,7 @@
           </p>
         </div>
 
-        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+        <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="220">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">05 &bull; Fast Dispatch</span>
           <h3 class="text-sm font-bold uppercase text-white mb-2">Nationwide Delivery</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
@@ -2725,49 +2768,43 @@
 
       </div>
 
-      <!-- Comparison: Marketplace Listings vs Specialist Sourcing -->
-      <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
-        <div class="max-w-2xl mb-8 pb-6 border-b border-[#222225] scroll-reveal" data-reveal="headline">
+      <!-- 3 Standalone Comparison Cards (Un-nested Siblings Stacked With space-y-4) -->
+      <div class="space-y-4 text-xs">
+
+        <div class="scroll-reveal kash-interior-card p-6 sm:p-8 rounded-2xl" data-reveal="headline">
           <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Technical Comparison</span>
-          <h3 class="text-xl font-bold uppercase text-white mb-2">Understanding Marketplace Listings vs Specialist Suppliers in Ghana</h3>
-          <p class="text-xs text-silverMuted leading-relaxed">
+          <h3 class="text-lg sm:text-xl font-bold uppercase text-white mb-2">Understanding Marketplace Listings vs Specialist Suppliers in Ghana</h3>
+          <p class="text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
             Customers frequently compare online marketplace listings (such as Jiji or informal street stalls) with specialist suppliers. Counterfeiters use cheap, standard copper cores disguised with spray paint and stamped with Denso, NGK, or Mobis logos.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
-
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="risk-inset-card p-6 rounded-2xl space-y-3 h-full">
-              <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-porscheRed">Marketplace Imitation Risks</h4>
-              <p class="text-silverMuted leading-relaxed">
-                Standard copper electrodes fail within 10,000 km, causing persistent misfires under heavy air-conditioning load.
-              </p>
-              <p class="text-silverMuted leading-relaxed">
-                Uncalibrated internal resistors create electrical noise that damages engine computers (ECUs) and burns expensive ignition coils.
-              </p>
-              <p class="text-silverMuted leading-relaxed">
-                Glued electrode tips risk detaching directly into the combustion chamber, causing catastrophic engine rebuild costs.
-              </p>
-            </div>
-          </div>
-
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="bg-[#0A0A0C] border border-[#222225] p-6 rounded-2xl space-y-3 h-full">
-              <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white">KASH OPTION Specialist Guarantee</h4>
-              <p class="text-silverMuted leading-relaxed">
-                Genuine 0.7mm laser-welded fine-wire Iridium center tip with platinum ground disc rated for 100,000 km service intervals.
-              </p>
-              <p class="text-silverMuted leading-relaxed">
-                Monolithic 5.0 k&Omega; internal ceramic resistor strictly tested to prevent ignition coil overheating and radio interference.
-              </p>
-              <p class="text-silverMuted leading-relaxed">
-                Cold-rolled trivalent zinc chromate plated threads protect aluminum cylinder heads from thread stripping and galvanic seizing.
-              </p>
-            </div>
-          </div>
-
+        <div class="scroll-reveal kash-interior-card p-6 sm:p-8 rounded-2xl space-y-3" data-reveal="fade-up" data-reveal-delay="55">
+          <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-porscheRed">Marketplace Imitation Risks</h4>
+          <p class="text-silverMuted leading-relaxed">
+            Standard copper electrodes fail within 10,000 km, causing persistent misfires under heavy air-conditioning load.
+          </p>
+          <p class="text-silverMuted leading-relaxed">
+            Uncalibrated internal resistors create electrical noise that damages engine computers (ECUs) and burns expensive ignition coils.
+          </p>
+          <p class="text-silverMuted leading-relaxed">
+            Glued electrode tips risk detaching directly into the combustion chamber, causing catastrophic engine rebuild costs.
+          </p>
         </div>
+
+        <div class="scroll-reveal kash-interior-card p-6 sm:p-8 rounded-2xl space-y-3" data-reveal="fade-up" data-reveal-delay="110">
+          <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white">KASH OPTION Specialist Guarantee</h4>
+          <p class="text-silverMuted leading-relaxed">
+            Genuine 0.7mm laser-welded fine-wire Iridium center tip with platinum ground disc rated for 100,000 km service intervals.
+          </p>
+          <p class="text-silverMuted leading-relaxed">
+            Monolithic 5.0 k&Omega; internal ceramic resistor strictly tested to prevent ignition coil overheating and radio interference.
+          </p>
+          <p class="text-silverMuted leading-relaxed">
+            Cold-rolled trivalent zinc chromate plated threads protect aluminum cylinder heads from thread stripping and galvanic seizing.
+          </p>
+        </div>
+
       </div>
 
     </section>
@@ -2790,7 +2827,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
+            <div class="kash-interior-card p-6 rounded-2xl h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">01</span>
               <div class="relative z-10">
                 <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 01</span>
@@ -2802,8 +2839,8 @@
             </div>
           </div>
 
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
+          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="55">
+            <div class="kash-interior-card p-6 rounded-2xl h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">02</span>
               <div class="relative z-10">
                 <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 02</span>
@@ -2815,8 +2852,8 @@
             </div>
           </div>
 
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="200">
-            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
+          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="110">
+            <div class="kash-interior-card p-6 rounded-2xl h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">03</span>
               <div class="relative z-10">
                 <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 03</span>
@@ -2828,8 +2865,8 @@
             </div>
           </div>
 
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="300">
-            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
+          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="165">
+            <div class="kash-interior-card p-6 rounded-2xl h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">04</span>
               <div class="relative z-10">
                 <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 04</span>
@@ -2866,7 +2903,7 @@
 
         <!-- Article 1 -->
         <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
+          <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="How to Spot Fake DENSO &amp; NGK Spark Plugs in Ghana" class="h-12 w-auto object-contain shrink-0">
@@ -2898,8 +2935,8 @@
         </div>
 
         <!-- Article 2 -->
-        <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
+        <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="55">
+          <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="US-Spec vs JDM Toyota Corolla Spark Plugs Thread Reach" class="h-12 w-auto object-contain shrink-0">
@@ -2932,8 +2969,8 @@
         </div>
 
         <!-- Article 3 -->
-        <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="200">
-          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
+        <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="110">
+          <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="Wholesale OEM Spark Plug Supply Abossey Okai and Kumasi Magazine" class="h-12 w-auto object-contain shrink-0">
@@ -2987,7 +3024,7 @@
 
         <div class="space-y-4 text-xs">
 
-          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 01 &bull; Pricing &amp; Trade</span>
             <h3 class="font-bold uppercase text-white text-sm mb-2">Are retail prices shown directly on the store, and how do I get wholesale rates?</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -2995,7 +3032,7 @@
             </p>
           </div>
 
-          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="100">
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="55">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 02 &bull; Coverage</span>
             <h3 class="font-bold uppercase text-white text-sm mb-2">Do your spark plugs come with a warranty? (20,000 KM OEM Warranty)</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -3003,7 +3040,7 @@
             </p>
           </div>
 
-          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="200">
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="110">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 03 &bull; Vehicle Fitment</span>
             <h3 class="font-bold uppercase text-white text-sm mb-2">How can I be 100% certain I am getting the right spark plug?</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -3011,7 +3048,7 @@
             </p>
           </div>
 
-          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="300">
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="165">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 04 &bull; Delivery Speed</span>
             <h3 class="font-bold uppercase text-white text-sm mb-2">How fast is delivery in Accra and across other regions in Ghana?</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -3019,7 +3056,7 @@
             </p>
           </div>
 
-          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="220">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 05 &bull; Authenticity</span>
             <h3 class="font-bold uppercase text-white text-sm mb-2">Are your Denso, NGK, and Mobis spark plugs 100% genuine?</h3>
             <p class="text-silverMuted leading-relaxed">
@@ -3103,7 +3140,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
+            <div class="kash-interior-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
               <div>
                 <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Direct Sales Desk</span>
                 <h3 class="text-lg font-bold uppercase text-white mb-3">Fast Customer Assistance</h3>
@@ -3115,8 +3152,8 @@
             </div>
           </div>
 
-          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
+          <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="55">
+            <div class="kash-interior-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
               <div>
                 <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Operational Details</span>
                 <h3 class="text-lg font-bold uppercase text-white mb-3">Operating Hours &amp; Channels</h3>
@@ -3162,7 +3199,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+          <div class="kash-interior-card p-6 sm:p-7 rounded-2xl">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">01 &bull; Purpose Limitation</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Information We Collect &amp; Why</h2>
             <p class="text-silverMuted leading-relaxed">
@@ -3170,7 +3207,7 @@
             </p>
           </div>
 
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+          <div class="kash-interior-card p-6 sm:p-7 rounded-2xl">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">02 &bull; Strict Confidentiality</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Zero Data Selling or Renting</h2>
             <p class="text-silverMuted leading-relaxed">
@@ -3178,7 +3215,7 @@
             </p>
           </div>
 
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+          <div class="kash-interior-card p-6 sm:p-7 rounded-2xl">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">03 &bull; Direct Order Desk</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Direct WhatsApp Ordering</h2>
             <p class="text-silverMuted leading-relaxed">
@@ -3186,7 +3223,7 @@
             </p>
           </div>
 
-          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+          <div class="kash-interior-card p-6 sm:p-7 rounded-2xl">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">04 &bull; Your Rights</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Customer Control &amp; Support</h2>
             <p class="text-silverMuted leading-relaxed mb-4">
@@ -3385,12 +3422,17 @@
   <!-- ================= JAVASCRIPT: ROUTING, LIVE SEARCH, FITMENT, OVERLAY & SCROLL REVEAL ================= -->
   <script>
 
-    /* ================= GLOBAL FAST-SCROLL REVEAL & COMPOSITOR ENGINE ================= */
+    /* ================= GLOBAL PORSCHE-INSPIRED SCROLL REVEAL & COMPOSITOR ENGINE ================= */
     const revealConfig = {
       once: true,
-      duration: 340,
-      offset: 14,
-      triggerMargin: 420,
+      duration: 520,
+      offset: 18,
+      threshold: 0.01,
+      rootMargin: '0px 0px 140px 0px',
+      triggerMargin: 140,
+      cardStaggerMs: 55,
+      maxStaggerMs: 220,
+      failsafeMs: 650,
     };
 
     let activeRevealObserver = null;
@@ -3400,15 +3442,39 @@
     let cachedParallaxEls = [];
     let cachedFooterEl = null;
     let cachedSalesWidgetEl = null;
+    let cachedHeaderProgressEl = null;
     let revealListenersBound = false;
     let scrollEvalRaf = 0;
     let revealRaf1 = 0;
+    let revealFailsafeTimer = 0;
+    let heroEntranceComplete = false;
+    let heroEntranceGateBound = false;
 
-    function isMobileTouchViewport() {
-      return (
-        window.innerWidth < 768 ||
-        (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches)
-      );
+    function isPrefersReducedMotion() {
+      return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
+    function initHeroPlugParallaxGate() {
+      if (heroEntranceGateBound) return;
+      heroEntranceGateBound = true;
+      if (isPrefersReducedMotion()) {
+        heroEntranceComplete = true;
+        return;
+      }
+      const heroPlugImg = document.getElementById('heroPlugImg');
+      const markReady = () => {
+        if (heroEntranceComplete) return;
+        heroEntranceComplete = true;
+        scheduleScrollRevealEval();
+      };
+      if (heroPlugImg) {
+        heroPlugImg.addEventListener('animationend', e => {
+          if (!e || !e.animationName || e.animationName === 'heroPlugGlide') {
+            markReady();
+          }
+        }, { once: true });
+      }
+      window.setTimeout(markReady, 1140);
     }
 
     function refreshScrollDomCache() {
@@ -3418,6 +3484,42 @@
         : [];
       if (!cachedFooterEl) cachedFooterEl = document.querySelector('footer');
       if (!cachedSalesWidgetEl) cachedSalesWidgetEl = document.getElementById('salesRepWidget');
+      if (!cachedHeaderProgressEl) cachedHeaderProgressEl = document.getElementById('headerScrollProgress');
+    }
+
+    function applyRevealedState(el, batchCardIndex) {
+      if (!el || el.classList.contains('is-revealed')) return false;
+      if (el.classList.contains('kash-product-card') && typeof batchCardIndex === 'number') {
+        const stagger = Math.min(revealConfig.maxStaggerMs, Math.max(0, batchCardIndex) * revealConfig.cardStaggerMs);
+        el.style.setProperty('--reveal-delay', `${stagger}ms`);
+      }
+      el.classList.add('is-revealed');
+      if (activeRevealObserver) {
+        activeRevealObserver.unobserve(el);
+      }
+      return true;
+    }
+
+    function forceRevealAllRemaining() {
+      for (let i = 0; i < activeRevealTargets.length; i++) {
+        const el = activeRevealTargets[i];
+        if (!el.classList.contains('is-revealed')) {
+          el.classList.add('is-revealed');
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          if (activeRevealObserver) {
+            activeRevealObserver.unobserve(el);
+          }
+        }
+      }
+      unrevealedCount = 0;
+    }
+
+    function scheduleRevealFailsafe() {
+      window.clearTimeout(revealFailsafeTimer);
+      revealFailsafeTimer = window.setTimeout(() => {
+        forceRevealAllRemaining();
+      }, revealConfig.failsafeMs);
     }
 
     function evaluateScrollReveals() {
@@ -3437,16 +3539,18 @@
         }
       }
 
+      let batchCardIdx = 0;
+      let revealedAny = 0;
       for (let i = 0; i < toReveal.length; i++) {
         const el = toReveal[i];
-        el.classList.add('is-revealed');
-        if (activeRevealObserver) {
-          activeRevealObserver.unobserve(el);
+        const cardIdx = el.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
+        if (applyRevealedState(el, cardIdx)) {
+          revealedAny++;
         }
       }
 
-      if (toReveal.length > 0) {
-        unrevealedCount = Math.max(0, unrevealedCount - toReveal.length);
+      if (revealedAny > 0) {
+        unrevealedCount = Math.max(0, unrevealedCount - revealedAny);
       }
     }
 
@@ -6936,16 +7040,29 @@
       openWhatsAppUrl(`https://wa.me/233240118846?text=${encodeURIComponent(buildCompleteOrderWhatsAppText(rangeInfo))}`);
     }
 
+    function computeParallaxTransform(el, rect, scrollY, vh) {
+      if (el.getAttribute('data-parallax-hero') === 'true') {
+        if (!heroEntranceComplete) return '';
+        const progress = Math.max(0, Math.min(1.35, scrollY / Math.max(420, vh * 0.85)));
+        const translateY = (progress * 44).toFixed(1);
+        const tiltDeg = (progress * -3.2).toFixed(2);
+        const scaleVal = (1 + progress * 0.045).toFixed(4);
+        return `translate3d(0, ${translateY}px, 0) rotate(${tiltDeg}deg) scale(${scaleVal})`;
+      }
+      const speed = parseFloat(el.getAttribute('data-parallax')) || 0.08;
+      const centerOffset = (rect.top + rect.height * 0.5) - vh * 0.5;
+      const clampedY = Math.max(-26, Math.min(26, -centerOffset * speed));
+      return `translate3d(0, ${clampedY.toFixed(1)}px, 0)`;
+    }
+
     function updateScrollParallax() {
-      const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const mobileOrTouch = isMobileTouchViewport();
+      const prefersReducedMotion = isPrefersReducedMotion();
       if (!cachedParallaxEls.length && cachedActiveViewEl === null) {
         refreshScrollDomCache();
       }
       if (!cachedParallaxEls.length) return;
 
-      if (prefersReducedMotion || mobileOrTouch) {
+      if (prefersReducedMotion) {
         for (let i = 0; i < cachedParallaxEls.length; i++) {
           if (cachedParallaxEls[i].style.transform) {
             cachedParallaxEls[i].style.transform = '';
@@ -6955,6 +7072,7 @@
       }
 
       const vh = window.innerHeight || document.documentElement.clientHeight;
+      const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
       const updates = [];
 
       // Pure read pass first
@@ -6963,32 +7081,35 @@
         const rect = el.getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) continue;
         if (rect.bottom < -120 || rect.top > vh + 120) continue;
-        const speed = parseFloat(el.getAttribute('data-parallax')) || 0.08;
-        const centerOffset = (rect.top + rect.height * 0.5) - vh * 0.5;
-        const clampedY = Math.max(-26, Math.min(26, -centerOffset * speed));
-        updates.push({ el, y: clampedY.toFixed(1) });
+        const transformVal = computeParallaxTransform(el, rect, scrollY, vh);
+        updates.push({ el, transformVal });
       }
 
       // Pure write pass
       for (let i = 0; i < updates.length; i++) {
-        updates[i].el.style.transform = `translate3d(0, ${updates[i].y}px, 0)`;
+        updates[i].el.style.transform = updates[i].transformVal;
       }
     }
 
     function runBatchedScrollFrame() {
       const vh = window.innerHeight || document.documentElement.clientHeight;
       const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
-      const mobileOrTouch = isMobileTouchViewport();
-      const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedMotion = isPrefersReducedMotion();
 
       if (!cachedActiveViewEl && !cachedFooterEl && !cachedSalesWidgetEl) {
         refreshScrollDomCache();
       }
 
       // ===== PHASE 1: ALL GEOMETRY / LAYOUT READS =====
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight || 0,
+        document.body ? document.body.scrollHeight : 0
+      );
+      const maxScroll = Math.max(0, docHeight - vh);
+      const scrollProgressRatio = maxScroll > 0 ? Math.max(0, Math.min(1, scrollY / maxScroll)) : 0;
+
       const toReveal = [];
-      if (unrevealedCount > 0 && !mobileOrTouch && !prefersReducedMotion) {
+      if (unrevealedCount > 0 && !prefersReducedMotion) {
         const cutoff = vh + revealConfig.triggerMargin;
         for (let i = 0; i < activeRevealTargets.length; i++) {
           const el = activeRevealTargets[i];
@@ -7002,33 +7123,40 @@
       }
 
       const parallaxUpdates = [];
-      if (!mobileOrTouch && !prefersReducedMotion && cachedParallaxEls.length) {
+      if (!prefersReducedMotion && cachedParallaxEls.length) {
         for (let i = 0; i < cachedParallaxEls.length; i++) {
           const el = cachedParallaxEls[i];
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 && rect.height === 0) continue;
           if (rect.bottom < -120 || rect.top > vh + 120) continue;
-          const speed = parseFloat(el.getAttribute('data-parallax')) || 0.08;
-          const centerOffset = (rect.top + rect.height * 0.5) - vh * 0.5;
-          const clampedY = Math.max(-26, Math.min(26, -centerOffset * speed));
-          parallaxUpdates.push({ el, y: clampedY.toFixed(1) });
+          const transformVal = computeParallaxTransform(el, rect, scrollY, vh);
+          parallaxUpdates.push({ el, transformVal });
         }
       }
 
       // ===== PHASE 2: ALL DOM WRITES =====
+      if (!cachedHeaderProgressEl) {
+        cachedHeaderProgressEl = document.getElementById('headerScrollProgress');
+      }
+      if (cachedHeaderProgressEl && !prefersReducedMotion) {
+        cachedHeaderProgressEl.style.transform = `scaleX(${scrollProgressRatio.toFixed(4)})`;
+      }
+
       if (toReveal.length > 0) {
+        let batchCardIdx = 0;
+        let revealedCount = 0;
         for (let i = 0; i < toReveal.length; i++) {
           const el = toReveal[i];
-          el.classList.add('is-revealed');
-          if (activeRevealObserver) {
-            activeRevealObserver.unobserve(el);
+          const cardIdx = el.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
+          if (applyRevealedState(el, cardIdx)) {
+            revealedCount++;
           }
         }
-        unrevealedCount = Math.max(0, unrevealedCount - toReveal.length);
+        unrevealedCount = Math.max(0, unrevealedCount - revealedCount);
       }
 
       for (let i = 0; i < parallaxUpdates.length; i++) {
-        parallaxUpdates[i].el.style.transform = `translate3d(0, ${parallaxUpdates[i].y}px, 0)`;
+        parallaxUpdates[i].el.style.transform = parallaxUpdates[i].transformVal;
       }
     }
 
@@ -7045,6 +7173,7 @@
       revealListenersBound = true;
       window.addEventListener('scroll', scheduleScrollRevealEval, { passive: true });
       window.addEventListener('resize', scheduleScrollRevealEval, { passive: true });
+      initHeroPlugParallaxGate();
     }
 
     function initScrollReveals(options) {
@@ -7052,9 +7181,7 @@
       const resetPage = Boolean(opts.resetPage);
       const resetProducts = Boolean(opts.resetProducts);
 
-      const prefersReducedMotion =
-        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const mobileOrTouch = isMobileTouchViewport();
+      const prefersReducedMotion = isPrefersReducedMotion();
 
       refreshScrollDomCache();
 
@@ -7072,73 +7199,99 @@
         activeRevealObserver.disconnect();
       }
       window.cancelAnimationFrame(revealRaf1);
+      window.clearTimeout(revealFailsafeTimer);
 
-      if (prefersReducedMotion || mobileOrTouch || typeof IntersectionObserver === 'undefined') {
-        targets.forEach(el => el.classList.add('is-revealed'));
+      if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+        targets.forEach(el => {
+          el.classList.add('is-revealed');
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+        });
         unrevealedCount = 0;
         ensureScrollRevealListeners();
         updateScrollParallax();
         return;
       }
 
-      // Apply optional per-element stagger delay (capped for instant visibility)
+      // Apply optional per-element stagger delay (capped at 220ms max; visible cards stagger at 55ms)
+      const visibleCardCounters = { homeProductGrid: 0, productGrid: 0 };
       targets.forEach(el => {
+        if (el.classList.contains('kash-product-card')) {
+          const parentGrid = el.parentElement;
+          const gridId = parentGrid ? parentGrid.id : '';
+          if (el.style.display !== 'none' && gridId && visibleCardCounters[gridId] !== undefined) {
+            const cardIdx = visibleCardCounters[gridId]++;
+            const cardDelay = Math.min(revealConfig.maxStaggerMs, cardIdx * revealConfig.cardStaggerMs);
+            el.style.setProperty('--reveal-delay', `${cardDelay}ms`);
+          } else {
+            el.style.setProperty('--reveal-delay', '0ms');
+          }
+          return;
+        }
         const delayAttr = el.getAttribute('data-reveal-delay');
         if (delayAttr) {
-          const cappedDelay = Math.min(120, Math.max(0, parseInt(delayAttr, 10) || 0));
+          const cappedDelay = Math.min(revealConfig.maxStaggerMs, Math.max(0, parseInt(delayAttr, 10) || 0));
           el.style.setProperty('--reveal-delay', `${cappedDelay}ms`);
         }
       });
 
       if (resetPage) {
-        targets.forEach(el => el.classList.remove('is-revealed'));
+        targets.forEach(el => {
+          el.classList.remove('is-revealed');
+          el.style.opacity = '';
+          el.style.transform = '';
+        });
       } else if (resetProducts) {
         document
-          .querySelectorAll('#productGrid .scroll-reveal')
-          .forEach(el => el.classList.remove('is-revealed'));
+          .querySelectorAll('#homeProductGrid .scroll-reveal, #productGrid .scroll-reveal')
+          .forEach(el => {
+            el.classList.remove('is-revealed');
+            el.style.opacity = '';
+            el.style.transform = '';
+          });
       }
 
       unrevealedCount = targets.reduce((acc, el) => acc + (el.classList.contains('is-revealed') ? 0 : 1), 0);
       ensureScrollRevealListeners();
+      scheduleRevealFailsafe();
 
-      // Reveal above-the-fold and preload-zone elements immediately
-      evaluateScrollReveals();
-      updateScrollParallax();
+      revealRaf1 = window.requestAnimationFrame(() => {
+        // Reveal all visible elements in the active view immediately without waiting for scroll events
+        evaluateScrollReveals();
+        runBatchedScrollFrame();
 
-      if (unrevealedCount > 0) {
-        revealRaf1 = window.requestAnimationFrame(() => {
-          activeRevealObserver = new IntersectionObserver(
-            entries => {
-              let newlyRevealed = 0;
-              entries.forEach(entry => {
-                if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || document.documentElement.clientHeight) + revealConfig.triggerMargin) {
-                  if (!entry.target.classList.contains('is-revealed')) {
-                    entry.target.classList.add('is-revealed');
-                    newlyRevealed++;
-                  }
-                  if (activeRevealObserver) {
-                    activeRevealObserver.unobserve(entry.target);
-                  }
+        if (unrevealedCount <= 0) return;
+
+        activeRevealObserver = new IntersectionObserver(
+          entries => {
+            let batchCardIdx = 0;
+            let newlyRevealed = 0;
+            entries.forEach(entry => {
+              const vh = window.innerHeight || document.documentElement.clientHeight;
+              if (entry.isIntersecting || entry.boundingClientRect.top <= vh + revealConfig.triggerMargin) {
+                const cardIdx = entry.target.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
+                if (applyRevealedState(entry.target, cardIdx)) {
+                  newlyRevealed++;
                 }
-              });
-              if (newlyRevealed > 0) {
-                unrevealedCount = Math.max(0, unrevealedCount - newlyRevealed);
-                evaluateScrollReveals();
               }
-            },
-            {
-              threshold: 0,
-              rootMargin: '420px 0px 420px 0px',
+            });
+            if (newlyRevealed > 0) {
+              unrevealedCount = Math.max(0, unrevealedCount - newlyRevealed);
+              evaluateScrollReveals();
             }
-          );
+          },
+          {
+            threshold: revealConfig.threshold,
+            rootMargin: revealConfig.rootMargin,
+          }
+        );
 
-          targets.forEach(el => {
-            if (!el.classList.contains('is-revealed') && el.offsetParent !== null) {
-              activeRevealObserver.observe(el);
-            }
-          });
+        targets.forEach(el => {
+          if (!el.classList.contains('is-revealed') && el.offsetParent !== null) {
+            activeRevealObserver.observe(el);
+          }
         });
-      }
+      });
     }
 
     function openWhatsAppUrl(url) {
@@ -7587,7 +7740,7 @@
       const brandFilter = guide.recommendedBrandFilter && guide.recommendedBrandFilter !== 'all' ? guide.recommendedBrandFilter : null;
 
       const sectionsHtml = guide.sections.map(sec => `
-        <section class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl space-y-3">
+        <section class="kash-interior-card p-6 sm:p-8 rounded-2xl space-y-3">
           <h2 class="text-lg sm:text-2xl font-extrabold uppercase text-white tracking-tight">${escGuide(sec.heading)}</h2>
           ${sec.subheading ? `<h3 class="text-xs font-bold uppercase tracking-widest text-porscheRed">${escGuide(sec.subheading)}</h3>` : ''}
           ${sec.paragraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escGuide(p)}</p>`).join('')}
@@ -7596,7 +7749,7 @@
 
       const relatedPartsHtml = Array.isArray(guide.relatedParts) && guide.relatedParts.length > 0
         ? `
-          <section class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl space-y-4">
+          <section class="kash-interior-card p-6 sm:p-8 rounded-2xl space-y-4">
             <div class="flex items-center gap-2">
               <span class="accent-indicator"></span>
               <h2 class="text-base sm:text-xl font-extrabold uppercase text-white tracking-tight">Genuine OEM Stock Referenced in This Guide</h2>
@@ -7615,7 +7768,7 @@
         : '';
 
       const faqsHtml = guide.faqs.map(faq => `
-        <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+        <div class="kash-interior-card p-6 rounded-2xl">
           <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">${escGuide(faq.question)}</h3>
           <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">${escGuide(faq.answer)}</p>
         </div>
@@ -8051,20 +8204,42 @@
     function initHomeFeaturedPlugIds() {
       HOME_FEATURED_PLUG_IDS.clear();
       if (typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog) || plugDetailCatalog.length === 0) return;
+      const targetCount = 6;
       const shuffled = fisherYatesShuffle(plugDetailCatalog);
       const pickedBrands = new Set();
+      const pickedMakers = new Set();
+
+      // Pass 1: Guarantee representation across all OEM maker lines (DENSO, NGK, MOBIS) with distinct brands
       for (let i = 0; i < shuffled.length; i++) {
         const plug = shuffled[i];
         if (!plug || !plug.id) continue;
         const brandKey = String(plug.brand || plug.oemMaker || plug.id).trim().toLowerCase();
-        if (!pickedBrands.has(brandKey)) {
+        const makerKey = String(plug.makerTag || plug.oemMaker || '').trim().toLowerCase();
+        if (makerKey && !pickedMakers.has(makerKey) && !pickedBrands.has(brandKey)) {
+          pickedMakers.add(makerKey);
           pickedBrands.add(brandKey);
           HOME_FEATURED_PLUG_IDS.add(plug.id);
-          if (HOME_FEATURED_PLUG_IDS.size >= 4) break;
+          if (HOME_FEATURED_PLUG_IDS.size >= targetCount) break;
         }
       }
-      if (HOME_FEATURED_PLUG_IDS.size < 4) {
-        for (let i = 0; i < shuffled.length && HOME_FEATURED_PLUG_IDS.size < 4; i++) {
+
+      // Pass 2: Fill up to 6 items across remaining distinct car brands/manufacturers (Toyota, Honda, Hyundai, Kia, DENSO, NGK)
+      if (HOME_FEATURED_PLUG_IDS.size < targetCount) {
+        for (let i = 0; i < shuffled.length; i++) {
+          const plug = shuffled[i];
+          if (!plug || !plug.id || HOME_FEATURED_PLUG_IDS.has(plug.id)) continue;
+          const brandKey = String(plug.brand || plug.oemMaker || plug.id).trim().toLowerCase();
+          if (!pickedBrands.has(brandKey)) {
+            pickedBrands.add(brandKey);
+            HOME_FEATURED_PLUG_IDS.add(plug.id);
+            if (HOME_FEATURED_PLUG_IDS.size >= targetCount) break;
+          }
+        }
+      }
+
+      // Pass 3: Fallback fill if catalog has fewer than 6 unique brand keys
+      if (HOME_FEATURED_PLUG_IDS.size < targetCount) {
+        for (let i = 0; i < shuffled.length && HOME_FEATURED_PLUG_IDS.size < targetCount; i++) {
           if (shuffled[i] && shuffled[i].id) {
             HOME_FEATURED_PLUG_IDS.add(shuffled[i].id);
           }
@@ -8167,6 +8342,9 @@
       shuffleGridChildren(homeGridEl);
       shuffleGridChildren(document.getElementById('productGrid'));
       filterCatalogueCards(true);
+      if (typeof evaluateScrollReveals === 'function') {
+        evaluateScrollReveals();
+      }
     }
 
     function advanceHomepageFeaturedGalleries() {
@@ -8182,7 +8360,7 @@
       const cards = Array.from(homeGrid.querySelectorAll('.product-item'));
       let targets = cards.filter(c => c.getAttribute('data-featured') === 'true' && c.style.display !== 'none');
       if (targets.length === 0) {
-        targets = cards.filter(c => c.style.display !== 'none').slice(0, 4);
+        targets = cards.filter(c => c.style.display !== 'none').slice(0, 6);
       }
 
       targets.forEach(card => {
@@ -9723,7 +9901,8 @@
       const skuPath = getPlugHref(plug);
       const seoImgAlt = buildPlugSeoImageAlt(plug);
       const card = document.createElement('article');
-      card.className = 'product-item kash-product-card hover-lift rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
+      card.className = 'product-item kash-product-card hover-lift scroll-reveal rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer';
+      card.setAttribute('data-reveal', 'fade-up');
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `${plug.brand} ${plug.oemNumber} \u2014 ${plug.priceLabel}`);
@@ -9734,6 +9913,12 @@
         'data-keywords',
         `${plug.brand} ${plug.oemMaker} ${plug.partCode} ${plug.oemNumber} ${plug.ngkStamping || ''} ${plug.models.join(' ')} ${plug.priceLabel} ${plug.priceGhs} ${getPlugFilterTags(plug).join(' ')}`.toLowerCase()
       );
+
+      card.addEventListener('pointerenter', () => {
+        if (card.style.transform === 'none') {
+          card.style.transform = '';
+        }
+      }, { passive: true });
 
       attachSingleTapHandler(card, () => {
         openPlugDetailModal(plug.id, origin);
@@ -10965,7 +11150,7 @@
       }
     });
 
-    // Hydrate both #homeProductGrid (4 featured on default view) and #productGrid (all live OEM plugs) and initialize router
+    // Hydrate both #homeProductGrid (6 featured across manufacturers on default view) and #productGrid (all live OEM plugs) and initialize router
     (function initRouter() {
       renderAllCatalogueGrids();
       if (typeof initCatalogAutoTimers === 'function') {
