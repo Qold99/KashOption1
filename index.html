@@ -199,21 +199,20 @@
       transform: scale(0.99) translate3d(0, 0, 0);
     }
 
-    /* Unified Non-Homepage Interior Card Surface (Crimson Left-Edge Accent + Ambient Light) */
+    /* Unified Non-Homepage Interior Card Surface (Restrained Solid Crimson Left-Edge Accent) */
     main .kash-interior-card,
     main .risk-inset-card {
       position: relative;
       background-color: #0E0E10;
-      background-image:
-        radial-gradient(ellipse 38% 85% at 0% 50%, rgba(227, 24, 24, 0.08) 0%, transparent 72%),
-        linear-gradient(105deg, rgba(227, 24, 24, 0.09) 0%, rgba(227, 24, 24, 0.02) 32%, rgba(14, 14, 16, 1) 75%);
+      background-image: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
       border: 1px solid #222225;
-      border-left: 3px solid #E31818;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      border-left: 2px solid #E31818;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       transform: translate3d(0, 0, 0);
       transition:
+        background-color 240ms ease,
         border-color 240ms ease,
         box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -225,9 +224,10 @@
     @media (hover: hover) and (pointer: fine) {
       main .kash-interior-card:hover,
       main .risk-inset-card:hover {
+        background-color: #121214;
         border-color: #323238;
         border-left-color: #E31818;
-        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.58);
+        box-shadow: 0 16px 36px rgba(0, 0, 0, 0.6);
         transform: translate3d(0, 0, 0);
       }
     }
@@ -324,25 +324,23 @@
         0 4px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Tactile 3D Crimson Gradient Action Buttons */
+    /* Restrained Crimson Primary Action Buttons (Zero Outer Glow Halo) */
     .liquid-cta-primary,
     header a.liquid-cta-primary,
     main a.liquid-cta-primary,
     main button.liquid-cta-primary,
     footer a.liquid-cta-primary,
     #product-detail a.liquid-cta-primary {
-      background: linear-gradient(180deg, #FF2A2A 0%, #E31818 55%, #B80F0F 100%);
+      background: #E31818;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 70, 70, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.32),
-        0 12px 28px rgba(227, 24, 24, 0.38),
-        0 4px 12px rgba(0, 0, 0, 0.65);
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 6px 18px rgba(0, 0, 0, 0.55);
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 220ms ease,
-        filter 220ms ease;
+        background-color 200ms ease,
+        box-shadow 220ms ease;
       transform: translate3d(0, 0, 0);
     }
     .liquid-cta-primary:hover,
@@ -351,15 +349,12 @@
     main button.liquid-cta-primary:hover,
     footer a.liquid-cta-primary:hover,
     #product-detail a.liquid-cta-primary:hover {
-      background: linear-gradient(180deg, #FF3838 0%, #EB1B1B 55%, #C21212 100%);
+      background: #D91414;
       color: #FFFFFF;
-      transform: translate3d(0, -1.5px, 0);
-      filter: brightness(1.06);
+      transform: translate3d(0, -1px, 0);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.34),
-        0 16px 34px rgba(255, 31, 31, 0.48),
-        0 6px 16px rgba(0, 0, 0, 0.72);
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 10px 24px rgba(0, 0, 0, 0.65);
     }
     .liquid-cta-primary:active,
     header a.liquid-cta-primary:active,
@@ -369,8 +364,8 @@
     #product-detail a.liquid-cta-primary:active {
       transform: translate3d(0, 1px, 0) scale(0.985);
       box-shadow:
-        inset 0 2px 5px rgba(0, 0, 0, 0.4),
-        0 6px 14px rgba(227, 24, 24, 0.3);
+        inset 0 2px 4px rgba(0, 0, 0, 0.35),
+        0 4px 10px rgba(0, 0, 0, 0.5);
     }
 
     /* Tactile 3D Elevated White Pill Buttons (border-radius: 999px) */
@@ -445,8 +440,8 @@
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 1),
         inset 0 -2px 0 rgba(0, 0, 0, 0.16),
-        0 0 0 2px rgba(227, 24, 24, 0.48),
-        0 8px 20px rgba(227, 24, 24, 0.24);
+        0 0 0 1.5px #E31818,
+        0 4px 12px rgba(0, 0, 0, 0.55);
     }
 
     /* Hero Direct Brand Stock Heading & Symmetrical 2x2 Grid */
@@ -562,26 +557,25 @@
       will-change: transform;
     }
 
-    /* Persistent Crimson Circular Icon Ring for Dynamic Island Ends */
+    /* Restrained Crimson Circular Icon Ring for Dynamic Island Ends */
     .island-icon-badge {
-      background: radial-gradient(circle at 30% 25%, rgba(255, 31, 31, 0.24), rgba(14, 14, 18, 0.94) 72%);
+      background: #0E0E10;
       border: 1.5px solid #E31818;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 0 0 1px rgba(255, 31, 31, 0.26),
-        0 0 14px rgba(227, 24, 24, 0.34);
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.5);
       transition:
         border-color 220ms ease,
-        box-shadow 220ms ease,
+        background-color 220ms ease,
         transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .island-icon-badge:hover,
     .island-icon-badge.is-open {
-      border-color: #FF1F1F;
+      background: #141418;
+      border-color: #E31818;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 0 0 1px rgba(255, 31, 31, 0.45),
-        0 0 18px rgba(255, 31, 31, 0.5);
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 6px 16px rgba(0, 0, 0, 0.6);
     }
     .island-icon-badge:active {
       transform: scale(0.95);
@@ -717,9 +711,10 @@
     }
     .kash-product-card:focus-visible,
     .product-item.hover-lift:focus-visible {
-      outline: none;
-      border-color: rgba(227, 24, 24, 0.75);
-      box-shadow: 0 0 0 2px rgba(227, 24, 24, 0.35);
+      outline: 1px solid #E31818;
+      outline-offset: 2px;
+      border-color: #E31818;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.68);
     }
     .kash-gallery-dots {
       position: absolute;
@@ -1006,20 +1001,14 @@
       width: 100%;
       max-height: calc(100dvh - 76px);
       overflow: hidden;
-      background:
-        radial-gradient(circle at top right, rgba(227, 24, 24, 0.14), transparent 58%),
-        linear-gradient(155deg, rgba(22, 22, 28, 0.94) 0%, rgba(12, 12, 16, 0.96) 55%, rgba(8, 8, 11, 0.98) 100%);
-      backdrop-filter: blur(26px) saturate(170%);
-      -webkit-backdrop-filter: blur(26px) saturate(170%);
-      border: none;
+      background: rgba(14, 14, 16, 0.96);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid #222225;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        inset 1px 0 0 rgba(255, 255, 255, 0.08),
-        inset 0 -1px 0 rgba(227, 24, 24, 0.16),
-        inset 0 18px 40px rgba(255, 255, 255, 0.025),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
         0 28px 64px rgba(0, 0, 0, 0.88),
-        0 10px 26px rgba(0, 0, 0, 0.65),
-        0 0 36px rgba(227, 24, 24, 0.10);
+        0 10px 26px rgba(0, 0, 0, 0.65);
       border-radius: 24px;
       transform-origin: top center;
       transition:
@@ -1028,24 +1017,8 @@
         visibility 240ms ease;
     }
     #menuOverlay::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.25px;
-      background: linear-gradient(
-        140deg,
-        rgba(255, 255, 255, 0.30) 0%,
-        rgba(255, 255, 255, 0.10) 28%,
-        rgba(227, 24, 24, 0.24) 64%,
-        rgba(255, 255, 255, 0.06) 86%,
-        rgba(227, 24, 24, 0.34) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 2;
+      content: none;
+      display: none;
     }
     .menu-overlay-scroll {
       position: relative;
@@ -1133,10 +1106,10 @@
       min-height: 46px;
       border-radius: 50%;
       padding: 1.5px;
-      background: linear-gradient(145deg, rgba(227, 24, 24, 0.72), #222225 70%);
+      background: #222225;
       box-shadow:
         0 6px 18px rgba(0, 0, 0, 0.65),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
       pointer-events: none;
       opacity: 0;
       transform: translate3d(0, 14px, 0) scale(0.76);
@@ -1156,7 +1129,7 @@
       transform: translate3d(0, -2px, 0) scale(1.04);
       box-shadow:
         0 10px 24px rgba(0, 0, 0, 0.72),
-        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
     }
     #salesRepWidget.is-visible:not(.is-chat-open) .sales-avatar-launcher:active {
       transform: translate3d(0, 0, 0) scale(0.95);
@@ -1204,14 +1177,11 @@
       position: relative;
       max-width: min(238px, calc(100vw - 104px));
       border-radius: 16px;
-      background: rgba(16, 16, 20, 0.88);
-      backdrop-filter: blur(22px) saturate(165%);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0E0E10;
+      border: 1px solid #222225;
       box-shadow:
-        0 14px 34px rgba(0, 0, 0, 0.62),
-        0 0 18px rgba(255, 31, 31, 0.12),
-        inset 0 1px 0 rgba(255, 255, 255, 0.18);
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
@@ -1231,7 +1201,7 @@
       transform: translate3d(0, 0, 0) scale(1);
     }
     .sales-speech-bubble:hover {
-      border-color: rgba(255, 31, 31, 0.48);
+      border-color: #323238;
     }
     .sales-speech-bubble-btn {
       display: block;
@@ -1260,8 +1230,8 @@
       z-index: 2;
     }
     .sales-bubble-dismiss-btn:hover {
-      background: rgba(255, 31, 31, 0.22);
-      border-color: rgba(255, 31, 31, 0.48);
+      background: #E31818;
+      border-color: #E31818;
       color: #FFFFFF;
     }
     .sales-speech-tail {
@@ -1270,9 +1240,9 @@
       right: -5px;
       width: 10px;
       height: 10px;
-      background: rgba(16, 16, 20, 0.88);
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0E0E10;
+      border-top: 1px solid #222225;
+      border-right: 1px solid #222225;
       border-top-right-radius: 2px;
       clip-path: polygon(0 0, 100% 0, 100% 100%);
       transform: translate3d(0, -50%, 0) rotate(45deg);
@@ -1280,8 +1250,8 @@
       transition: border-color 220ms ease;
     }
     .sales-speech-bubble:hover .sales-speech-tail {
-      border-top-color: rgba(255, 31, 31, 0.48);
-      border-right-color: rgba(255, 31, 31, 0.48);
+      border-top-color: #323238;
+      border-right-color: #323238;
     }
 
     /* ================= INTERACTIVE SALES FITMENT CHAT POPUP ================= */
@@ -1388,8 +1358,8 @@
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
-      border: 1.5px solid rgba(255, 31, 31, 0.62);
-      box-shadow: 0 0 12px rgba(255, 31, 31, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      border: 1.5px solid #E31818;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
     }
     .sales-chat-avatar-img {
       width: 100%;
@@ -1406,7 +1376,7 @@
       border-radius: 50%;
       align-items: center;
       justify-content: center;
-      background: radial-gradient(circle at top left, rgba(255, 31, 31, 0.22), transparent 65%), linear-gradient(145deg, #1A1A20, #0A0A0D);
+      background: #141418;
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
@@ -1420,8 +1390,7 @@
       width: 7px;
       height: 7px;
       border-radius: 9999px;
-      background-color: #FF1F1F;
-      box-shadow: 0 0 8px rgba(255, 31, 31, 0.85);
+      background-color: #E31818;
       flex-shrink: 0;
     }
     .sales-status-dot::after {
@@ -1429,7 +1398,7 @@
       position: absolute;
       inset: -3px;
       border-radius: 9999px;
-      border: 1.5px solid rgba(255, 31, 31, 0.72);
+      border: 1.5px solid rgba(227, 24, 24, 0.5);
       animation: salesStatusPulse 2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
       pointer-events: none;
     }
@@ -1477,8 +1446,8 @@
       overflow: hidden;
       flex-shrink: 0;
       border: 1.5px solid #E31818;
-      background: #18181C;
-      box-shadow: 0 0 10px rgba(227, 24, 24, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background: #141418;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
     }
     .sales-msg-bot-avatar .sales-ko-fallback {
       font-size: 9px;
@@ -1496,9 +1465,9 @@
       position: relative;
       overflow: hidden;
       border-radius: 18px 18px 18px 4px;
-      background: linear-gradient(145deg, rgba(28, 28, 34, 0.85), rgba(16, 16, 20, 0.92));
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 8px 24px rgba(0, 0, 0, 0.45);
+      background: #121214;
+      border: 1px solid #222225;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 20px rgba(0, 0, 0, 0.45);
       padding: 11px 14px 11px 16px;
     }
     .sales-bubble-assistant::before {
@@ -1507,14 +1476,13 @@
       left: 0;
       top: 0;
       bottom: 0;
-      width: 2.5px;
-      background: #FF1F1F;
-      box-shadow: 0 0 10px rgba(255, 31, 31, 0.5);
+      width: 2px;
+      background: #E31818;
     }
     .sales-bubble-user {
       border-radius: 18px 18px 4px 18px;
-      background: linear-gradient(135deg, #FF2424 0%, #D91414 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 20px rgba(255, 36, 36, 0.28);
+      background: #E31818;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.45);
       padding: 10px 14px;
     }
     .sales-typing-dots {
@@ -1535,7 +1503,7 @@
     }
     .sales-typing-dots span:nth-child(3) {
       animation-delay: 280ms;
-      background-color: #FF1F1F;
+      background-color: #E31818;
     }
     @keyframes conciergeDotPulse {
       0%, 80%, 100% {
@@ -1548,38 +1516,37 @@
       }
     }
     .sales-chat-input {
-      background: rgba(10, 10, 12, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-      transition: border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+      background: #0E0E10;
+      border: 1px solid #222225;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
+      transition: border-color 200ms ease, background-color 200ms ease;
     }
     .sales-chat-input:focus {
       outline: none;
-      border-color: rgba(255, 31, 31, 0.78);
-      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 31, 31, 0.18);
+      border-color: #E31818;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.55);
     }
     .sales-chat-send-btn {
-      background: linear-gradient(135deg, #FF2424 0%, #D91414 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 20px rgba(255, 36, 36, 0.28);
-      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), filter 200ms ease, box-shadow 200ms ease;
+      background: #E31818;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.45);
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease;
     }
     .sales-chat-send-btn:hover {
-      filter: brightness(1.08);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32), 0 8px 24px rgba(255, 36, 36, 0.38);
+      background: #D91414;
     }
     .sales-chat-send-btn:active {
       transform: scale(0.97);
     }
     .sales-chip-btn {
-      background: rgba(20, 20, 26, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+      background: #121214;
+      border: 1px solid #222225;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
       color: #F4F4F5;
       transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, background-color 180ms ease, color 180ms ease;
     }
     .sales-chip-btn:hover {
-      border-color: rgba(255, 31, 31, 0.55);
-      background: rgba(30, 30, 38, 0.95);
+      border-color: #323238;
+      background: #18181C;
       color: #FFFFFF;
     }
     .sales-chip-btn:active {
@@ -1785,9 +1752,10 @@
       cursor: pointer;
     }
     .catalogue-card-interactive:focus-visible {
-      outline: none;
-      border-color: rgba(255, 31, 31, 0.85);
-      box-shadow: 0 0 0 2px rgba(255, 31, 31, 0.35), 0 16px 36px rgba(0, 0, 0, 0.75);
+      outline: 1px solid #E31818;
+      outline-offset: 2px;
+      border-color: #E31818;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
     }
     .plug-more-card {
       position: relative;
@@ -1893,28 +1861,24 @@
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
     .flagship-pill-crimson {
-      background: linear-gradient(180deg, #FF2A2A 0%, #E31818 55%, #B80F0F 100%);
+      background: #E31818;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 70, 70, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.34),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.32),
-        0 12px 28px rgba(227, 24, 24, 0.38),
-        0 4px 12px rgba(0, 0, 0, 0.65);
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 6px 18px rgba(0, 0, 0, 0.55);
       transform: translate3d(0, 0, 0);
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 220ms ease,
-        filter 220ms ease;
+        background-color 200ms ease,
+        box-shadow 220ms ease;
     }
     .flagship-pill-crimson:hover {
-      transform: translate3d(0, -1.5px, 0);
-      filter: brightness(1.07);
+      background: #D91414;
+      transform: translate3d(0, -1px, 0);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.34),
-        0 16px 34px rgba(255, 31, 31, 0.48),
-        0 6px 16px rgba(0, 0, 0, 0.72);
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 10px 24px rgba(0, 0, 0, 0.65);
     }
     .flagship-pill-crimson:active {
       transform: translate3d(0, 1px, 0) scale(0.985);
@@ -4627,7 +4591,7 @@
 
         if (hasPartCaution) {
           const cautionBox = document.createElement('div');
-          cautionBox.className = 'sales-part-caution mt-2 rounded-lg bg-[#E31818]/10 border border-[#E31818]/30 border-l-2 border-l-[#E31818] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200';
+          cautionBox.className = 'sales-part-caution mt-2 rounded-lg bg-[#121214] border border-[#222225] border-l-2 border-l-[#E31818] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200';
           cautionBox.textContent = 'Note: Suggested part numbers are for reference only. Our human sales team will confirm exact VIN/chassis fitment and provide your final order quotation on WhatsApp.';
           bubble.appendChild(cautionBox);
         }
@@ -7757,7 +7721,7 @@
             <p class="text-xs text-silverMuted">Tap any verified part number below to view full specifications, fitment notes, and Ghana pricing:</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               ${guide.relatedParts.map(item => `
-                <a href="?part=${escGuide(item.slug)}" class="rounded-xl bg-[#0A0A0C] border border-[#222225] hover:border-porscheRed/60 px-4 py-3 flex items-center justify-between gap-3 transition-colors group">
+                <a href="?part=${escGuide(item.slug)}" class="rounded-xl bg-[#121214] border border-[#222225] hover:border-[#323238] px-4 py-3 flex items-center justify-between gap-3 transition-colors group">
                   <span class="font-bold text-white group-hover:text-porscheRed transition-colors">${escGuide(item.label)}</span>
                   <span class="text-[11px] font-extrabold text-zinc-300 shrink-0">${escGuide(item.price)} &rarr;</span>
                 </a>
@@ -10115,7 +10079,7 @@
       const eyebrowRow = document.createElement('div');
       eyebrowRow.className = 'flex items-center gap-2';
       const dotSpan = document.createElement('span');
-      dotSpan.className = 'w-2 h-2 rounded-full bg-[#FF1F1F] shadow-[0_0_8px_rgba(255,31,31,0.8)] shrink-0';
+      dotSpan.className = 'w-2 h-2 rounded-full bg-[#E31818] shrink-0';
       const eyebrowEl = document.createElement('span');
       eyebrowEl.id = 'plugDetailEyebrow';
       eyebrowEl.className = 'text-[11px] font-bold uppercase tracking-widest text-silverMuted';
@@ -10710,7 +10674,7 @@
         if (!gatewayStatusEl) return;
         gatewayStatusEl.hidden = false;
         gatewayStatusEl.className = isError
-          ? 'rounded-xl border border-[#E31818]/60 bg-[#E31818]/12 px-4 py-3 text-xs font-semibold text-red-200'
+          ? 'rounded-xl border border-[#222225] border-l-2 border-l-[#E31818] bg-[#121214] px-4 py-3 text-xs font-semibold text-red-200'
           : 'rounded-xl border border-[#222225] bg-[#0E0E10] px-4 py-3 text-xs text-silverMuted';
         gatewayStatusEl.textContent = msg;
       };
