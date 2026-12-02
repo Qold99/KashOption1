@@ -79,7 +79,7 @@
       overflow-x: clip;
       overscroll-behavior-x: none;
       scroll-behavior: smooth;
-      scroll-padding-top: 84px;
+      scroll-padding-top: 96px;
       background-color: #050505;
     }
 
@@ -144,95 +144,70 @@
       display: inline-block;
     }
 
-    /* ================= UNIVERSAL 3D HARDWARE CARD & BUTTON SYSTEM ================= */
+    /* ================= ARCHITECTURAL MATTE OBSIDIAN CARD SYSTEM ================= */
     .liquid-glass {
-      background: rgba(16, 16, 20, 0.65);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 20px 50px rgba(0, 0, 0, 0.65);
+      background-color: #0E0E10;
+      border: 1px solid #222225;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
 
     main .liquid-glass,
     main .porsche-card,
     footer .liquid-glass {
       position: relative;
-      background-color: #070709;
-      background-image:
-        linear-gradient(122deg, rgba(255, 255, 255, 0.055) 0%, transparent 40%, rgba(227, 24, 24, 0.04) 100%),
-        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
-        radial-gradient(circle at top right, rgba(227, 24, 24, 0.22), #0D0D10 55%, #070709 100%);
-      background-size: 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+      background-color: #0E0E10;
+      background-image: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      border: 1px solid rgba(227, 24, 24, 0.28);
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.9),
-        0 0 40px rgba(227, 24, 24, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      border: 1px solid #222225;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
-        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     main .liquid-glass::before,
     main .porsche-card::before,
     footer .liquid-glass::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(227, 24, 24, 0.72) 0%,
-        rgba(255, 255, 255, 0.22) 36%,
-        rgba(255, 255, 255, 0.06) 70%,
-        rgba(227, 24, 24, 0.52) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 1;
+      content: none;
+      display: none;
     }
 
     .liquid-glass-interactive {
       transition:
-        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
-        border-color 320ms cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
     main .liquid-glass-interactive:hover,
     main .porsche-card:hover {
-      border-color: rgba(227, 24, 24, 0.62);
-      transform: translate3d(0, -3px, 0);
-      box-shadow:
-        0 34px 72px rgba(0, 0, 0, 0.95),
-        0 0 48px rgba(227, 24, 24, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background-color: #121214;
+      border-color: #323238;
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
     }
     main .liquid-glass-interactive:active,
     main .porsche-card:active {
-      transform: scale(0.985) translate3d(0, 0, 0);
+      transform: scale(0.99) translate3d(0, 0, 0);
     }
 
-    /* Recessed Matte Dark Inset Container for Nested Comparison Cards (No Competing Red Glow/Grid) */
+    /* Recessed Matte Dark Inset Container for Nested Comparison Cards */
     main .risk-inset-card {
       position: relative;
-      background: rgba(5, 5, 8, 0.75);
+      background: #0A0A0C;
       background-image: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-left: 3px solid #E31818;
+      border: 1px solid #222225;
+      border-left: 2px solid #E31818;
       box-shadow: none;
       transform: translate3d(0, 0, 0);
       transition:
@@ -245,8 +220,8 @@
     }
     main .risk-inset-card:hover,
     main .risk-inset-card:active {
-      background: rgba(5, 5, 8, 0.85);
-      border-color: rgba(255, 255, 255, 0.14);
+      background: #0E0E12;
+      border-color: #323238;
       border-left-color: #E31818;
       transform: translate3d(0, 0, 0);
       box-shadow: none;
@@ -272,8 +247,8 @@
       transform: translate3d(0, 0, 0);
     }
     .liquid-glass-btn:hover {
-      border-color: rgba(255, 31, 31, 0.52);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 31, 31, 0.18);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 12px 28px rgba(0, 0, 0, 0.55);
     }
     .liquid-glass-btn:active {
       transform: translate3d(0, 1px, 0) scale(0.985);
@@ -284,22 +259,20 @@
     footer .liquid-glass-btn {
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      background: linear-gradient(180deg, #1E1E24 0%, #111116 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #141417;
+      border: 1px solid #2A2A2E;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.45),
-        0 8px 20px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        0 4px 12px rgba(0, 0, 0, 0.45);
     }
     main .liquid-glass-btn:hover,
     footer .liquid-glass-btn:hover {
-      transform: translate3d(0, -1.5px, 0);
-      border-color: rgba(227, 24, 24, 0.58);
+      transform: translate3d(0, -1px, 0);
+      background: #1B1B1F;
+      border-color: #3F3F46;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
-        inset 0 -2px 0 rgba(0, 0, 0, 0.48),
-        0 12px 26px rgba(0, 0, 0, 0.68),
-        0 0 18px rgba(227, 24, 24, 0.2);
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 8px 18px rgba(0, 0, 0, 0.55);
     }
     main .liquid-glass-btn:active,
     footer .liquid-glass-btn:active {
@@ -511,15 +484,15 @@
       }
     }
 
-    /* Precision 5px glowing crimson eyebrow dot & architectural step watermarks (sub-pages only) */
+    /* Precision 5px crimson eyebrow dot & architectural step watermarks (sub-pages only) */
     .page-view:not(#home) .oem-eyebrow::before {
       content: "";
       display: inline-block;
       width: 5px;
       height: 5px;
       border-radius: 9999px;
-      background-color: #FF1F1F;
-      box-shadow: 0 0 8px rgba(255, 31, 31, 0.65);
+      background-color: #E31818;
+      box-shadow: none;
       margin-right: 0.45rem;
       vertical-align: middle;
       transform: translateY(-0.5px);
@@ -667,8 +640,8 @@
     .kash-product-card,
     .product-item.hover-lift {
       position: relative;
-      background-color: #0B0B0F;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      background-color: #0E0E10;
+      border: 1px solid #222225;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transform: translate3d(0, 0, 0);
@@ -690,12 +663,12 @@
       }
       .kash-product-card:hover,
       .product-item.hover-lift:hover {
-        background-color: #101016;
-        border-color: rgba(255, 255, 255, 0.14);
+        background-color: #121214;
+        border-color: #323238;
         transform: translate3d(0, -5px, 0);
         box-shadow:
-          0 18px 38px -10px rgba(0, 0, 0, 0.48),
-          0 8px 20px -6px rgba(227, 24, 24, 0.12);
+          0 18px 38px -10px rgba(0, 0, 0, 0.65),
+          0 6px 18px -6px rgba(0, 0, 0, 0.4);
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -875,15 +848,15 @@
       overflow: hidden;
     }
     .vin-notice-box {
-      background: rgba(227, 24, 24, 0.10);
-      border: 1px solid rgba(227, 24, 24, 0.35);
-      border-left: 3px solid #E31818;
+      background: #121214;
+      border: 1px solid #222225;
+      border-left: 2px solid #E31818;
     }
 
-    /* Studio Hero Glow and Gradient Lighting */
+    /* Studio Hero Lighting */
     .hero-studio-glow {
-      background: radial-gradient(circle at 50% 18%, rgba(255, 31, 31, 0.14) 0%, rgba(255, 31, 31, 0.03) 50%, transparent 75%),
-                  radial-gradient(circle at 30% 10%, rgba(255, 255, 255, 0.05) 0%, transparent 42%);
+      background: radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.04) 0%, transparent 65%),
+                  radial-gradient(circle at 75% 32%, rgba(227, 24, 24, 0.05) 0%, transparent 55%);
     }
 
     /* ================= ISOLATED PAGE VIEWS ================= */
@@ -1100,17 +1073,16 @@
     }
     .sales-avatar-launcher {
       position: relative;
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      min-height: 48px;
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      min-height: 46px;
       border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(145deg, rgba(255, 31, 31, 0.85), rgba(227, 24, 24, 0.45) 58%, rgba(255, 255, 255, 0.24));
+      padding: 1.5px;
+      background: linear-gradient(145deg, rgba(227, 24, 24, 0.72), #222225 70%);
       box-shadow:
-        0 8px 22px rgba(0, 0, 0, 0.65),
-        0 0 14px rgba(255, 31, 31, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        0 6px 18px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18);
       pointer-events: none;
       opacity: 0;
       transform: translate3d(0, 14px, 0) scale(0.76);
@@ -1129,9 +1101,8 @@
     #salesRepWidget.is-visible:not(.is-chat-open) .sales-avatar-launcher:hover {
       transform: translate3d(0, -2px, 0) scale(1.04);
       box-shadow:
-        0 12px 28px rgba(0, 0, 0, 0.72),
-        0 0 20px rgba(255, 31, 31, 0.4),
-        inset 0 1px 0 rgba(255, 255, 255, 0.32);
+        0 10px 24px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
     }
     #salesRepWidget.is-visible:not(.is-chat-open) .sales-avatar-launcher:active {
       transform: translate3d(0, 0, 0) scale(0.95);
@@ -1700,7 +1671,7 @@
     .hero-plug-masked-img {
       -webkit-mask-image: radial-gradient(ellipse 68% 72% at 54% 48%, #000000 36%, rgba(0, 0, 0, 0.65) 62%, transparent 94%);
       mask-image: radial-gradient(ellipse 68% 72% at 54% 48%, #000000 36%, rgba(0, 0, 0, 0.65) 62%, transparent 94%);
-      filter: contrast(1.22) brightness(1.08) saturate(1.06) drop-shadow(0 0 42px rgba(255, 31, 31, 0.34));
+      filter: contrast(1.18) brightness(1.05) saturate(1.02) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.8));
     }
     .catalogue-card-interactive {
       cursor: pointer;
@@ -1708,29 +1679,28 @@
     .catalogue-card-interactive:focus-visible {
       outline: none;
       border-color: rgba(255, 31, 31, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 2px rgba(255, 31, 31, 0.35), 0 20px 50px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 0 0 2px rgba(255, 31, 31, 0.35), 0 16px 36px rgba(0, 0, 0, 0.75);
     }
     .plug-more-card {
       position: relative;
-      background-color: #09090D;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background-color: #0E0E10;
+      border: 1px solid #222225;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transform: translate3d(0, 0, 0);
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
         border-color 220ms ease,
+        background-color 220ms ease,
         box-shadow 220ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
       .plug-more-card:hover {
         transform: translate3d(0, -2px, 0);
-        border-color: rgba(227, 24, 24, 0.52);
-        box-shadow:
-          0 20px 44px rgba(0, 0, 0, 0.86),
-          0 0 28px rgba(227, 24, 24, 0.14),
-          inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        background-color: #121214;
+        border-color: #323238;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.72);
       }
     }
     .plug-more-card:active {
@@ -1739,8 +1709,8 @@
     #product-detail .plug-spec-card {
       position: relative;
       background: transparent;
-      border-top: 1px solid rgba(255, 255, 255, 0.10);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      border-top: 1px solid #222225;
+      border-bottom: 1px solid #222225;
       border-left: none;
       border-right: none;
       border-radius: 0;
@@ -1750,66 +1720,42 @@
     }
     #checkout .plug-spec-card {
       position: relative;
-      background-color: #0A0A0E;
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background-color: #0E0E10;
+      border: 1px solid #222225;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
     }
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
-    /* ================= 3D FLAGSHIP COMMERCIAL RELIABILITY SHOWCASE CARD ================= */
+    /* ================= ARCHITECTURAL COMMERCIAL SHOWCASE CARD ================= */
     .flagship-showcase-card {
       position: relative;
-      border-radius: 28px;
+      border-radius: 16px;
       overflow: hidden;
-      background: radial-gradient(circle at top right, rgba(227, 24, 24, 0.22), #0D0D10 55%, #070709 100%);
-      box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.9),
-        0 0 40px rgba(227, 24, 24, 0.14),
-        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      background-color: #0E0E10;
+      border: 1px solid #222225;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       transition:
-        transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
-        box-shadow 380ms cubic-bezier(0.16, 1, 0.3, 1);
+        transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 240ms ease,
+        background-color 240ms ease,
+        box-shadow 320ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .flagship-showcase-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1px;
-      background: linear-gradient(
-        135deg,
-        rgba(227, 24, 24, 0.78) 0%,
-        rgba(255, 255, 255, 0.24) 36%,
-        rgba(255, 255, 255, 0.06) 70%,
-        rgba(227, 24, 24, 0.58) 100%
-      );
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
-      z-index: 2;
+      content: none;
+      display: none;
     }
     .flagship-showcase-card:hover {
-      transform: translate3d(0, -3px, 0);
-      box-shadow:
-        0 34px 72px rgba(0, 0, 0, 0.95),
-        0 0 48px rgba(227, 24, 24, 0.2),
-        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      background-color: #121214;
+      border-color: #323238;
+      transform: translate3d(0, -2px, 0);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72);
     }
     .flagship-microgrid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-        linear-gradient(122deg, rgba(255, 255, 255, 0.06) 0%, transparent 40%, rgba(227, 24, 24, 0.04) 100%);
-      background-size: 24px 24px, 24px 24px, 100% 100%;
-      pointer-events: none;
-      z-index: 1;
+      display: none;
     }
     .flagship-pill-white {
       background: linear-gradient(180deg, #FFFFFF 0%, #E4E4E7 100%);
@@ -2155,11 +2101,11 @@
     <div id="home" data-page="home" class="page-view">
 
       <!-- Minimalist Apple-Style Obsidian Hero (Seamless Radial-Masked Spark Plug Blend) -->
-      <section class="relative min-h-[92vh] flex flex-col justify-between pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-hidden">
+      <section class="relative min-h-[86vh] flex flex-col justify-between pt-28 sm:pt-32 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-hidden">
 
         <!-- Seamless Radial-Masked Spark Plug Emerging From Pure #050505 Obsidian Canvas -->
         <div class="hero-plug-masked-wrap absolute inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
-          <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_76%_44%,rgba(255,31,31,0.22)_0%,rgba(227,24,24,0.08)_44%,transparent_76%)]"></div>
+          <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_76%_44%,rgba(255,255,255,0.05)_0%,rgba(227,24,24,0.04)_44%,transparent_76%)]"></div>
           <div class="absolute right-[-14%] sm:right-[-4%] lg:right-[2%] top-[-4%] sm:top-[2%] w-[92vw] sm:w-[62vw] lg:w-[48vw] max-w-[660px] h-[52vh] sm:h-[70vh] lg:h-[82vh] flex items-center justify-center opacity-55 sm:opacity-80 lg:opacity-90">
             <div data-parallax="0.14" class="w-full h-full flex items-center justify-center">
               <img src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" class="hero-plug-masked-img w-full h-full object-contain object-center">
@@ -2204,17 +2150,31 @@
               </button>
             </div>
 
-            <div class="mt-4">
-              <a href="#wholesale" class="inline-flex items-center gap-1.5 text-xs font-semibold text-silverMuted hover:text-white transition-colors underline underline-offset-4 decoration-white/25 hover:decoration-porscheRed">
-                <span>Wholesale enquiries also welcome</span>
-                <span aria-hidden="true">&rarr;</span>
-              </a>
-            </div>
-
           </div>
         </div>
 
-        <!-- Hero Section Ends Above Storefront Catalogue -->
+        <!-- Hero Section Ends Above B2B Trade Callout -->
+      </section>
+
+      <!-- Architectural Commercial B2B Wholesale Callout -->
+      <section class="pb-8 sm:pb-12 pt-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="bg-[#0E0E10] border border-[#222225] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-2xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-[#E31818] block mb-2">Trade &amp; Wholesale Supply</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white mb-2">
+              BUY WHOLESALE. GET TRADE PRICING.
+            </h2>
+            <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
+              Genuine OEM spark plugs for workshops, mechanics, retailers and fleet operators across Ghana.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="#wholesale-quote" class="w-full sm:w-auto bg-[#E31818] hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-extrabold uppercase tracking-widest px-6 py-3.5 rounded-xl inline-flex items-center justify-center gap-2.5 whitespace-nowrap">
+              <span>REQUEST WHOLESALE PRICING</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
       </section>
 
       <!-- Compact Mobile-First E-Commerce Storefront Catalogue (4 Shuffled Items — 1 Per Brand — by Default) -->
@@ -2230,15 +2190,15 @@
             </h2>
           </div>
           <p class="text-xs sm:text-sm text-silverMuted max-w-md font-normal leading-relaxed">
-            Premium Toyota, Honda, Hyundai, and Kia OEM spark plugs wholesale
+            Premium Toyota, Honda, Hyundai, and Kia OEM spark plugs.
           </p>
         </div>
 
         <!-- Storefront Search & Brand Filter Toolbar -->
-        <div class="liquid-glass p-3 sm:p-4 rounded-2xl mb-5 sm:mb-7 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="bg-[#0E0E10] border border-[#222225] p-3 sm:p-4 rounded-2xl mb-5 sm:mb-7 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
           <div class="relative flex-1">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/60 text-xs"></i>
-            <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, Sportage, SC20HR11, 18846-10060)..." class="w-full bg-porscheBlack/90 border border-white/15 focus:border-porscheRed text-white rounded-xl pl-9 pr-4 py-2 text-base outline-none transition-colors placeholder:text-silverMuted/50 placeholder:text-xs">
+            <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, Sportage, SC20HR11, 18846-10060)..." class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl pl-9 pr-4 py-2 text-base outline-none transition-colors placeholder:text-silverMuted/50 placeholder:text-xs">
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="homeFilterTabs">
@@ -2263,7 +2223,7 @@
           </a>
         </div>
 
-        <div id="homeNoResultsMsg" class="hidden p-8 text-center liquid-glass rounded-2xl mt-6">
+        <div id="homeNoResultsMsg" class="hidden p-8 text-center bg-[#0E0E10] border border-[#222225] rounded-2xl mt-6">
           <p class="text-white font-bold text-sm mb-2">No Matching Spark Plug Found</p>
           <p class="text-silverMuted text-xs mb-4">Send your 17-character Chassis / VIN to confirm exact OEM stock and price.</p>
           <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20want%20to%20verify%20spark%20plug%20availability%20by%20Chassis%20VIN." target="_blank" rel="noopener noreferrer" class="inline-block bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded-lg">
@@ -2272,25 +2232,23 @@
         </div>
       </section>
 
-      <!-- 3D Flagship Commercial Overview Showcase Card -->
+      <!-- Architectural Commercial Overview Showcase Card -->
       <section class="pb-20 sm:pb-28 pt-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="flagship-showcase-card p-8 sm:p-14 flex flex-col md:flex-row items-center justify-between gap-10">
-          <div class="flagship-microgrid" aria-hidden="true"></div>
-          <div class="scroll-reveal relative z-10 flex items-center gap-7 max-w-2xl" data-reveal="fade-up">
+        <div class="flagship-showcase-card p-6 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div class="scroll-reveal relative z-10 flex items-center gap-6 max-w-2xl" data-reveal="fade-up">
             <div class="hidden sm:flex items-center justify-center shrink-0 relative">
-              <div class="absolute inset-0 rounded-full bg-[#E31818]/25 blur-xl pointer-events-none" aria-hidden="true"></div>
-              <img src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Spark Plugs Dealer" class="relative h-24 w-auto object-contain filter drop-shadow-[0_14px_24px_rgba(227,24,24,0.34)]">
+              <img src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Spark Plugs Dealer" class="relative h-24 w-auto object-contain filter drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)]">
             </div>
             <div>
               <div class="inline-flex items-center gap-2 mb-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-[#E31818] shadow-[0_0_8px_rgba(227,24,24,0.85)]" aria-hidden="true"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#E31818]" aria-hidden="true"></span>
                 <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed">COMMERCIAL RELIABILITY</span>
               </div>
               <h2 class="text-xl sm:text-2xl lg:text-[26px] font-extrabold uppercase tracking-tight text-white mb-2.5 leading-snug">
                 ORIGINAL IRIDIUM &amp; WHOLESALE SPARK PLUGS GHANA
               </h2>
               <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
-                Direct-sourced OEM spark plugs in Accra for retail drivers, workshops, and stockists—backed by same-day nationwide dispatch and trade carton pricing.
+                Direct-sourced OEM spark plugs in Accra for retail drivers, workshops, and stockists&mdash;backed by same-day nationwide dispatch and trade carton pricing.
               </p>
             </div>
           </div>
@@ -2308,7 +2266,7 @@
     </div>
 
     <!-- ================= DISCRETE PAGE: PRODUCT CATALOGUE & REAL-TIME SEARCH ================= -->
-    <section id="catalogue" data-page="catalogue" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
+    <section id="catalogue" data-page="catalogue" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
 
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div class="scroll-reveal" data-reveal="headline">
@@ -2329,12 +2287,12 @@
 
       <!-- Real-Time Filter & Search Toolbar -->
       <div class="scroll-reveal" data-reveal="fade-up" data-reveal-delay="100">
-        <div class="liquid-glass p-4 sm:p-5 rounded-2xl mb-12 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        <div class="bg-[#0E0E10] border border-[#222225] p-4 sm:p-5 rounded-2xl mb-12 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
 
           <!-- Live Search Input -->
           <div class="relative flex-1">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/60 text-xs"></i>
-            <input type="search" id="catalogueSearch" oninput="filterCatalogueCards(false, 'catalogue')" placeholder="Search by car model or OEM part number (e.g. Corolla, Civic, SC20HR11, 18846-10060, 12290-542-A01)..." class="w-full bg-porscheBlack/90 border border-white/15 focus:border-porscheRed text-white rounded-xl pl-9 pr-4 py-2.5 text-base outline-none transition-colors placeholder:text-silverMuted/50 placeholder:text-xs">
+            <input type="search" id="catalogueSearch" oninput="filterCatalogueCards(false, 'catalogue')" placeholder="Search by car model or OEM part number (e.g. Corolla, Civic, SC20HR11, 18846-10060, 12290-542-A01)..." class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl pl-9 pr-4 py-2.5 text-base outline-none transition-colors placeholder:text-silverMuted/50 placeholder:text-xs">
           </div>
 
           <!-- Filter Pill Tabs -->
@@ -2356,7 +2314,7 @@
       <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
 
       <!-- No Results Message -->
-      <div id="noResultsMsg" class="hidden p-8 text-center liquid-glass rounded-2xl mt-6">
+      <div id="noResultsMsg" class="hidden p-8 text-center bg-[#0E0E10] border border-[#222225] rounded-2xl mt-6">
         <p class="text-white font-bold text-sm mb-2">No Matching Product Found</p>
         <p class="text-silverMuted text-xs mb-4">If you cannot find your vehicle or part number, send us the chassis details and our team will confirm stock.</p>
         <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20looking%20for%20a%20specific%20spark%20plug%20not%20listed%20on%20your%20quick%20catalogue." target="_blank" rel="noopener noreferrer" class="inline-block bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded-lg">
@@ -2367,7 +2325,7 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: PRODUCT SPECIFICATION VIEW ================= -->
-    <section id="product-detail" data-page="product-detail" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
+    <section id="product-detail" data-page="product-detail" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
       <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
         <button type="button" id="productBackBtn" onclick="backToCatalogueFromProduct()" class="pill-white-3d text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
           <span aria-hidden="true">&larr;</span>
@@ -2383,7 +2341,7 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: STANDALONE KNOWLEDGE ARTICLE VIEW ================= -->
-    <section id="guide-detail" data-page="guide-detail" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" hidden>
+    <section id="guide-detail" data-page="guide-detail" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" hidden>
       <div class="mb-7 flex flex-wrap items-center justify-between gap-3">
         <a href="/#knowledge" onclick="event.preventDefault(); showPage('knowledge', null, true);" class="pill-white-3d text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
           <span aria-hidden="true">&larr;</span>
@@ -2399,13 +2357,13 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: DEDICATED LUXURY CHECKOUT ================= -->
-    <section id="checkout" data-page="checkout" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto" hidden>
+    <section id="checkout" data-page="checkout" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto" hidden>
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <button type="button" id="checkoutBackBtn" onclick="backToSpecsFromCheckout()" class="pill-white-3d text-xs font-extrabold uppercase tracking-wider px-5 py-2.5 inline-flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
           <span aria-hidden="true">&larr;</span>
           <span>Back to Part Specs</span>
         </button>
-        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-silverMuted px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-silverMuted px-3.5 py-1.5 rounded-full bg-white/5 border border-[#222225]">
           Step 2 of 2 &bull; Express Checkout
         </span>
       </div>
@@ -2414,7 +2372,7 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: CHASSIS FITMENT FINDER ================= -->
-    <section id="fitment-finder" data-page="fitment" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="fitment-finder" data-page="fitment" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-7xl mx-auto">
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -2428,44 +2386,50 @@
             <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-3">
               Request Exact Fitment Verification
             </h2>
-            <div class="inline-block liquid-glass px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white mb-4">
+            <div class="inline-block bg-[#0E0E10] border border-[#222225] px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white mb-4">
               Don't Guess Your Spark Plug. Verify Before You Buy.
             </div>
             <p class="text-xs sm:text-sm text-silverMuted leading-relaxed mb-8">
               Vehicles sharing identical model names often require distinct spark plug reach, heat range, or gap settings depending on the assembly market. Enter your chassis details below; our engineering desk verifies the exact OEM part number before dispatch.
             </p>
 
-            <form id="fitmentSearchForm" onsubmit="handleFitmentVerification(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 liquid-glass p-6 sm:p-8 rounded-2xl">
+            <form id="fitmentSearchForm" onsubmit="handleFitmentVerification(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
               <div>
                 <label for="fitMake" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">1. Vehicle Manufacturer</label>
-                <select id="fitMake" required onchange="syncModelOptions()" class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3.5 py-3 text-base outline-none transition-colors">
-                  <option value="">Select Manufacturer</option>
-                  <option value="Toyota">Toyota</option>
-                  <option value="Honda">Honda</option>
-                  <option value="Hyundai">Hyundai</option>
-                  <option value="Kia">Kia</option>
-                </select>
+                <div class="relative">
+                  <select id="fitMake" required onchange="syncModelOptions()" class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors cursor-pointer">
+                    <option value="">Select Manufacturer</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Hyundai">Hyundai</option>
+                    <option value="Kia">Kia</option>
+                  </select>
+                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                </div>
               </div>
 
               <div>
                 <label for="fitModel" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">2. Vehicle Model</label>
-                <select id="fitModel" required class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3.5 py-3 text-base outline-none transition-colors">
-                  <option value="">Select Manufacturer First</option>
-                </select>
+                <div class="relative">
+                  <select id="fitModel" required class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors cursor-pointer">
+                    <option value="">Select Manufacturer First</option>
+                  </select>
+                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                </div>
               </div>
 
               <div>
                 <label for="fitChassis" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">3. 17-Character Chassis Number / VIN (Guarantees Exact Fitment)</label>
-                <input type="text" id="fitChassis" required placeholder="e.g. JTDZR42E60J... or frame code" class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3.5 py-3 text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
+                <input type="text" id="fitChassis" required placeholder="e.g. JTDZR42E60J... or frame code" class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
               </div>
 
               <div>
                 <label for="fitNotes" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">4. Phone / WhatsApp &amp; Notes (Optional)</label>
-                <input type="text" id="fitNotes" placeholder="e.g. 024 011 8846 or pickup/delivery location" class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3.5 py-3 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs">
+                <input type="text" id="fitNotes" placeholder="e.g. 024 011 8846 or pickup/delivery location" class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs">
               </div>
 
               <div class="sm:col-span-2 pt-2">
-                <button type="submit" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 rounded-lg text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-3">
+                <button type="submit" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-3">
                   <span>Verify Fitment on WhatsApp</span>
                   <i class="fab fa-whatsapp text-base"></i>
                 </button>
@@ -2475,18 +2439,18 @@
 
           <!-- Right: Authentic Studio Display featuring the hosted image -->
           <div class="lg:col-span-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="120">
-            <div class="liquid-glass liquid-glass-interactive p-8 rounded-2xl relative overflow-hidden text-center">
+            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl relative overflow-hidden text-center">
               <span class="oem-eyebrow text-[10px] font-extrabold uppercase tracking-widest text-porscheRed block mb-2">Direct Authorized Supply</span>
               <h3 class="text-lg font-bold uppercase text-white mb-4">Precision OEM Spark Plugs</h3>
 
               <!-- Prominent Product Image Feature -->
               <div class="py-6 flex justify-center items-center overflow-hidden">
                 <div data-parallax="0.1" class="flex justify-center items-center">
-                  <img src="https://iili.io/oHVNlFS.png" alt="OEM Spark Plug Inspection KASH OPTION" class="h-60 w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(255,31,31,0.28)]">
+                  <img src="https://iili.io/oHVNlFS.png" alt="OEM Spark Plug Inspection KASH OPTION" class="h-60 w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.75)]">
                 </div>
               </div>
 
-              <div class="mt-4 pt-4 border-t border-white/10 space-y-1.5 text-xs text-left">
+              <div class="mt-4 pt-4 border-t border-[#222225] space-y-1.5 text-xs text-left">
                 <div class="flex justify-between text-silverMuted"><span>Electrode Technology:</span><strong class="text-white">Fine-Wire Laser Iridium</strong></div>
                 <div class="flex justify-between text-silverMuted"><span>Internal Resistor:</span><strong class="text-white">Calibrated 5.0 k&Omega; Monolithic</strong></div>
                 <div class="flex justify-between text-silverMuted"><span>Technical Verification:</span><strong class="text-white">Free via 024 011 8846</strong></div>
@@ -2500,14 +2464,14 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: WHOLESALE TRADE PORTAL ================= -->
-    <section id="wholesale" data-page="wholesale" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="wholesale" data-page="wholesale" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-7xl mx-auto">
 
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 scroll-reveal" data-reveal="headline">
           <div class="max-w-3xl">
             <div class="flex items-center gap-2 mb-3">
               <span class="accent-indicator"></span>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Commercial Fleet, Workshop &amp; Dealer Supply</span>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Wholesale Trade &bull; Commercial Fleet, Workshop &amp; Dealer Supply</span>
             </div>
             <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
               Built for the Trade. Priced for Volume.
@@ -2517,7 +2481,7 @@
             </p>
           </div>
           <div class="w-full lg:w-auto shrink-0">
-            <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%20Trade%20Desk%2C%20I%20would%20like%20to%20open%20a%20wholesale%20bulk%20order%20inquiry." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-extrabold uppercase tracking-widest px-6 py-3.5 rounded-xl inline-flex items-center justify-center text-center gap-2.5">
+            <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%20Trade%20Desk%2C%20I%20would%20like%20to%20open%20a%20wholesale%20bulk%20order%20inquiry." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-extrabold uppercase tracking-widest px-6 py-3.5 rounded-xl inline-flex items-center justify-center text-center gap-2.5 whitespace-nowrap">
               <i class="fab fa-whatsapp text-base shrink-0" aria-hidden="true"></i>
               <span>WHATSAPP BULK TRADE DESK</span>
             </a>
@@ -2525,31 +2489,31 @@
         </div>
 
         <!-- Trade Qualification, Brands, Restock & Distribution Overview -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 text-xs">
-          <div class="liquid-glass p-5 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Who Qualifies</span>
-            <h3 class="text-sm font-extrabold uppercase text-white mb-1.5">Workshops, Mechanics &amp; Fleets</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-10 text-xs">
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Who Qualifies</span>
+            <h3 class="text-sm font-extrabold uppercase text-white mb-2">Workshops, Mechanics &amp; Fleets</h3>
             <p class="text-silverMuted leading-relaxed">
               Licensed repair garages, mobile mechanics, ride-hailing/corporate fleet depots, and spare-parts retailers stocking high-turnover OEM lines.
             </p>
           </div>
-          <div class="liquid-glass p-5 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">OEM Brands Stocked</span>
-            <h3 class="text-sm font-extrabold uppercase text-white mb-1.5">NGK, DENSO &amp; MOBIS</h3>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">OEM Brands Stocked</span>
+            <h3 class="text-sm font-extrabold uppercase text-white mb-2">NGK, DENSO &amp; MOBIS</h3>
             <p class="text-silverMuted leading-relaxed">
               Direct factory lines from NGK Japan, DENSO Global (Iridium OEM &amp; TT series), and Hyundai/Kia MOBIS Korea. Mixed-brand trade cartons welcome.
             </p>
           </div>
-          <div class="liquid-glass p-5 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Repeat-Order Plans</span>
-            <h3 class="text-sm font-extrabold uppercase text-white mb-1.5">Scheduled Restock Support</h3>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Repeat-Order Plans</span>
+            <h3 class="text-sm font-extrabold uppercase text-white mb-2">Scheduled Restock Support</h3>
             <p class="text-silverMuted leading-relaxed">
               Standing weekly or monthly restock reservations, consistent batch traceability, VIN fitment support, and formal trade invoicing for repeat accounts.
             </p>
           </div>
-          <div class="liquid-glass p-5 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Nationwide Distribution</span>
-            <h3 class="text-sm font-extrabold uppercase text-white mb-1.5">Accra Same-Day &amp; Regional</h3>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Nationwide Distribution</span>
+            <h3 class="text-sm font-extrabold uppercase text-white mb-2">Accra Same-Day &amp; Regional</h3>
             <p class="text-silverMuted leading-relaxed">
               30&ndash;45 min rider dispatch across Accra &amp; Tema (orders before 3:00 PM) plus same-day VIP/STC parcel waybills to Kumasi Magazine, Takoradi &amp; Tamale.
             </p>
@@ -2560,61 +2524,60 @@
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="liquid-glass liquid-glass-interactive p-6 rounded-2xl flex flex-col justify-between h-full">
+            <div class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 rounded-2xl flex flex-col justify-between h-full">
               <div>
-                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-silverMuted block mb-1">Tier 01 &bull; Starter / Sample Pack</span>
-                <h3 class="text-xl font-bold uppercase text-white mb-2">Single Pack (4 Pieces)</h3>
-                <p class="text-xs text-silverMuted leading-relaxed mb-4">
+                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Tier 01 &bull; Starter Pack</span>
+                <h3 class="text-xl font-bold uppercase text-white mb-2">Single Pack &mdash; 4 Pieces</h3>
+                <p class="text-xs text-silverMuted leading-relaxed mb-5">
                   Pre-gapped factory 4-piece pack for individual bay jobs, sample bench testing, or immediate customer repairs.
                 </p>
-                <div class="border-t border-white/10 pt-3 mb-6 space-y-1 text-xs text-silverMuted">
-                  <div class="flex justify-between"><span>MOQ:</span><strong class="text-white">1 Pack (4 Pieces)</strong></div>
-                  <div class="flex justify-between"><span>Target:</span><strong class="text-white">Mechanics &bull; Trial Orders</strong></div>
-                  <div class="flex justify-between"><span>Dispatch:</span><strong class="text-white">Same-Day Accra / Regional</strong></div>
+                <div class="border-t border-[#222225] pt-3.5 mb-6 space-y-2 text-xs text-silverMuted">
+                  <div class="flex justify-between gap-2"><span>MOQ:</span><strong class="text-white">1 Pack (4 Pieces)</strong></div>
+                  <div class="flex justify-between gap-2"><span>Target:</span><strong class="text-white">Mechanics &bull; Trial Orders</strong></div>
+                  <div class="flex justify-between gap-2"><span>Dispatch:</span><strong class="text-white">Same-Day Accra / Regional</strong></div>
                 </div>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20a%20quote%20for%20a%204-piece%20starter%20pack%20of%20genuine%20OEM%20spark%20plugs." target="_blank" rel="noopener noreferrer" class="w-full liquid-glass-btn hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider py-3 rounded-lg text-center">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20a%20quote%20for%20a%204-piece%20starter%20pack%20of%20genuine%20OEM%20spark%20plugs." target="_blank" rel="noopener noreferrer" class="w-full liquid-glass-btn hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl text-center">
                 Request Pack Pricing
               </a>
             </div>
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="liquid-glass liquid-glass-interactive p-6 rounded-2xl border-porscheRed/40 relative flex flex-col justify-between shadow-[0_20px_50px_rgba(255,31,31,0.14)] h-full">
-              <span class="absolute -top-2.5 right-6 bg-porscheRed text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md shadow-md">Wholesale MOQ &bull; Garages</span>
+            <div class="bg-[#0E0E10] border border-[#222225] border-t-2 border-t-[#E31818] hover:border-[#323238] hover:border-t-[#E31818] transition-colors p-6 rounded-2xl flex flex-col justify-between h-full">
               <div>
-                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1">Tier 02 &bull; Workshop Carton</span>
-                <h3 class="text-xl font-bold uppercase text-white mb-2">Carton of 40 Plugs</h3>
-                <p class="text-xs text-silverMuted leading-relaxed mb-4">
+                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Tier 02 &bull; Most Popular Trade MOQ</span>
+                <h3 class="text-xl font-bold uppercase text-white mb-2">Workshop Carton &mdash; 40 Plugs / 10 Packs</h3>
+                <p class="text-xs text-silverMuted leading-relaxed mb-5">
                   10 packs (40 pieces) of fast-moving Toyota DENSO (SC20HR11 / SC16HR11 / SK20R11), Honda NGK (12290-542-A01), or Hyundai &amp; Kia MOBIS (18846-10060). Mixed SKUs permitted.
                 </p>
-                <div class="border-t border-white/10 pt-3 mb-6 space-y-1 text-xs text-silverMuted">
-                  <div class="flex justify-between"><span>Wholesale MOQ:</span><strong class="text-white">10 Packs (40 Plugs)</strong></div>
-                  <div class="flex justify-between"><span>Target:</span><strong class="text-white">Workshops &bull; Mechanics</strong></div>
-                  <div class="flex justify-between"><span>Restock:</span><strong class="text-white">Scheduled Repeat Accounts</strong></div>
+                <div class="border-t border-[#222225] pt-3.5 mb-6 space-y-2 text-xs text-silverMuted">
+                  <div class="flex justify-between gap-2"><span>Wholesale MOQ:</span><strong class="text-white">10 Packs (40 Plugs)</strong></div>
+                  <div class="flex justify-between gap-2"><span>Target:</span><strong class="text-white">Workshops &bull; Mechanics</strong></div>
+                  <div class="flex justify-between gap-2"><span>Restock:</span><strong class="text-white">Scheduled Repeat Accounts</strong></div>
                 </div>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20wholesale%20pricing%20for%20a%20Workshop%20Carton%20(10%20packs%20%2F%2040%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider py-3 rounded-lg text-center">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20wholesale%20pricing%20for%20a%20Workshop%20Carton%20(10%20packs%20%2F%2040%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl text-center">
                 Request Workshop Rate
               </a>
             </div>
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="200">
-            <div class="liquid-glass liquid-glass-interactive p-6 rounded-2xl flex flex-col justify-between h-full">
+            <div class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 rounded-2xl flex flex-col justify-between h-full">
               <div>
-                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-silverMuted block mb-1">Tier 03 &bull; Distributor Master Case</span>
-                <h3 class="text-xl font-bold uppercase text-white mb-2">Master Case of 200 Plugs</h3>
-                <p class="text-xs text-silverMuted leading-relaxed mb-4">
+                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Tier 03 &bull; Distributor Supply</span>
+                <h3 class="text-xl font-bold uppercase text-white mb-2">Distributor Master Case &mdash; 200 Plugs / 50 Packs</h3>
+                <p class="text-xs text-silverMuted leading-relaxed mb-5">
                   Built for spare-parts stores in Abossey Okai / Kumasi Magazine and commercial fleet depots. Deepest margin protection with priority stock reservation.
                 </p>
-                <div class="border-t border-white/10 pt-3 mb-6 space-y-1 text-xs text-silverMuted">
-                  <div class="flex justify-between"><span>Minimum Order:</span><strong class="text-white">50 Packs (200 Plugs)</strong></div>
-                  <div class="flex justify-between"><span>Target:</span><strong class="text-white">Parts Dealers &bull; Fleets</strong></div>
-                  <div class="flex justify-between"><span>Logistics:</span><strong class="text-white">Priority Regional Dispatch</strong></div>
+                <div class="border-t border-[#222225] pt-3.5 mb-6 space-y-2 text-xs text-silverMuted">
+                  <div class="flex justify-between gap-2"><span>Minimum Order:</span><strong class="text-white">50 Packs (200 Plugs)</strong></div>
+                  <div class="flex justify-between gap-2"><span>Target:</span><strong class="text-white">Parts Dealers &bull; Fleets</strong></div>
+                  <div class="flex justify-between gap-2"><span>Logistics:</span><strong class="text-white">Priority Regional Dispatch</strong></div>
                 </div>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20inquiring%20about%20Distributor%20Master%20Case%20pricing%20(50%20packs%20%2F%20200%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full liquid-glass-btn hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider py-3 rounded-lg text-center">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20inquiring%20about%20Distributor%20Master%20Case%20pricing%20(50%20packs%20%2F%20200%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full liquid-glass-btn hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl text-center">
                 Request Master Case Quote
               </a>
             </div>
@@ -2624,43 +2587,50 @@
 
         <!-- Interactive Wholesale Quotation Form -->
         <div class="scroll-reveal" data-reveal="fade-up" data-reveal-delay="100">
-          <div class="liquid-glass p-6 sm:p-8 rounded-2xl">
-            <h3 class="oem-eyebrow text-lg font-bold uppercase text-white mb-1">Instant Trade Quotation Request</h3>
-            <p class="text-xs text-silverMuted mb-6">Select your required OEM brand line and carton volume to send a bulk trade inquiry straight to our WhatsApp trade desk (+233 24 011 8846).</p>
+          <div id="wholesale-quote" class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">Direct Trade Desk</span>
+            <h3 class="text-lg sm:text-xl font-bold uppercase text-white mb-1.5">Instant Trade Quotation Request</h3>
+            <p class="text-xs text-silverMuted mb-6 pb-5 border-b border-[#222225]">Select your required OEM brand line and carton volume to send a bulk trade inquiry straight to our WhatsApp trade desk.</p>
 
-            <form onsubmit="handleWholesaleRequest(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <div>
+            <form onsubmit="handleWholesaleRequest(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+              <div class="min-w-0">
                 <label for="wsBrand" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">Primary OEM Brand Line</label>
-                <select id="wsBrand" required class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3 py-2.5 text-base outline-none transition-colors">
-                  <option value="Mixed Volume (NGK / DENSO / MOBIS)">Mixed Volume (NGK / DENSO / MOBIS)</option>
-                  <option value="Toyota (DENSO Global OEM)">Toyota (DENSO Global OEM)</option>
-                  <option value="Honda (NGK Japan Laser Iridium)">Honda (NGK Japan Laser Iridium)</option>
-                  <option value="Hyundai & Kia (MOBIS Genuine)">Hyundai &amp; Kia (MOBIS Genuine)</option>
-                </select>
+                <div class="relative">
+                  <select id="wsBrand" required class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors text-ellipsis cursor-pointer">
+                    <option value="Mixed Volume (NGK / DENSO / MOBIS)">Mixed Volume (NGK / DENSO / MOBIS)</option>
+                    <option value="Toyota (DENSO Global OEM)">Toyota (DENSO Global OEM)</option>
+                    <option value="Honda (NGK Japan Laser Iridium)">Honda (NGK Japan Laser Iridium)</option>
+                    <option value="Hyundai & Kia (MOBIS Genuine)">Hyundai &amp; Kia (MOBIS Genuine)</option>
+                  </select>
+                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                </div>
               </div>
 
-              <div>
+              <div class="min-w-0">
                 <label for="wsVolume" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">Requested Volume &amp; Restock</label>
-                <select id="wsVolume" required class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3 py-2.5 text-base outline-none transition-colors">
-                  <option value="Workshop Carton (40 Plugs / 10 Packs)">Workshop Carton (40 Plugs / 10 Packs)</option>
-                  <option value="Multi-Carton (80 - 120 Plugs)">Multi-Carton (80 - 120 Plugs)</option>
-                  <option value="Distributor Master Case (200 Plugs)">Distributor Master Case (200 Plugs)</option>
-                  <option value="Recurring Monthly Fleet Restock">Recurring Monthly Fleet Restock</option>
-                </select>
+                <div class="relative">
+                  <select id="wsVolume" required class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors text-ellipsis cursor-pointer">
+                    <option value="Workshop Carton (40 Plugs / 10 Packs)">Workshop Carton (40 Plugs / 10 Packs)</option>
+                    <option value="Multi-Carton (80 - 120 Plugs)">Multi-Carton (80 - 120 Plugs)</option>
+                    <option value="Distributor Master Case (200 Plugs / 50 Packs)">Distributor Master Case (200 Plugs / 50 Packs)</option>
+                    <option value="Recurring Monthly Fleet Restock">Recurring Monthly Fleet Restock</option>
+                  </select>
+                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                </div>
               </div>
 
-              <div>
+              <div class="min-w-0">
                 <label for="wsBusiness" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">Workshop / Dealer Name</label>
-                <input type="text" id="wsBusiness" placeholder="e.g. Precision Motors Accra" required class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3 py-2 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs transition-colors">
+                <input type="text" id="wsBusiness" placeholder="e.g. Precision Motors Accra" required class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs transition-colors">
               </div>
 
-              <div>
+              <div class="min-w-0">
                 <label for="wsLocation" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">City / Hub in Ghana</label>
-                <input type="text" id="wsLocation" placeholder="e.g. Abossey Okai / Kumasi Magazine" required class="w-full bg-[#101014]/90 border border-white/15 focus:border-porscheRed text-white rounded-lg px-3 py-2 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs transition-colors">
+                <input type="text" id="wsLocation" placeholder="e.g. Abossey Okai / Kumasi Magazine" required class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs transition-colors">
               </div>
 
-              <div class="sm:col-span-2 lg:col-span-4 pt-2 flex flex-col sm:flex-row gap-3">
-                <button type="submit" class="w-full sm:flex-1 liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center text-center gap-2">
+              <div class="md:col-span-2 pt-2">
+                <button type="submit" class="w-full liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center text-center gap-2">
                   <i class="fab fa-whatsapp text-sm shrink-0" aria-hidden="true"></i>
                   <span>WHATSAPP BULK TRADE DESK</span>
                 </button>
@@ -2673,11 +2643,11 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: TRUST & QUALITY ================= -->
-    <section id="trust" data-page="trust" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
+    <section id="trust" data-page="trust" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
       <div class="max-w-3xl mb-12 scroll-reveal" data-reveal="headline">
         <div class="flex items-center gap-2 mb-3">
           <span class="accent-indicator"></span>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Authenticity &amp; Integrity</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Why Kash Option &bull; Authenticity &amp; Integrity</span>
         </div>
         <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
           Genuine OEM Integrity. Direct Sourcing.
@@ -2688,38 +2658,43 @@
       </div>
 
       <!-- 5 Core Pillars -->
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-6 mb-16">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-5 mb-14">
 
-        <div class="scroll-reveal liquid-glass liquid-glass-interactive p-5 rounded-xl" data-reveal="fade-up" data-reveal-delay="0">
-          <span class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white block mb-1.5">Genuine OEM Products</span>
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">01 &bull; Factory Sealed</span>
+          <h3 class="text-sm font-bold uppercase text-white mb-2">Genuine OEM Products</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Zero re-boxed generic spark plugs. Factory-sealed manufacturer packaging from Denso, NGK, and Mobis.
           </p>
         </div>
 
-        <div class="scroll-reveal liquid-glass liquid-glass-interactive p-5 rounded-xl" data-reveal="fade-up" data-reveal-delay="100">
-          <span class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white block mb-1.5">Chassis Fitment</span>
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="100">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">02 &bull; Exact Specs</span>
+          <h3 class="text-sm font-bold uppercase text-white mb-2">Chassis Fitment</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Chassis and VIN verification cross-referenced against factory repair manuals to eliminate guesswork.
           </p>
         </div>
 
-        <div class="scroll-reveal liquid-glass liquid-glass-interactive p-5 rounded-xl" data-reveal="fade-up" data-reveal-delay="200">
-          <span class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white block mb-1.5">Japan &amp; USA Sourcing</span>
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="200">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">03 &bull; Verified Origin</span>
+          <h3 class="text-sm font-bold uppercase text-white mb-2">Japan &amp; USA Sourcing</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Imported directly through verified distribution pipelines, avoiding dubious intermediary stockists.
           </p>
         </div>
 
-        <div class="scroll-reveal liquid-glass liquid-glass-interactive p-5 rounded-xl" data-reveal="fade-up" data-reveal-delay="300">
-          <span class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white block mb-1.5">Competitive Pricing</span>
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="300">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">04 &bull; Fair Margin</span>
+          <h3 class="text-sm font-bold uppercase text-white mb-2">Competitive Pricing</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Direct international freight allows us to offer honest pricing for both retail sets and trade cartons.
           </p>
         </div>
 
-        <div class="scroll-reveal liquid-glass liquid-glass-interactive p-5 rounded-xl" data-reveal="fade-up" data-reveal-delay="0">
-          <span class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white block mb-1.5">Nationwide Delivery</span>
+        <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">05 &bull; Fast Dispatch</span>
+          <h3 class="text-sm font-bold uppercase text-white mb-2">Nationwide Delivery</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Reliable, tracked delivery across Greater Accra, Kumasi, Takoradi, Tamale, and all 16 regions.
           </p>
@@ -2728,18 +2703,19 @@
       </div>
 
       <!-- Comparison: Marketplace Listings vs Specialist Sourcing -->
-      <div class="liquid-glass p-8 sm:p-10 rounded-2xl">
-        <div class="max-w-2xl mb-8 scroll-reveal" data-reveal="headline">
-          <h3 class="oem-eyebrow text-xl font-bold uppercase text-white mb-2">Understanding Marketplace Listings vs Specialist Suppliers in Ghana</h3>
+      <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl">
+        <div class="max-w-2xl mb-8 pb-6 border-b border-[#222225] scroll-reveal" data-reveal="headline">
+          <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Technical Comparison</span>
+          <h3 class="text-xl font-bold uppercase text-white mb-2">Understanding Marketplace Listings vs Specialist Suppliers in Ghana</h3>
           <p class="text-xs text-silverMuted leading-relaxed">
             Customers frequently compare online marketplace listings (such as Jiji or informal street stalls) with specialist suppliers. Counterfeiters use cheap, standard copper cores disguised with spray paint and stamped with Denso, NGK, or Mobis logos.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-xs">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="risk-inset-card liquid-glass-interactive p-6 rounded-xl space-y-3 h-full">
+            <div class="risk-inset-card p-6 rounded-2xl space-y-3 h-full">
               <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-porscheRed">Marketplace Imitation Risks</h4>
               <p class="text-silverMuted leading-relaxed">
                 Standard copper electrodes fail within 10,000 km, causing persistent misfires under heavy air-conditioning load.
@@ -2754,7 +2730,7 @@
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="liquid-glass liquid-glass-interactive p-6 rounded-xl space-y-3 h-full">
+            <div class="bg-[#0A0A0C] border border-[#222225] p-6 rounded-2xl space-y-3 h-full">
               <h4 class="oem-eyebrow text-xs font-bold uppercase tracking-wider text-white">KASH OPTION Specialist Guarantee</h4>
               <p class="text-silverMuted leading-relaxed">
                 Genuine 0.7mm laser-welded fine-wire Iridium center tip with platinum ground disc rated for 100,000 km service intervals.
@@ -2774,13 +2750,13 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: HOW TO BUY ================= -->
-    <section id="how-to-order" data-page="how-to-order" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="how-to-order" data-page="how-to-order" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-7xl mx-auto">
 
         <div class="max-w-2xl mb-12 scroll-reveal" data-reveal="headline">
           <div class="flex items-center gap-2 mb-3">
             <span class="accent-indicator"></span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Frictionless Flow</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">How to Order &bull; Frictionless Flow</span>
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">How to Order</h2>
           <p class="text-xs sm:text-sm text-silverMuted">
@@ -2791,10 +2767,10 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="p-6 rounded-2xl liquid-glass liquid-glass-interactive h-full relative overflow-hidden">
+            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">01</span>
               <div class="relative z-10">
-                <span class="oem-eyebrow text-porscheRed font-extrabold text-xs block mb-3 uppercase tracking-widest">Step 01</span>
+                <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 01</span>
                 <h3 class="text-sm font-bold uppercase text-white mb-2">Browse Live Prices</h3>
                 <p class="text-xs text-silverMuted leading-relaxed">
                   Explore genuine Toyota, Honda, Hyundai, and Kia spark plugs directly on the store with transparent GHS retail prices listed upfront.
@@ -2804,10 +2780,10 @@
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="p-6 rounded-2xl liquid-glass liquid-glass-interactive h-full relative overflow-hidden">
+            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">02</span>
               <div class="relative z-10">
-                <span class="oem-eyebrow text-porscheRed font-extrabold text-xs block mb-3 uppercase tracking-widest">Step 02</span>
+                <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 02</span>
                 <h3 class="text-sm font-bold uppercase text-white mb-2">Pick Your Plug Set</h3>
                 <p class="text-xs text-silverMuted leading-relaxed">
                   Tap any spark plug card to view photos, full OEM thread/reach specs, and your required quantity.
@@ -2817,10 +2793,10 @@
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="200">
-            <div class="p-6 rounded-2xl liquid-glass liquid-glass-interactive h-full relative overflow-hidden">
+            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">03</span>
               <div class="relative z-10">
-                <span class="oem-eyebrow text-porscheRed font-extrabold text-xs block mb-3 uppercase tracking-widest">Step 03</span>
+                <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 03</span>
                 <h3 class="text-sm font-bold uppercase text-white mb-2">Add Car &amp; Address</h3>
                 <p class="text-xs text-silverMuted leading-relaxed">
                   Enter your delivery address, choose your Make, Model, Year, and Engine Capacity, and optionally add your Chassis / VIN to confirm fitment.
@@ -2830,10 +2806,10 @@
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="300">
-            <div class="p-6 rounded-2xl liquid-glass liquid-glass-interactive h-full relative overflow-hidden">
+            <div class="p-6 rounded-2xl bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors h-full relative overflow-hidden">
               <span aria-hidden="true" class="step-watermark">04</span>
               <div class="relative z-10">
-                <span class="oem-eyebrow text-porscheRed font-extrabold text-xs block mb-3 uppercase tracking-widest">Step 04</span>
+                <span class="oem-eyebrow text-porscheRed font-extrabold text-[10px] block mb-2 uppercase tracking-widest">Step 04</span>
                 <h3 class="text-sm font-bold uppercase text-white mb-2">Confirm Order on WhatsApp</h3>
                 <p class="text-xs text-silverMuted leading-relaxed">
                   Review your live Order Summary and tap Confirm Order on WhatsApp to send your fitment-checked order straight to 024 011 8846.
@@ -2848,38 +2824,38 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: KNOWLEDGE CENTRE ================= -->
-    <section id="knowledge" data-page="knowledge" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
+    <section id="knowledge" data-page="knowledge" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" hidden>
 
       <div class="max-w-3xl mb-12 scroll-reveal" data-reveal="headline">
         <div class="flex items-center gap-2 mb-3">
           <span class="accent-indicator"></span>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">OEM Ignition Technical Guides</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Knowledge Centre &bull; OEM Technical Guides</span>
         </div>
         <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
           Technical Knowledge Centre
         </h2>
         <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
-          Clear, practical spark plug guides referencing NGK Japan, DENSO Global, and MOBIS factory engineering standards—with direct links to verified OEM stock in Ghana.
+          Clear, practical spark plug guides referencing NGK Japan, DENSO Global, and MOBIS factory engineering standards&mdash;with direct links to verified OEM stock in Ghana.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
         <!-- Article 1 -->
         <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-          <article class="liquid-glass liquid-glass-interactive p-7 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
+          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="How to Spot Fake DENSO &amp; NGK Spark Plugs in Ghana" class="h-12 w-auto object-contain shrink-0">
                 <div>
-                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block">Guide 01 &bull; Anti-Counterfeit</span>
+                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 01 &bull; Anti-Counterfeit</span>
                   <h3 class="text-base font-bold uppercase text-white leading-snug">How to Spot Fake DENSO, NGK &amp; MOBIS Spark Plugs in Ghana</h3>
                 </div>
               </div>
               <p class="text-xs text-silverMuted leading-relaxed mb-4">
                 Counterfeit plugs burn ignition coils and waste fuel. Check the 0.4 mm / 0.6 mm laser-welded tip, NGK Japan / DENSO Global glaze markings, captive crush washer, and 3.5&ndash;7.5 k&Omega; internal resistor before installation.
               </p>
-              <div class="mb-5 pt-3 border-t border-white/[0.08] space-y-1.5 text-[11px]">
+              <div class="mb-5 pt-3 border-t border-[#222225] space-y-1.5 text-[11px]">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Verified Genuine SKUs Covered:</span>
                 <div class="flex flex-wrap gap-x-3 gap-y-1">
                   <a href="?part=toyota-denso-90919-01253" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">DENSO SC20HR11 (90919-01253)</a>
@@ -2888,7 +2864,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#222225]">
               <a href="/guides/how-to-spot-fake-denso-ngk-spark-plugs-ghana" class="text-xs font-extrabold uppercase tracking-wider text-white hover:text-porscheRed transition-colors inline-flex items-center gap-1.5">
                 <span>Read Full Guide</span>
                 <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
@@ -2900,19 +2876,19 @@
 
         <!-- Article 2 -->
         <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-          <article class="liquid-glass liquid-glass-interactive p-7 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
+          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="US-Spec vs JDM Toyota Corolla Spark Plugs Thread Reach" class="h-12 w-auto object-contain shrink-0">
                 <div>
-                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block">Guide 02 &bull; Thread Reach</span>
+                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 02 &bull; Thread Reach</span>
                   <h3 class="text-base font-bold uppercase text-white leading-snug">US-Spec vs. JDM Toyota Corolla Spark Plugs: 19 mm vs. 26.5 mm Reach</h3>
                 </div>
               </div>
               <p class="text-xs text-silverMuted leading-relaxed mb-4">
                 Same-year Toyota Corollas in Accra can require 19 mm standard reach (M14, DENSO SK20R11) or 26.5 mm long reach (M12, DENSO SC20HR11 / SC16HR11) depending on US-spec vs. JDM engine families. Always match OEM reach to prevent misfires.
               </p>
-              <div class="mb-5 pt-3 border-t border-white/[0.08] space-y-1.5 text-[11px]">
+              <div class="mb-5 pt-3 border-t border-[#222225] space-y-1.5 text-[11px]">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Matching Toyota OEM Stock:</span>
                 <div class="flex flex-wrap gap-x-3 gap-y-1">
                   <a href="?part=toyota-denso-90919-01210" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">SK20R11 (90919-01210)</a>
@@ -2922,7 +2898,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#222225]">
               <a href="/guides/us-spec-vs-jdm-toyota-corolla-spark-plugs-thread-reach" class="text-xs font-extrabold uppercase tracking-wider text-white hover:text-porscheRed transition-colors inline-flex items-center gap-1.5">
                 <span>Read Full Guide</span>
                 <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
@@ -2934,19 +2910,19 @@
 
         <!-- Article 3 -->
         <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="200">
-          <article class="liquid-glass liquid-glass-interactive p-7 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
+          <article class="bg-[#0E0E10] border border-[#222225] hover:border-[#323238] transition-colors p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
                 <img src="https://iili.io/oHVNlFS.png" alt="Wholesale OEM Spark Plug Supply Abossey Okai and Kumasi Magazine" class="h-12 w-auto object-contain shrink-0">
                 <div>
-                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block">Guide 03 &bull; Trade &amp; Fleet</span>
+                  <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 03 &bull; Trade &amp; Fleet</span>
                   <h3 class="text-base font-bold uppercase text-white leading-snug">Wholesale OEM Spark Plug Supply in Abossey Okai &amp; Kumasi Magazine</h3>
                 </div>
               </div>
               <p class="text-xs text-silverMuted leading-relaxed mb-4">
-                Consistent Tier-1 DENSO Global, NGK Japan, and Hyundai/Kia MOBIS cartons for workshops and fleet depots—same-day rider drops across Accra &amp; Tema plus same-day VIP/STC waybills to Kumasi Magazine.
+                Consistent Tier-1 DENSO Global, NGK Japan, and Hyundai/Kia MOBIS cartons for workshops and fleet depots&mdash;same-day rider drops across Accra &amp; Tema plus same-day VIP/STC waybills to Kumasi Magazine.
               </p>
-              <div class="mb-5 pt-3 border-t border-white/[0.08] space-y-1.5 text-[11px]">
+              <div class="mb-5 pt-3 border-t border-[#222225] space-y-1.5 text-[11px]">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Fast-Moving Trade SKUs:</span>
                 <div class="flex flex-wrap gap-x-3 gap-y-1">
                   <a href="?part=honda-ngk-12290-542-a01" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">Honda 12290-542-A01</a>
@@ -2956,7 +2932,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <div class="flex items-center justify-between gap-3 pt-3 border-t border-[#222225]">
               <a href="/guides/wholesale-oem-spark-plug-supply-abossey-okai-kumasi-magazine" class="text-xs font-extrabold uppercase tracking-wider text-white hover:text-porscheRed transition-colors inline-flex items-center gap-1.5">
                 <span>Read Full Guide</span>
                 <i class="fas fa-arrow-right text-[10px]" aria-hidden="true"></i>
@@ -2970,13 +2946,13 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: FAQS ================= -->
-    <section id="faqs" data-page="faqs" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="faqs" data-page="faqs" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-4xl mx-auto">
 
         <div class="mb-12 text-center sm:text-left scroll-reveal" data-reveal="headline">
           <div class="flex items-center justify-center sm:justify-start gap-2 mb-3">
             <span class="accent-indicator"></span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Help &amp; Clarity</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Support FAQs &bull; Help &amp; Clarity</span>
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
             Frequently Asked Questions
@@ -2988,36 +2964,41 @@
 
         <div class="space-y-4 text-xs">
 
-          <div class="scroll-reveal liquid-glass liquid-glass-interactive p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
-            <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">Are retail prices shown directly on the store, and how do I get wholesale rates?</h3>
+          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 01 &bull; Pricing &amp; Trade</span>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">Are retail prices shown directly on the store, and how do I get wholesale rates?</h3>
             <p class="text-silverMuted leading-relaxed">
               Yes. Transparent Ghana Cedi (GHS) retail prices are clearly displayed on every spark plug in our storefront so retail buyers can check out immediately. For multi-carton workshop or dealer wholesale rates, message our WhatsApp desk (024 011 8846).
             </p>
           </div>
 
-          <div class="scroll-reveal liquid-glass liquid-glass-interactive p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="100">
-            <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">Do your spark plugs come with a warranty? (20,000 KM OEM Warranty)</h3>
+          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="100">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 02 &bull; Coverage</span>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">Do your spark plugs come with a warranty? (20,000 KM OEM Warranty)</h3>
             <p class="text-silverMuted leading-relaxed">
-              Yes. Every genuine Denso, NGK, and Mobis spark plug set purchased from KASH OPTION is backed by a 20,000 KM warranty against factory manufacturing defects under normal installation, proper torque, and healthy fuel and ignition coil conditions—plus immediate replacement for any unopened defect reported within 48 hours of delivery.
+              Yes. Every genuine Denso, NGK, and Mobis spark plug set purchased from KASH OPTION is backed by a 20,000 KM warranty against factory manufacturing defects under normal installation, proper torque, and healthy fuel and ignition coil conditions&mdash;plus immediate replacement for any unopened defect reported within 48 hours of delivery.
             </p>
           </div>
 
-          <div class="scroll-reveal liquid-glass liquid-glass-interactive p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="200">
-            <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">How can I be 100% certain I am getting the right spark plug?</h3>
+          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="200">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 03 &bull; Vehicle Fitment</span>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">How can I be 100% certain I am getting the right spark plug?</h3>
             <p class="text-silverMuted leading-relaxed">
               Choose your car Make, Model, Year, and Engine Capacity at checkout, and optionally include your 17-character Chassis / VIN. Our technicians double-check your engine specification against factory OEM parts catalogues before dispatch so you always receive the exact plug reach and heat range.
             </p>
           </div>
 
-          <div class="scroll-reveal liquid-glass liquid-glass-interactive p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="300">
-            <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">How fast is delivery in Accra and across other regions in Ghana?</h3>
+          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="300">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 04 &bull; Delivery Speed</span>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">How fast is delivery in Accra and across other regions in Ghana?</h3>
             <p class="text-silverMuted leading-relaxed">
               Greater Accra and Tema orders qualify for same-day express rider delivery (typically 30&ndash;45 minutes after confirmation). Regional orders to Kumasi, Takoradi, Sunyani, Tamale, Cape Coast, and all 16 regions are dispatched same-day via trusted parcel services for next-morning pickup or doorstep delivery.
             </p>
           </div>
 
-          <div class="scroll-reveal liquid-glass liquid-glass-interactive p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
-            <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">Are your Denso, NGK, and Mobis spark plugs 100% genuine?</h3>
+          <div class="scroll-reveal bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="0">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 05 &bull; Authenticity</span>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">Are your Denso, NGK, and Mobis spark plugs 100% genuine?</h3>
             <p class="text-silverMuted leading-relaxed">
               Yes. Every spark plug we stock is sourced directly from authorized Tier-1 supply lines in Japan, Korea, and the USA. We never sell counterfeit, re-boxed, or generic copper-core imitations.
             </p>
@@ -3082,12 +3063,12 @@
     </section>
 
     <!-- ================= DISCRETE PAGE: CONTACT & CUSTOMER DESK ================= -->
-    <section id="contact-view" data-page="contact" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="contact-view" data-page="contact" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-4xl mx-auto">
         <div class="mb-12 text-center sm:text-left scroll-reveal" data-reveal="headline">
           <div class="flex items-center justify-center sm:justify-start gap-2 mb-3">
             <span class="accent-indicator"></span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Direct Communication</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Contact &amp; Orders &bull; Direct Communication</span>
           </div>
           <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
             Contact &amp; Customer Orders Desk
@@ -3099,24 +3080,25 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="0">
-            <div class="liquid-glass liquid-glass-interactive p-8 rounded-2xl flex flex-col justify-between h-full">
+            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
               <div>
                 <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Direct Sales Desk</span>
                 <h3 class="text-lg font-bold uppercase text-white mb-3">Fast Customer Assistance</h3>
                 <p class="text-silverMuted leading-relaxed mb-6">Send your car model or chassis VIN directly to our active order desk. We provide instant availability, pricing quotes, and courier dispatch arrangements.</p>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20would%20like%20to%20inquire%20about%20spark%20plugs." onclick="event.preventDefault(); openSalesChat();" aria-haspopup="dialog" aria-controls="salesRepChat" class="liquid-cta-primary text-white py-3 px-6 rounded-lg text-center font-bold uppercase tracking-wider block">
-                Chat with Sales Experts: 024 011 8846
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20would%20like%20to%20inquire%20about%20spark%20plugs." onclick="event.preventDefault(); openSalesChat();" aria-haspopup="dialog" aria-controls="salesRepChat" class="liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-center font-extrabold uppercase tracking-wider block whitespace-nowrap">
+                CHAT WITH SALES EXPERTS
               </a>
             </div>
           </div>
 
           <div class="scroll-reveal h-full" data-reveal="fade-up" data-reveal-delay="100">
-            <div class="liquid-glass liquid-glass-interactive p-8 rounded-2xl flex flex-col justify-between h-full">
+            <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl flex flex-col justify-between h-full">
               <div>
-                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-white block mb-2">Operational Details</span>
+                <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">Operational Details</span>
                 <h3 class="text-lg font-bold uppercase text-white mb-3">Operating Hours &amp; Channels</h3>
-                <ul class="text-silverMuted space-y-2 mb-6">
+                <ul class="text-silverMuted space-y-2.5 mb-6 pt-3 border-t border-[#222225]">
+                  <li><strong class="text-white">Phone / WhatsApp:</strong> <a href="tel:0240118846" class="hover:text-white transition-colors">024 011 8846</a></li>
                   <li><strong class="text-white">Desk Hours:</strong> 7:00 AM &ndash; 5:00 PM, Monday&ndash;Saturday</li>
                   <li><strong class="text-white">Email:</strong> <a href="mailto:info@mrkash.net" class="hover:text-white transition-colors">info@mrkash.net</a></li>
                   <li><strong class="text-white">Instagram / TikTok:</strong> <a href="https://www.instagram.com/Kashoption_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Kashoption_</a> &middot; <a href="https://www.tiktok.com/@kashoption_" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">@kashoption_</a></li>
@@ -3124,8 +3106,8 @@
                   <li><strong class="text-white">Payment Options:</strong> Mobile Money (MTN, Telecel), Bank Wire, COD</li>
                 </ul>
               </div>
-              <a href="tel:0240118846" class="liquid-glass-btn hover:bg-white hover:text-black text-white py-3 px-6 rounded-lg text-center font-bold uppercase tracking-wider block">
-                Call Direct: 024 011 8846
+              <a href="tel:0240118846" class="liquid-glass-btn hover:bg-white hover:text-black text-white py-3.5 px-6 rounded-xl text-center font-extrabold uppercase tracking-wider block whitespace-nowrap">
+                CALL ORDERS DESK
               </a>
             </div>
           </div>
@@ -3134,7 +3116,7 @@
     </section>
 
     <!-- ================= DEDICATED PRIVACY & DATA PROTECTION POLICY VIEW ================= -->
-    <section id="privacy-policy" data-page="privacy-policy" class="page-view py-24 sm:py-32 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
+    <section id="privacy-policy" data-page="privacy-policy" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-4xl mx-auto">
         <div class="mb-6">
           <a href="#home" class="pill-white-3d text-[11px] font-extrabold uppercase tracking-wider px-4 py-2 inline-flex items-center gap-2">
@@ -3146,7 +3128,7 @@
         <div class="mb-10 scroll-reveal" data-reveal="headline">
           <div class="flex items-center gap-2 mb-3">
             <span class="accent-indicator"></span>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">mrkash.net &bull; Customer Trust</span>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Privacy Policy &bull; Customer Trust</span>
           </div>
           <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-3">
             Privacy &amp; Data Protection Policy
@@ -3157,37 +3139,37 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
-          <div class="liquid-glass p-6 sm:p-7 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">01 &bull; Purpose Limitation</span>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">01 &bull; Purpose Limitation</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Information We Collect &amp; Why</h2>
             <p class="text-silverMuted leading-relaxed">
               Your full name, phone/WhatsApp number, delivery address, and vehicle fitment details (Make, Model, Year, Engine Capacity, and optional 17-character Chassis / VIN) are collected solely to verify exact OEM part compatibility, process your order, and coordinate delivery across Ghana.
             </p>
           </div>
 
-          <div class="liquid-glass p-6 sm:p-7 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">02 &bull; Strict Confidentiality</span>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">02 &bull; Strict Confidentiality</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Zero Data Selling or Renting</h2>
             <p class="text-silverMuted leading-relaxed">
               MrKash.net (Kash Option) never sells, rents, trades, or shares personal or vehicle data with third-party marketers, data brokers, or unrelated external entities.
             </p>
           </div>
 
-          <div class="liquid-glass p-6 sm:p-7 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">03 &bull; Direct Order Desk</span>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">03 &bull; Direct Order Desk</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Direct WhatsApp Ordering</h2>
             <p class="text-silverMuted leading-relaxed">
               Orders are submitted directly to our official WhatsApp orders desk (<strong class="text-white">024 011 8846</strong>) so our team can confirm vehicle fitment before arranging delivery and payment (Mobile Money, Bank Transfer, or Cash on Delivery). No card PINs or payment credentials are ever collected on this website.
             </p>
           </div>
 
-          <div class="liquid-glass p-6 sm:p-7 rounded-2xl border border-white/10">
-            <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">04 &bull; Your Rights</span>
+          <div class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-7 rounded-2xl">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-2">04 &bull; Your Rights</span>
             <h2 class="text-base font-extrabold uppercase text-white mb-2.5">Customer Control &amp; Support</h2>
             <p class="text-silverMuted leading-relaxed mb-4">
               You remain in full control of your information. Contact our support desk anytime to update, correct, or request deletion of your order contact details.
             </p>
-            <div class="flex flex-wrap gap-3 text-[11px] font-bold">
+            <div class="flex flex-wrap gap-3 text-[11px] font-bold pt-3 border-t border-[#222225]">
               <a href="tel:0240118846" class="text-white hover:text-porscheRed transition-colors">Call: 024 011 8846</a>
               <span class="text-white/25">&bull;</span>
               <a href="mailto:info@mrkash.net" class="text-white hover:text-porscheRed transition-colors">Email: info@mrkash.net</a>
@@ -3311,7 +3293,7 @@
 
     <button type="button" onclick="openSalesChat()" aria-haspopup="dialog" aria-controls="salesRepChat" aria-expanded="false" aria-label="Open Kash Auto Bot fitment chat" id="salesRepTriggerBtn" class="sales-avatar-launcher group focus:outline-none focus-visible:ring-2 focus-visible:ring-porscheRed">
       <span class="sales-rep-avatar-box">
-        <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="48" height="48" class="sales-rep-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
+        <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="46" height="46" class="sales-rep-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
         <span class="sales-ko-fallback" aria-hidden="true">K<span class="text-[#FF1F1F]">O</span></span>
       </span>
       <span class="sales-avatar-online-dot" aria-hidden="true"></span>
@@ -7514,7 +7496,7 @@
       const brandFilter = guide.recommendedBrandFilter && guide.recommendedBrandFilter !== 'all' ? guide.recommendedBrandFilter : null;
 
       const sectionsHtml = guide.sections.map(sec => `
-        <section class="liquid-glass p-6 sm:p-8 rounded-2xl space-y-3">
+        <section class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl space-y-3">
           <h2 class="text-lg sm:text-2xl font-extrabold uppercase text-white tracking-tight">${escGuide(sec.heading)}</h2>
           ${sec.subheading ? `<h3 class="text-xs font-bold uppercase tracking-widest text-porscheRed">${escGuide(sec.subheading)}</h3>` : ''}
           ${sec.paragraphs.map(p => `<p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${escGuide(p)}</p>`).join('')}
@@ -7523,7 +7505,7 @@
 
       const relatedPartsHtml = Array.isArray(guide.relatedParts) && guide.relatedParts.length > 0
         ? `
-          <section class="liquid-glass p-6 sm:p-8 rounded-2xl space-y-4">
+          <section class="bg-[#0E0E10] border border-[#222225] p-6 sm:p-8 rounded-2xl space-y-4">
             <div class="flex items-center gap-2">
               <span class="accent-indicator"></span>
               <h2 class="text-base sm:text-xl font-extrabold uppercase text-white tracking-tight">Genuine OEM Stock Referenced in This Guide</h2>
@@ -7531,7 +7513,7 @@
             <p class="text-xs text-silverMuted">Tap any verified part number below to view full specifications, fitment notes, and Ghana pricing:</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               ${guide.relatedParts.map(item => `
-                <a href="?part=${escGuide(item.slug)}" class="rounded-xl bg-[#09090D] border border-white/10 hover:border-porscheRed/60 px-4 py-3 flex items-center justify-between gap-3 transition-colors group">
+                <a href="?part=${escGuide(item.slug)}" class="rounded-xl bg-[#0A0A0C] border border-[#222225] hover:border-porscheRed/60 px-4 py-3 flex items-center justify-between gap-3 transition-colors group">
                   <span class="font-bold text-white group-hover:text-porscheRed transition-colors">${escGuide(item.label)}</span>
                   <span class="text-[11px] font-extrabold text-zinc-300 shrink-0">${escGuide(item.price)} &rarr;</span>
                 </a>
@@ -7542,7 +7524,7 @@
         : '';
 
       const faqsHtml = guide.faqs.map(faq => `
-        <div class="liquid-glass p-6 rounded-2xl">
+        <div class="bg-[#0E0E10] border border-[#222225] p-6 rounded-2xl">
           <h3 class="oem-eyebrow font-bold uppercase text-white text-sm mb-2">${escGuide(faq.question)}</h3>
           <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">${escGuide(faq.answer)}</p>
         </div>
@@ -7550,7 +7532,7 @@
 
       bodyEl.innerHTML = `
         <article class="space-y-8">
-          <header class="space-y-4 pb-6 border-b border-white/10">
+          <header class="space-y-4 pb-6 border-b border-[#222225]">
             <div class="flex flex-wrap items-center gap-3">
               <span class="accent-indicator"></span>
               <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">${escGuide(guide.eyebrow)}</span>
@@ -7602,6 +7584,7 @@
       'fitment-finder': 'fitment',
       'fitment': 'fitment',
       'wholesale': 'wholesale',
+      'wholesale-quote': 'wholesale',
       'trust': 'trust',
       'why-kash-option': 'trust',
       'how-to-order': 'how-to-order',
@@ -7652,6 +7635,12 @@
         const partParam = params.get('part');
         if (partParam && partParam.trim()) {
           return { key: `parts/${slugifySeoSegment(partParam.trim())}`, brand: null };
+        }
+        const viewParam = params.get('view');
+        if (viewParam && viewParam.trim()) {
+          const cleanView = viewParam.trim().toLowerCase();
+          const brand = ['toyota', 'honda', 'hyundai', 'kia', 'denso', 'ngk', 'mobis'].includes(cleanView) ? cleanView : null;
+          return { key: routeMap[cleanView] === 'catalogue' ? 'catalogue' : cleanView, brand };
         }
       }
       const cleanPath = String(pathname || '/').replace(/\/+$/, '').replace(/\.html$/i, '') || '/';
@@ -7777,11 +7766,22 @@
         closeSalesChat();
       }
 
-      // Reset cleanly to top on route swaps
-      window.scrollTo({
-        top: 0,
-        behavior: isSamePage && !brandFilter && !matchedProduct && !matchedCheckoutProduct && !matchedGuide ? 'smooth' : 'instant'
-      });
+      // Reset cleanly to top on route swaps (or scroll directly to quote form on #wholesale-quote)
+      if (normalizedKey === 'wholesale-quote') {
+        const quoteEl = document.getElementById('wholesale-quote');
+        if (quoteEl && typeof quoteEl.scrollIntoView === 'function') {
+          window.requestAnimationFrame(() => {
+            quoteEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+      } else {
+        window.scrollTo({
+          top: 0,
+          behavior: isSamePage && !brandFilter && !matchedProduct && !matchedCheckoutProduct && !matchedGuide ? 'smooth' : 'instant'
+        });
+      }
       updateSalesRepVisibility();
 
       // Update browser history using clean indexable paths when served over http(s)
