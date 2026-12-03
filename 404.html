@@ -37,9 +37,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="https://iili.io/oHVNlFS.png" fetchpriority="high">
 
-  <!-- Non-blocking Google Font: Plus Jakarta Sans (display=swap + system-first fallback) -->
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet"></noscript>
+  <!-- Non-blocking Google Fonts: Plus Jakarta Sans & JetBrains Mono (display=swap) -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Tailwind CSS & Non-Blocking FontAwesome -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -61,7 +61,8 @@
             charcoalBorder: '#242428',
           },
           fontFamily: {
-            sans: ['-apple-system', 'BlinkMacSystemFont', '"Plus Jakarta Sans"', '"Segoe UI"', 'Roboto', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
           }
         }
       }
@@ -102,7 +103,7 @@
       touch-action: pan-y;
       background-color: #050505;
       color: #FFFFFF;
-      font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -154,9 +155,20 @@
 
     /* Porsche-inspired typographic tension */
     .headline-editorial {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 800;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
       line-height: 0.95;
+    }
+    h1,
+    h2.uppercase,
+    .kash-display-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.03em;
+    }
+    .font-mono,
+    .kash-tech-badge {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     .accent-indicator {
@@ -2089,6 +2101,62 @@
         will-change: auto;
       }
     }
+
+    /* ================= FLOATING TITANIUM ORDER CART DRAWER ================= */
+    #kashCartBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 64;
+      background: rgba(5, 5, 5, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 220ms ease;
+    }
+    #kashCartBackdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #kashCartDrawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 65;
+      width: min(100vw, 440px);
+      background-color: #141518;
+      border-left: 1px solid #2A2D32;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.08),
+        -20px 0 56px rgba(0, 0, 0, 0.88);
+      transform: translate3d(100%, 0, 0);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), visibility 280ms ease;
+      display: flex;
+      flex-direction: column;
+    }
+    #kashCartDrawer.is-open {
+      transform: translate3d(0, 0, 0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .kash-cart-item-card {
+      background-color: #111315;
+      border: 1px solid #2A2D32;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 24px -8px rgba(0, 0, 0, 0.75);
+    }
+    @media (max-width: 639px) {
+      #kashCartDrawer {
+        width: 100vw;
+        border-left: none;
+      }
+    }
   </style>
 
   <!-- Technical JSON-LD Structured Data: AutoPartsStore & Organization (Service-Area Business, Ghana) -->
@@ -2235,8 +2303,12 @@
           </span>
         </a>
 
-        <!-- Right Action: Dynamic Island Menu Toggle Framed by Persistent Crimson Ring -->
-        <div class="flex items-center justify-end shrink-0">
+        <!-- Right Actions: Cart Drawer Trigger & Dynamic Island Menu Toggle -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <button id="headerCartBtn" onclick="openCartDrawer()" type="button" class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0E0E10] border border-[#2A2D32] hover:border-[#454A52] flex items-center justify-center text-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]" aria-label="Open Order Cart" aria-haspopup="dialog" aria-expanded="false" aria-controls="kashCartDrawer">
+            <i class="fas fa-shopping-bag text-xs sm:text-sm" aria-hidden="true"></i>
+            <span id="headerCartCountBadge" hidden class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#E31818] border border-[#050505] text-[10px] font-mono font-semibold text-white flex items-center justify-center tabular-nums leading-none">0</span>
+          </button>
           <button id="menuTriggerBtn" onclick="toggleMenu()" type="button" class="island-icon-badge relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay">
             <i class="fas fa-bars text-sm menu-icon-bars" aria-hidden="true"></i>
             <i class="fas fa-times text-sm menu-icon-close" aria-hidden="true"></i>
@@ -3520,6 +3592,27 @@
 
     <div id="kashLightboxDots" class="flex items-center justify-center gap-2 shrink-0 py-1"></div>
   </div>
+
+  <!-- ================= FLOATING TITANIUM ORDER CART DRAWER ================= -->
+  <div id="kashCartBackdrop" onclick="closeCartDrawer()" aria-hidden="true"></div>
+  <aside id="kashCartDrawer" role="dialog" aria-modal="true" aria-label="Spark Plug Order Cart" aria-hidden="true" hidden>
+    <div class="px-5 py-4 sm:px-6 border-b border-[#2A2D32] flex items-center justify-between gap-3 shrink-0 bg-[#141518]">
+      <div class="min-w-0">
+        <span class="block text-[10px] font-bold uppercase tracking-widest text-[#E31818]">Kash Option Dispatch</span>
+        <h2 class="text-base sm:text-lg font-extrabold uppercase tracking-tight text-white flex items-center gap-2">
+          <span>Your Order Cart</span>
+          <span id="cartDrawerTitleCount" class="font-mono text-xs font-semibold text-silverMuted">(0)</span>
+        </h2>
+      </div>
+      <button type="button" id="closeCartDrawerBtn" onclick="closeCartDrawer()" aria-label="Close Order Cart" class="w-9 h-9 rounded-full bg-[#1C1E22] hover:bg-[#E31818] border border-[#2A2D32] text-white text-xl leading-none flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white shrink-0">
+        &times;
+      </button>
+    </div>
+
+    <div id="kashCartDrawerBody" class="flex-1 overflow-y-auto px-5 py-4 sm:px-6 space-y-3.5"></div>
+
+    <div id="kashCartDrawerFooter" class="px-5 py-4 sm:px-6 border-t border-[#2A2D32] bg-[#141518] space-y-3 shrink-0"></div>
+  </aside>
 
   <!-- ================= JAVASCRIPT: ROUTING, LIVE SEARCH, FITMENT, OVERLAY & SCROLL REVEAL ================= -->
   <script>
@@ -8193,6 +8286,7 @@
 
     let currentActivePage = null;
     let activeProductPlugId = 'toyota-sc20hr11';
+    let activeCheckoutMode = 'direct';
     let activeGuideSlug = KNOWLEDGE_GUIDE_ARTICLES[0].slug;
     let lastCatalogueOrigin = 'home';
 
@@ -8260,7 +8354,8 @@
         if (matchedCheckoutProduct) {
           validPage = 'checkout';
           activeProductPlugId = matchedCheckoutProduct.id;
-          renderCheckoutPageContent(matchedCheckoutProduct);
+          activeCheckoutMode = 'direct';
+          renderCheckoutPageContent(matchedCheckoutProduct, 'direct');
         }
       }
 
@@ -8281,12 +8376,15 @@
         }
       }
       if (validPage === 'checkout' && !matchedCheckoutProduct && typeof plugDetailCatalog !== 'undefined') {
-        const fallbackPlug = plugDetailCatalog.find(p => p.id === activeProductPlugId) || plugDetailCatalog[0];
+        const hasCart = typeof kashCart !== 'undefined' && Array.isArray(kashCart) && kashCart.length > 0;
+        const firstCartPlug = hasCart ? (plugDetailCatalog.find(p => p.id === kashCart[0].plugId) || plugDetailCatalog[0]) : null;
+        const fallbackPlug = firstCartPlug || plugDetailCatalog.find(p => p.id === activeProductPlugId) || plugDetailCatalog[0];
         matchedCheckoutProduct = fallbackPlug;
         const checkoutEl = document.getElementById('checkoutPageBody');
-        if (fallbackPlug && checkoutEl && checkoutEl.children.length === 0) {
+        if (fallbackPlug && checkoutEl) {
           activeProductPlugId = fallbackPlug.id;
-          renderCheckoutPageContent(fallbackPlug);
+          const modeToUse = hasCart ? 'cart' : (activeCheckoutMode || 'direct');
+          renderCheckoutPageContent(fallbackPlug, modeToUse);
         }
       }
 
@@ -8822,10 +8920,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota DENSO Iridium Long-Life',
-        detailTitle: 'Toyota DENSO Iridium Long-Life',
+        cardTitle: 'DENSO Laser Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Camry, Corolla & RAV4',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Camry, Corolla & RAV4',
         seoTitle: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11)',
-        detailSummary: 'Genuine DENSO Japan long-reach iridium spark plugs engineered for Toyota Dual VVT-i petrol engines including Camry, Corolla, RAV4, Vios, Avalon, and Yaris. Features a laser-welded fine-wire center electrode and platinum ground pad for stable idle, clean cold starts, and extended 100,000 km service life.',
+        detailSummary: 'Genuine DENSO Japan laser iridium spark plugs engineered for Toyota Dual VVT-i engines in Camry, Corolla, RAV4, and Avalon.',
         shortTitle: 'Camry • Corolla • RAV4 • Yaris',
         seoBlurb: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11) featuring 12mm × 1.25mm long-reach fitment and laser-welded iridium-platinum durability.',
         images: [
@@ -8861,10 +8960,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota DENSO Narrow-Thread Iridium',
-        detailTitle: 'Toyota DENSO Narrow-Thread Iridium',
+        cardTitle: 'DENSO Laser Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Yaris, Prius & C-HR',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Yaris, Prius & C-HR',
         seoTitle: 'Toyota Yaris, Prius, C-HR & Corolla DENSO Iridium Plugs (90919-01275 / SC16HR11)',
-        detailSummary: 'Genuine DENSO Japan long-life iridium-platinum plugs engineered for high-efficiency Toyota ZR, NR, and Hybrid engines in Yaris, Prius, RAV4, Auris, Corolla, C-HR, and Matrix. Built for clean combustion, coil protection, and consistent fuel economy.',
+        detailSummary: 'Genuine DENSO Japan iridium-platinum plugs engineered for fuel-efficient Toyota Yaris, Prius, Corolla, C-HR, and RAV4 engines.',
         shortTitle: 'Yaris • Prius • Corolla • C-HR',
         seoBlurb: 'Toyota Yaris, Prius, C-HR & Corolla DENSO Iridium Plugs (90919-01275 / SC16HR11) with narrow 12mm long-reach fitment and heat range 16.',
         images: [
@@ -8899,10 +8999,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota DENSO M14 Long-Reach Iridium',
-        detailTitle: 'Toyota DENSO M14 Long-Reach Iridium',
+        cardTitle: 'DENSO Laser Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Belta, Corolla & Camry',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Belta, Corolla & Camry',
         seoTitle: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11)',
-        detailSummary: 'Genuine DENSO Japan SK16HR11 iridium-platinum resistor spark plugs built for Toyota NZ, GR, and AR-family petrol engines including Belta, Corolla, Camry, RAV4, and Prius. Combines a 26.5mm long-reach M14 shell with heat range 16 thermal stability.',
+        detailSummary: 'Genuine DENSO Japan iridium-platinum spark plugs built for smooth cold starts and clean fuel economy in Belta, Corolla, Camry, and Prius.',
         shortTitle: 'Belta • Corolla • Camry • Prius',
         seoBlurb: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11) with 14mm long-reach M14 × 1.25mm specification.',
         images: [
@@ -8937,10 +9038,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota Heavy-Duty DENSO Iridium',
-        detailTitle: 'Toyota Heavy-Duty DENSO Iridium',
+        cardTitle: 'DENSO Heavy-Duty Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Tacoma, Tundra & 4Runner',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Tacoma, Tundra & 4Runner',
         seoTitle: 'Toyota Tacoma, Tundra, 4Runner & Highlander DENSO Iridium Plugs (90919-01191 / SK20HR11)',
-        detailSummary: 'Genuine DENSO Japan SK20HR11 fine-wire iridium plugs engineered for heavy-duty Toyota 1GR-FE V6, 2TR-FE, and V8 petrol engines found in Tacoma, Tundra, 4Runner, Sequoia, FJ Cruiser, Highlander, and select Camry trims.',
+        detailSummary: 'Genuine DENSO Japan fine-wire iridium plugs built for heavy-duty Toyota V6 and V8 engines in Tacoma, Tundra, 4Runner, and Highlander.',
         shortTitle: 'Tacoma • Tundra • 4Runner • Highlander',
         seoBlurb: 'Toyota Tacoma, Tundra, 4Runner & Highlander DENSO Iridium Plugs (90919-01191 / SK20HR11) with 26.5mm extended reach and heat range 20.',
         images: [
@@ -8976,10 +9078,11 @@
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'Toyota VVT-i DENSO Laser Iridium',
-        detailTitle: 'Toyota VVT-i DENSO Laser Iridium',
+        cardTitle: 'DENSO Laser Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Camry, RAV4 & Avalon',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Camry, RAV4 & Avalon',
         seoTitle: 'Toyota Camry, RAV4, Avalon & Land Cruiser DENSO Iridium Plugs (90919-01210 / SK20R11)',
-        detailSummary: 'Genuine DENSO Japan SK20R11 standard-reach iridium plugs engineered for Toyota 2AZ-FE, 1ZZ-FE, and UZ/GR-series flat-seat cylinder heads in Camry, RAV4, Avalon, Corolla, Vios, Yaris, Prius, and Land Cruiser.',
+        detailSummary: 'Genuine DENSO Japan laser iridium spark plugs engineered for Toyota VVT-i petrol engines across Camry, RAV4, Avalon, and Land Cruiser.',
         shortTitle: 'Camry • RAV4 • Avalon • Land Cruiser',
         seoBlurb: 'Toyota Camry, RAV4, Avalon & Land Cruiser DENSO Iridium Plugs (90919-01210 / SK20R11) with 19.0mm reach and 14mm thread.',
         images: [
@@ -9014,10 +9117,11 @@
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'Toyota Standard-Reach DENSO Iridium',
-        detailTitle: 'Toyota Standard-Reach DENSO Iridium',
+        cardTitle: 'DENSO Laser Iridium',
+        title: 'Toyota DENSO Iridium \u2014 Corolla, RAV4 & Vios',
+        detailTitle: 'Toyota DENSO Iridium \u2014 Corolla, RAV4 & Vios',
         seoTitle: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11)',
-        detailSummary: 'Genuine DENSO Japan SK16R11 iridium-platinum plugs engineered for 1ZZ-FE, 1NZ-FE, and VVT-i petrol engines across Toyota Corolla, Camry, RAV4, Vios, Yaris, and Prius with 19.0mm standard reach and heat range 16.',
+        detailSummary: 'Genuine DENSO Japan iridium-platinum plugs delivering crisp ignition and extended service intervals for Corolla, Camry, RAV4, and Vios.',
         shortTitle: 'Camry • Corolla • RAV4 • Vios',
         seoBlurb: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11) featuring 19.0mm reach and laser-welded platinum ground tip.',
         images: [
@@ -9052,10 +9156,11 @@
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Toyota Dynamic Force DENSO Iridium',
-        detailTitle: 'Toyota Dynamic Force DENSO Iridium',
+        cardTitle: 'DENSO Dynamic Force',
+        title: 'Toyota Dynamic Force \u2014 Camry, RAV4 & Corolla Cross',
+        detailTitle: 'Toyota Dynamic Force \u2014 Camry, RAV4 & Corolla Cross',
         seoTitle: 'Toyota Camry, RAV4 & Corolla Cross DENSO Dynamic Force Plugs (90919-01289 / FC16HR-Q8)',
-        detailSummary: 'Genuine DENSO Japan FC16HR-Q8 iridium spark plugs engineered specifically for modern Toyota Dynamic Force A25A / M20A high-compression engines in Camry, RAV4, Corolla, Corolla Cross, Highlander, Avalon, Prius, and C-HR with a precision 0.8mm factory gap.',
+        detailSummary: 'Genuine DENSO Japan iridium plugs tailored for modern Toyota Dynamic Force engines in Camry, RAV4, Corolla Cross, and Highlander.',
         shortTitle: 'Camry • RAV4 • Corolla Cross • Highlander',
         seoBlurb: 'Toyota Camry, RAV4 & Corolla Cross DENSO Dynamic Force Plugs (90919-01289 / FC16HR-Q8) with tight 0.8mm gap and 14mm narrow hex.',
         images: [
@@ -9091,10 +9196,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai Genuine MOBIS Iridium',
-        detailTitle: 'Hyundai Genuine MOBIS Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Hyundai MOBIS Iridium \u2014 Elantra, Tucson & i30',
+        detailTitle: 'Hyundai MOBIS Iridium \u2014 Elantra, Tucson & i30',
         seoTitle: 'Hyundai i30, i40, Tucson & Veloster Genuine MOBIS Iridium Plugs (18846-10060 / SILZKR6B10E)',
-        detailSummary: 'Genuine Hyundai MOBIS double precious metal spark plugs manufactured by NGK Korea for Hyundai Nu and Gamma DOHC/GDI engines in i30, i40, Tucson, Veloster, and Elantra. Built with a 0.6mm laser-welded iridium center tip and platinum ground chip.',
+        detailSummary: 'Genuine Hyundai MOBIS iridium-platinum spark plugs engineered for clean combustion and coil protection in Elantra, Tucson, i30, and Veloster.',
         shortTitle: 'i30 • i40 • Tucson • Veloster • Elantra',
         seoBlurb: 'Hyundai i30, i40, Tucson & Veloster Genuine MOBIS Iridium Plugs (18846-10060 / SILZKR6B10E) with 12mm thread, 26.5mm reach, and 1.0mm gap.',
         images: [
@@ -9130,10 +9236,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai GDI MOBIS Laser Iridium',
-        detailTitle: 'Hyundai GDI MOBIS Laser Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Hyundai MOBIS Iridium \u2014 Elantra, Sonata & Tucson',
+        detailTitle: 'Hyundai MOBIS Iridium \u2014 Elantra, Sonata & Tucson',
         seoTitle: 'Hyundai Elantra, Sonata & Tucson Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
-        detailSummary: 'Genuine Hyundai MOBIS laser iridium spark plugs (NGK SILZKR7B11) engineered for Hyundai Elantra, Sonata, Tucson, i30, and Veloster petrol & GDI engines. Designed to run cooler at heat range 7 under high-load highway and city conditions.',
+        detailSummary: 'Genuine Hyundai MOBIS laser iridium plugs built for strong highway cooling and crisp throttle response in Elantra, Sonata, and Tucson.',
         shortTitle: 'Elantra • Sonata • Tucson • i30 • Veloster',
         seoBlurb: 'Hyundai Elantra, Sonata & Tucson Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11) with NGK heat range 7 and 26.5mm extended reach.',
         images: [
@@ -9168,10 +9275,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai Genuine MOBIS Laser Platinum',
-        detailTitle: 'Hyundai Genuine MOBIS Laser Platinum',
+        cardTitle: 'MOBIS Laser Platinum',
+        title: 'Hyundai MOBIS Platinum \u2014 Sonata, Santa Fe & Accent',
+        detailTitle: 'Hyundai MOBIS Platinum \u2014 Sonata, Santa Fe & Accent',
         seoTitle: 'Hyundai Sonata, Elantra, Santa Fe & Accent Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
-        detailSummary: 'Genuine Hyundai MOBIS laser double-platinum spark plugs (NGK PFR5N-11) built for Hyundai Sonata, Elantra, Santa Fe, and Accent engines requiring standard 19.0mm reach and M14 × 1.25mm thread geometry.',
+        detailSummary: 'Genuine Hyundai MOBIS double-platinum OEM spark plugs built for dependable daily performance in Sonata, Elantra, Santa Fe, and Accent.',
         shortTitle: 'Sonata • Elantra • Santa Fe • Accent',
         seoBlurb: 'Hyundai Sonata, Elantra, Santa Fe & Accent Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11) with 19.0mm reach and double-platinum electrodes.',
         images: [
@@ -9207,10 +9315,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai T-GDI MOBIS Laser Iridium',
-        detailTitle: 'Hyundai T-GDI MOBIS Laser Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Hyundai T-GDI Iridium \u2014 Kona, Elantra & Tucson',
+        detailTitle: 'Hyundai T-GDI Iridium \u2014 Kona, Elantra & Tucson',
         seoTitle: 'Hyundai Kona, Elantra & Tucson Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
-        detailSummary: 'Genuine Hyundai MOBIS cold-range laser iridium spark plugs (NGK SILZKR8E9G / ILZKR8C8G) engineered for modern Hyundai Kona, Elantra, and Tucson GDI / T-GDI engines. Built with NGK heat range 8 thermal dissipation and a tight 0.9mm pre-gapped iridium tip.',
+        detailSummary: 'Genuine Hyundai MOBIS cold-range laser iridium plugs engineered for modern GDI and turbo engines in Kona, Elantra, and Tucson.',
         shortTitle: 'Kona • Elantra • Tucson',
         seoBlurb: 'Hyundai Kona, Elantra & Tucson Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G) featuring NGK heat range 8 and 0.9mm gap.',
         images: [
@@ -9244,10 +9353,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia Genuine MOBIS Iridium',
-        detailTitle: 'Kia Genuine MOBIS Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Kia MOBIS Iridium \u2014 Rio, Sportage & Cerato',
+        detailTitle: 'Kia MOBIS Iridium \u2014 Rio, Sportage & Cerato',
         seoTitle: 'Kia Rio, Sportage & Cerato Genuine OEM Iridium Plugs (18846-10060 / SILZKR6B10E)',
-        detailSummary: 'Genuine Kia MOBIS double precious metal iridium spark plugs engineered by NGK Korea for Kia Rio, Sportage, Cerato, Carens, Ceed, and Soul DOHC/GDI engines. Engineered for reliable ignition under load, crisp throttle response, and clean emissions.',
+        detailSummary: 'Genuine Kia MOBIS double precious metal spark plugs delivering reliable ignition and smooth idle across Rio, Sportage, Cerato, and Soul.',
         shortTitle: 'Rio • Sportage • Cerato • Carens • Soul',
         seoBlurb: 'Kia Rio, Sportage & Cerato Genuine OEM Iridium Plugs (18846-10060 / SILZKR6B10E) with 12mm × 1.25mm thread and 26.5mm extended reach.',
         images: [
@@ -9283,10 +9393,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia GDI MOBIS Laser Iridium',
-        detailTitle: 'Kia GDI MOBIS Laser Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Kia MOBIS Iridium \u2014 Cerato, Soul & Sportage',
+        detailTitle: 'Kia MOBIS Iridium \u2014 Cerato, Soul & Sportage',
         seoTitle: 'Kia Carens, Ceed, Rio, Soul & Sportage Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
-        detailSummary: 'Genuine Kia MOBIS heat range 7 laser iridium spark plugs (NGK SILZKR7B11) tailored for Kia Carens, Ceed, Rio, Soul, and Sportage engines. Delivers consistent spark energy and long-term electrode resistance in hot climate traffic.',
+        detailSummary: 'Genuine Kia MOBIS laser iridium spark plugs built for steady heat dissipation in Carens, Ceed, Rio, Soul, and Sportage engines.',
         shortTitle: 'Carens • Ceed • Rio • Soul • Sportage',
         seoBlurb: 'Kia Carens, Ceed, Rio, Soul & Sportage Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11) with NGK heat range 7 specification.',
         images: [
@@ -9321,10 +9432,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia Genuine MOBIS Laser Platinum',
-        detailTitle: 'Kia Genuine MOBIS Laser Platinum',
+        cardTitle: 'MOBIS Laser Platinum',
+        title: 'Kia MOBIS Platinum \u2014 Optima, Cerato & Sportage',
+        detailTitle: 'Kia MOBIS Platinum \u2014 Optima, Cerato & Sportage',
         seoTitle: 'Kia Optima, Cerato, Sportage & Rio Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
-        detailSummary: 'Genuine Kia MOBIS double-platinum OEM spark plugs (NGK PFR5N-11) built for Kia Optima, Cerato, Sportage, and Rio cylinder heads specifying M14 × 1.25mm threads with 19.0mm reach.',
+        detailSummary: 'Genuine Kia MOBIS double-platinum OEM spark plugs engineered for clean fuel burn and long service life in Optima, Cerato, and Sportage.',
         shortTitle: 'Optima • Cerato • Sportage • Rio',
         seoBlurb: 'Kia Optima, Cerato, Sportage & Rio Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11) with 14mm thread and 19.0mm standard reach.',
         images: [
@@ -9360,10 +9472,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia T-GDI MOBIS Laser Iridium',
-        detailTitle: 'Kia T-GDI MOBIS Laser Iridium',
+        cardTitle: 'MOBIS Laser Iridium',
+        title: 'Kia T-GDI Iridium \u2014 Seltos, Sportage & Soul',
+        detailTitle: 'Kia T-GDI Iridium \u2014 Seltos, Sportage & Soul',
         seoTitle: 'Kia Seltos, Sportage & Soul Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
-        detailSummary: 'Genuine Kia MOBIS heat range 8 laser iridium spark plugs (NGK SILZKR8E9G / ILZKR8C8G) engineered for modern Kia Seltos, Sportage, and Soul GDI & turbo engines. Pre-calibrated at 0.9mm for boosted ignition stability.',
+        detailSummary: 'Genuine Kia MOBIS cold-range laser iridium spark plugs built for GDI and turbo ignition stability in Seltos, Sportage, and Soul.',
         shortTitle: 'Seltos • Sportage • Soul',
         seoBlurb: 'Kia Seltos, Sportage & Soul Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G) with 12mm × 1.25mm thread and heat range 8.',
         images: [
@@ -9398,10 +9511,11 @@
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda OEM NGK Laser Iridium',
-        detailTitle: 'Honda OEM NGK Laser Iridium',
+        cardTitle: 'Honda NGK Iridium',
+        title: 'Honda NGK Iridium \u2014 Civic, Accord & CR-V',
+        detailTitle: 'Honda NGK Iridium \u2014 Civic, Accord & CR-V',
         seoTitle: 'Honda Civic, Accord & CR-V OEM Iridium Spark Plugs (12290-5A2-A01 / DILKAR7G11GS)',
-        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5A2-A01 / 12290-542-A01 / DILKAR7G11GS / DILKAR7H11GS) engineered for Honda Earth Dreams i-VTEC engines in Civic, Accord, CR-V, Fit, Jazz, and HR-V. Built with a 0.6mm laser-welded iridium center electrode and platinum ground pad.',
+        detailSummary: 'Genuine Honda NGK Japan laser iridium spark plugs engineered for Earth Dreams i-VTEC performance in Civic, Accord, CR-V, and HR-V.',
         shortTitle: 'Civic • Accord • CR-V • Fit • Jazz • HR-V',
         seoBlurb: 'Honda Civic, Accord & CR-V OEM Iridium Spark Plugs (12290-5A2-A01 / DILKAR7G11GS) with 12mm × 1.25mm narrow hex 14mm fitment.',
         images: [
@@ -9436,10 +9550,11 @@
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda Turbo NGK Laser Iridium',
-        detailTitle: 'Honda Turbo NGK Laser Iridium',
+        cardTitle: 'Honda Turbo Iridium',
+        title: 'Honda Turbo Iridium \u2014 Civic, CR-V & HR-V',
+        detailTitle: 'Honda Turbo Iridium \u2014 Civic, CR-V & HR-V',
         seoTitle: 'Honda Civic Si, Type R, CR-V & HR-V Turbo OEM Iridium Plugs (12290-5PA-A01 / ILZKAR8J8SY)',
-        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5PA-A01 / ILZKAR8J8SY) engineered specifically for Honda 1.5L and 2.0L VTEC Turbo engines in Civic, Civic Si, Civic Type R, CR-V, and HR-V. Features an extra-long 28.0mm reach and cold heat range 8 dissipation.',
+        detailSummary: 'Genuine Honda NGK Japan laser iridium spark plugs tailored for Honda VTEC Turbo engines in Civic, Civic Si, Type R, CR-V, and HR-V.',
         shortTitle: 'Civic • Civic Type R • Civic Si • CR-V • HR-V',
         seoBlurb: 'Honda Civic Si, Type R, CR-V & HR-V Turbo OEM Iridium Plugs (12290-5PA-A01 / ILZKAR8J8SY) with 28.0mm reach and 0.8mm turbo gap.',
         images: [
@@ -9474,10 +9589,11 @@
         priceGhs: 700,
         priceLabel: 'GH\u00A2700',
         packLabel: '4 PIECES',
-        title: 'Honda 1.5T NGK Double Iridium',
-        detailTitle: 'Honda 1.5T NGK Double Iridium',
+        cardTitle: 'Honda Double Iridium',
+        title: 'Honda Double Iridium \u2014 Accord, Civic & CR-V',
+        detailTitle: 'Honda Double Iridium \u2014 Accord, Civic & CR-V',
         seoTitle: 'Honda Accord, Civic & CR-V 1.5T OEM Laser Iridium Plugs (12290-6A0-A01 / DILKAR8P8SY)',
-        detailSummary: 'Genuine Honda NGK Japan Double Laser Iridium spark plugs (12290-6A0-A01 / DILKAR8P8SY) engineered for Honda direct-injection 1.5T and 2.0T engines in Accord, Civic, and CR-V. Combines dual noble-metal tips with heat range 8 thermal control.',
+        detailSummary: 'Genuine Honda NGK Japan double laser iridium plugs built for direct-injection 1.5T and 2.0T performance in Accord, Civic, and CR-V.',
         shortTitle: 'Accord • Civic • CR-V',
         seoBlurb: 'Honda Accord, Civic & CR-V 1.5T OEM Laser Iridium Plugs (12290-6A0-A01 / DILKAR8P8SY) with 0.8mm gap and heat range 8.',
         images: [
@@ -9512,10 +9628,11 @@
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda V6 NGK Laser Iridium',
-        detailTitle: 'Honda V6 NGK Laser Iridium',
+        cardTitle: 'Honda V6 Iridium',
+        title: 'Honda V6 NGK Iridium \u2014 Accord, Odyssey & Pilot',
+        detailTitle: 'Honda V6 NGK Iridium \u2014 Accord, Odyssey & Pilot',
         seoTitle: 'Honda Accord V6, Odyssey, Pilot & Crosstour OEM Iridium Plugs (12290-R70-A01 / ILZKR7B11S)',
-        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-R70-A01 / ILZKR7B11S) engineered for Honda J-Series 3.5L V6 i-VTEC engines in Accord, Odyssey, Pilot, and Crosstour. Built with M12 × 1.25mm long-reach geometry and heat range 7.',
+        detailSummary: 'Genuine Honda NGK Japan laser iridium spark plugs engineered for Honda 3.5L V6 i-VTEC engines in Accord, Odyssey, Pilot, and Crosstour.',
         shortTitle: 'Accord • Odyssey • Pilot • Crosstour',
         seoBlurb: 'Honda Accord V6, Odyssey, Pilot & Crosstour OEM Iridium Plugs (12290-R70-A01 / ILZKR7B11S) with 16mm hex and 26.5mm extended reach.',
         images: [
@@ -9551,10 +9668,11 @@
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda Earth Dreams NGK Iridium',
-        detailTitle: 'Honda Earth Dreams NGK Iridium',
+        cardTitle: 'Honda NGK Iridium',
+        title: 'Honda Earth Dreams \u2014 Fit, Jazz & HR-V',
+        detailTitle: 'Honda Earth Dreams \u2014 Fit, Jazz & HR-V',
         seoTitle: 'Honda Fit, Jazz, HR-V & City Earth Dreams OEM Iridium Plugs (12290-5R0-003 / DILZKAR7C11S)',
-        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5R0-003 / DILZKAR7C11S) engineered for Honda L13/L15 Earth Dreams direct-injection petrol engines in HR-V, Fit, Jazz, and City. Features a 0.6mm laser iridium center and taper-cut platinum ground tip.',
+        detailSummary: 'Genuine Honda NGK Japan laser iridium plugs built for crisp combustion and fuel efficiency in Fit, Jazz, HR-V, and City.',
         shortTitle: 'HR-V • Fit • Jazz • City',
         seoBlurb: 'Honda Fit, Jazz, HR-V & City Earth Dreams OEM Iridium Plugs (12290-5R0-003 / DILZKAR7C11S) with 14mm hex and 1.1mm factory gap.',
         images: [
@@ -9591,10 +9709,11 @@
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'Nissan Renault NGK Laser Platinum',
-        detailTitle: 'Nissan Renault NGK Laser Platinum',
+        cardTitle: 'NGK Laser Platinum',
+        title: 'NGK Laser Platinum \u2014 Nissan Tiida, Qashqai & X-Trail',
+        detailTitle: 'NGK Laser Platinum \u2014 Nissan Tiida, Qashqai & X-Trail',
         seoTitle: 'Nissan Tiida, Qashqai, X-Trail & Renault NGK Laser Platinum Plugs (LZKAR6AP11 / Stock #6643)',
-        detailSummary: 'Genuine NGK Japan Laser Platinum spark plugs (LZKAR6AP11 / Stock #6643) engineered for Nissan MR/HR/QR series engines including Tiida, Qashqai, X-Trail, Micra, Note, Cube, Sentra, and Sunny, as well as Renault Megane, Clio, Fluence, Duster, and Mazda Demio.',
+        detailSummary: 'Genuine NGK Japan Laser Platinum spark plugs engineered for smooth idle and coil longevity across Nissan, Renault, and Mazda petrol engines.',
         shortTitle: 'Tiida • Qashqai • X-Trail • Micra • Note',
         seoBlurb: 'Nissan Tiida, Qashqai, X-Trail & Renault NGK Laser Platinum Plugs (LZKAR6AP11 / Stock #6643) with 12mm × 1.25mm thread and 26.5mm reach.',
         images: [
@@ -9631,10 +9750,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Honda K-Series NGK Laser Iridium',
-        detailTitle: 'Honda K-Series NGK Laser Iridium',
+        cardTitle: 'NGK Laser Iridium',
+        title: 'Honda K-Series Iridium \u2014 Civic, CR-V & Accord',
+        detailTitle: 'Honda K-Series Iridium \u2014 Civic, CR-V & Accord',
         seoTitle: 'Honda Civic, CR-V & Accord 2.4L NGK Laser Iridium Plugs (IZFR6K-11S / Stock #5266)',
-        detailSummary: 'Genuine NGK Japan Laser Iridium spark plugs (IZFR6K-11S / Stock #5266) engineered for Honda K24, K20, and R18 engines in Civic, CR-V, Breeze, City, and Accord (7th Gen) 1.8L & 2.4L models.',
+        detailSummary: 'Genuine NGK Japan Laser Iridium spark plugs engineered for responsive ignition in Honda Civic, CR-V, City, and Accord i-VTEC engines.',
         shortTitle: 'Honda Civic • CR-V • Accord • City',
         seoBlurb: 'Honda Civic, CR-V & Accord 2.4L NGK Laser Iridium Plugs (IZFR6K-11S / Stock #5266) featuring 14mm thread, 19.0mm reach, and 1.1mm gap.',
         images: [
@@ -9672,10 +9792,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Standard-Reach Iridium TT',
-        detailTitle: 'DENSO Standard-Reach Iridium TT',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Honda, Mercedes & BMW',
+        detailTitle: 'DENSO Iridium TT \u2014 Honda, Mercedes & BMW',
         seoTitle: 'Honda, Mercedes, BMW & VW DENSO Iridium TT Upgrade Spark Plugs (IK20TT / Stock #4702)',
-        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip upgrade spark plugs (IK20TT / Stock #4702) for select Honda, Audi, BMW, Chevrolet, Mercedes-Benz, Suzuki, and Volkswagen engines requiring 14mm × 1.25mm, 19.0mm reach fitment and heat range 20.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum upgrade plugs engineered for sharper throttle response in Honda, Mercedes-Benz, BMW, and VW.',
         shortTitle: 'Honda • Audi • BMW • Mercedes • VW',
         seoBlurb: 'Honda, Mercedes, BMW & VW DENSO Iridium TT Upgrade Spark Plugs (IK20TT / Stock #4702) with 0.4mm iridium and 0.7mm platinum Twin-Tip.',
         images: [
@@ -9713,10 +9834,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota Kia DENSO Iridium TT',
-        detailTitle: 'Toyota Kia DENSO Iridium TT',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Corolla, Civic & Kia Rio',
+        detailTitle: 'DENSO Iridium TT \u2014 Corolla, Civic & Kia Rio',
         seoTitle: 'Toyota Corolla, Honda Civic & Kia Rio DENSO Iridium TT Plugs (IK16TT / Stock #4701)',
-        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip spark plugs (IK16TT / Stock #4701) for Toyota Corolla, Toyota Yaris, Honda Civic, Kia Rio, Kia Sportage, Mazda 2, Mazda 3, Volkswagen Golf IV, Polo, Dodge Journey, and Mercedes-Benz B-Class.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum plugs engineered for improved fuel economy in Toyota Corolla, Honda Civic, Kia Rio, and Sportage.',
         shortTitle: 'Corolla • Yaris • Civic • Rio • Sportage',
         seoBlurb: 'Toyota Corolla, Honda Civic & Kia Rio DENSO Iridium TT Plugs (IK16TT / Stock #4701) featuring 0.4mm Twin-Tip electrodes and 19.0mm reach.',
         images: [
@@ -9754,10 +9876,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Long-Reach DENSO Iridium TT',
-        detailTitle: 'Long-Reach DENSO Iridium TT',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Toyota, Hyundai & Nissan',
+        detailTitle: 'DENSO Iridium TT \u2014 Toyota, Hyundai & Nissan',
         seoTitle: 'Toyota, Hyundai, Kia & Nissan Long-Reach DENSO Iridium TT Plugs (IKH16TT / Stock #4703)',
-        detailSummary: 'Genuine DENSO Japan long-reach Iridium TT spark plugs (IKH16TT / Stock #4703) for Toyota, Lexus, Nissan, Infiniti, Hyundai, Kia, Mitsubishi, Subaru, Suzuki, Mazda, Peugeot, Citro\u00EBn, Renault, Fiat, Mercedes-Benz, Volvo, and Opel engines.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum upgrade plugs built for stronger ignitability across Toyota, Hyundai, Kia, and Nissan engines.',
         shortTitle: 'Toyota • Hyundai • Kia • Nissan • Lexus',
         seoBlurb: 'Toyota, Hyundai, Kia & Nissan Long-Reach DENSO Iridium TT Plugs (IKH16TT / Stock #4703) with 26.5mm extended reach and heat range 16.',
         images: [
@@ -9795,10 +9918,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Twin-Tip',
-        detailTitle: 'DENSO Iridium TT Twin-Tip',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Toyota, Honda & Lexus',
+        detailTitle: 'DENSO Iridium TT \u2014 Toyota, Honda & Lexus',
         seoTitle: 'DENSO Iridium TT Twin-Tip Upgrade Spark Plugs (IKH20TT / Stock #4704)',
-        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip long-reach upgrade spark plugs (IKH20TT / Stock #4704) for Toyota, Lexus, Honda, Nissan, Hyundai, Mitsubishi, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, BMW, Mercedes-Benz, Fiat, Land Rover, Volvo, Ford, and Smart engines.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum plugs engineered for extended durability in Toyota, Honda, Lexus, Hyundai, and European models.',
         shortTitle: 'Toyota • Honda • Hyundai • Lexus • BMW',
         seoBlurb: 'DENSO Iridium TT Twin-Tip Upgrade Spark Plugs (IKH20TT / Stock #4704) with 26.5mm extended reach and 0.4mm Twin-Tip ignitability.',
         images: [
@@ -9836,10 +9960,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Narrow-Thread DENSO Iridium TT',
-        detailTitle: 'Narrow-Thread DENSO Iridium TT',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Toyota, Lexus & Nissan',
+        detailTitle: 'DENSO Iridium TT \u2014 Toyota, Lexus & Nissan',
         seoTitle: 'Toyota, Lexus, Nissan & Mazda Narrow-Thread DENSO Iridium TT Plugs (IXEH20TT / Stock #4711)',
-        detailSummary: 'Genuine DENSO Japan narrow-thread Iridium TT spark plugs (IXEH20TT / Stock #4711) engineered for Toyota, Lexus, Nissan, Infiniti, Mazda, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, Renault, Dacia, Smart, Lotus, and Aston Martin M12 × 26.5mm cylinder heads.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum upgrade plugs engineered for smooth combustion in Toyota, Lexus, Nissan, and Mazda engines.',
         shortTitle: 'Toyota • Lexus • Nissan • Mazda • Subaru',
         seoBlurb: 'Toyota, Lexus, Nissan & Mazda Narrow-Thread DENSO Iridium TT Plugs (IXEH20TT / Stock #4711) with 12mm thread and 14mm hex.',
         images: [
@@ -9877,10 +10002,11 @@
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'High-Temp DENSO Iridium TT',
-        detailTitle: 'High-Temp DENSO Iridium TT',
+        cardTitle: 'DENSO Iridium TT',
+        title: 'DENSO Iridium TT \u2014 Toyota, Honda & Subaru',
+        detailTitle: 'DENSO Iridium TT \u2014 Toyota, Honda & Subaru',
         seoTitle: 'Toyota, Honda, Nissan & Subaru High-Temp DENSO Iridium TT Plugs (IXEH22TT / Stock #4712)',
-        detailSummary: 'Genuine DENSO Japan heat range 22 narrow-thread Iridium TT spark plugs (IXEH22TT / Stock #4712) engineered for Toyota, Lexus, Honda, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Daihatsu, Mercedes-Benz, Renault, Dacia, Jaguar, and Land Rover engines.',
+        detailSummary: 'Genuine DENSO Japan Twin-Tip iridium-platinum plugs engineered for high-load thermal stability in Toyota, Honda, Nissan, and Subaru engines.',
         shortTitle: 'Toyota • Honda • Lexus • Nissan • Mazda',
         seoBlurb: 'Toyota, Honda, Nissan & Subaru High-Temp DENSO Iridium TT Plugs (IXEH22TT / Stock #4712) featuring heat range 22 and 12mm × 26.5mm fitment.',
         images: [
@@ -10391,7 +10517,7 @@
       card.setAttribute('data-brand', getPlugFilterTags(plug).join(' '));
       card.setAttribute(
         'data-keywords',
-        `${plug.brand} ${plug.oemMaker} ${plug.partCode} ${plug.oemNumber} ${plug.ngkStamping || ''} ${plug.models.join(' ')} ${plug.priceLabel} ${plug.priceGhs} ${getPlugFilterTags(plug).join(' ')}`.toLowerCase()
+        `${plug.brand} ${plug.cardTitle || ''} ${plug.title || ''} ${plug.detailTitle || ''} ${plug.oemMaker} ${plug.partCode} ${plug.oemNumber} ${plug.ngkStamping || ''} ${plug.models.join(' ')} ${plug.priceLabel} ${plug.priceGhs} ${getPlugFilterTags(plug).join(' ')}`.toLowerCase()
       );
 
       card.addEventListener('pointerenter', () => {
@@ -10430,12 +10556,12 @@
       const metaRow = document.createElement('div');
       metaRow.className = 'flex items-center justify-between gap-2';
       const eyebrow = document.createElement('span');
-      eyebrow.className = 'text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-porscheRed';
+      eyebrow.className = 'text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-porscheRed truncate';
       eyebrow.textContent = plug.brand.toLowerCase() === String(plug.makerTag || '').toLowerCase()
         ? `${plug.brand} \u2022 ${plug.seriesLabel || 'JAPAN OEM'}`
         : `${plug.brand} \u2022 ${plug.makerTag.toUpperCase()}`;
       const packBadge = document.createElement('span');
-      packBadge.className = 'text-[9px] sm:text-[10px] font-medium text-silverMuted shrink-0';
+      packBadge.className = 'text-[9px] sm:text-[10px] font-mono font-medium text-silverMuted shrink-0';
       packBadge.textContent = plug.packLabel;
       metaRow.appendChild(eyebrow);
       metaRow.appendChild(packBadge);
@@ -10445,7 +10571,7 @@
       const partTitleLink = document.createElement('a');
       partTitleLink.href = skuPath;
       partTitleLink.className = 'hover:text-white focus:outline-none';
-      partTitleLink.textContent = plug.title;
+      partTitleLink.textContent = plug.cardTitle || plug.title;
       partTitleLink.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
@@ -10455,22 +10581,12 @@
       partTitle.appendChild(partTitleLink);
 
       const partCodeLine = document.createElement('div');
-      partCodeLine.className = 'text-[10px] sm:text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-300 break-words';
+      partCodeLine.className = 'text-[10px] sm:text-[11px] font-mono font-medium uppercase tracking-wider text-zinc-300 break-words';
       partCodeLine.textContent = plug.oemNumber;
 
       content.appendChild(metaRow);
       content.appendChild(partTitle);
       content.appendChild(partCodeLine);
-
-      const modelsList = Array.isArray(plug.models) ? plug.models : [];
-      const visibleModels = modelsList.length > 5 ? modelsList.slice(0, 5) : modelsList;
-      const modelCopy = visibleModels.length > 0 ? `${visibleModels.join(', ')}, etc.` : '';
-
-      const fitDesc = document.createElement('p');
-      fitDesc.className = 'text-[11px] sm:text-xs text-zinc-400 leading-relaxed line-clamp-2';
-      fitDesc.textContent = modelCopy;
-
-      content.appendChild(fitDesc);
       topBlock.appendChild(content);
 
       const footer = document.createElement('div');
@@ -10559,12 +10675,12 @@
       codeRow.appendChild(arrowSpan);
 
       const partEl = document.createElement('div');
-      partEl.className = 'text-sm font-extrabold uppercase text-white break-words';
+      partEl.className = 'text-xs sm:text-sm font-mono font-semibold uppercase text-white break-words';
       partEl.textContent = item.ngkStamping ? `${item.partCode} (${item.ngkStamping})` : item.partCode;
 
       const metaEl = document.createElement('div');
       metaEl.className = 'text-[11px] text-silverMuted truncate mt-0.5';
-      metaEl.textContent = item.shortTitle;
+      metaEl.textContent = item.cardTitle || item.shortTitle;
 
       infoWrap.appendChild(codeRow);
       infoWrap.appendChild(partEl);
@@ -10597,7 +10713,7 @@
       }));
       article.appendChild(mediaWrap);
 
-      // Below Pictures: Eyebrow, Product Title, Woven Compatible Models & Price Strip
+      // Below Pictures: Eyebrow, Max-2-Line SEO Title, Monospace OEM Code & Concise Summary
       const summaryBlock = document.createElement('div');
       summaryBlock.id = 'plugDetailSummaryBlock';
       summaryBlock.className = 'pb-5 border-b border-white/10 space-y-3';
@@ -10615,24 +10731,22 @@
 
       const titleEl = document.createElement('h1');
       titleEl.id = 'plugDetailTitle';
-      titleEl.className = 'text-2xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-tight';
+      titleEl.className = 'text-2xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-tight line-clamp-2';
       titleEl.textContent = plug.detailTitle || plug.title || `${plug.brand} Genuine OEM Spark Plug`;
 
       const partCodeEl = document.createElement('div');
       partCodeEl.id = 'plugDetailPartCode';
-      partCodeEl.className = 'text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-zinc-300';
+      partCodeEl.className = 'text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-zinc-300';
       partCodeEl.textContent = plug.oemNumber;
 
-      const detailModels = Array.isArray(plug.models) ? plug.models : [];
-      const modelsPhrase = detailModels.length > 0 ? ` for ${plug.brand} ${detailModels.join(', ')}, etc.` : '';
       const summaryPara = document.createElement('p');
       summaryPara.id = 'plugDetailDescription';
-      summaryPara.className = 'text-sm sm:text-base text-zinc-200 leading-relaxed max-w-3xl';
-      summaryPara.textContent = plug.detailSummary || plug.summary || `Genuine OEM spark plugs (${plug.oemNumber})${modelsPhrase}`;
+      summaryPara.className = 'text-sm sm:text-base text-zinc-200 leading-relaxed max-w-3xl line-clamp-2';
+      summaryPara.textContent = plug.detailSummary || plug.summary || `Genuine ${plug.brand} OEM spark plugs engineered for verified performance.`;
 
       const priceStrip = document.createElement('div');
       priceStrip.className = 'flex flex-wrap items-center gap-3 pt-1';
-      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span>`;
+      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span>`;
 
       summaryBlock.appendChild(eyebrowRow);
       summaryBlock.appendChild(titleEl);
@@ -10680,16 +10794,28 @@
 
       article.appendChild(specCard);
 
-      // Step 1 Primary CTA: Proceed to Dedicated Checkout View + Direct WhatsApp Order Button
+      // Primary Actions: ADD TO CART + Order Now (Single Set) + Order on WhatsApp
       const proceedWrap = document.createElement('div');
       proceedWrap.id = 'plugProceedOrderWrap';
       proceedWrap.className = 'pt-0 space-y-2.5';
 
+      const addToCartBtn = document.createElement('button');
+      addToCartBtn.type = 'button';
+      addToCartBtn.id = 'addToCartBtn';
+      addToCartBtn.className = 'w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-6 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-widest inline-flex items-center justify-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white';
+      addToCartBtn.innerHTML = '<i class="fas fa-shopping-bag text-sm" aria-hidden="true"></i><span>Add to Cart</span><span class="text-white/80 font-mono text-xs tabular-nums">&bull; ' + plug.priceLabel + '</span>';
+      addToCartBtn.addEventListener('click', () => {
+        addToCart(plug.id, 1, { openDrawer: true });
+      });
+
+      const secondaryActionRow = document.createElement('div');
+      secondaryActionRow.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
       const proceedBtn = document.createElement('button');
       proceedBtn.type = 'button';
       proceedBtn.id = 'proceedToOrderBtn';
-      proceedBtn.className = 'w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-6 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-widest inline-flex items-center justify-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-white';
-      proceedBtn.innerHTML = '<span>Proceed to Order</span><span aria-hidden="true" class="text-base leading-none">&rarr;</span>';
+      proceedBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-[#141518] hover:bg-[#1B1D22] border border-[#2A2D32] hover:border-[#3A3E46] text-xs font-extrabold uppercase tracking-wider text-white inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40';
+      proceedBtn.innerHTML = '<span>Buy Now (Express Checkout)</span><span aria-hidden="true">&rarr;</span>';
       proceedBtn.addEventListener('click', () => {
         openPlugCheckoutPage(plug.id);
       });
@@ -10700,11 +10826,13 @@
       directWaBtn.href = `https://wa.me/233240118846?text=${directWaPrefill}`;
       directWaBtn.target = '_blank';
       directWaBtn.rel = 'noopener noreferrer';
-      directWaBtn.className = 'w-full py-3.5 px-6 rounded-xl bg-[#111114] hover:bg-[#18181C] border border-[#26262B] hover:border-[#3A3A42] text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40';
+      directWaBtn.className = 'w-full py-3.5 px-5 rounded-xl bg-[#111114] hover:bg-[#18181C] border border-[#26262B] hover:border-[#3A3A42] text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40';
       directWaBtn.innerHTML = '<i class="fab fa-whatsapp text-sm text-emerald-400/90" aria-hidden="true"></i><span>Order on WhatsApp</span>';
 
-      proceedWrap.appendChild(proceedBtn);
-      proceedWrap.appendChild(directWaBtn);
+      secondaryActionRow.appendChild(proceedBtn);
+      secondaryActionRow.appendChild(directWaBtn);
+      proceedWrap.appendChild(addToCartBtn);
+      proceedWrap.appendChild(secondaryActionRow);
       article.appendChild(proceedWrap);
 
       // Related & Suggested OEM Spark Plugs Section (strictly 3 same-brand/maker products)
@@ -10759,6 +10887,324 @@
       bodyEl.appendChild(article);
     }
 
+    /* ================= FLOATING TITANIUM ORDER CART ENGINE ================= */
+    const KASH_CART_STORAGE_KEY = 'kash_option_cart_v1';
+    let kashCart = [];
+    let cartPreviousOverflow = '';
+
+    function loadKashCart() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(KASH_CART_STORAGE_KEY) : null;
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          kashCart = parsed
+            .map(entry => ({
+              plugId: String((entry && entry.plugId) || ''),
+              qty: Math.max(1, Math.min(200, parseInt(entry && entry.qty, 10) || 1))
+            }))
+            .filter(entry => plugDetailCatalog.some(p => p.id === entry.plugId));
+        }
+      } catch (_err) {}
+    }
+
+    function saveKashCart() {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(KASH_CART_STORAGE_KEY, JSON.stringify(kashCart));
+        }
+      } catch (_err) {}
+    }
+
+    function getCartTotalSets() {
+      return kashCart.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    }
+
+    function getCartTotalGhs() {
+      return kashCart.reduce((sum, item) => {
+        const p = plugDetailCatalog.find(pl => pl.id === item.plugId);
+        return sum + (p ? p.priceGhs * (Number(item.qty) || 1) : 0);
+      }, 0);
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById('headerCartCountBadge');
+      const titleCount = document.getElementById('cartDrawerTitleCount');
+      const totalSets = getCartTotalSets();
+      if (badge) {
+        badge.textContent = String(totalSets);
+        badge.hidden = totalSets <= 0;
+      }
+      if (titleCount) {
+        titleCount.textContent = `(${totalSets})`;
+      }
+    }
+
+    function getSwapCandidatesForPlug(plug) {
+      if (!plug) return plugDetailCatalog.slice();
+      const sameBrand = [];
+      const sameSpec = [];
+      const others = [];
+      plugDetailCatalog.forEach(candidate => {
+        if (candidate.id === plug.id) return;
+        if (candidate.brand === plug.brand) {
+          sameBrand.push(candidate);
+        } else if (candidate.threadSize === plug.threadSize && candidate.reach === plug.reach) {
+          sameSpec.push(candidate);
+        } else {
+          others.push(candidate);
+        }
+      });
+      return [...sameBrand, ...sameSpec, ...others];
+    }
+
+    function addToCart(plugId, qtyToAdd, options) {
+      const plug = plugDetailCatalog.find(p => p.id === plugId);
+      if (!plug) return;
+      const opts = options || {};
+      const delta = Math.max(1, parseInt(qtyToAdd, 10) || 1);
+      playLuxuryMicroTap();
+
+      const existing = kashCart.find(item => item.plugId === plug.id);
+      if (existing) {
+        existing.qty = Math.min(200, (Number(existing.qty) || 1) + delta);
+      } else {
+        kashCart.push({ plugId: plug.id, qty: Math.min(200, delta) });
+      }
+      saveKashCart();
+      updateCartBadge();
+      renderCartDrawer();
+
+      if (opts.openDrawer !== false) {
+        openCartDrawer();
+      }
+    }
+
+    function updateCartItemQty(index, delta) {
+      if (!kashCart[index]) return;
+      playLuxuryMicroTap();
+      const nextQty = (Number(kashCart[index].qty) || 1) + delta;
+      if (nextQty <= 0) {
+        kashCart.splice(index, 1);
+      } else {
+        kashCart[index].qty = Math.min(200, nextQty);
+      }
+      saveKashCart();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(index) {
+      if (!kashCart[index]) return;
+      playLuxuryMicroTap();
+      kashCart.splice(index, 1);
+      saveKashCart();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function swapCartItem(index, newPlugId) {
+      if (!kashCart[index] || !newPlugId || kashCart[index].plugId === newPlugId) return;
+      const targetPlug = plugDetailCatalog.find(p => p.id === newPlugId);
+      if (!targetPlug) return;
+      playLuxuryMicroTap();
+
+      const currentQty = Number(kashCart[index].qty) || 1;
+      const duplicateIdx = kashCart.findIndex((it, idx) => idx !== index && it.plugId === newPlugId);
+      if (duplicateIdx >= 0) {
+        kashCart[duplicateIdx].qty = Math.min(200, (Number(kashCart[duplicateIdx].qty) || 1) + currentQty);
+        kashCart.splice(index, 1);
+      } else {
+        kashCart[index].plugId = newPlugId;
+      }
+      saveKashCart();
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const bodyEl = document.getElementById('kashCartDrawerBody');
+      const footerEl = document.getElementById('kashCartDrawerFooter');
+      if (!bodyEl || !footerEl) return;
+
+      const escCart = str => String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+
+      bodyEl.innerHTML = '';
+      footerEl.innerHTML = '';
+      updateCartBadge();
+
+      if (kashCart.length === 0) {
+        bodyEl.innerHTML = `
+          <div class="kash-cart-item-card rounded-2xl p-6 text-center space-y-3 my-4">
+            <div class="w-11 h-11 rounded-full bg-white/[0.04] border border-[#2A2D32] flex items-center justify-center mx-auto text-silverMuted">
+              <i class="fas fa-shopping-bag text-sm" aria-hidden="true"></i>
+            </div>
+            <h3 class="text-sm font-extrabold uppercase tracking-tight text-white">Your Order Cart Is Empty</h3>
+            <p class="text-xs text-silverMuted leading-relaxed">Select any genuine NGK, DENSO, or MOBIS spark plug set to build your order.</p>
+          </div>
+        `;
+        const browseBtn = document.createElement('button');
+        browseBtn.type = 'button';
+        browseBtn.className = 'w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3.5 px-5 rounded-xl text-xs font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2';
+        browseBtn.innerHTML = '<span>Browse Spark Plugs</span><span aria-hidden="true">&rarr;</span>';
+        browseBtn.addEventListener('click', () => {
+          closeCartDrawer();
+          showPage('catalogue', null, true);
+        });
+        footerEl.appendChild(browseBtn);
+        return;
+      }
+
+      kashCart.forEach((item, index) => {
+        const plug = plugDetailCatalog.find(p => p.id === item.plugId);
+        if (!plug) return;
+
+        const thumbSrc = (plug.images && plug.images[0]) || 'https://iili.io/oHVNlFS.png';
+        const lineTotal = plug.priceGhs * item.qty;
+        const swapOptions = getSwapCandidatesForPlug(plug);
+
+        const card = document.createElement('div');
+        card.className = 'kash-cart-item-card rounded-2xl p-4 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="kash-cart-thumb kash-studio-thumb w-14 h-14 shrink-0">
+              <img src="${escCart(thumbSrc)}" alt="${escCart(buildPlugSeoImageAlt(plug))}" referrerpolicy="no-referrer" class="w-full h-full object-contain object-center">
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[9px] font-bold uppercase tracking-widest text-[#E31818]">${escCart(plug.brand)} &bull; ${escCart(plug.packLabel)}</span>
+                <button type="button" data-cart-remove="${index}" aria-label="Remove ${escCart(plug.oemNumber)}" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors shrink-0">Remove</button>
+              </div>
+              <h4 class="text-xs sm:text-sm font-extrabold uppercase text-white tracking-tight leading-snug mt-0.5">${escCart(plug.cardTitle || plug.detailTitle)}</h4>
+              <div class="text-[11px] font-mono font-medium uppercase tracking-wider text-zinc-300 mt-0.5 break-words">${escCart(plug.oemNumber)}</div>
+            </div>
+          </div>
+
+          <div>
+            <label for="cartSwapSelect_${index}" class="block text-[9px] font-bold uppercase tracking-wider text-silverMuted mb-1">Swap With Compatible / Alternative Plug</label>
+            <div class="relative">
+              <select id="cartSwapSelect_${index}" data-cart-swap="${index}" class="w-full bg-[#0E0E10] border border-[#2A2D32] focus:border-[#E31818] text-white rounded-xl pl-3 pr-8 py-2 text-xs font-medium outline-none appearance-none cursor-pointer">
+                <option value="${escCart(plug.id)}" selected>Current: ${escCart(plug.brand)} ${escCart(plug.partCode)} (${escCart(plug.priceLabel)})</option>
+                ${swapOptions.map(c => `<option value="${escCart(c.id)}">${escCart(c.brand)} &bull; ${escCart(c.partCode)} &bull; ${escCart(c.cardTitle || c.title)} (${escCart(c.priceLabel)})</option>`).join('')}
+              </select>
+              <span aria-hidden="true" class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 text-xs leading-none">&#9662;</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+            <div class="inline-flex items-center rounded-full bg-[#0A0A0D] border border-[#2A2D32] p-0.5 gap-1" role="group" aria-label="Quantity selector">
+              <button type="button" data-cart-minus="${index}" aria-label="Decrease sets" class="w-7 h-7 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-bold text-xs flex items-center justify-center transition-colors">&minus;</button>
+              <span class="min-w-[3rem] text-center text-[11px] font-mono font-semibold text-white px-1 tabular-nums">${item.qty} ${item.qty === 1 ? 'Set' : 'Sets'}</span>
+              <button type="button" data-cart-plus="${index}" aria-label="Increase sets" class="w-7 h-7 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-bold text-xs flex items-center justify-center transition-colors">+</button>
+            </div>
+            <div class="text-right">
+              <span class="block text-[9px] uppercase tracking-wider text-silverMuted">${item.qty * 4} pcs total</span>
+              <span class="text-sm font-black text-white tracking-tight tabular-nums">GH\u00A2${lineTotal.toLocaleString('en-US')}</span>
+            </div>
+          </div>
+        `;
+
+        resolveStudioBgColor(thumbSrc, color => {
+          const thumbEl = card.querySelector('.kash-cart-thumb');
+          if (thumbEl) thumbEl.style.backgroundColor = color;
+        });
+
+        card.querySelector(`[data-cart-minus="${index}"]`).addEventListener('click', () => updateCartItemQty(index, -1));
+        card.querySelector(`[data-cart-plus="${index}"]`).addEventListener('click', () => updateCartItemQty(index, 1));
+        card.querySelector(`[data-cart-remove="${index}"]`).addEventListener('click', () => removeCartItem(index));
+        card.querySelector(`[data-cart-swap="${index}"]`).addEventListener('change', e => swapCartItem(index, e.target.value));
+
+        bodyEl.appendChild(card);
+      });
+
+      const totalSets = getCartTotalSets();
+      const grandTotal = getCartTotalGhs();
+      const modeHint = kashCart.length === 1
+        ? 'Single-item checkout includes quick vehicle fitment verification.'
+        : `${kashCart.length} different spark plug items ready for instant dispatch checkout.`;
+
+      footerEl.innerHTML = `
+        <div class="flex items-baseline justify-between gap-3">
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-widest text-silverMuted">Subtotal (${totalSets} ${totalSets === 1 ? 'Set' : 'Sets'})</span>
+            <span class="block text-[11px] text-zinc-400 mt-0.5">${modeHint}</span>
+          </div>
+          <span class="text-xl font-black text-white tracking-tight tabular-nums shrink-0">GH\u00A2${grandTotal.toLocaleString('en-US')}</span>
+        </div>
+        <button type="button" id="cartCheckoutBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3.5 px-5 rounded-xl text-xs font-extrabold uppercase tracking-widest inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+          <span>Proceed to Checkout</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <button type="button" id="cartBrowseMoreBtn" class="w-full py-3 px-4 rounded-xl bg-[#111315] hover:bg-[#191B1F] border border-[#2A2D32] hover:border-[#3A3E46] text-xs font-bold uppercase tracking-wider text-zinc-200 hover:text-white inline-flex items-center justify-center gap-2 transition-colors">
+          <span>+ Browse More Spark Plugs</span>
+        </button>
+      `;
+
+      footerEl.querySelector('#cartCheckoutBtn').addEventListener('click', () => {
+        closeCartDrawer();
+        openCartCheckoutPage();
+      });
+      footerEl.querySelector('#cartBrowseMoreBtn').addEventListener('click', () => {
+        playLuxuryMicroTap();
+        closeCartDrawer();
+        showPage('catalogue', null, true);
+      });
+    }
+
+    function openCartDrawer() {
+      if (typeof closeMenu === 'function') closeMenu();
+      if (typeof closeSalesChat === 'function') closeSalesChat();
+      renderCartDrawer();
+      const drawer = document.getElementById('kashCartDrawer');
+      const backdrop = document.getElementById('kashCartBackdrop');
+      const btn = document.getElementById('headerCartBtn');
+      if (drawer) {
+        drawer.hidden = false;
+        drawer.setAttribute('aria-hidden', 'false');
+        void drawer.offsetWidth;
+        drawer.classList.add('is-open');
+      }
+      if (backdrop) {
+        backdrop.classList.add('is-open');
+      }
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+      }
+      if (document.body) {
+        cartPreviousOverflow = document.body.style.overflow || '';
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('kashCartDrawer');
+      const backdrop = document.getElementById('kashCartBackdrop');
+      const btn = document.getElementById('headerCartBtn');
+      if (drawer) {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => {
+          if (drawer && !drawer.classList.contains('is-open')) {
+            drawer.hidden = true;
+          }
+        }, 280);
+      }
+      if (backdrop) {
+        backdrop.classList.remove('is-open');
+      }
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      if (document.body) {
+        document.body.style.overflow = cartPreviousOverflow || '';
+      }
+    }
+
     const CHECKOUT_BRAND_MODELS = {
       Toyota: [
         'Camry', 'Corolla', 'Corolla Cross', 'RAV4', 'Vios', 'Avalon',
@@ -10780,11 +11226,96 @@
       ]
     };
 
-    const CHECKOUT_ENGINE_CAPACITIES = [
-      '1.0L', '1.2L', '1.3L', '1.4L', '1.5L', '1.6L', '1.8L',
-      '2.0L', '2.4L', '2.5L', '2.7L', '3.0L', '3.5L', '4.0L',
-      '4.6L', '5.7L'
-    ];
+    const CHECKOUT_NON_CORE_MAKE_ENGINES = {
+      nissan: ['1.2L', '1.5L', '1.6L', '2.0L', '2.5L'],
+      renault: ['1.2L Turbo', '1.5L', '1.6L', '2.0L'],
+      mazda: ['1.3L', '1.5L', '2.0L', '2.5L'],
+      'mercedes-benz': ['1.6L Turbo', '1.8L Turbo', '2.0L Turbo', '3.0L V6'],
+      bmw: ['1.6L Turbo', '2.0L Turbo', '3.0L'],
+      volkswagen: ['1.2L Turbo', '1.4L Turbo', '1.6L', '2.0L Turbo'],
+      audi: ['1.4L Turbo', '1.8L Turbo', '2.0L Turbo'],
+      lexus: ['2.0L Turbo', '2.5L', '3.5L V6'],
+      infiniti: ['2.0L Turbo', '2.5L', '3.5L V6'],
+      mitsubishi: ['1.5L', '1.6L', '2.0L', '2.4L'],
+      subaru: ['1.6L', '2.0L', '2.5L'],
+      suzuki: ['1.0L', '1.2L', '1.4L', '1.5L', '1.6L'],
+      peugeot: ['1.2L Turbo', '1.6L', '2.0L'],
+      dodge: ['2.0L', '2.4L', '3.6L V6'],
+      chevrolet: ['1.4L Turbo', '1.6L', '1.8L', '2.4L']
+    };
+
+    const CHECKOUT_YEAR_ENGINE_RULES = {
+      toyota: {
+        camry: yr => yr >= 2018 ? ['2.0L', '2.5L', '3.5L V6'] : (yr >= 2007 ? ['2.4L', '2.5L', '3.5L V6'] : ['2.4L', '3.0L V6', '3.5L V6']),
+        corolla: yr => yr >= 2019 ? ['1.5L', '1.8L', '2.0L'] : ['1.3L', '1.5L', '1.6L', '1.8L'],
+        'corolla cross': () => ['1.8L', '2.0L'],
+        rav4: yr => yr >= 2013 ? ['2.0L', '2.5L'] : ['2.0L', '2.4L', '3.5L V6'],
+        highlander: yr => yr >= 2020 ? ['2.4L Turbo', '2.5L', '3.5L V6'] : ['2.7L', '3.3L V6', '3.5L V6'],
+        avalon: yr => yr >= 2013 ? ['2.5L', '3.5L V6'] : ['3.0L V6', '3.5L V6'],
+        yaris: yr => yr >= 2014 ? ['1.3L', '1.5L'] : ['1.0L', '1.3L', '1.5L'],
+        prius: yr => yr >= 2023 ? ['2.0L'] : ['1.5L', '1.8L'],
+        tacoma: yr => yr >= 2024 ? ['2.4L Turbo'] : (yr >= 2016 ? ['2.7L', '3.5L V6'] : ['2.7L', '4.0L V6']),
+        tundra: yr => yr >= 2022 ? ['3.4L Turbo V6'] : ['4.0L V6', '4.6L V8', '5.7L V8']
+      },
+      honda: {
+        accord: yr => yr >= 2018 ? ['1.5L Turbo', '2.0L', '2.0L Turbo'] : ['2.0L', '2.4L', '3.5L V6'],
+        civic: yr => yr >= 2016 ? ['1.5L Turbo', '2.0L', '2.0L Turbo'] : ['1.5L', '1.6L', '1.8L', '2.0L'],
+        'cr-v': yr => yr >= 2017 ? ['1.5L Turbo', '2.0L', '2.4L'] : ['2.0L', '2.4L'],
+        'hr-v': yr => yr >= 2022 ? ['1.5L', '1.5L Turbo', '2.0L'] : ['1.5L', '1.8L']
+      },
+      hyundai: {
+        elantra: yr => yr >= 2021 ? ['1.6L', '2.0L'] : ['1.6L', '1.8L', '2.0L'],
+        sonata: yr => yr >= 2020 ? ['1.6L Turbo', '2.0L', '2.5L'] : ['1.6L Turbo', '2.0L', '2.0L Turbo', '2.4L'],
+        tucson: yr => yr >= 2022 ? ['1.6L Turbo', '2.0L'] : ['1.6L', '1.6L Turbo', '2.0L', '2.4L'],
+        'santa fe': yr => yr >= 2021 ? ['2.5L', '2.5L Turbo', '1.6L Turbo'] : ['2.0L Turbo', '2.4L', '3.3L V6', '3.5L V6']
+      },
+      kia: {
+        sportage: yr => yr >= 2022 ? ['1.6L Turbo', '2.0L', '2.4L'] : ['1.6L', '1.6L Turbo', '2.0L', '2.4L'],
+        optima: yr => yr >= 2021 ? ['1.6L Turbo', '2.0L', '2.5L'] : ['1.6L Turbo', '2.0L', '2.0L Turbo', '2.4L'],
+        cerato: () => ['1.6L', '1.8L', '2.0L'],
+        sorento: yr => yr >= 2021 ? ['1.6L Turbo', '2.5L', '2.5L Turbo'] : ['2.4L', '3.3L V6', '3.5L V6']
+      }
+    };
+
+    function getCheckoutEngineCapacities(makeVal, modelVal, yearVal, plug) {
+      const makeClean = String(makeVal || '').trim();
+      const modelClean = String(modelVal || '').trim();
+      const yrNum = parseInt(yearVal, 10) || 0;
+      const makeLower = makeClean.toLowerCase();
+      const modelLower = modelClean.toLowerCase();
+      const verifyLabel = 'Not Sure / Verify by VIN';
+
+      if (['toyota', 'honda', 'hyundai', 'kia'].includes(makeLower)) {
+        const canonicalBrand = makeLower.charAt(0).toUpperCase() + makeLower.slice(1);
+        const mapped = getFlowEngineOptions(canonicalBrand, modelClean);
+        let engines = mapped.filter(e => e !== verifyLabel);
+
+        const brandRules = CHECKOUT_YEAR_ENGINE_RULES[makeLower];
+        if (brandRules && modelClean && yrNum > 0) {
+          const ruleKey = Object.keys(brandRules).find(k => k === modelLower || modelLower.includes(k));
+          if (ruleKey) {
+            const preferred = brandRules[ruleKey](yrNum);
+            const narrowed = engines.filter(e => preferred.includes(e));
+            if (narrowed.length >= 1) {
+              engines = narrowed;
+            }
+          }
+        }
+        return [...engines, verifyLabel];
+      }
+
+      if (makeLower && CHECKOUT_NON_CORE_MAKE_ENGINES[makeLower]) {
+        return [...CHECKOUT_NON_CORE_MAKE_ENGINES[makeLower], verifyLabel];
+      }
+
+      if (plug) {
+        const isTurboPlug = /turbo|0\.8mm|0\.9mm/i.test(`${plug.gap} ${plug.detailSummary || ''}`);
+        const isNarrowM12 = /^12mm/i.test(String(plug.threadSize || ''));
+        if (isTurboPlug) return ['1.5L Turbo', '1.6L Turbo', '2.0L Turbo', verifyLabel];
+        if (isNarrowM12) return ['1.2L', '1.5L', '1.6L', '2.0L', verifyLabel];
+      }
+      return ['1.6L', '1.8L', '2.0L', '2.4L', '3.5L V6', verifyLabel];
+    }
 
     function generateOrderConfirmationCode() {
       const stamp = Date.now().toString(36).toUpperCase().slice(-4);
@@ -10797,18 +11328,45 @@
       if (!plug) return;
       playLuxuryMicroTap();
       activeProductPlugId = plug.id;
+      activeCheckoutMode = 'direct';
       showPage(`checkout-${plug.id}`, null, true);
+    }
+
+    function openCartCheckoutPage() {
+      if (!Array.isArray(kashCart) || kashCart.length === 0) {
+        showPage('catalogue', null, true);
+        return;
+      }
+      playLuxuryMicroTap();
+      const firstPlug = plugDetailCatalog.find(p => p.id === kashCart[0].plugId) || plugDetailCatalog[0];
+      if (!firstPlug) return;
+      activeProductPlugId = firstPlug.id;
+      activeCheckoutMode = 'cart';
+      showPage('checkout', null, true);
     }
 
     function backToSpecsFromCheckout() {
       playLuxuryMicroTap();
+      if (activeCheckoutMode === 'cart' && kashCart.length > 1) {
+        openCartDrawer();
+        return;
+      }
       const targetId = activeProductPlugId || (plugDetailCatalog[0] && plugDetailCatalog[0].id) || 'toyota-sc20hr11';
       showPage(`product-${targetId}`, null, true);
     }
 
-    function renderCheckoutPageContent(plug) {
+    function renderCheckoutPageContent(plug, explicitMode) {
       const bodyEl = document.getElementById('checkoutPageBody');
-      if (!bodyEl || !plug) return;
+      if (!bodyEl) return;
+
+      const mode = explicitMode || activeCheckoutMode || 'direct';
+      const isCartMultiMode = mode === 'cart' && kashCart.length > 1;
+      const isCartSingleMode = mode === 'cart' && kashCart.length === 1;
+      const targetPlug = isCartSingleMode
+        ? (plugDetailCatalog.find(p => p.id === kashCart[0].plugId) || plug || plugDetailCatalog[0])
+        : (plug || plugDetailCatalog[0]);
+
+      if (!targetPlug && !isCartMultiMode) return;
       bodyEl.innerHTML = '';
 
       const escHtml = str => String(str || '')
@@ -10818,10 +11376,334 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
+      const backBtnEl = document.getElementById('checkoutBackBtn');
+      const topStepPillEl = document.getElementById('checkoutTopStepPill');
+      const baseInputClass = 'w-full bg-[#0E0E10] border border-[#222225] focus:border-[#E31818] text-white rounded-xl px-4 py-3 text-base outline-none transition-colors placeholder:text-zinc-500 placeholder:text-xs';
+      const baseSelectClass = `${baseInputClass} appearance-none pr-10 cursor-pointer`;
+
+      /* ---------- MULTI-ITEM CART CHECKOUT BRANCH (NO SINGLE-CAR FITMENT) ---------- */
+      if (isCartMultiMode) {
+        if (backBtnEl) {
+          backBtnEl.innerHTML = '<span aria-hidden="true">&larr;</span><span>Edit Order Cart</span>';
+        }
+        if (topStepPillEl) {
+          topStepPillEl.textContent = `Multi-Item Cart (${getCartTotalSets()} Sets) \u2022 Express Checkout`;
+        }
+
+        const checkoutShell = document.createElement('div');
+        checkoutShell.id = 'checkoutActiveFlow';
+        checkoutShell.className = 'space-y-6';
+
+        const cartRowsHtml = kashCart.map((item, idx) => {
+          const itemPlug = plugDetailCatalog.find(p => p.id === item.plugId);
+          if (!itemPlug) return '';
+          const thumbSrc = (itemPlug.images && itemPlug.images[0]) || 'https://iili.io/oHVNlFS.png';
+          const lineTotal = itemPlug.priceGhs * item.qty;
+          return `
+            <div class="kash-cart-item-card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5" data-multi-item-idx="${idx}">
+              <div class="flex items-center gap-3.5 min-w-0">
+                <div class="kash-multi-thumb kash-studio-thumb w-12 h-12 shrink-0" data-thumb-src="${escHtml(thumbSrc)}">
+                  <img src="${escHtml(thumbSrc)}" alt="${escHtml(buildPlugSeoImageAlt(itemPlug))}" referrerpolicy="no-referrer" class="w-full h-full object-contain object-center">
+                </div>
+                <div class="min-w-0">
+                  <span class="text-[9px] font-bold uppercase tracking-widest text-[#E31818] block">${escHtml(itemPlug.brand)} &bull; ${escHtml(itemPlug.packLabel)}</span>
+                  <div class="text-sm font-extrabold uppercase text-white tracking-tight truncate">${escHtml(itemPlug.cardTitle || itemPlug.detailTitle)}</div>
+                  <div class="text-[11px] font-mono font-medium uppercase tracking-wider text-zinc-300 break-words">${escHtml(itemPlug.oemNumber)}</div>
+                </div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-3 pt-2.5 sm:pt-0 border-t sm:border-t-0 border-white/[0.06] shrink-0">
+                <div class="inline-flex items-center rounded-full bg-[#09090D] border border-[#2A2D32] p-0.5 gap-1">
+                  <button type="button" data-multi-minus="${idx}" aria-label="Decrease quantity" class="w-7 h-7 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-bold text-xs flex items-center justify-center transition-colors">&minus;</button>
+                  <span class="min-w-[3rem] text-center text-[11px] font-mono font-semibold text-white px-1 tabular-nums">${item.qty} ${item.qty === 1 ? 'Set' : 'Sets'}</span>
+                  <button type="button" data-multi-plus="${idx}" aria-label="Increase quantity" class="w-7 h-7 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-bold text-xs flex items-center justify-center transition-colors">+</button>
+                </div>
+                <div class="text-right min-w-[78px]">
+                  <span class="text-sm font-black text-white tabular-nums block">GH\u00A2${lineTotal.toLocaleString('en-US')}</span>
+                  <button type="button" data-multi-remove="${idx}" class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 hover:text-white underline">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const totalSets = getCartTotalSets();
+        const grandTotal = getCartTotalGhs();
+        const grandTotalFormatted = `GH\u00A2${grandTotal.toLocaleString('en-US')}`;
+
+        checkoutShell.innerHTML = `
+          <div class="px-1 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold uppercase text-white tracking-tight">Multi-Item Order Checkout</h2>
+              <p class="text-xs sm:text-sm text-silverMuted mt-1">Review all selected spark plug sets below and enter your delivery details for WhatsApp dispatch.</p>
+            </div>
+            <button type="button" id="multiBrowseMoreBtn" class="bg-[#111114] hover:bg-[#18181C] text-white border border-[#2A2D32] rounded-full px-4 py-2 text-[11px] font-semibold uppercase tracking-wider transition-colors shrink-0">+ Browse More Plugs</button>
+          </div>
+
+          <div id="checkoutMultiItemList" class="space-y-3">${cartRowsHtml}</div>
+
+          <div class="rounded-2xl bg-[#141518] border border-[#2A2D32] p-4 sm:p-5 flex items-center justify-between gap-4">
+            <div>
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-silverMuted">Order Total (${kashCart.length} SKUs &bull; ${totalSets} Sets)</span>
+              <span class="text-xs text-zinc-300 mt-0.5 block">30&ndash;45 mins in Accra &amp; Tema &bull; Same-day nationwide delivery</span>
+            </div>
+            <span class="text-xl sm:text-2xl font-black text-white tracking-tight tabular-nums shrink-0">${grandTotalFormatted}</span>
+          </div>
+
+          <form id="checkoutMultiForm" novalidate class="space-y-4">
+            <div>
+              <label for="checkoutFullName" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Full Name <span class="text-[#FF1F1F]">*</span></label>
+              <input type="text" id="checkoutFullName" autocomplete="name" placeholder="e.g. Kwame Mensah" class="${baseInputClass}">
+              <p id="err-checkoutFullName" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
+            </div>
+
+            <div>
+              <label for="checkoutPhone" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Phone / WhatsApp Number <span class="text-[#FF1F1F]">*</span></label>
+              <input type="tel" id="checkoutPhone" autocomplete="tel" placeholder="e.g. 024 011 8846" class="${baseInputClass}">
+              <p id="err-checkoutPhone" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
+            </div>
+
+            <div>
+              <label for="checkoutAddress" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Delivery Address / City &amp; Landmark <span class="text-[#FF1F1F]">*</span></label>
+              <input type="text" id="checkoutAddress" autocomplete="street-address" placeholder="e.g. East Legon, Accra (near A&amp;C Mall) or Adum, Kumasi" class="${baseInputClass}">
+              <p id="err-checkoutAddress" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
+            </div>
+
+            <div id="checkoutGatewayStatus" hidden class="rounded-xl border border-[#34383D] border-l-2 border-l-[#E31818] bg-[#111315] px-4 py-3 text-xs font-semibold text-red-200"></div>
+
+            <div class="pt-2 space-y-3">
+              <button type="button" id="checkoutMultiWhatsappBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                <span>CONFIRM MULTI-ITEM ORDER ON WHATSAPP</span>
+              </button>
+              <p class="text-center text-[11px] text-silverMuted">
+                Details are used strictly for order confirmation &amp; dispatch.
+                <a href="#privacy-policy" class="text-white/90 hover:text-porscheRed underline ml-1">Privacy Policy</a>
+              </p>
+            </div>
+          </form>
+        `;
+
+        const orderConfirmMount = document.createElement('div');
+        orderConfirmMount.id = 'checkoutOrderConfirmMount';
+        orderConfirmMount.hidden = true;
+        bodyEl.appendChild(checkoutShell);
+        bodyEl.appendChild(orderConfirmMount);
+
+        checkoutShell.querySelectorAll('.kash-multi-thumb').forEach(thumbEl => {
+          const src = thumbEl.getAttribute('data-thumb-src');
+          resolveStudioBgColor(src, color => {
+            thumbEl.style.backgroundColor = color;
+          });
+        });
+
+        const multiBrowseMoreBtn = checkoutShell.querySelector('#multiBrowseMoreBtn');
+        if (multiBrowseMoreBtn) {
+          multiBrowseMoreBtn.addEventListener('click', () => {
+            playLuxuryMicroTap();
+            showPage('catalogue', null, true);
+          });
+        }
+
+        const refreshMultiAfterMutation = () => {
+          saveKashCart();
+          updateCartBadge();
+          if (kashCart.length === 0) {
+            showPage('catalogue', null, true);
+            return;
+          }
+          renderCheckoutPageContent(plugDetailCatalog.find(p => p.id === kashCart[0].plugId), 'cart');
+        };
+
+        checkoutShell.querySelectorAll('[data-multi-minus]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-multi-minus'), 10);
+            if (!kashCart[idx]) return;
+            playLuxuryMicroTap();
+            if (kashCart[idx].qty > 1) {
+              kashCart[idx].qty -= 1;
+            } else {
+              kashCart.splice(idx, 1);
+            }
+            refreshMultiAfterMutation();
+          });
+        });
+        checkoutShell.querySelectorAll('[data-multi-plus]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-multi-plus'), 10);
+            if (!kashCart[idx]) return;
+            playLuxuryMicroTap();
+            kashCart[idx].qty = Math.min(200, (Number(kashCart[idx].qty) || 1) + 1);
+            refreshMultiAfterMutation();
+          });
+        });
+        checkoutShell.querySelectorAll('[data-multi-remove]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = parseInt(btn.getAttribute('data-multi-remove'), 10);
+            if (!kashCart[idx]) return;
+            playLuxuryMicroTap();
+            kashCart.splice(idx, 1);
+            refreshMultiAfterMutation();
+          });
+        });
+
+        const fullNameEl = checkoutShell.querySelector('#checkoutFullName');
+        const phoneEl = checkoutShell.querySelector('#checkoutPhone');
+        const addressEl = checkoutShell.querySelector('#checkoutAddress');
+        const gatewayStatusEl = checkoutShell.querySelector('#checkoutGatewayStatus');
+        const multiWaBtn = checkoutShell.querySelector('#checkoutMultiWhatsappBtn');
+
+        const multiDeliveryRules = [
+          { el: fullNameEl, errEl: checkoutShell.querySelector('#err-checkoutFullName'), validate: v => v.trim().length >= 2, message: 'Enter your full name' },
+          { el: phoneEl, errEl: checkoutShell.querySelector('#err-checkoutPhone'), validate: v => v.replace(/\D/g, '').length >= 7, message: 'Enter a valid phone / WhatsApp number' },
+          { el: addressEl, errEl: checkoutShell.querySelector('#err-checkoutAddress'), validate: v => v.trim().length >= 3, message: 'Enter delivery address or landmark' }
+        ];
+
+        multiDeliveryRules.forEach(rule => {
+          if (!rule.el) return;
+          rule.el.addEventListener('input', () => {
+            if (rule.validate(rule.el.value || '')) {
+              rule.el.className = baseInputClass;
+              if (rule.errEl) { rule.errEl.textContent = ''; rule.errEl.hidden = true; }
+            }
+          });
+        });
+
+        const submitMultiOrder = () => {
+          playLuxuryMicroTap();
+          let firstInvalid = null;
+          let validAll = true;
+          multiDeliveryRules.forEach(rule => {
+            const ok = rule.el ? rule.validate(rule.el.value || '') : false;
+            if (!ok) {
+              validAll = false;
+              if (!firstInvalid) firstInvalid = rule.el;
+              if (rule.el) rule.el.className = `${baseInputClass.replace('border-[#222225]', 'border-[#E31818]')} ring-2 ring-[#E31818]/35`;
+              if (rule.errEl) { rule.errEl.textContent = rule.message; rule.errEl.hidden = false; }
+            } else {
+              if (rule.el) rule.el.className = baseInputClass;
+              if (rule.errEl) { rule.errEl.textContent = ''; rule.errEl.hidden = true; }
+            }
+          });
+          if (!validAll) {
+            if (gatewayStatusEl) {
+              gatewayStatusEl.hidden = false;
+              gatewayStatusEl.textContent = 'Please complete the highlighted delivery fields before sending your order.';
+            }
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+          if (gatewayStatusEl) gatewayStatusEl.hidden = true;
+
+          const confirmNo = generateOrderConfirmationCode();
+          const customerName = fullNameEl.value.trim();
+          const customerPhone = phoneEl.value.trim();
+          const customerAddress = addressEl.value.trim();
+
+          const itemsSnapshot = kashCart.map(entry => {
+            const p = plugDetailCatalog.find(pl => pl.id === entry.plugId);
+            return p ? { plug: p, qty: entry.qty, lineTotal: p.priceGhs * entry.qty } : null;
+          }).filter(Boolean);
+
+          const itemLines = itemsSnapshot.map((row, idx) =>
+            `${idx + 1}. ${row.plug.cardTitle || row.plug.detailTitle} (${row.plug.oemNumber}) — ${row.qty} ${row.qty === 1 ? 'Set' : 'Sets'} (${row.qty * 4} pcs) — GH\u00A2${row.lineTotal.toLocaleString('en-US')}`
+          );
+
+          const waMsg = [
+            '*KASH OPTION MULTI-ITEM SPARK PLUG ORDER*',
+            `*Order Confirmation ID:* ${confirmNo}`,
+            '',
+            '*Items Ordered:*',
+            ...itemLines,
+            '',
+            `*Total Sets:* ${totalSets} ${totalSets === 1 ? 'Set' : 'Sets'}`,
+            `*Grand Total:* ${grandTotalFormatted}`,
+            `*Customer Name:* ${customerName}`,
+            `*Phone / WhatsApp:* ${customerPhone}`,
+            `*Delivery Address:* ${customerAddress}`,
+            '',
+            'Please confirm stock availability and dispatch rider delivery.'
+          ].join('\n');
+
+          const waUrl = `https://wa.me/233240118846?text=${encodeURIComponent(waMsg)}`;
+          openWhatsAppUrl(waUrl);
+
+          checkoutShell.hidden = true;
+          orderConfirmMount.hidden = false;
+          orderConfirmMount.innerHTML = `
+            <div id="checkoutOrderSentScreen" class="plug-spec-card rounded-2xl p-6 sm:p-8 space-y-6">
+              <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
+                <div>
+                  <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
+                    <i class="fab fa-whatsapp text-sm" aria-hidden="true"></i>
+                    <span>Sent to WhatsApp</span>
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight mt-1">Multi-Item Order Ready</h2>
+                  <p class="text-xs sm:text-sm text-silverMuted mt-1">All ${itemsSnapshot.length} spark plug sets have been formatted for our dispatch desk (024 011 8846).</p>
+                </div>
+                <div class="text-left sm:text-right bg-[#060609] border border-white/10 rounded-xl px-4 py-2.5">
+                  <span class="block text-[9px] font-bold uppercase tracking-widest text-silverMuted">Order Confirmation ID</span>
+                  <span id="orderConfirmNumber" class="font-mono text-sm sm:text-base font-extrabold text-white tabular-nums">${escHtml(confirmNo)}</span>
+                </div>
+              </div>
+              <div class="space-y-2.5">
+                ${itemsSnapshot.map(row => `
+                  <div class="flex justify-between items-start gap-4 py-2 border-b border-white/[0.06] text-xs sm:text-sm">
+                    <div class="min-w-0">
+                      <div class="font-bold text-white">${escHtml(row.plug.cardTitle || row.plug.detailTitle)} &times; ${row.qty} ${row.qty === 1 ? 'Set' : 'Sets'}</div>
+                      <div class="font-mono text-[11px] text-silverMuted">${escHtml(row.plug.oemNumber)}</div>
+                    </div>
+                    <span class="font-bold text-white tabular-nums shrink-0">GH\u00A2${row.lineTotal.toLocaleString('en-US')}</span>
+                  </div>
+                `).join('')}
+                <div class="flex justify-between items-center pt-2 text-sm sm:text-base">
+                  <span class="font-bold uppercase tracking-wider text-silverMuted">Grand Total</span>
+                  <span class="font-black text-white tabular-nums">${grandTotalFormatted}</span>
+                </div>
+              </div>
+              <dl class="divide-y divide-white/[0.08] text-xs sm:text-sm">
+                <div class="py-2.5 flex justify-between items-start gap-4">
+                  <dt class="text-silverMuted shrink-0">Customer &amp; Phone:</dt>
+                  <dd class="font-semibold text-white text-right">${escHtml(customerName)} &bull; ${escHtml(customerPhone)}</dd>
+                </div>
+                <div class="py-2.5 flex justify-between items-start gap-4">
+                  <dt class="text-silverMuted shrink-0">Delivery Address:</dt>
+                  <dd class="font-semibold text-white text-right">${escHtml(customerAddress)}</dd>
+                </div>
+              </dl>
+              <div class="pt-2 space-y-3">
+                <a id="reopenOrderWhatsappBtn" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
+                  <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
+                  <span>Reopen / Re-send on WhatsApp</span>
+                </a>
+                <button type="button" id="orderSentBrowseBtn" class="w-full bg-[#111114] text-white border border-[#26262B] hover:border-[#3A3A42] rounded-full px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-1.5 transition-colors">
+                  Browse All Spark Plugs
+                </button>
+              </div>
+            </div>
+          `;
+          kashCart = [];
+          saveKashCart();
+          updateCartBadge();
+          const browseBtn = orderConfirmMount.querySelector('#orderSentBrowseBtn');
+          if (browseBtn) browseBtn.addEventListener('click', () => showPage('catalogue', null, true));
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        };
+
+        if (multiWaBtn) multiWaBtn.addEventListener('click', submitMultiOrder);
+        const multiForm = checkoutShell.querySelector('#checkoutMultiForm');
+        if (multiForm) multiForm.addEventListener('submit', e => { e.preventDefault(); submitMultiOrder(); });
+        return;
+      }
+
+      /* ---------- SINGLE-ITEM CHECKOUT BRANCH (WITH DYNAMIC FITMENT) ---------- */
+      if (backBtnEl) {
+        backBtnEl.innerHTML = '<span aria-hidden="true">&larr;</span><span>Back to Part Specs</span>';
+      }
+
       // Brand-locked model list: plug's primary models first, then full curated brand list, then vehicleRegistry brand entries
       const getBrandLockedModels = targetBrand => {
         const raw = [
-          ...(Array.isArray(plug.models) ? plug.models : []),
+          ...(Array.isArray(targetPlug.models) ? targetPlug.models : []),
           ...(Array.isArray(CHECKOUT_BRAND_MODELS[targetBrand]) ? CHECKOUT_BRAND_MODELS[targetBrand] : []),
           ...(Array.isArray(vehicleRegistry[targetBrand]) ? vehicleRegistry[targetBrand] : [])
         ];
@@ -10837,17 +11719,17 @@
         return out;
       };
 
-      const isLockedVehicleBrand = ['Toyota', 'Honda', 'Hyundai', 'Kia'].includes(plug.brand);
-      const brandModels = isLockedVehicleBrand ? getBrandLockedModels(plug.brand) : [];
+      const isLockedVehicleBrand = ['Toyota', 'Honda', 'Hyundai', 'Kia'].includes(targetPlug.brand);
+      const brandModels = isLockedVehicleBrand ? getBrandLockedModels(targetPlug.brand) : [];
       const multiMakeOptions = [];
       if (!isLockedVehicleBrand) {
         const seenMakes = new Set();
-        (Array.isArray(plug.models) ? plug.models : []).forEach(entry => {
+        (Array.isArray(targetPlug.models) ? targetPlug.models : []).forEach(entry => {
           const cleanEntry = String(entry || '').trim();
           const firstMake = cleanEntry.split(/\s+/)[0];
           const normalized = ['Mercedes-Benz', 'Land'].includes(firstMake)
             ? (firstMake === 'Land' ? 'Land Rover' : 'Mercedes-Benz')
-            : (cleanEntry.toLowerCase().startsWith('alfa ') ? cleanEntry : (['Volkswagen', 'Mazda', 'Nissan', 'Renault', 'Toyota', 'Honda', 'Hyundai', 'Kia', 'Dodge', 'Lexus', 'Infiniti', 'Mitsubishi', 'Subaru', 'Suzuki', 'Daihatsu', 'Peugeot', 'Citroën', 'Fiat', 'Volvo', 'Opel', 'BMW', 'Audi', 'Chevrolet', 'Jaguar', 'Smart', 'Dacia', 'Lotus'].find(m => cleanEntry.toLowerCase().startsWith(m.toLowerCase())) || cleanEntry));
+            : (cleanEntry.toLowerCase().startsWith('alfa ') ? cleanEntry : (['Volkswagen', 'Mazda', 'Nissan', 'Renault', 'Toyota', 'Honda', 'Hyundai', 'Kia', 'Dodge', 'Lexus', 'Infiniti', 'Mitsubishi', 'Subaru', 'Suzuki', 'Daihatsu', 'Peugeot', 'Citro\u00EBn', 'Fiat', 'Volvo', 'Opel', 'BMW', 'Audi', 'Chevrolet', 'Jaguar', 'Smart', 'Dacia', 'Lotus'].find(m => cleanEntry.toLowerCase().startsWith(m.toLowerCase())) || cleanEntry));
           if (normalized && !seenMakes.has(normalized.toLowerCase())) {
             seenMakes.add(normalized.toLowerCase());
             multiMakeOptions.push(normalized);
@@ -10865,34 +11747,38 @@
       checkoutShell.id = 'checkoutActiveFlow';
       checkoutShell.className = 'space-y-5';
 
-      // Order Summary Pill (Part Number, Brand, Quantity -/+, Live GH¢ Total)
+      // Quantity initial state: preserve cart quantity when entering via single-item cart
+      let qty = isCartSingleMode ? (Number(kashCart[0].qty) || 1) : 1;
+      const initialTotalGhs = qty * targetPlug.priceGhs;
+      const initialTotalFormatted = `GH\u00A2${initialTotalGhs.toLocaleString('en-US')}`;
+
       const summaryPill = document.createElement('div');
       summaryPill.id = 'checkoutSummaryPill';
       summaryPill.className = 'plug-spec-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
-      const summaryThumbSrc = (plug.images && plug.images[0]) || 'https://iili.io/oHVNlFS.png';
+      const summaryThumbSrc = (targetPlug.images && targetPlug.images[0]) || 'https://iili.io/oHVNlFS.png';
       summaryPill.innerHTML = `
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="checkoutSummaryThumb" class="kash-studio-thumb w-14 h-14 shrink-0">
-            <img src="${escHtml(summaryThumbSrc)}" alt="${escHtml(buildPlugSeoImageAlt(plug))}" referrerpolicy="no-referrer" class="w-full h-full object-contain object-center">
+            <img src="${escHtml(summaryThumbSrc)}" alt="${escHtml(buildPlugSeoImageAlt(targetPlug))}" referrerpolicy="no-referrer" class="w-full h-full object-contain object-center">
           </div>
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2 mb-0.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FF1F1F]">${escHtml(plug.brand)}</span>
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-[#FF1F1F]">${escHtml(targetPlug.brand)}</span>
               <span class="text-[10px] text-silverMuted">&bull;</span>
-              <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-300">${escHtml(plug.packLabel)}</span>
+              <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-300">${escHtml(targetPlug.packLabel)}</span>
             </div>
-            <h2 class="text-base sm:text-lg font-extrabold uppercase text-white tracking-tight break-words">${escHtml(plug.oemNumber)}</h2>
+            <h2 class="text-base sm:text-lg font-mono font-bold uppercase text-white tracking-tight break-words">${escHtml(targetPlug.oemNumber)}</h2>
           </div>
         </div>
         <div class="flex items-center justify-between sm:justify-end gap-4 pt-3 sm:pt-0 border-t sm:border-t-0 border-white/10 shrink-0">
           <div class="inline-flex items-center rounded-full bg-[#09090D] border border-white/15 p-1 gap-1" role="group" aria-label="Quantity selector">
             <button type="button" id="checkoutQtyMinus" aria-label="Decrease quantity" class="w-8 h-8 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-extrabold text-sm flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">&minus;</button>
-            <span id="checkoutQtyDisplay" class="min-w-[3.2rem] text-center text-xs font-extrabold uppercase text-white px-1">1 Set</span>
+            <span id="checkoutQtyDisplay" class="min-w-[3.2rem] text-center text-xs font-mono font-bold uppercase text-white px-1">${qty} ${qty === 1 ? 'Set' : 'Sets'}</span>
             <button type="button" id="checkoutQtyPlus" aria-label="Increase quantity" class="w-8 h-8 rounded-full bg-white/5 hover:bg-[#E31818] text-white font-extrabold text-sm flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">+</button>
           </div>
           <div class="text-right">
             <span class="block text-[9px] font-bold uppercase tracking-widest text-silverMuted">Live Total</span>
-            <span id="checkoutTotalDisplay" class="text-lg sm:text-xl font-black text-white tracking-tight">${escHtml(plug.priceLabel)}</span>
+            <span id="checkoutTotalDisplay" class="text-lg sm:text-xl font-black text-white tracking-tight tabular-nums">${escHtml(initialTotalFormatted)}</span>
           </div>
         </div>
       `;
@@ -10901,19 +11787,16 @@
         if (thumbEl) thumbEl.style.backgroundColor = color;
       });
 
-      // Sync top header badge with Step 1 on initial checkout render
-      const topStepPillEl = document.getElementById('checkoutTopStepPill');
       if (topStepPillEl) {
         topStepPillEl.textContent = 'Step 1 of 2 \u2022 Express Checkout';
       }
 
-      // Micro-copy header with step progress
       const introCopy = document.createElement('div');
       introCopy.className = 'px-1 flex flex-wrap items-center justify-between gap-3';
       introCopy.innerHTML = `
         <div>
           <h3 id="checkoutStepHeadline" class="text-xl sm:text-2xl font-extrabold uppercase text-white tracking-tight">1. Vehicle Fitment</h3>
-          <p id="checkoutStepSubline" class="text-xs sm:text-sm text-silverMuted mt-1">Select your exact ${isLockedVehicleBrand ? escHtml(plug.brand) : 'vehicle'} model, year, and engine before entering delivery details.</p>
+          <p id="checkoutStepSubline" class="text-xs sm:text-sm text-silverMuted mt-1">Select your exact ${isLockedVehicleBrand ? escHtml(targetPlug.brand) : 'vehicle'} model, year, and engine before entering delivery details.</p>
         </div>
         <div class="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-widest" aria-label="Checkout progress">
           <span id="checkoutBadgeStep1" class="px-3 py-1 rounded-full bg-[#E31818] text-white">1. Vehicle</span>
@@ -10927,14 +11810,11 @@
       formCard.noValidate = true;
       formCard.className = 'space-y-6';
 
-      const baseInputClass = 'w-full bg-[#0E0E10] border border-[#222225] focus:border-[#E31818] text-white rounded-xl px-4 py-3 text-base outline-none transition-colors placeholder:text-zinc-500 placeholder:text-xs';
-      const baseSelectClass = `${baseInputClass} appearance-none pr-10 cursor-pointer`;
-
       const makeFieldHtml = isLockedVehicleBrand
         ? `<div>
             <label for="checkoutMake" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Make</label>
             <div class="relative">
-              <input type="text" id="checkoutMake" value="${escHtml(plug.brand)}" readonly aria-readonly="true" class="w-full bg-[#0E0E10] border border-[#222225] text-white font-bold rounded-xl px-4 py-3 pr-24 text-base outline-none cursor-default">
+              <input type="text" id="checkoutMake" value="${escHtml(targetPlug.brand)}" readonly aria-readonly="true" class="w-full bg-[#0E0E10] border border-[#222225] text-white font-bold rounded-xl px-4 py-3 pr-24 text-base outline-none cursor-default">
               <span class="absolute right-3.5 top-1/2 -translate-y-1/2 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[10px] font-bold uppercase tracking-wider text-emerald-400">Locked</span>
             </div>
           </div>`
@@ -10952,7 +11832,7 @@
 
       const modelOptionsHtml = [
         '<option value="">Select Car Model</option>',
-        ...brandModels.map(m => `<option value="${escHtml(m)}">${escHtml(plug.brand)} ${escHtml(m)}</option>`)
+        ...brandModels.map(m => `<option value="${escHtml(m)}">${escHtml(targetPlug.brand)} ${escHtml(m)}</option>`)
       ].join('');
 
       const modelFieldHtml = isLockedVehicleBrand
@@ -10968,18 +11848,13 @@
           </div>`
         : `<div>
             <label for="checkoutModel" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Model <span class="text-[#FF1F1F]">*</span></label>
-            <input type="text" id="checkoutModel" placeholder="e.g. ${escHtml(plug.models && plug.models[0] ? plug.models[0] : 'Model name')}" class="${baseInputClass}">
+            <input type="text" id="checkoutModel" placeholder="e.g. ${escHtml(targetPlug.models && targetPlug.models[0] ? targetPlug.models[0] : 'Model name')}" class="${baseInputClass}">
             <p id="err-checkoutModel" hidden class="mt-1.5 text-[11px] font-semibold text-[#FF4D4D]"></p>
           </div>`;
 
       const yearOptionsHtml = [
         '<option value="">Select Year</option>',
         ...yearOptions.map(y => `<option value="${y}">${y}</option>`)
-      ].join('');
-
-      const engineOptionsHtml = [
-        '<option value="">Select Engine Capacity</option>',
-        ...CHECKOUT_ENGINE_CAPACITIES.map(e => `<option value="${e}">${e}</option>`)
       ].join('');
 
       formCard.innerHTML = `
@@ -11003,7 +11878,7 @@
             <label for="checkoutEngine" class="block text-[10px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Engine Capacity <span class="text-[#FF1F1F]">*</span></label>
             <div class="relative">
               <select id="checkoutEngine" class="${baseSelectClass}">
-                ${engineOptionsHtml}
+                <option value="">${isLockedVehicleBrand ? 'Select Car Model First' : 'Select Car Make First'}</option>
               </select>
               <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-300 text-sm leading-none">&#9662;</span>
             </div>
@@ -11063,7 +11938,7 @@
             <dl class="space-y-2.5 text-xs">
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Product:</dt>
-                <dd class="font-semibold text-white text-right">${escHtml(plug.brand)} ${escHtml(plug.oemNumber)}</dd>
+                <dd class="font-semibold text-white text-right font-mono">${escHtml(targetPlug.brand)} ${escHtml(targetPlug.oemNumber)}</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Vehicle:</dt>
@@ -11071,11 +11946,11 @@
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Quantity:</dt>
-                <dd id="summaryQtyVal" class="font-semibold text-white text-right tabular-nums">1 set (4 pcs)</dd>
+                <dd id="summaryQtyVal" class="font-semibold text-white text-right tabular-nums">${qty} ${qty === 1 ? 'set' : 'sets'} (${qty * 4} pcs)</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Parts Total:</dt>
-                <dd id="summaryPartsTotalVal" class="font-extrabold text-white text-right tabular-nums">${escHtml(plug.priceLabel)}</dd>
+                <dd id="summaryPartsTotalVal" class="font-extrabold text-white text-right tabular-nums">${escHtml(initialTotalFormatted)}</dd>
               </div>
               <div class="flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Delivery:</dt>
@@ -11115,8 +11990,6 @@
       bodyEl.appendChild(checkoutShell);
       bodyEl.appendChild(orderConfirmMount);
 
-      // Quantity selector state & handlers
-      let qty = 1;
       const qtyMinusBtn = summaryPill.querySelector('#checkoutQtyMinus');
       const qtyPlusBtn = summaryPill.querySelector('#checkoutQtyPlus');
       const qtyDisplayEl = summaryPill.querySelector('#checkoutQtyDisplay');
@@ -11125,19 +11998,67 @@
       const summaryQtyValEl = formCard.querySelector('#summaryQtyVal');
       const summaryPartsTotalValEl = formCard.querySelector('#summaryPartsTotalVal');
 
+      const stepVehicleEl = formCard.querySelector('#checkoutStepVehicle');
+      const stepDeliveryEl = formCard.querySelector('#checkoutStepDelivery');
+      const stepHeadlineEl = introCopy.querySelector('#checkoutStepHeadline');
+      const stepSublineEl = introCopy.querySelector('#checkoutStepSubline');
+      const badgeStep1El = introCopy.querySelector('#checkoutBadgeStep1');
+      const badgeStep2El = introCopy.querySelector('#checkoutBadgeStep2');
+      const vehicleRecapEl = formCard.querySelector('#checkoutVehicleRecap');
+      const continueDeliveryBtn = formCard.querySelector('#checkoutContinueToDeliveryBtn');
+      const backVehicleBtn = formCard.querySelector('#checkoutBackToVehicleBtn');
+
+      const makeEl = formCard.querySelector('#checkoutMake');
+      const modelEl = formCard.querySelector('#checkoutModel');
+      const yearEl = formCard.querySelector('#checkoutYear');
+      const engineEl = formCard.querySelector('#checkoutEngine');
+      const vinEl = formCard.querySelector('#checkoutVin');
+      const fullNameEl = formCard.querySelector('#checkoutFullName');
+      const phoneEl = formCard.querySelector('#checkoutPhone');
+      const addressEl = formCard.querySelector('#checkoutAddress');
+      const gatewayStatusEl = formCard.querySelector('#checkoutGatewayStatus');
+      const whatsappBtn = formCard.querySelector('#checkoutWhatsappBtn');
+
+      const syncCheckoutEngineDropdown = () => {
+        if (!engineEl) return;
+        const selectedMake = makeEl && makeEl.value ? makeEl.value.trim() : '';
+        const selectedModel = modelEl && modelEl.value ? modelEl.value.trim() : '';
+        const selectedYear = yearEl && yearEl.value ? yearEl.value.trim() : '';
+        const prevEngine = engineEl.value;
+
+        if (isLockedVehicleBrand && !selectedModel) {
+          engineEl.innerHTML = '<option value="">Select Car Model First</option>';
+          return;
+        }
+        if (!isLockedVehicleBrand && !selectedMake) {
+          engineEl.innerHTML = '<option value="">Select Car Make First</option>';
+          return;
+        }
+
+        const matchedEngines = getCheckoutEngineCapacities(
+          selectedMake || targetPlug.brand,
+          selectedModel,
+          selectedYear,
+          targetPlug
+        );
+        engineEl.innerHTML = [
+          '<option value="">Select Engine Capacity</option>',
+          ...matchedEngines.map(cap => `<option value="${escHtml(cap)}">${escHtml(cap)}</option>`)
+        ].join('');
+
+        if (prevEngine && matchedEngines.includes(prevEngine)) {
+          engineEl.value = prevEngine;
+        }
+      };
+
       const syncOrderSummaryCard = () => {
-        const totalGhs = qty * plug.priceGhs;
+        const totalGhs = qty * targetPlug.priceGhs;
         const formattedTotal = `GH\u00A2${totalGhs.toLocaleString('en-US')}`;
-        const makeInput = formCard.querySelector('#checkoutMake');
-        const modelInput = formCard.querySelector('#checkoutModel');
-        const yearInput = formCard.querySelector('#checkoutYear');
-        const engineInput = formCard.querySelector('#checkoutEngine');
-        const vinInput = formCard.querySelector('#checkoutVin');
-        const mk = (makeInput && makeInput.value ? makeInput.value.trim() : '') || plug.brand;
-        const md = modelInput && modelInput.value ? modelInput.value.trim() : '';
-        const yr = yearInput && yearInput.value ? yearInput.value.trim() : '';
-        const eng = engineInput && engineInput.value ? engineInput.value.trim() : '';
-        const vn = vinInput && vinInput.value ? vinInput.value.trim().toUpperCase() : '';
+        const mk = (makeEl && makeEl.value ? makeEl.value.trim() : '') || targetPlug.brand;
+        const md = modelEl && modelEl.value ? modelEl.value.trim() : '';
+        const yr = yearEl && yearEl.value ? yearEl.value.trim() : '';
+        const eng = engineEl && engineEl.value ? engineEl.value.trim() : '';
+        const vn = vinEl && vinEl.value ? vinEl.value.trim().toUpperCase() : '';
         if (summaryVehicleValEl) {
           if (!md && !yr && !eng && !vn) {
             summaryVehicleValEl.textContent = 'Not selected yet';
@@ -11151,9 +12072,14 @@
       };
 
       const syncQtyAndTotal = () => {
-        const totalGhs = qty * plug.priceGhs;
+        const totalGhs = qty * targetPlug.priceGhs;
         if (qtyDisplayEl) qtyDisplayEl.textContent = `${qty} ${qty === 1 ? 'Set' : 'Sets'}`;
         if (totalDisplayEl) totalDisplayEl.textContent = `GH\u00A2${totalGhs.toLocaleString('en-US')}`;
+        if (isCartSingleMode && kashCart[0]) {
+          kashCart[0].qty = qty;
+          saveKashCart();
+          updateCartBadge();
+        }
         syncOrderSummaryCard();
       };
 
@@ -11176,26 +12102,22 @@
         });
       }
 
-      const stepVehicleEl = formCard.querySelector('#checkoutStepVehicle');
-      const stepDeliveryEl = formCard.querySelector('#checkoutStepDelivery');
-      const stepHeadlineEl = introCopy.querySelector('#checkoutStepHeadline');
-      const stepSublineEl = introCopy.querySelector('#checkoutStepSubline');
-      const badgeStep1El = introCopy.querySelector('#checkoutBadgeStep1');
-      const badgeStep2El = introCopy.querySelector('#checkoutBadgeStep2');
-      const vehicleRecapEl = formCard.querySelector('#checkoutVehicleRecap');
-      const continueDeliveryBtn = formCard.querySelector('#checkoutContinueToDeliveryBtn');
-      const backVehicleBtn = formCard.querySelector('#checkoutBackToVehicleBtn');
-
-      const makeEl = formCard.querySelector('#checkoutMake');
-      const modelEl = formCard.querySelector('#checkoutModel');
-      const yearEl = formCard.querySelector('#checkoutYear');
-      const engineEl = formCard.querySelector('#checkoutEngine');
-      const vinEl = formCard.querySelector('#checkoutVin');
-      const fullNameEl = formCard.querySelector('#checkoutFullName');
-      const phoneEl = formCard.querySelector('#checkoutPhone');
-      const addressEl = formCard.querySelector('#checkoutAddress');
-      const gatewayStatusEl = formCard.querySelector('#checkoutGatewayStatus');
-      const whatsappBtn = formCard.querySelector('#checkoutWhatsappBtn');
+      if (makeEl && makeEl.tagName === 'SELECT') {
+        makeEl.addEventListener('change', () => {
+          syncCheckoutEngineDropdown();
+        });
+      }
+      if (modelEl) {
+        modelEl.addEventListener(modelEl.tagName === 'SELECT' ? 'change' : 'input', () => {
+          syncCheckoutEngineDropdown();
+        });
+      }
+      if (yearEl) {
+        yearEl.addEventListener('change', () => {
+          syncCheckoutEngineDropdown();
+        });
+      }
+      syncCheckoutEngineDropdown();
 
       const showGatewayStatus = (msg, isError) => {
         if (!gatewayStatusEl) return;
@@ -11339,7 +12261,7 @@
         if (stepVehicleEl) stepVehicleEl.hidden = isDelivery;
         if (stepDeliveryEl) stepDeliveryEl.hidden = !isDelivery;
 
-        const chosenMake = (makeEl && makeEl.value ? makeEl.value.trim() : '') || plug.brand;
+        const chosenMake = (makeEl && makeEl.value ? makeEl.value.trim() : '') || targetPlug.brand;
         if (isDelivery) {
           const vinVal = (vinEl && vinEl.value ? vinEl.value : '').trim().toUpperCase();
           if (vehicleRecapEl) {
@@ -11357,7 +12279,7 @@
           }
         } else {
           if (stepHeadlineEl) stepHeadlineEl.textContent = '1. Vehicle Fitment';
-          if (stepSublineEl) stepSublineEl.textContent = `Select your exact ${isLockedVehicleBrand ? plug.brand : 'vehicle'} model, year, and engine before entering delivery details.`;
+          if (stepSublineEl) stepSublineEl.textContent = `Select your exact ${isLockedVehicleBrand ? targetPlug.brand : 'vehicle'} model, year, and engine before entering delivery details.`;
           if (badgeStep1El) badgeStep1El.className = 'px-3 py-1 rounded-full bg-[#E31818] text-white';
           if (badgeStep2El) badgeStep2El.className = 'px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-400';
           if (topStepPillEl) topStepPillEl.textContent = 'Step 1 of 2 \u2022 Express Checkout';
@@ -11390,9 +12312,9 @@
           return null;
         }
 
-        const totalGhs = qty * plug.priceGhs;
+        const totalGhs = qty * targetPlug.priceGhs;
         return {
-          make: (makeEl && makeEl.value ? makeEl.value.trim() : '') || plug.brand,
+          make: (makeEl && makeEl.value ? makeEl.value.trim() : '') || targetPlug.brand,
           model: modelEl.value.trim(),
           year: yearEl.value.trim(),
           engine: engineEl.value.trim(),
@@ -11418,7 +12340,7 @@
                   <span>Sent to WhatsApp</span>
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight mt-1">Order Ready on WhatsApp</h2>
-                <p class="text-xs sm:text-sm text-silverMuted mt-1">Your genuine ${escHtml(plug.brand)} order summary has been prepared for our dispatch desk (024 011 8846).</p>
+                <p class="text-xs sm:text-sm text-silverMuted mt-1">Your genuine ${escHtml(targetPlug.brand)} order summary has been prepared for our dispatch desk (024 011 8846).</p>
               </div>
               <div class="text-left sm:text-right bg-[#060609] border border-white/10 rounded-xl px-4 py-2.5">
                 <span class="block text-[9px] font-bold uppercase tracking-widest text-silverMuted">Order Confirmation ID</span>
@@ -11429,15 +12351,15 @@
             <dl class="divide-y divide-white/[0.08] text-xs sm:text-sm">
               <div class="py-3 flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Part Number:</dt>
-                <dd class="font-bold text-white text-right">${escHtml(plug.oemNumber)}</dd>
+                <dd class="font-mono font-bold text-white text-right">${escHtml(targetPlug.oemNumber)}</dd>
               </div>
               <div class="py-3 flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Product Name:</dt>
-                <dd class="font-semibold text-white text-right">${escHtml(plug.title)}</dd>
+                <dd class="font-semibold text-white text-right">${escHtml(targetPlug.detailTitle || targetPlug.title)}</dd>
               </div>
               <div class="py-3 flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Quantity:</dt>
-                <dd class="font-semibold text-white text-right tabular-nums">${orderData.qty} ${orderData.qty === 1 ? 'Set' : 'Sets'} (${escHtml(plug.packLabel)})</dd>
+                <dd class="font-semibold text-white text-right tabular-nums">${orderData.qty} ${orderData.qty === 1 ? 'Set' : 'Sets'} (${escHtml(targetPlug.packLabel)})</dd>
               </div>
               <div class="py-3 flex justify-between items-start gap-4">
                 <dt class="text-silverMuted shrink-0">Total:</dt>
@@ -11478,6 +12400,12 @@
           </div>
         `;
 
+        if (isCartSingleMode) {
+          kashCart = [];
+          saveKashCart();
+          updateCartBadge();
+        }
+
         const backSpecsBtn = orderConfirmMount.querySelector('#orderSentBackToSpecsBtn');
         if (backSpecsBtn) backSpecsBtn.addEventListener('click', backToSpecsFromCheckout);
         const browseBtn = orderConfirmMount.querySelector('#orderSentBrowseBtn');
@@ -11486,7 +12414,6 @@
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       };
 
-      // Single Primary Action: Complete Order on WhatsApp (strictly gated by validation)
       if (whatsappBtn) {
         whatsappBtn.addEventListener('click', () => {
           playLuxuryMicroTap();
@@ -11497,9 +12424,9 @@
           const waMsg = [
             '*KASH OPTION SPARK PLUG ORDER*',
             `*Order Confirmation ID:* ${confirmNo}`,
-            `*Part Number:* ${plug.oemNumber}`,
-            `*Product Name:* ${plug.title}`,
-            `*Quantity:* ${data.qty} ${data.qty === 1 ? 'Set' : 'Sets'} (${plug.packLabel})`,
+            `*Part Number:* ${targetPlug.oemNumber}`,
+            `*Product Name:* ${targetPlug.detailTitle || targetPlug.title}`,
+            `*Quantity:* ${data.qty} ${data.qty === 1 ? 'Set' : 'Sets'} (${targetPlug.packLabel})`,
             `*Total:* ${data.totalFormatted}`,
             `*Vehicle Details:* ${data.make} ${data.model} • ${data.year} • ${data.engine}`,
             `*Optional Chassis / VIN:* ${data.vin || 'Not provided'}`,
@@ -11516,7 +12443,6 @@
         });
       }
 
-      // Guard keyboard Enter submission on the active checkout step
       formCard.addEventListener('submit', e => {
         e.preventDefault();
         if (currentCheckoutStep === 'vehicle') {
@@ -11612,7 +12538,7 @@
       }
     }
 
-    // Close lightbox, menu, and sales chat with Escape / Arrow keys
+    // Close lightbox, cart drawer, menu, and sales chat with Escape / Arrow keys
     document.addEventListener('keydown', function(e) {
       const lb = document.getElementById('kashLightboxModal');
       if (lb && !lb.hidden) {
@@ -11634,13 +12560,16 @@
         }
       }
       if (e.key === 'Escape') {
+        closeCartDrawer();
         closeMenu();
         closeSalesChat();
       }
     });
 
-    // Hydrate both #homeProductGrid (6 featured across manufacturers on default view) and #productGrid (all live OEM plugs) and initialize router
+    // Hydrate both #homeProductGrid (6 featured across manufacturers on default view) and #productGrid (all live OEM plugs), restore cart state, and initialize router
     (function initRouter() {
+      loadKashCart();
+      updateCartBadge();
       renderAllCatalogueGrids();
       if (typeof initCatalogAutoTimers === 'function') {
         initCatalogAutoTimers();
