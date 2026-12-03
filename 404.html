@@ -78,7 +78,7 @@
       max-width: 100%;
       overflow-x: clip;
       overscroll-behavior-x: none;
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       scroll-padding-top: 96px;
       background-color: #050505;
     }
@@ -239,7 +239,7 @@
         box-shadow 260ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Hard Override Strictly on the 7 Menu Pages (Zero Red Top Line, Zero Red Glow, Zero Corner Wrap) */
+    /* Pure Floating Titanium Finish Strictly on the 7 Menu Pages (Zero Red Side Bars, Zero Red Glow) */
     #wholesale .kash-interior-card,
     #wholesale .liquid-glass,
     #wholesale .risk-inset-card,
@@ -267,16 +267,10 @@
       background-image: none;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
-      border-top: 1px solid #2A2D32;
-      border-right: 1px solid #2A2D32;
-      border-bottom: 1px solid #2A2D32;
-      border-left: 3px solid #E31818;
-      border-top-left-radius: 3px;
-      border-bottom-left-radius: 3px;
-      border-top-right-radius: 16px;
-      border-bottom-right-radius: 16px;
+      border: 1px solid #2A2D32;
+      border-radius: 16px;
       box-shadow:
-        0 14px 32px -6px rgba(0, 0, 0, 0.85),
+        0 16px 36px -6px rgba(0, 0, 0, 0.88),
         0 4px 12px -2px rgba(0, 0, 0, 0.65),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transform: translate3d(0, 0, 0);
@@ -332,12 +326,9 @@
       #privacy-policy .liquid-glass:hover,
       #privacy-policy .risk-inset-card:hover {
         background-color: #181A1F;
-        border-top-color: #363A42;
-        border-right-color: #363A42;
-        border-bottom-color: #363A42;
-        border-left-color: #E31818;
+        border-color: #363A42;
         box-shadow:
-          0 18px 38px -6px rgba(0, 0, 0, 0.9),
+          0 20px 40px -6px rgba(0, 0, 0, 0.92),
           0 6px 16px -2px rgba(0, 0, 0, 0.72),
           inset 0 1px 0 rgba(255, 255, 255, 0.11);
         transform: translate3d(0, 0, 0);
@@ -1013,12 +1004,32 @@
         radial-gradient(circle at 75% 42%, rgba(255, 31, 31, 0.14) 0%, transparent 52%);
     }
 
-    /* ================= ISOLATED PAGE VIEWS ================= */
+    /* ================= ISOLATED PAGE VIEWS & INSTANT 160MS LANDING FADE ================= */
     .page-view[hidden] {
       display: none !important;
     }
     .page-view {
       overflow-x: clip;
+    }
+    @keyframes kashPageLandingFade {
+      0% {
+        opacity: 0;
+        transform: translate3d(0, 6px, 0);
+      }
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .page-view.page-enter {
+      animation: kashPageLandingFade 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .page-view.page-enter {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
 
     /* ================= PORSCHE-INSPIRED FAST-SCROLL GPU REVEAL SYSTEM ================= */
@@ -1094,13 +1105,13 @@
       position: fixed;
       inset: 0;
       z-index: 39;
-      background: rgba(5, 5, 5, 0.45);
+      background: rgba(5, 5, 5, 0.58);
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
+      transition: opacity 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms ease;
     }
     #menuBackdrop.is-open {
       opacity: 1;
@@ -1117,19 +1128,17 @@
       width: 100%;
       max-height: calc(100dvh - 76px);
       overflow: hidden;
-      background: rgba(17, 19, 21, 0.96);
-      backdrop-filter: blur(26px) saturate(160%);
-      -webkit-backdrop-filter: blur(26px) saturate(160%);
-      border: 1px solid #34383D;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.08),
-        0 24px 56px -8px rgba(0, 0, 0, 0.85);
-      border-radius: 24px;
+      background: rgba(5, 5, 5, 0.95);
+      backdrop-filter: blur(24px) saturate(150%);
+      -webkit-backdrop-filter: blur(24px) saturate(150%);
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
       transform-origin: top center;
       transition:
-        opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 240ms ease;
+        opacity 400ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 400ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 400ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     #menuOverlay::before {
       content: none;
@@ -1147,22 +1156,42 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, -10px, 0) scale(0.97);
+      transform: translate3d(0, -14px, 0);
     }
     #menuOverlay.active-overlay {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0) scale(1);
+      transform: translate3d(0, 0, 0);
     }
 
-    /* Menu Trigger Icon Morph */
+    /* Tactile Staggered Apple Cascade Motion (35ms step per item) */
+    #menuOverlay .menu-cascade-item {
+      opacity: 0;
+      transform: translate3d(0, -6px, 0);
+      transition:
+        opacity 200ms cubic-bezier(0.16, 1, 0.3, 1) 0ms,
+        transform 200ms cubic-bezier(0.16, 1, 0.3, 1) 0ms,
+        color 160ms ease,
+        background-color 160ms ease;
+    }
+    #menuOverlay.active-overlay .menu-cascade-item {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition:
+        opacity 360ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--menu-step, 0) * 35ms),
+        transform 360ms cubic-bezier(0.16, 1, 0.3, 1) calc(var(--menu-step, 0) * 35ms),
+        color 160ms ease,
+        background-color 160ms ease;
+    }
+
+    /* Menu Trigger Icon Morph (300ms) */
     #menuTriggerBtn .menu-icon-bars,
     #menuTriggerBtn .menu-icon-close {
       position: absolute;
       transition:
-        opacity 220ms cubic-bezier(0.22, 1, 0.36, 1),
-        transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+        opacity 300ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     #menuTriggerBtn .menu-icon-bars {
       opacity: 1;
@@ -1188,9 +1217,11 @@
     @media (prefers-reduced-motion: reduce) {
       #menuBackdrop,
       #menuOverlay,
+      #menuOverlay .menu-cascade-item,
       #menuTriggerBtn .menu-icon-bars,
       #menuTriggerBtn .menu-icon-close {
         transition: none !important;
+        transform: none !important;
       }
     }
 
@@ -2218,98 +2249,66 @@
 
       </div>
 
-      <!-- Sculpted 3D Liquid Glass Dropdown Card Directly Beneath Dynamic Island -->
-      <div id="menuOverlay" class="hidden-overlay" role="dialog" aria-modal="false" aria-label="Navigation Menu">
-        <div class="menu-overlay-scroll p-3.5 sm:p-6">
+      <!-- Borderless Obsidian Translucent Glass Dropdown Panel -->
+      <div id="menuOverlay" class="hidden-overlay bg-[#050505]/95 backdrop-blur-xl" role="dialog" aria-modal="false" aria-label="Navigation Menu">
+        <div class="menu-overlay-scroll px-4 py-5 sm:px-7 sm:py-7">
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-7">
+          <div class="space-y-5">
 
-            <!-- Primary Two Pages & Manufacturer Lines -->
-            <div class="md:col-span-6 space-y-2.5 sm:space-y-4">
-              <div class="divide-y divide-white/10">
-                <a href="#catalogue" onclick="closeMenu()" class="block group py-1.5 sm:py-2.5 rounded-lg transition-colors hover:bg-white/[0.03] px-1 -mx-1">
-                  <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
-                    <span>SHOP ALL SPARK PLUGS</span>
-                    <i class="fas fa-arrow-right text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transform group-hover:translate-x-1.5 transition-all shrink-0" aria-hidden="true"></i>
-                  </span>
-                </a>
+            <!-- Primary High-Priority Navigation Links -->
+            <div class="divide-y divide-[#1F2024]">
+              <a href="#catalogue" onclick="closeMenu()" style="--menu-step: 0;" class="menu-cascade-item block group py-3 sm:py-3.5 transition-colors hover:bg-white/[0.03] px-1 -mx-1">
+                <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
+                  <span>SHOP ALL SPARK PLUGS</span>
+                  <i class="fas fa-arrow-right text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transform group-hover:translate-x-1.5 transition-all shrink-0" aria-hidden="true"></i>
+                </span>
+              </a>
 
-                <a href="#fitment-finder" onclick="closeMenu()" class="block group py-1.5 sm:py-2.5 rounded-lg transition-colors hover:bg-white/[0.03] px-1 -mx-1">
-                  <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
-                    <span>CHASSIS FITMENT FINDER</span>
-                    <i class="fas fa-arrow-right text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transform group-hover:translate-x-1.5 transition-all shrink-0" aria-hidden="true"></i>
-                  </span>
-                </a>
-              </div>
-
-              <!-- Quick Manufacturer Lines -->
-              <div class="pt-2.5 sm:pt-3.5 border-t border-white/10">
-                <span class="text-[10px] font-bold uppercase tracking-widest text-silverMuted block mb-1.5 sm:mb-2.5">Direct Manufacturer Lines:</span>
-                <div class="grid grid-cols-2 gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider">
-                  <a href="#toyota" data-brand-filter="toyota" onclick="event.preventDefault(); event.stopPropagation(); triggerBrandFilter('toyota');" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 rounded-full pill-white-3d text-center">Toyota (Denso)</a>
-                  <a href="#honda" data-brand-filter="honda" onclick="event.preventDefault(); event.stopPropagation(); triggerBrandFilter('honda');" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 rounded-full pill-white-3d text-center">Honda (NGK)</a>
-                  <a href="#hyundai" data-brand-filter="hyundai" onclick="event.preventDefault(); event.stopPropagation(); triggerBrandFilter('hyundai');" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 rounded-full pill-white-3d text-center">Hyundai (Mobis)</a>
-                  <a href="#kia" data-brand-filter="kia" onclick="event.preventDefault(); event.stopPropagation(); triggerBrandFilter('kia');" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2.5 rounded-full pill-white-3d text-center">Kia (Mobis)</a>
-                </div>
-              </div>
+              <a href="#fitment-finder" onclick="closeMenu()" style="--menu-step: 1;" class="menu-cascade-item block group py-3 sm:py-3.5 transition-colors hover:bg-white/[0.03] px-1 -mx-1">
+                <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
+                  <span>CHASSIS FITMENT FINDER</span>
+                  <i class="fas fa-arrow-right text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transform group-hover:translate-x-1.5 transition-all shrink-0" aria-hidden="true"></i>
+                </span>
+              </a>
             </div>
 
-            <!-- Complete Directory & Support Box -->
-            <div class="md:col-span-6 flex flex-col justify-between border-t md:border-t-0 md:border-l border-white/10 pt-2.5 md:pt-0 md:pl-7">
-              <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5 sm:mb-3">Complete Directory</span>
-                <nav class="grid grid-cols-2 gap-x-3 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-silverMuted" aria-label="Complete Directory">
-                  <a href="#home" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Home Overview</span>
-                  </a>
-                  <a href="#wholesale" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Wholesale Trade</span>
-                  </a>
-                  <a href="#trust" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Why KASH OPTION</span>
-                  </a>
-                  <a href="#how-to-order" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>How to Order</span>
-                  </a>
-                  <a href="#knowledge" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Knowledge Centre</span>
-                  </a>
-                  <a href="#faqs" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Support FAQs</span>
-                  </a>
-                  <a href="#contact-view" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Contact &amp; Orders</span>
-                  </a>
-                  <a href="#privacy-policy" onclick="closeMenu()" class="py-0.5 sm:py-1.5 hover:text-white transition-colors flex items-center gap-1.5 sm:gap-2">
-                    <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
-                    <span>Privacy Policy</span>
-                  </a>
-                </nav>
-              </div>
-
-              <!-- Contact Box in Dropdown -->
-              <div class="mt-2.5 sm:mt-5 pt-2.5 sm:pt-4 border-t border-white/10 text-xs text-silverMuted flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 sm:gap-4">
-                <div class="space-y-0.5">
-                  <span class="text-[10px] uppercase font-bold text-white block">Immediate Support Line &amp; Email:</span>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <a href="tel:0240118846" class="text-xs sm:text-sm font-extrabold text-white hover:text-porscheRed transition-colors">024 011 8846</a>
-                    <span class="text-white/20">&bull;</span>
-                    <a href="mailto:info@mrkash.net" class="text-[11px] sm:text-xs font-semibold text-silverMuted hover:text-white transition-colors">info@mrkash.net</a>
-                  </div>
-                  <span class="text-[10px] text-silverMuted/75 block">7:00 AM &ndash; 5:00 PM Mon&ndash;Sat</span>
-                </div>
-                <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20would%20like%20to%20chat%20with%20a%20sales%20expert%20about%20genuine%20spark%20plugs." onclick="event.preventDefault(); closeMenu(); openSalesChat();" aria-haspopup="dialog" aria-controls="salesRepChat" class="liquid-cta-primary text-white text-[11px] sm:text-xs font-bold uppercase tracking-wider px-4 py-2 sm:py-2.5 rounded-xl flex items-center justify-center gap-2 whitespace-nowrap w-full sm:w-auto">
-                  <span>Chat with Sales Experts</span>
-                  <i class="fas fa-arrow-right text-[11px]"></i>
+            <!-- Complete Directory Grid (8 Links) -->
+            <div class="border-t border-[#1F2024] pt-5">
+              <span style="--menu-step: 2;" class="menu-cascade-item text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-3">Complete Directory</span>
+              <nav class="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-silverMuted" aria-label="Complete Directory">
+                <a href="#home" onclick="closeMenu()" style="--menu-step: 3;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Home Overview</span>
                 </a>
-              </div>
+                <a href="#wholesale" onclick="closeMenu()" style="--menu-step: 4;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Wholesale Trade</span>
+                </a>
+                <a href="#trust" onclick="closeMenu()" style="--menu-step: 5;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Why KASH OPTION</span>
+                </a>
+                <a href="#how-to-order" onclick="closeMenu()" style="--menu-step: 6;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>How to Order</span>
+                </a>
+                <a href="#knowledge" onclick="closeMenu()" style="--menu-step: 7;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Knowledge Centre</span>
+                </a>
+                <a href="#faqs" onclick="closeMenu()" style="--menu-step: 8;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Support FAQs</span>
+                </a>
+                <a href="#contact-view" onclick="closeMenu()" style="--menu-step: 9;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Contact &amp; Orders</span>
+                </a>
+                <a href="#privacy-policy" onclick="closeMenu()" style="--menu-step: 10;" class="menu-cascade-item py-1 hover:text-white transition-colors flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-white/20 shrink-0"></span>
+                  <span>Privacy Policy</span>
+                </a>
+              </nav>
             </div>
 
           </div>
@@ -2333,7 +2332,7 @@
           <div class="absolute right-[-14%] sm:right-[-4%] lg:right-[2%] top-[-4%] sm:top-[2%] w-[92vw] sm:w-[62vw] lg:w-[48vw] max-w-[660px] h-[52vh] sm:h-[70vh] lg:h-[82vh] flex items-center justify-center opacity-55 sm:opacity-80 lg:opacity-90">
             <div id="heroPlugParallaxWrap" data-parallax="0.14" data-parallax-hero="true" class="w-full h-full flex items-center justify-center">
               <div class="hero-plug-motion w-full h-full flex items-center justify-center">
-                <img id="heroPlugImg" src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" class="hero-plug-masked-img w-full h-full object-contain object-center">
+                <img id="heroPlugImg" src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" loading="eager" fetchpriority="high" decoding="async" class="hero-plug-masked-img w-full h-full object-contain object-center">
               </div>
             </div>
           </div>
@@ -4988,13 +4987,14 @@
           : [String(detail.brand || '').toLowerCase(), String(detail.makerTag || '').toLowerCase()].filter(Boolean);
         const specs = [
           `OEM Part Number: ${detail.oemNumber}`,
-          detail.ngkStamping ? `NGK Body Stamping: ${detail.ngkStamping}` : '',
+          detail.bodyStamping ? `Manufacturer Part / Body Stamping: ${detail.bodyStamping}` : (detail.ngkStamping ? `NGK Body Stamping: ${detail.ngkStamping}` : ''),
           `Thread Size: ${detail.threadSize}`,
-          `Reach: ${detail.reach}`,
+          `Thread Reach: ${detail.reach}`,
           `Hex Size: ${detail.hexSize}`,
-          `Gap: ${detail.gap}`,
-          `Torque: ${detail.torque}`,
-          `Electrode Material: ${detail.electrodeMaterial}`,
+          `Electrode Gap: ${detail.gap}`,
+          `Installation Torque: ${detail.torque}`,
+          `Center / Ground Electrode: ${detail.electrodeMaterial}`,
+          detail.heatRangeResistor ? `Heat Range & Resistor: ${detail.heatRangeResistor}` : '',
           `Compatible Models: ${detail.models.join(', ')}`,
           `Price: ${detail.priceLabel} (${detail.packLabel})`
         ].filter(Boolean);
@@ -5005,6 +5005,8 @@
           detail.partCode,
           detail.oemNumber,
           detail.ngkStamping || '',
+          detail.bodyStamping || '',
+          detail.heatRangeResistor || '',
           detail.title,
           detail.detailTitle || '',
           detail.detailSummary || '',
@@ -7752,13 +7754,15 @@
 
     function getPlugGhanaSeoDescription(plug) {
       if (!plug) return DEFAULT_SEO_DESCRIPTION;
+      if (plug.detailSummary) return plug.detailSummary;
+      if (plug.seoBlurb) return plug.seoBlurb;
       const models = Array.isArray(plug.models) ? plug.models.slice(0, 6).join(', ') : '';
       const isVehicleBrand = ['Toyota', 'Honda', 'Hyundai', 'Kia'].includes(plug.brand);
-      const stampText = plug.ngkStamping ? ` | NGK Stamping: ${plug.ngkStamping}` : '';
+      const stampText = plug.bodyStamping || plug.ngkStamping || plug.oemNumber;
       const appPrefix = isVehicleBrand
-        ? `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}${stampText}) for ${plug.brand} ${models}`
-        : `Genuine ${plug.brand} OEM spark plug (${plug.oemNumber}${stampText}) for ${models}`;
-      return `${appPrefix} in Ghana \u2014 verified by Chassis/VIN with same-day delivery in Accra & Tema.`;
+        ? `Genuine ${plug.brand} OEM spark plugs (${stampText}) engineered for ${plug.brand} ${models}`
+        : `Genuine ${plug.brand} spark plugs (${stampText}) engineered for ${models}`;
+      return `${appPrefix}. ${plug.electrodeMaterial || 'Precision OEM ignition specification'}.`;
     }
 
     function upsertSeoHeadTag(selector, tagName, attrs, content) {
@@ -7788,8 +7792,8 @@
         const plug = payload.plug;
         const skuPath = getPlugCanonicalPath(plug);
         canonicalUrl = `${KASH_SITE_ORIGIN}${skuPath}`;
-        const stampTitleBit = plug.ngkStamping ? ` (${plug.ngkStamping})` : '';
-        title = `${plug.partCode}${stampTitleBit} Genuine ${plug.brand} OEM Spark Plug (${plug.priceLabel}) | KASH OPTION Ghana`;
+        const seoProductTitle = plug.detailTitle || plug.title;
+        title = `${seoProductTitle} (${plug.priceLabel}) | Kash Option Ghana`;
         description = getPlugGhanaSeoDescription(plug);
         ogType = 'product';
         ogImage = (Array.isArray(plug.images) && plug.images[0]) || ogImage;
@@ -7798,13 +7802,13 @@
           '@context': 'https://schema.org',
           '@type': 'Product',
           '@id': `${canonicalUrl}#product`,
-          name: plug.detailTitle || plug.title,
+          name: seoProductTitle,
           brand: {
             '@type': 'Brand',
             name: getSchemaBrandName(plug)
           },
           sku: plug.partCode,
-          mpn: plug.ngkStamping ? `${primaryMpn} / ${plug.ngkStamping}` : primaryMpn,
+          mpn: plug.bodyStamping || (plug.ngkStamping ? `${primaryMpn} / ${plug.ngkStamping}` : primaryMpn),
           image: Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : [ogImage],
           description: description,
           offers: {
@@ -8121,11 +8125,21 @@
       const isSamePage = currentActivePage === validPage;
       currentActivePage = validPage;
 
-      // Isolate display: hide all page views except target
+      // Isolate display: hide all page views except target + apply crisp 160ms page-landing fade
+      let targetViewEl = null;
       document.querySelectorAll('.page-view').forEach(view => {
         const isTarget = view.getAttribute('data-page') === validPage;
+        view.classList.remove('page-enter');
         view.hidden = !isTarget;
+        if (isTarget) {
+          targetViewEl = view;
+        }
       });
+
+      if (targetViewEl && (!isSamePage || matchedProduct || matchedCheckoutProduct || matchedGuide)) {
+        void targetViewEl.offsetWidth;
+        targetViewEl.classList.add('page-enter');
+      }
 
       // Clear search input on brand selection so all filtered items render
       const searchInput = document.getElementById('catalogueSearch');
@@ -8161,13 +8175,10 @@
         closeSalesChat();
       }
 
-      // Reset cleanly to top on every route transition (including #checkout, #wholesale, and #wholesale-quote)
-      window.scrollTo({
-        top: 0,
-        behavior: isSamePage && !brandFilter && !matchedProduct && !matchedCheckoutProduct && !matchedGuide ? 'smooth' : 'auto'
-      });
+      // Snap viewport immediately to top on every route transition (instant page-landing)
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       if (validPage === 'checkout') {
-        window.requestAnimationFrame(() => window.scrollTo(0, 0));
+        window.requestAnimationFrame(() => window.scrollTo({ top: 0, left: 0, behavior: 'instant' }));
       }
       updateSalesRepVisibility();
 
@@ -8636,15 +8647,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SC20HR11',
+        bodyStamping: 'SC20HR11 (90919-01253)',
         oemNumber: '90919-01253 / SC20HR11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota SC20HR11 Genuine Iridium Spark Plug (Set of 4)',
+        title: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11)',
+        detailTitle: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11)',
+        detailSummary: 'Genuine DENSO Japan long-reach iridium spark plugs engineered for Toyota Dual VVT-i petrol engines including Camry, Corolla, RAV4, Vios, Avalon, and Yaris. Features a laser-welded fine-wire center electrode and platinum ground pad for stable idle, clean cold starts, and extended 100,000 km service life.',
         shortTitle: 'Camry • Corolla • RAV4 • Yaris',
-        seoBlurb: 'Genuine Toyota Denso SC20HR11 iridium spark plugs for Camry, Corolla, RAV4, Vios, Avalon, and Yaris.',
+        seoBlurb: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11) featuring 12mm × 1.25mm long-reach fitment and laser-welded iridium-platinum durability.',
         images: [
           'https://iili.io/oKBlDDQ.jpg',
           'https://iili.io/oKB03Ja.jpg',
@@ -8653,16 +8667,17 @@
         ],
         summary: 'Genuine Toyota OEM SC20HR11 (90919-01253) — Camry, Corolla, RAV4, Vios, Avalon, Yaris.',
         models: ['Camry', 'Corolla', 'RAV4', 'Vios', 'Avalon', 'Yaris'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '14 mm',
-        gap: '1.1 mm',
-        torque: '~17 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor design',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Laser-Welded Iridium / Platinum Ground Pad',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Confirm clean laser-etched Japan lot code on the metal shell and crisp ceramic print.',
-          'Check 26.5 mm extended reach, M12 x 1.25 thread, and 14 mm narrow hex before installation.',
-          'Verify your 17-character Chassis / VIN via Kash Option (024 011 8846) before dispatch.'
+          'Check 26.5mm extended reach, 12mm × 1.25mm thread, and 14mm narrow hex before installation.',
+          'Verify 1.1mm factory electrode gap and 5.0 kΩ internal resistor stability.'
         ]
       },
       {
@@ -8670,15 +8685,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SC16HR11',
+        bodyStamping: 'SC16HR11 (90919-01275)',
         oemNumber: '90919-01275 / SC16HR11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota SC16HR11 Genuine Iridium Spark Plug (Set of 4)',
+        title: 'Toyota Yaris, Prius, C-HR & Corolla DENSO Iridium Plugs (90919-01275 / SC16HR11)',
+        detailTitle: 'Toyota Yaris, Prius, C-HR & Corolla DENSO Iridium Plugs (90919-01275 / SC16HR11)',
+        detailSummary: 'Genuine DENSO Japan long-life iridium-platinum plugs engineered for high-efficiency Toyota ZR, NR, and Hybrid engines in Yaris, Prius, RAV4, Auris, Corolla, C-HR, and Matrix. Built for clean combustion, coil protection, and consistent fuel economy.',
         shortTitle: 'Yaris • Prius • Corolla • C-HR',
-        seoBlurb: 'Genuine Toyota SC16HR11 iridium-platinum plugs for Yaris, Prius, RAV4, Auris, Corolla, C-HR, and Matrix.',
+        seoBlurb: 'Toyota Yaris, Prius, C-HR & Corolla DENSO Iridium Plugs (90919-01275 / SC16HR11) with narrow 12mm long-reach fitment and heat range 16.',
         images: [
           'https://iili.io/oKBUcQI.jpg',
           'https://iili.io/oKBU0Bt.jpg',
@@ -8686,16 +8704,17 @@
         ],
         summary: 'Genuine Toyota OEM SC16HR11 (90919-01275) — Yaris, Prius, RAV4, Auris, Avensis, Corolla, Verso, Verso-S, C-HR, Aygo, Urban Cruiser, Matrix.',
         models: ['Yaris', 'Prius', 'RAV4', 'Auris', 'Avensis', 'Corolla', 'Verso', 'Verso-S', 'C-HR', 'Aygo', 'Urban Cruiser', 'Matrix'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '14 mm',
-        gap: 'Pre-gapped factory spec',
-        torque: '~17 Nm',
-        electrodeMaterial: 'Iridium center + platinum ground resistor plug (~45 g weight)',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify M12 x 1.25 narrow thread, 26.5 mm reach, and 14 mm hex socket size.',
-          'Confirm fine iridium center tip + platinum ground pad for long-life coil protection.',
-          'Confirm exact Chassis / VIN match with our Accra desk before ordering.'
+          'Verify 12mm × 1.25mm narrow thread, 26.5mm reach, and 14mm hex socket size.',
+          'Confirm fine 0.7mm iridium center tip + platinum ground pad for long-life coil protection.',
+          'Match OEM part code 90919-01275 / SC16HR11 on ceramic glazing.'
         ]
       },
       {
@@ -8703,15 +8722,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SK16HR11',
+        bodyStamping: 'SK16HR11 (90919-01233)',
         oemNumber: '90919-01233 / SK16HR11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota SK16HR11 Genuine Iridium Spark Plug (Set of 4)',
+        title: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11)',
+        detailTitle: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11)',
+        detailSummary: 'Genuine DENSO Japan SK16HR11 iridium-platinum resistor spark plugs built for Toyota NZ, GR, and AR-family petrol engines including Belta, Corolla, Camry, RAV4, and Prius. Combines a 26.5mm long-reach M14 shell with heat range 16 thermal stability.',
         shortTitle: 'Belta • Corolla • Camry • Prius',
-        seoBlurb: 'Genuine Toyota SK16HR11 iridium resistor plugs for Belta, Corolla, Camry, RAV4, and Prius.',
+        seoBlurb: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11) with 14mm long-reach M14 × 1.25mm specification.',
         images: [
           'https://iili.io/oKBinQR.jpg',
           'https://iili.io/oKBiChv.jpg',
@@ -8719,16 +8741,17 @@
         ],
         summary: 'Genuine Toyota OEM SK16HR11 (90919-01233) — Belta, Corolla, Camry, RAV4, Prius.',
         models: ['Belta', 'Corolla', 'Camry', 'RAV4', 'Prius'],
-        threadSize: 'M14 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.1 mm',
-        torque: '22 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Iridium Center / Platinum Ground Disc',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm M14 x 1.25 thread diameter with 26.5 mm reach and 16 mm hex.',
-          'Look for crisp Denso ceramic printing and even ~5.0 kΩ internal resistance.',
-          'Verify your 17-character Chassis / VIN before fitting.'
+          'Confirm 14mm × 1.25mm thread diameter with 26.5mm reach and 16mm hex.',
+          'Look for crisp DENSO ceramic printing and consistent 5.0 kΩ internal resistance.',
+          'Ensure captive compressible gasket washer sits securely at seat base.'
         ]
       },
       {
@@ -8736,15 +8759,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SK20HR11',
+        bodyStamping: 'SK20HR11 (90919-01191)',
         oemNumber: '90919-01191 / SK20HR11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Toyota SK20HR11 Genuine Fine-Wire Iridium Plug (Set of 4)',
+        title: 'Toyota Tacoma, Tundra, 4Runner & Highlander DENSO Iridium Plugs (90919-01191 / SK20HR11)',
+        detailTitle: 'Toyota Tacoma, Tundra, 4Runner & Highlander DENSO Iridium Plugs (90919-01191 / SK20HR11)',
+        detailSummary: 'Genuine DENSO Japan SK20HR11 fine-wire iridium plugs engineered for heavy-duty Toyota 1GR-FE V6, 2TR-FE, and V8 petrol engines found in Tacoma, Tundra, 4Runner, Sequoia, FJ Cruiser, Highlander, and select Camry trims.',
         shortTitle: 'Tacoma • Tundra • 4Runner • Highlander',
-        seoBlurb: 'Genuine Toyota SK20HR11 fine-wire iridium plugs for Tacoma, Tundra, 4Runner, Sequoia, FJ Cruiser, Highlander, and Camry.',
+        seoBlurb: 'Toyota Tacoma, Tundra, 4Runner & Highlander DENSO Iridium Plugs (90919-01191 / SK20HR11) with 26.5mm extended reach and heat range 20.',
         images: [
           'https://iili.io/oKC9k2j.jpg',
           'https://iili.io/oKC98kQ.jpg',
@@ -8753,16 +8779,17 @@
         ],
         summary: 'Genuine Toyota OEM SK20HR11 (90919-01191) — Tacoma, Tundra, 4Runner, Sequoia, FJ Cruiser, Highlander, Camry.',
         models: ['Tacoma', 'Tundra', '4Runner', 'Sequoia', 'FJ Cruiser', 'Highlander', 'Camry'],
-        threadSize: 'M14 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.1 mm',
-        torque: '22 Nm',
-        electrodeMaterial: 'Fine-wire iridium center + platinum ground resistor plug',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Fine-Wire Iridium / Platinum Ground Pad',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Check fine-wire iridium tip + platinum ground electrode pad alignment.',
-          'Confirm M14 x 1.25 thread, 26.5 mm reach, 16 mm hex, and 22 Nm torque spec.',
-          'Send your Chassis / VIN to 024 011 8846 to confirm cylinder set quantity.'
+          'Confirm 14mm × 1.25mm thread, 26.5mm reach, 16mm hex, and 20–25 Nm torque spec.',
+          'Confirm required cylinder pack count (4, 6, or 8 plugs) for your engine.'
         ]
       },
       {
@@ -8770,15 +8797,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SK20R11',
+        bodyStamping: 'SK20R11 (90919-01210)',
         oemNumber: '90919-01210 / SK20R11',
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'Toyota SK20R11 Genuine Iridium Spark Plug (Set of 4)',
+        title: 'Toyota Camry, RAV4, Avalon & Land Cruiser DENSO Iridium Plugs (90919-01210 / SK20R11)',
+        detailTitle: 'Toyota Camry, RAV4, Avalon & Land Cruiser DENSO Iridium Plugs (90919-01210 / SK20R11)',
+        detailSummary: 'Genuine DENSO Japan SK20R11 standard-reach iridium plugs engineered for Toyota 2AZ-FE, 1ZZ-FE, and UZ/GR-series flat-seat cylinder heads in Camry, RAV4, Avalon, Corolla, Vios, Yaris, Prius, and Land Cruiser.',
         shortTitle: 'Camry • RAV4 • Avalon • Land Cruiser',
-        seoBlurb: 'Genuine Toyota SK20R11 iridium flat-seat plugs for Camry, RAV4, Avalon, Corolla, Vios, Yaris, Prius, and Land Cruiser.',
+        seoBlurb: 'Toyota Camry, RAV4, Avalon & Land Cruiser DENSO Iridium Plugs (90919-01210 / SK20R11) with 19.0mm reach and 14mm thread.',
         images: [
           'https://iili.io/oKCCeee.jpg',
           'https://iili.io/oKCqEYX.jpg',
@@ -8786,16 +8816,17 @@
         ],
         summary: 'Genuine Toyota OEM SK20R11 (90919-01210) — Camry, RAV4, Avalon, Corolla, Vios, Yaris, Prius, Land Cruiser.',
         models: ['Camry', 'RAV4', 'Avalon', 'Corolla', 'Vios', 'Yaris', 'Prius', 'Land Cruiser'],
-        threadSize: 'M14',
-        reach: '19 mm',
-        hexSize: '16 mm',
-        gap: '1.1 mm',
-        torque: '22 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug • Flat seat',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Do not mix 19 mm standard reach plugs with 26.5 mm extended reach heads.',
-          'Check flat gasket seat, centered 0.7 mm iridium tip, and crisp Denso markings.',
-          'Verify fitment with your 17-character Chassis / VIN before installation.'
+          'Never mix 19.0mm standard-reach plugs with 26.5mm extended-reach cylinder heads.',
+          'Check flat gasket seat, centered 0.7mm iridium tip, and crisp DENSO markings.',
+          'Confirm crisp Japan ceramic ink and even trivalent thread finish.'
         ]
       },
       {
@@ -8803,15 +8834,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'SK16R11',
+        bodyStamping: 'SK16R11 (90919-01240)',
         oemNumber: '90919-01240 / SK16R11',
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'Toyota SK16R11 Genuine Iridium Spark Plug (Set of 4)',
+        title: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11)',
+        detailTitle: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11)',
+        detailSummary: 'Genuine DENSO Japan SK16R11 iridium-platinum plugs engineered for 1ZZ-FE, 1NZ-FE, and VVT-i petrol engines across Toyota Corolla, Camry, RAV4, Vios, Yaris, and Prius with 19.0mm standard reach and heat range 16.',
         shortTitle: 'Camry • Corolla • RAV4 • Vios',
-        seoBlurb: 'Genuine Toyota SK16R11 iridium-platinum plugs for Camry, Corolla, RAV4, Vios, Yaris, and Prius.',
+        seoBlurb: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11) featuring 19.0mm reach and laser-welded platinum ground tip.',
         images: [
           'https://iili.io/oKCzo4R.jpg',
           'https://iili.io/oKCznEv.jpg',
@@ -8819,16 +8853,17 @@
         ],
         summary: 'Genuine Toyota OEM SK16R11 (90919-01240) — Camry, Corolla, RAV4, Vios, Yaris, Prius.',
         models: ['Camry', 'Corolla', 'RAV4', 'Vios', 'Yaris', 'Prius'],
-        threadSize: 'M14 x 1.25',
-        reach: '19 mm',
-        hexSize: '16 mm',
-        gap: '1.1 mm',
-        torque: '22 Nm',
-        electrodeMaterial: 'Iridium center + platinum ground resistor plug',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.7mm Iridium Center / Platinum Ground Pad',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm M14 x 1.25 thread, 19 mm reach, 16 mm hex, and 1.1 mm pre-set gap.',
+          'Confirm 14mm × 1.25mm thread, 19.0mm reach, 16mm hex, and 1.1mm pre-set gap.',
           'Check laser-welded platinum ground pad and smooth porcelain glaze.',
-          'Confirm with our customer desk using your Chassis / VIN prior to dispatch.'
+          'Verify 5.0 kΩ resistance stability before installing.'
         ]
       },
       {
@@ -8836,15 +8871,18 @@
         brand: 'Toyota',
         makerTag: 'denso',
         authenticityLabel: 'GENUINE TOYOTA OEM',
-        oemMaker: 'Denso Japan OEM',
+        oemMaker: 'DENSO Japan OEM',
         partCode: 'FC16HR-Q8',
+        bodyStamping: 'FC16HR-Q8 (90919-01289)',
         oemNumber: '90919-01289 / FC16HR-Q8',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Toyota FC16HR-Q8 Genuine Iridium Plug (Set of 4)',
+        title: 'Toyota Camry, RAV4 & Corolla Cross DENSO Dynamic Force Plugs (90919-01289 / FC16HR-Q8)',
+        detailTitle: 'Toyota Camry, RAV4 & Corolla Cross DENSO Dynamic Force Plugs (90919-01289 / FC16HR-Q8)',
+        detailSummary: 'Genuine DENSO Japan FC16HR-Q8 iridium spark plugs engineered specifically for modern Toyota Dynamic Force A25A / M20A high-compression engines in Camry, RAV4, Corolla, Corolla Cross, Highlander, Avalon, Prius, and C-HR with a precision 0.8mm factory gap.',
         shortTitle: 'Camry • RAV4 • Corolla Cross • Highlander',
-        seoBlurb: 'Genuine Toyota FC16HR-Q8 iridium plugs for Camry, RAV4, Corolla, Corolla Cross, Highlander, Avalon, Prius, and C-HR.',
+        seoBlurb: 'Toyota Camry, RAV4 & Corolla Cross DENSO Dynamic Force Plugs (90919-01289 / FC16HR-Q8) with tight 0.8mm gap and 14mm narrow hex.',
         images: [
           'https://iili.io/oKCAyJ4.jpg',
           'https://iili.io/oKCAmgf.jpg',
@@ -8853,16 +8891,17 @@
         ],
         summary: 'Genuine Toyota OEM FC16HR-Q8 (90919-01289) — Camry, RAV4, Corolla, Corolla Cross, Highlander, Avalon, Prius, Yaris, Yaris Cross, C-HR, Aygo.',
         models: ['Camry', 'RAV4', 'Corolla', 'Corolla Cross', 'Highlander', 'Avalon', 'Prius', 'Yaris', 'Yaris Cross', 'C-HR', 'Aygo'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '14 mm',
-        gap: '0.80 mm',
-        torque: '17 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '0.8mm (0.031")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.55mm Fine-Wire Iridium / Platinum Tip',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm exact 0.80 mm tight factory gap, M12 x 1.25 thread, and 14 mm hex.',
+          'Confirm exact 0.8mm tight factory gap, 12mm × 1.25mm thread, and 14mm hex.',
           'Inspect authentic 90919-01289 Toyota packaging and FC16HR-Q8 ceramic stamp.',
-          'Send your 17-character Chassis / VIN to verify exact assembly compatibility.'
+          'Never widen the 0.8mm Dynamic Force gap—pre-calibrated from factory.'
         ]
       },
       {
@@ -8870,15 +8909,18 @@
         brand: 'Hyundai',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE HYUNDAI OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18846-10060',
+        bodyStamping: 'SILZKR6B10E',
         oemNumber: '18846-10060 / SILZKR6B10E',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai SILZKR6B10E / 18846-10060 Genuine Mobis Plug',
+        title: 'Hyundai i30, i40, Tucson & Veloster Genuine MOBIS Iridium Plugs (18846-10060 / SILZKR6B10E)',
+        detailTitle: 'Hyundai i30, i40, Tucson & Veloster Genuine MOBIS Iridium Plugs (18846-10060 / SILZKR6B10E)',
+        detailSummary: 'Genuine Hyundai MOBIS double precious metal spark plugs manufactured by NGK Korea for Hyundai Nu and Gamma DOHC/GDI engines in i30, i40, Tucson, Veloster, and Elantra. Built with a 0.6mm laser-welded iridium center tip and platinum ground chip.',
         shortTitle: 'i30 • i40 • Tucson • Veloster • Elantra',
-        seoBlurb: 'Genuine Hyundai 18846-10060 double precious metal spark plugs for i30, i40, Tucson, Veloster, and Elantra.',
+        seoBlurb: 'Hyundai i30, i40, Tucson & Veloster Genuine MOBIS Iridium Plugs (18846-10060 / SILZKR6B10E) with 12mm thread, 26.5mm reach, and 1.0mm gap.',
         images: [
           'https://iili.io/oKC1U0P.jpg',
           'https://iili.io/oKC1vsV.jpg',
@@ -8886,16 +8928,17 @@
         ],
         summary: 'Genuine Hyundai Mobis OEM 18846-10060 (SILZKR6B10E) — i30, i40, Tucson, Veloster, Elantra.',
         models: ['i30', 'i40', 'Tucson', 'Veloster', 'Elantra'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '20–25 Nm',
-        electrodeMaterial: 'Double precious metal (iridium center + platinum ground) resistor plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Chip Ground',
+        heatRangeResistor: 'NGK Heat Range 6 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Check Hyundai Genuine Parts security hologram seal on the Mobis carton.',
-          'Verify 1.0 mm factory gap, M12 x 1.25 thread, and 26.5 mm extended reach.',
-          'Confirm Chassis / VIN with Kash Option (024 011 8846) before dispatch.'
+          'Check Hyundai Genuine Parts security hologram seal on the MOBIS carton.',
+          'Verify 1.0mm factory gap, 12mm × 1.25mm thread, and 26.5mm extended reach.',
+          'Inspect crisp SILZKR6B10E hex stamping and trivalent thread plating.'
         ]
       },
       {
@@ -8903,33 +8946,37 @@
         brand: 'Hyundai',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE HYUNDAI OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18846-11070',
         ngkStamping: 'SILZKR7B11',
+        bodyStamping: 'SILZKR7B11',
         oemNumber: '18846-11070 / SILZKR7B11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Genuine Hyundai 18846-11070 (NGK SILZKR7B11)',
-        shortTitle: 'i30 • Tucson • Veloster • Elantra',
-        seoBlurb: 'Genuine Hyundai 18846-11070 (NGK SILZKR7B11) iridium resistor spark plugs for i30, Tucson, Veloster, and Elantra.',
+        title: 'Hyundai Elantra, Sonata & Tucson Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
+        detailTitle: 'Hyundai Elantra, Sonata & Tucson Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
+        detailSummary: 'Genuine Hyundai MOBIS laser iridium spark plugs (NGK SILZKR7B11) engineered for Hyundai Elantra, Sonata, Tucson, i30, and Veloster petrol & GDI engines. Designed to run cooler at heat range 7 under high-load highway and city conditions.',
+        shortTitle: 'Elantra • Sonata • Tucson • i30 • Veloster',
+        seoBlurb: 'Hyundai Elantra, Sonata & Tucson Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11) with NGK heat range 7 and 26.5mm extended reach.',
         images: [
           'https://iili.io/oKCv4b2.jpg',
           'https://iili.io/oKCvrOl.jpg',
           'https://iili.io/oKCvUJf.jpg'
         ],
-        summary: 'Genuine Hyundai Mobis OEM 18846-11070 (SILZKR7B11) — i30, Tucson, Veloster, Elantra.',
-        models: ['i30', 'Tucson', 'Veloster', 'Elantra'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '20–25 Nm',
-        electrodeMaterial: 'NGK SILZKR7B11 iridium center electrode resistor plug',
+        summary: 'Genuine Hyundai Mobis OEM 18846-11070 (SILZKR7B11) — i30, Tucson, Veloster, Elantra, Sonata.',
+        models: ['Elantra', 'Sonata', 'Tucson', 'i30', 'Veloster'],
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 7 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify official Hyundai Mobis packaging hologram and crisp 18846-11070 part label.',
-          'Check SILZKR7B11 NGK body stamping and smooth 26.5 mm trivalent thread plating.',
-          'Provide your 17-character Chassis / VIN to confirm exact fitment before dispatch.'
+          'Verify official Hyundai MOBIS packaging hologram and crisp 18846-11070 part label.',
+          'Check SILZKR7B11 NGK body stamping and smooth 26.5mm trivalent thread plating.',
+          'Confirm 16mm hex fitment and 1.1mm factory electrode gap.'
         ]
       },
       {
@@ -8937,15 +8984,18 @@
         brand: 'Hyundai',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE HYUNDAI OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '27410-37100',
+        bodyStamping: 'PFR5N-11',
         oemNumber: '27410-37100 / PFR5N-11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai PFR5N / 27410-37100 Genuine Mobis Spark Plug',
+        title: 'Hyundai Sonata, Elantra, Santa Fe & Accent Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
+        detailTitle: 'Hyundai Sonata, Elantra, Santa Fe & Accent Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
+        detailSummary: 'Genuine Hyundai MOBIS laser double-platinum spark plugs (NGK PFR5N-11) built for Hyundai Sonata, Elantra, Santa Fe, and Accent engines requiring standard 19.0mm reach and M14 × 1.25mm thread geometry.',
         shortTitle: 'Sonata • Elantra • Santa Fe • Accent',
-        seoBlurb: 'Genuine Hyundai 27410-37100 (PFR5N-11) OEM spark plugs for Sonata, Elantra, Santa Fe, and Accent.',
+        seoBlurb: 'Hyundai Sonata, Elantra, Santa Fe & Accent Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11) with 19.0mm reach and double-platinum electrodes.',
         images: [
           'https://iili.io/oKCiNWv.jpg',
           'https://iili.io/oKCiwzJ.jpg',
@@ -8953,16 +9003,17 @@
         ],
         summary: 'Genuine Hyundai Mobis OEM 27410-37100 (PFR5N-11) — Sonata, Elantra, Santa Fe, Accent.',
         models: ['Sonata', 'Elantra', 'Santa Fe', 'Accent'],
-        threadSize: 'M14',
-        reach: '19.0 mm',
-        hexSize: '16.0 mm',
-        gap: '1.1 mm',
-        torque: '22.0 Nm',
-        electrodeMaterial: 'Factory-spec platinum/resistor OEM plug (PFR5N-11)',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: 'Laser-Welded Double Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 5 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm 19.0 mm standard reach and M14 thread diameter before fitting.',
-          'Check genuine Hyundai Mobis Korea hologram label and clean hex stamping.',
-          'Send your Chassis / VIN via WhatsApp (024 011 8846) for exact cylinder count check.'
+          'Confirm 19.0mm standard reach and 14mm × 1.25mm thread diameter before fitting.',
+          'Check genuine Hyundai MOBIS Korea hologram label and clean PFR5N-11 hex stamping.',
+          'Ensure double platinum discs are cleanly aligned on both center and ground strap.'
         ]
       },
       {
@@ -8970,32 +9021,36 @@
         brand: 'Hyundai',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE HYUNDAI OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18867-09095',
         ngkStamping: 'SILZKR8E9G / ILZKR8C8G',
+        bodyStamping: 'SILZKR8E9G / ILZKR8C8G',
         oemNumber: '18867-09095 / SILZKR8E9G / ILZKR8C8G',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Hyundai 18867-09095 Genuine Mobis Spark Plug (SILZKR8E9G / ILZKR8C8G)',
+        title: 'Hyundai Kona, Elantra & Tucson Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
+        detailTitle: 'Hyundai Kona, Elantra & Tucson Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
+        detailSummary: 'Genuine Hyundai MOBIS cold-range laser iridium spark plugs (NGK SILZKR8E9G / ILZKR8C8G) engineered for modern Hyundai Kona, Elantra, and Tucson GDI / T-GDI engines. Built with NGK heat range 8 thermal dissipation and a tight 0.9mm pre-gapped iridium tip.',
         shortTitle: 'Kona • Elantra • Tucson',
-        seoBlurb: 'Genuine Hyundai 18867-09095 (NGK SILZKR8E9G / ILZKR8C8G) factory-spec ignition plugs for Kona, Elantra, and Tucson.',
+        seoBlurb: 'Hyundai Kona, Elantra & Tucson Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G) featuring NGK heat range 8 and 0.9mm gap.',
         images: [
           'https://iili.io/oKCDreS.jpg',
           'https://iili.io/oKCDUdl.jpg'
         ],
         summary: 'Genuine Hyundai Mobis OEM 18867-09095 (SILZKR8E9G / ILZKR8C8G) — Kona, Elantra, Tucson.',
         models: ['Kona', 'Elantra', 'Tucson'],
-        threadSize: 'Factory OEM spec (verify via VIN)',
-        reach: 'Factory OEM spec (verify via VIN)',
-        hexSize: 'Factory OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory torque spec',
-        electrodeMaterial: 'NGK SILZKR8E9G / ILZKR8C8G factory-spec Hyundai Mobis OEM plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '0.9mm (0.035")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 8 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Confirm genuine Hyundai 18867-09095 part label, security hologram, and SILZKR8E9G / ILZKR8C8G stamping.',
-          'Always verify your 17-character Chassis / VIN with customer service before ordering.',
-          'Call or WhatsApp 024 011 8846 for immediate VIN confirmation.'
+          'Check 12mm × 1.25mm long-reach 26.5mm shell and 16mm hex drive.',
+          'Verify 0.9mm turbo/GDI gap before fitting.'
         ]
       },
       {
@@ -9003,32 +9058,36 @@
         brand: 'Kia',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE KIA OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18846-10060',
+        bodyStamping: 'SILZKR6B10E',
         oemNumber: '18846-10060 / SILZKR6B10E',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia SILZKR6B10E / 18846-10060 Genuine Mobis Plug',
-        shortTitle: 'Carens • Ceed • Rio • Soul • Sportage',
-        seoBlurb: 'Genuine Kia 18846-10060 iridium-platinum spark plugs for Carens, Ceed, ProCeed, Rio, Soul, and Sportage.',
+        title: 'Kia Rio, Sportage & Cerato Genuine OEM Iridium Plugs (18846-10060 / SILZKR6B10E)',
+        detailTitle: 'Kia Rio, Sportage & Cerato Genuine OEM Iridium Plugs (18846-10060 / SILZKR6B10E)',
+        detailSummary: 'Genuine Kia MOBIS double precious metal iridium spark plugs engineered by NGK Korea for Kia Rio, Sportage, Cerato, Carens, Ceed, and Soul DOHC/GDI engines. Engineered for reliable ignition under load, crisp throttle response, and clean emissions.',
+        shortTitle: 'Rio • Sportage • Cerato • Carens • Soul',
+        seoBlurb: 'Kia Rio, Sportage & Cerato Genuine OEM Iridium Plugs (18846-10060 / SILZKR6B10E) with 12mm × 1.25mm thread and 26.5mm extended reach.',
         images: [
           'https://iili.io/oKC1U0P.jpg',
           'https://iili.io/oKC1vsV.jpg',
           'https://iili.io/oKC1ezx.jpg'
         ],
-        summary: 'Genuine Kia Mobis OEM 18846-10060 (SILZKR6B10E) — Carens, Ceed, ProCeed, Rio, Soul, Sportage.',
-        models: ['Carens', 'Ceed', 'ProCeed', 'Rio', 'Soul', 'Sportage'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '20–25 Nm',
-        electrodeMaterial: 'Iridium center + platinum ground resistor plug',
+        summary: 'Genuine Kia Mobis OEM 18846-10060 (SILZKR6B10E) — Carens, Ceed, ProCeed, Rio, Soul, Sportage, Cerato.',
+        models: ['Rio', 'Sportage', 'Cerato', 'Carens', 'Ceed', 'Soul'],
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 6 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Check Kia Genuine Parts holographic security seal on box before opening.',
-          'Verify M12 x 1.25 thread, 26.5 mm reach, 16 mm hex, and 1.0 mm gap.',
-          'Share your 17-character Chassis / VIN on WhatsApp (024 011 8846) to confirm fitment.'
+          'Verify 12mm × 1.25mm thread, 26.5mm reach, 16mm hex, and 1.0mm gap.',
+          'Inspect sharp SILZKR6B10E ceramic and hex code markings.'
         ]
       },
       {
@@ -9036,16 +9095,19 @@
         brand: 'Kia',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE KIA OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18846-11070',
         ngkStamping: 'SILZKR7B11',
+        bodyStamping: 'SILZKR7B11',
         oemNumber: '18846-11070 / SILZKR7B11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Genuine Kia 18846-11070 (NGK SILZKR7B11)',
+        title: 'Kia Carens, Ceed, Rio, Soul & Sportage Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
+        detailTitle: 'Kia Carens, Ceed, Rio, Soul & Sportage Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11)',
+        detailSummary: 'Genuine Kia MOBIS heat range 7 laser iridium spark plugs (NGK SILZKR7B11) tailored for Kia Carens, Ceed, Rio, Soul, and Sportage engines. Delivers consistent spark energy and long-term electrode resistance in hot climate traffic.',
         shortTitle: 'Carens • Ceed • Rio • Soul • Sportage',
-        seoBlurb: 'Genuine Kia 18846-11070 (NGK SILZKR7B11) iridium resistor spark plugs for Carens, Ceed, Rio, Soul, and Sportage.',
+        seoBlurb: 'Kia Carens, Ceed, Rio, Soul & Sportage Genuine MOBIS Iridium Plugs (18846-11070 / SILZKR7B11) with NGK heat range 7 specification.',
         images: [
           'https://iili.io/oKCv4b2.jpg',
           'https://iili.io/oKCvrOl.jpg',
@@ -9053,16 +9115,17 @@
         ],
         summary: 'Genuine Kia Mobis OEM 18846-11070 (SILZKR7B11) — Carens, Ceed, Rio, Soul, Sportage.',
         models: ['Carens', 'Ceed', 'Rio', 'Soul', 'Sportage'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '20–25 Nm',
-        electrodeMaterial: 'NGK SILZKR7B11 iridium center electrode resistor plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 7 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify genuine Mobis Kia holographic seal and crisp 18846-11070 part label.',
-          'Check SILZKR7B11 NGK body stamping and 26.5 mm extended reach trivalent finish.',
-          'Confirm Chassis / VIN with customer service before ordering.'
+          'Verify genuine MOBIS Kia holographic seal and crisp 18846-11070 part label.',
+          'Check SILZKR7B11 NGK body stamping and 26.5mm extended reach trivalent finish.',
+          'Confirm 5.0 kΩ internal ceramic resistor reading across all 4 plugs.'
         ]
       },
       {
@@ -9070,15 +9133,18 @@
         brand: 'Kia',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE KIA OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '27410-37100',
+        bodyStamping: 'PFR5N-11',
         oemNumber: '27410-37100 / PFR5N-11',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia PFR5N / 27410-37100 Genuine Mobis Spark Plug',
+        title: 'Kia Optima, Cerato, Sportage & Rio Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
+        detailTitle: 'Kia Optima, Cerato, Sportage & Rio Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11)',
+        detailSummary: 'Genuine Kia MOBIS double-platinum OEM spark plugs (NGK PFR5N-11) built for Kia Optima, Cerato, Sportage, and Rio cylinder heads specifying M14 × 1.25mm threads with 19.0mm reach.',
         shortTitle: 'Optima • Cerato • Sportage • Rio',
-        seoBlurb: 'Genuine Kia 27410-37100 (PFR5N-11) factory spark plugs for Optima, Cerato, Sportage, and Rio.',
+        seoBlurb: 'Kia Optima, Cerato, Sportage & Rio Genuine MOBIS Platinum Plugs (27410-37100 / PFR5N-11) with 14mm thread and 19.0mm standard reach.',
         images: [
           'https://iili.io/oKCiNWv.jpg',
           'https://iili.io/oKCiwzJ.jpg',
@@ -9086,16 +9152,17 @@
         ],
         summary: 'Genuine Kia Mobis OEM 27410-37100 (PFR5N-11) — Optima, Cerato, Sportage, Rio.',
         models: ['Optima', 'Cerato', 'Sportage', 'Rio'],
-        threadSize: 'M14',
-        reach: '19.0 mm',
-        hexSize: '16.0 mm',
-        gap: '1.1 mm',
-        torque: '22.0 Nm',
-        electrodeMaterial: 'Factory-spec OEM plug (PFR5N-11)',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: 'Laser-Welded Double Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 5 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify M14 thread, 19.0 mm standard reach, 16.0 mm hex, and 22.0 Nm torque spec.',
-          'Confirm genuine Mobis Korea carton security label.',
-          'Message 024 011 8846 with your Chassis / VIN to confirm exact plug set.'
+          'Verify 14mm × 1.25mm thread, 19.0mm standard reach, 16mm hex, and 20–25 Nm torque spec.',
+          'Confirm genuine MOBIS Korea carton security label and PFR5N-11 stamping.',
+          'Do not fit in 26.5mm M12 cylinder heads.'
         ]
       },
       {
@@ -9103,32 +9170,36 @@
         brand: 'Kia',
         makerTag: 'mobis',
         authenticityLabel: 'GENUINE KIA OEM',
-        oemMaker: 'Mobis Korea OEM',
+        oemMaker: 'Hyundai / Kia Genuine MOBIS',
         partCode: '18867-09095',
         ngkStamping: 'SILZKR8E9G / ILZKR8C8G',
+        bodyStamping: 'SILZKR8E9G / ILZKR8C8G',
         oemNumber: '18867-09095 / SILZKR8E9G / ILZKR8C8G',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'Kia 18867-09095 Genuine Mobis Spark Plug (SILZKR8E9G / ILZKR8C8G)',
+        title: 'Kia Seltos, Sportage & Soul Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
+        detailTitle: 'Kia Seltos, Sportage & Soul Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G)',
+        detailSummary: 'Genuine Kia MOBIS heat range 8 laser iridium spark plugs (NGK SILZKR8E9G / ILZKR8C8G) engineered for modern Kia Seltos, Sportage, and Soul GDI & turbo engines. Pre-calibrated at 0.9mm for boosted ignition stability.',
         shortTitle: 'Seltos • Sportage • Soul',
-        seoBlurb: 'Genuine Kia 18867-09095 (NGK SILZKR8E9G / ILZKR8C8G) factory-spec spark plugs for Seltos, Sportage, and Soul.',
+        seoBlurb: 'Kia Seltos, Sportage & Soul Genuine MOBIS Laser Iridium Plugs (18867-09095 / SILZKR8E9G) with 12mm × 1.25mm thread and heat range 8.',
         images: [
           'https://iili.io/oKCDreS.jpg',
           'https://iili.io/oKCDUdl.jpg'
         ],
         summary: 'Genuine Kia Mobis OEM 18867-09095 (SILZKR8E9G / ILZKR8C8G) — Seltos, Sportage, Soul.',
         models: ['Seltos', 'Sportage', 'Soul'],
-        threadSize: 'Factory OEM spec (verify via VIN)',
-        reach: 'Factory OEM spec (verify via VIN)',
-        hexSize: 'Factory OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory torque spec',
-        electrodeMaterial: 'NGK SILZKR8E9G / ILZKR8C8G factory-spec Kia Mobis OEM plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '0.9mm (0.035")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 8 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Inspect authentic 18867-09095 Kia Mobis carton seal and SILZKR8E9G / ILZKR8C8G stamping.',
-          'Verify Chassis / VIN with customer service before ordering.',
-          'Contact 024 011 8846 on WhatsApp for fast VIN verification.'
+          'Inspect authentic 18867-09095 Kia MOBIS carton seal and SILZKR8E9G / ILZKR8C8G stamping.',
+          'Verify 12mm × 1.25mm thread, 26.5mm reach, and 16mm hex fitment.',
+          'Preserve the 0.9mm factory gap for boosted GDI applications.'
         ]
       },
       {
@@ -9139,30 +9210,34 @@
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-542-A01',
         ngkStamping: 'DILKAR7G11GS / DILKAR7H11GS',
+        bodyStamping: 'DILKAR7G11GS / DILKAR7H11GS',
         oemNumber: '12290-542-A01 / DILKAR7G11GS / DILKAR7H11GS',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda 12290-542-A01 Genuine OEM Spark Plug (DILKAR7G11GS / DILKAR7H11GS)',
+        title: 'Honda Civic, Accord & CR-V OEM Iridium Spark Plugs (12290-5A2-A01 / DILKAR7G11GS)',
+        detailTitle: 'Honda Civic, Accord & CR-V OEM Iridium Spark Plugs (12290-5A2-A01 / DILKAR7G11GS)',
+        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5A2-A01 / 12290-542-A01 / DILKAR7G11GS / DILKAR7H11GS) engineered for Honda Earth Dreams i-VTEC engines in Civic, Accord, CR-V, Fit, Jazz, and HR-V. Built with a 0.6mm laser-welded iridium center electrode and platinum ground pad.',
         shortTitle: 'Civic • Accord • CR-V • Fit • Jazz • HR-V',
-        seoBlurb: 'Genuine Honda 12290-542-A01 (NGK DILKAR7G11GS / DILKAR7H11GS) factory-spec ignition plugs for Civic, Accord, CR-V, Fit, Jazz, and HR-V.',
+        seoBlurb: 'Honda Civic, Accord & CR-V OEM Iridium Spark Plugs (12290-5A2-A01 / DILKAR7G11GS) with 12mm × 1.25mm narrow hex 14mm fitment.',
         images: [
           'https://iili.io/oKndeUu.jpg',
           'https://iili.io/oKndji7.jpg',
           'https://iili.io/oKndNf9.jpg'
         ],
-        summary: 'Genuine Honda OEM 12290-542-A01 (DILKAR7G11GS / DILKAR7H11GS) — Civic, Accord, CR-V, Fit, Jazz, HR-V.',
+        summary: 'Genuine Honda OEM 12290-5A2-A01 / 12290-542-A01 (DILKAR7G11GS / DILKAR7H11GS) — Civic, Accord, CR-V, Fit, Jazz, HR-V.',
         models: ['Civic', 'Accord', 'CR-V', 'Fit', 'Jazz', 'HR-V'],
-        threadSize: 'Factory Honda OEM spec (verify via VIN)',
-        reach: 'Factory Honda OEM spec (verify via VIN)',
-        hexSize: 'Factory Honda OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'NGK DILKAR7G11GS / DILKAR7H11GS factory Honda OEM plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 7 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Inspect authentic Honda red/white OEM box label matching 12290-542-A01.',
-          'Check crisp Japan NGK DILKAR7G11GS / DILKAR7H11GS body stamping on metal hex.',
-          'Verify Chassis / VIN with customer service (024 011 8846) before ordering.'
+          'Inspect authentic Honda red/white OEM box label and Japan NGK DILKAR7G11GS / DILKAR7H11GS stamping.',
+          'Check 12mm × 1.25mm long-reach 26.5mm thread and 14mm narrow hex drive.',
+          'Verify 1.1mm factory pre-set gap and clean laser-welded platinum ground disc.'
         ]
       },
       {
@@ -9172,13 +9247,16 @@
         authenticityLabel: 'GENUINE HONDA OEM',
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-5PA-A01',
+        bodyStamping: 'ILZKAR8J8SY',
         oemNumber: '12290-5PA-A01 / ILZKAR8J8SY',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda 12290-5PA-A01 Genuine Iridium Spark Plug',
+        title: 'Honda Civic Si, Type R, CR-V & HR-V Turbo OEM Iridium Plugs (12290-5PA-A01 / ILZKAR8J8SY)',
+        detailTitle: 'Honda Civic Si, Type R, CR-V & HR-V Turbo OEM Iridium Plugs (12290-5PA-A01 / ILZKAR8J8SY)',
+        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5PA-A01 / ILZKAR8J8SY) engineered specifically for Honda 1.5L and 2.0L VTEC Turbo engines in Civic, Civic Si, Civic Type R, CR-V, and HR-V. Features an extra-long 28.0mm reach and cold heat range 8 dissipation.',
         shortTitle: 'Civic • Civic Type R • Civic Si • CR-V • HR-V',
-        seoBlurb: 'Genuine Honda 12290-5PA-A01 (ILZKAR8J8SY) iridium plugs for Civic, Civic Type R, Civic Si, CR-V, and HR-V.',
+        seoBlurb: 'Honda Civic Si, Type R, CR-V & HR-V Turbo OEM Iridium Plugs (12290-5PA-A01 / ILZKAR8J8SY) with 28.0mm reach and 0.8mm turbo gap.',
         images: [
           'https://iili.io/oKnnADg.jpg',
           'https://iili.io/oKnn5xa.jpg',
@@ -9186,16 +9264,17 @@
         ],
         summary: 'Genuine Honda OEM 12290-5PA-A01 (ILZKAR8J8SY) — Civic, Civic Type R, Civic Si, CR-V, HR-V.',
         models: ['Civic', 'Civic Type R', 'Civic Si', 'CR-V', 'HR-V'],
-        threadSize: 'M12 x 1.25',
-        reach: '28 mm',
-        hexSize: '14 mm',
-        gap: '~0.75–0.8 mm',
-        torque: '20 Nm',
-        electrodeMaterial: 'Iridium center electrode resistor plug (ILZKAR8J8SY)',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '28.0mm',
+        hexSize: '14mm (9/16")',
+        gap: '0.8mm (0.031")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Tip',
+        heatRangeResistor: 'NGK Heat Range 8 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm 28 mm extra-long reach, M12 x 1.25 thread, and 14 mm narrow hex.',
-          'Check tight ~0.75–0.8 mm factory gap and clean laser-welded iridium tip.',
-          'Confirm Chassis / VIN with our Accra desk before dispatch.'
+          'Confirm 28.0mm extra-long reach, 12mm × 1.25mm thread, and 14mm narrow hex.',
+          'Check tight 0.8mm factory turbo gap and clean laser-welded iridium tip.',
+          'Verify crisp ILZKAR8J8SY Japan metal hex stamping.'
         ]
       },
       {
@@ -9205,29 +9284,33 @@
         authenticityLabel: 'GENUINE HONDA OEM',
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-6A0-A01',
+        bodyStamping: 'DILKAR8P8SY',
         oemNumber: '12290-6A0-A01 / DILKAR8P8SY',
         priceGhs: 700,
         priceLabel: 'GH\u00A2700',
         packLabel: '4 PIECES',
-        title: 'Honda 12290-6A0-A01 Genuine Iridium Spark Plug',
+        title: 'Honda Accord, Civic & CR-V 1.5T OEM Laser Iridium Plugs (12290-6A0-A01 / DILKAR8P8SY)',
+        detailTitle: 'Honda Accord, Civic & CR-V 1.5T OEM Laser Iridium Plugs (12290-6A0-A01 / DILKAR8P8SY)',
+        detailSummary: 'Genuine Honda NGK Japan Double Laser Iridium spark plugs (12290-6A0-A01 / DILKAR8P8SY) engineered for Honda direct-injection 1.5T and 2.0T engines in Accord, Civic, and CR-V. Combines dual noble-metal tips with heat range 8 thermal control.',
         shortTitle: 'Accord • Civic • CR-V',
-        seoBlurb: 'Genuine Honda 12290-6A0-A01 (DILKAR8P8SY) factory iridium spark plugs for Accord, Civic, and CR-V.',
+        seoBlurb: 'Honda Accord, Civic & CR-V 1.5T OEM Laser Iridium Plugs (12290-6A0-A01 / DILKAR8P8SY) with 0.8mm gap and heat range 8.',
         images: [
           'https://iili.io/oKnxvte.jpg',
           'https://iili.io/oKnxkN9.jpg'
         ],
         summary: 'Genuine Honda OEM 12290-6A0-A01 (DILKAR8P8SY) — Accord, Civic, CR-V.',
         models: ['Accord', 'Civic', 'CR-V'],
-        threadSize: 'Factory Honda OEM spec (verify via VIN)',
-        reach: 'Factory Honda OEM spec (verify via VIN)',
-        hexSize: 'Factory Honda OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'Factory-spec Honda NGK DILKAR8P8SY iridium plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '0.8mm (0.031")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Fine-Wire Iridium / Platinum Needle Tip',
+        heatRangeResistor: 'NGK Heat Range 8 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Confirm genuine Honda 12290-6A0-A01 part sticker and crisp DILKAR8P8SY ceramic code.',
-          'Inspect both center and ground noble-metal tips before installation.',
-          'Verify your 17-character Chassis / VIN with customer service (024 011 8846).'
+          'Inspect both center iridium and ground platinum fine-wire tips before installation.',
+          'Check 12mm × 1.25mm thread, 26.5mm reach, and 14mm hex drive.'
         ]
       },
       {
@@ -9238,13 +9321,16 @@
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-R70-A01',
         ngkStamping: 'ILZKR7B11S',
+        bodyStamping: 'ILZKR7B11S',
         oemNumber: '12290-R70-A01 / ILZKR7B11S',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda 12290-R70-A01 Genuine OEM Spark Plug (NGK ILZKR7B11S)',
+        title: 'Honda Accord V6, Odyssey, Pilot & Crosstour OEM Iridium Plugs (12290-R70-A01 / ILZKR7B11S)',
+        detailTitle: 'Honda Accord V6, Odyssey, Pilot & Crosstour OEM Iridium Plugs (12290-R70-A01 / ILZKR7B11S)',
+        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-R70-A01 / ILZKR7B11S) engineered for Honda J-Series 3.5L V6 i-VTEC engines in Accord, Odyssey, Pilot, and Crosstour. Built with M12 × 1.25mm long-reach geometry and heat range 7.',
         shortTitle: 'Accord • Odyssey • Pilot • Crosstour',
-        seoBlurb: 'Genuine Honda 12290-R70-A01 (NGK ILZKR7B11S) factory ignition plugs for Accord, Odyssey, Pilot, and Crosstour.',
+        seoBlurb: 'Honda Accord V6, Odyssey, Pilot & Crosstour OEM Iridium Plugs (12290-R70-A01 / ILZKR7B11S) with 16mm hex and 26.5mm extended reach.',
         images: [
           'https://iili.io/oKnIaIt.jpg',
           'https://iili.io/oKnI5kN.jpg',
@@ -9252,16 +9338,17 @@
         ],
         summary: 'Genuine Honda OEM 12290-R70-A01 (ILZKR7B11S) — Accord, Odyssey, Pilot, Crosstour.',
         models: ['Accord', 'Odyssey', 'Pilot', 'Crosstour'],
-        threadSize: 'Factory Honda OEM spec (verify via VIN)',
-        reach: 'Factory Honda OEM spec (verify via VIN)',
-        hexSize: 'Factory Honda OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'NGK ILZKR7B11S factory Honda OEM ignition plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Ground Pad',
+        heatRangeResistor: 'NGK Heat Range 7 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Verify authentic Honda 12290-R70-A01 box marking and ILZKR7B11S stamped body code.',
-          'Confirm required plug count for your vehicle via Chassis / VIN.',
-          'WhatsApp 024 011 8846 anytime for rapid VIN confirmation.'
+          'Confirm 12mm × 1.25mm thread, 26.5mm reach, and 16mm hex socket size.',
+          'Check 1.1mm gap and captive steel sealing gasket before installation.'
         ]
       },
       {
@@ -9272,13 +9359,16 @@
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-5R0-003',
         ngkStamping: 'DILZKAR7C11S',
+        bodyStamping: 'DILZKAR7C11S',
         oemNumber: '12290-5R0-003 / DILZKAR7C11S',
         priceGhs: 600,
         priceLabel: 'GH\u00A2600',
         packLabel: '4 PIECES',
-        title: 'Honda 12290-5R0-003 Genuine OEM Spark Plug (NGK DILZKAR7C11S)',
+        title: 'Honda Fit, Jazz, HR-V & City Earth Dreams OEM Iridium Plugs (12290-5R0-003 / DILZKAR7C11S)',
+        detailTitle: 'Honda Fit, Jazz, HR-V & City Earth Dreams OEM Iridium Plugs (12290-5R0-003 / DILZKAR7C11S)',
+        detailSummary: 'Genuine Honda NGK Japan Laser Iridium spark plugs (12290-5R0-003 / DILZKAR7C11S) engineered for Honda L13/L15 Earth Dreams direct-injection petrol engines in HR-V, Fit, Jazz, and City. Features a 0.6mm laser iridium center and taper-cut platinum ground tip.',
         shortTitle: 'HR-V • Fit • Jazz • City',
-        seoBlurb: 'Genuine Honda 12290-5R0-003 (NGK DILZKAR7C11S) factory petrol ignition plugs for HR-V, Fit, Jazz, and City.',
+        seoBlurb: 'Honda Fit, Jazz, HR-V & City Earth Dreams OEM Iridium Plugs (12290-5R0-003 / DILZKAR7C11S) with 14mm hex and 1.1mm factory gap.',
         images: [
           'https://iili.io/oKn5Ys1.jpg',
           'https://iili.io/oKn57WP.jpg',
@@ -9286,16 +9376,17 @@
         ],
         summary: 'Genuine Honda OEM 12290-5R0-003 (DILZKAR7C11S) — HR-V, Fit, Jazz, City.',
         models: ['HR-V', 'Fit', 'Jazz', 'City'],
-        threadSize: 'Factory Honda OEM spec (verify via VIN)',
-        reach: 'Factory Honda OEM spec (verify via VIN)',
-        hexSize: 'Factory Honda OEM spec',
-        gap: 'Pre-gapped factory OEM',
-        torque: 'Factory Honda torque spec',
-        electrodeMaterial: 'NGK DILZKAR7C11S Laser Iridium factory Honda petrol plug',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser Iridium / Fine-Wire Platinum Taper Ground',
+        heatRangeResistor: 'NGK Heat Range 7 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
           'Confirm authentic Honda 12290-5R0-003 OEM label and NGK DILZKAR7C11S stamp.',
-          'Verify your 17-character Chassis / VIN with customer service before ordering.',
-          'Call or WhatsApp 024 011 8846 for same-day Accra delivery.'
+          'Check 12mm × 1.25mm thread, 26.5mm reach, and 14mm narrow hex fitment.',
+          'Verify 1.1mm factory electrode gap and 5.0 kΩ internal resistance.'
         ]
       },
       {
@@ -9305,17 +9396,18 @@
         filterTags: ['ngk'],
         seriesLabel: 'LASER PLATINUM',
         authenticityLabel: 'GENUINE NGK LASER PLATINUM',
-        oemMaker: 'NGK Japan • Laser Platinum',
+        oemMaker: 'NGK Japan \u2022 Laser Platinum',
         partCode: 'LZKAR6AP11',
+        bodyStamping: 'LZKAR6AP11 (#6643)',
         oemNumber: 'LZKAR6AP11 / Stock #6643',
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
-        title: 'NGK Laser Platinum Spark Plug LZKAR6AP11 (#6643) (Set of 4)',
-        detailTitle: 'NGK Laser Platinum Spark Plug (LZKAR6AP11)',
-        detailSummary: 'Genuine NGK Laser Platinum spark plugs (LZKAR6AP11 / Stock #6643) for Nissan Tiida, Qashqai, X-Trail, Micra, Note, Cube, Sentra, Sunny, Renault Megane, Clio, Fluence, Duster, and Mazda Demio.',
+        title: 'Nissan Tiida, Qashqai, X-Trail & Renault NGK Laser Platinum Plugs (LZKAR6AP11 / Stock #6643)',
+        detailTitle: 'Nissan Tiida, Qashqai, X-Trail & Renault NGK Laser Platinum Plugs (LZKAR6AP11 / Stock #6643)',
+        detailSummary: 'Genuine NGK Japan Laser Platinum spark plugs (LZKAR6AP11 / Stock #6643) engineered for Nissan MR/HR/QR series engines including Tiida, Qashqai, X-Trail, Micra, Note, Cube, Sentra, and Sunny, as well as Renault Megane, Clio, Fluence, Duster, and Mazda Demio.',
         shortTitle: 'Tiida • Qashqai • X-Trail • Micra • Note',
-        seoBlurb: 'Genuine NGK LZKAR6AP11 (#6643) Laser Platinum spark plugs for Nissan Tiida, Qashqai, X-Trail, Micra, Note, Cube, Sentra, Sunny, Renault Megane, Clio, Fluence, Duster, and Mazda Demio.',
+        seoBlurb: 'Nissan Tiida, Qashqai, X-Trail & Renault NGK Laser Platinum Plugs (LZKAR6AP11 / Stock #6643) with 12mm × 1.25mm thread and 26.5mm reach.',
         images: [
           'https://iili.io/oqdqmu4.jpg',
           'https://iili.io/oqdqpwl.jpg',
@@ -9323,16 +9415,17 @@
         ],
         summary: 'Genuine NGK Laser Platinum LZKAR6AP11 (#6643) — Nissan Tiida, Qashqai, X-Trail, Micra, Note, Cube, Sentra, Sunny, Renault Megane, Clio, Fluence, Duster, Mazda Demio.',
         models: ['Nissan Tiida', 'Nissan Qashqai', 'Nissan X-Trail', 'Nissan Micra', 'Nissan Note', 'Nissan Cube', 'Nissan Sentra', 'Nissan Sunny', 'Renault Megane', 'Renault Clio', 'Renault Fluence', 'Renault Duster', 'Mazda Demio'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm',
-        hexSize: '14 mm',
-        gap: '1.1 mm',
-        torque: '~17–20 Nm',
-        electrodeMaterial: 'NGK Laser Platinum • Gasket seat',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.1mm (0.043")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: 'Laser-Welded Platinum Center / Ground Pad',
+        heatRangeResistor: 'NGK Heat Range 6 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify crisp NGK Japan ceramic print, #6643 stock stamp, and M12 x 1.25 long-reach gasket seat.',
-          'Check 26.5 mm thread reach and 14 mm hex socket fitment before installation.',
-          'Confirm fitment via your 17-character Chassis / VIN on WhatsApp (024 011 8846).'
+          'Verify crisp NGK Japan ceramic print, #6643 stock stamp, and 12mm × 1.25mm long-reach gasket seat.',
+          'Check 26.5mm thread reach and 14mm hex socket fitment before installation.',
+          'Confirm 1.1mm factory gap and captive sealing gasket.'
         ]
       },
       {
@@ -9342,35 +9435,37 @@
         filterTags: ['ngk', 'honda'],
         seriesLabel: 'LASER IRIDIUM',
         authenticityLabel: 'GENUINE NGK / HONDA OEM',
-        oemMaker: 'NGK Japan • Laser Iridium Platinum',
+        oemMaker: 'NGK Japan \u2022 Laser Iridium',
         partCode: 'IZFR6K-11S',
-        oemNumber: 'IZFR6K-11S / Laser Iridium',
+        bodyStamping: 'IZFR6K-11S (#5266)',
+        oemNumber: 'IZFR6K-11S / Stock #5266',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'NGK Laser Iridium Platinum IZFR6K-11S Spark Plug (Set of 4)',
-        detailTitle: 'NGK Laser Iridium Platinum Spark Plug (IZFR6K-11S)',
-        detailSummary: 'Genuine NGK Laser Iridium Platinum spark plugs (IZFR6K-11S) for Honda Civic, CR-V, Breeze, City, and Accord (7th Gen) 1.8L & 2.4L.',
+        title: 'Honda Civic, CR-V & Accord 2.4L NGK Laser Iridium Plugs (IZFR6K-11S / Stock #5266)',
+        detailTitle: 'Honda Civic, CR-V & Accord 2.4L NGK Laser Iridium Plugs (IZFR6K-11S / Stock #5266)',
+        detailSummary: 'Genuine NGK Japan Laser Iridium spark plugs (IZFR6K-11S / Stock #5266) engineered for Honda K24, K20, and R18 engines in Civic, CR-V, Breeze, City, and Accord (7th Gen) 1.8L & 2.4L models.',
         shortTitle: 'Honda Civic • CR-V • Accord • City',
-        seoBlurb: 'Genuine NGK IZFR6K-11S Laser Iridium Platinum spark plugs for Honda Civic, CR-V, Breeze, City, and Accord (7th Gen) 1.8L & 2.4L engines.',
+        seoBlurb: 'Honda Civic, CR-V & Accord 2.4L NGK Laser Iridium Plugs (IZFR6K-11S / Stock #5266) featuring 14mm thread, 19.0mm reach, and 1.1mm gap.',
         images: [
           'https://iili.io/oqdDpkX.jpg',
           'https://iili.io/oqdDm7t.jpg',
           'https://iili.io/oqdDypn.jpg',
           'https://iili.io/oqdDb2I.jpg'
         ],
-        summary: 'Genuine NGK Laser Iridium Platinum IZFR6K-11S — Honda Civic, CR-V, Breeze, City, Accord (7th Gen) 1.8L & 2.4L.',
+        summary: 'Genuine NGK Laser Iridium IZFR6K-11S (#5266) — Honda Civic, CR-V, Breeze, City, Accord (7th Gen) 1.8L & 2.4L.',
         models: ['Civic', 'CR-V', 'Breeze', 'City', 'Accord (7th Gen) 1.8L & 2.4L'],
-        threadSize: '14 mm',
-        reach: '19 mm',
-        hexSize: '16 mm',
-        gap: '1.1 mm',
-        torque: '~22 Nm',
-        electrodeMaterial: '0.6 mm laser iridium center + platinum-tipped ground • Heat range 6',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.1mm (0.043")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.6mm Laser-Welded Iridium / Platinum Ground Tip',
+        heatRangeResistor: 'NGK Heat Range 6 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm 0.6 mm laser-welded iridium tip and platinum ground pad alignment.',
-          'Check 14 mm thread diameter, 19 mm reach, 16 mm hex, and heat range 6 specification.',
-          'Send your Honda Chassis / VIN to 024 011 8846 to confirm 1.8L / 2.4L fitment.'
+          'Confirm 0.6mm laser-welded iridium tip and platinum ground pad alignment.',
+          'Check 14mm × 1.25mm thread diameter, 19.0mm reach, 16mm hex, and heat range 6 specification.',
+          'Verify crisp NGK Japan ceramic print and IZFR6K-11S hex stamping.'
         ]
       },
       {
@@ -9378,37 +9473,39 @@
         brand: 'DENSO',
         makerTag: 'denso',
         filterTags: ['denso', 'honda'],
-        seriesLabel: 'DOUBLE IRIDIUM',
-        authenticityLabel: 'GENUINE DENSO DOUBLE IRIDIUM',
-        oemMaker: 'Denso Japan • Iridium TT',
+        seriesLabel: 'IRIDIUM TT',
+        authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IK20TT',
+        bodyStamping: 'IK20TT (Stock #4702)',
         oemNumber: 'IK20TT / Stock #4702',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Double Iridium Spark Plug IK20TT (#4702) (Set of 4)',
-        detailTitle: 'DENSO Double Iridium Spark Plug (IK20TT)',
-        detailSummary: 'Genuine DENSO Double Iridium spark plugs (IK20TT / Stock #4702) for select Honda, Audi, BMW, Chevrolet, Mercedes-Benz, Suzuki, and Volkswagen models.',
+        title: 'Honda, Mercedes, BMW & VW DENSO Iridium TT Upgrade Spark Plugs (IK20TT / Stock #4702)',
+        detailTitle: 'Honda, Mercedes, BMW & VW DENSO Iridium TT Upgrade Spark Plugs (IK20TT / Stock #4702)',
+        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip upgrade spark plugs (IK20TT / Stock #4702) for select Honda, Audi, BMW, Chevrolet, Mercedes-Benz, Suzuki, and Volkswagen engines requiring 14mm × 1.25mm, 19.0mm reach fitment and heat range 20.',
         shortTitle: 'Honda • Audi • BMW • Mercedes • VW',
-        seoBlurb: 'Genuine DENSO IK20TT (#4702) Double Iridium spark plugs for select Honda, Audi, BMW, Chevrolet, Mercedes, Suzuki, and VW models.',
+        seoBlurb: 'Honda, Mercedes, BMW & VW DENSO Iridium TT Upgrade Spark Plugs (IK20TT / Stock #4702) with 0.4mm iridium and 0.7mm platinum Twin-Tip.',
         images: [
           'https://iili.io/oqdxl7n.jpg',
           'https://iili.io/oqdx0es.jpg',
           'https://iili.io/oqdxcdX.jpg',
           'https://iili.io/oqdx71I.jpg'
         ],
-        summary: 'Genuine DENSO Double Iridium IK20TT (#4702) — Select Honda, Audi, BMW, Chevrolet, Mercedes-Benz, Suzuki, Volkswagen models.',
+        summary: 'Genuine DENSO Iridium TT IK20TT (#4702) — Select Honda, Audi, BMW, Chevrolet, Mercedes-Benz, Suzuki, Volkswagen models.',
         models: ['Honda', 'Audi', 'BMW', 'Chevrolet', 'Mercedes-Benz', 'Suzuki', 'Volkswagen'],
-        threadSize: '14 mm',
-        reach: '19 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '~22 Nm',
-        electrodeMaterial: '0.4 mm iridium tip Twin-Tip • Heat range 20 • 5 k\u03A9 resistor',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm fine 0.4 mm iridium center tip, opposing Twin-Tip ground, and 5 k\u03A9 internal resistor.',
-          'Verify 14 mm thread, 19 mm reach, 16 mm hex, and heat range 20 specification.',
-          'Confirm exact trim fitment via Chassis / VIN on WhatsApp (024 011 8846).'
+          'Confirm fine 0.4mm iridium center needle, opposing 0.7mm platinum Twin-Tip ground, and 5.0 kΩ internal resistor.',
+          'Verify 14mm × 1.25mm thread, 19.0mm reach, 16mm hex, and heat range 20 specification.',
+          'Check DENSO Japan #4702 box code and clear IK20TT ceramic print.'
         ]
       },
       {
@@ -9418,17 +9515,18 @@
         filterTags: ['denso', 'toyota', 'honda', 'kia'],
         seriesLabel: 'IRIDIUM TT',
         authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
-        oemMaker: 'Denso Japan • Iridium TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IK16TT',
+        bodyStamping: 'IK16TT (Stock #4701)',
         oemNumber: 'IK16TT / Stock #4701',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Spark Plug IK16TT (#4701) (Set of 4)',
-        detailTitle: 'DENSO Iridium TT Spark Plug (IK16TT)',
-        detailSummary: 'Genuine DENSO Iridium TT spark plugs (IK16TT / Stock #4701) for Toyota Corolla, Toyota Yaris, Honda Civic, Kia Rio, Kia Sportage, Mazda 2, Mazda 3, Volkswagen Golf IV, Polo, Dodge Journey, and Mercedes-Benz B-Class.',
+        title: 'Toyota Corolla, Honda Civic & Kia Rio DENSO Iridium TT Plugs (IK16TT / Stock #4701)',
+        detailTitle: 'Toyota Corolla, Honda Civic & Kia Rio DENSO Iridium TT Plugs (IK16TT / Stock #4701)',
+        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip spark plugs (IK16TT / Stock #4701) for Toyota Corolla, Toyota Yaris, Honda Civic, Kia Rio, Kia Sportage, Mazda 2, Mazda 3, Volkswagen Golf IV, Polo, Dodge Journey, and Mercedes-Benz B-Class.',
         shortTitle: 'Corolla • Yaris • Civic • Rio • Sportage',
-        seoBlurb: 'Genuine DENSO IK16TT (#4701) Iridium TT spark plugs for Toyota Corolla, Yaris, Honda Civic, Kia Rio, Sportage, Mazda 2, Mazda 3, VW Golf IV, Polo, Dodge Journey, and Mercedes-Benz B-Class.',
+        seoBlurb: 'Toyota Corolla, Honda Civic & Kia Rio DENSO Iridium TT Plugs (IK16TT / Stock #4701) featuring 0.4mm Twin-Tip electrodes and 19.0mm reach.',
         images: [
           'https://iili.io/oqd5XwX.jpg',
           'https://iili.io/oqd5wns.jpg',
@@ -9437,16 +9535,17 @@
         ],
         summary: 'Genuine DENSO Iridium TT IK16TT (#4701) — Toyota Corolla, Toyota Yaris, Honda Civic, Kia Rio, Kia Sportage, Mazda 2, Mazda 3, Volkswagen Golf IV, Polo, Dodge Journey, Mercedes-Benz B-Class.',
         models: ['Toyota Corolla', 'Toyota Yaris', 'Honda Civic', 'Kia Rio', 'Kia Sportage', 'Mazda 2', 'Mazda 3', 'Volkswagen Golf IV', 'Volkswagen Polo', 'Dodge Journey', 'Mercedes-Benz B-Class'],
-        threadSize: '14 mm',
-        reach: '19 mm',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '~22 Nm',
-        electrodeMaterial: '0.4 mm iridium center + 0.7 mm ground (Iridium TT)',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '19.0mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify 0.4 mm ultra-fine iridium center needle paired with 0.7 mm opposing ground needle.',
-          'Confirm 14 mm thread, 19 mm reach, 16 mm hex, and 1.0 mm factory pre-set gap.',
-          'Send your 17-character Chassis / VIN to 024 011 8846 before ordering.'
+          'Verify 0.4mm ultra-fine iridium center needle paired with 0.7mm opposing platinum ground needle.',
+          'Confirm 14mm × 1.25mm thread, 19.0mm reach, 16mm hex, and 1.0mm factory pre-set gap.',
+          'Match DENSO #4701 carton specification.'
         ]
       },
       {
@@ -9456,17 +9555,18 @@
         filterTags: ['denso', 'toyota', 'hyundai', 'kia'],
         seriesLabel: 'IRIDIUM TT',
         authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
-        oemMaker: 'Denso Japan • Iridium TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IKH16TT',
+        bodyStamping: 'IKH16TT (Stock #4703)',
         oemNumber: 'IKH16TT / Stock #4703',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Spark Plug IKH16TT (#4703) (Set of 4)',
-        detailTitle: 'DENSO Iridium TT Spark Plug (IKH16TT)',
-        detailSummary: 'Genuine DENSO Iridium TT long-reach spark plugs (IKH16TT / Stock #4703) for Toyota, Lexus, Nissan, Infiniti, Hyundai, Kia, Mitsubishi, Subaru, Suzuki, Mazda, Peugeot, Citro\u00EBn, Renault, Fiat, Mercedes-Benz, Volvo, and Opel.',
+        title: 'Toyota, Hyundai, Kia & Nissan Long-Reach DENSO Iridium TT Plugs (IKH16TT / Stock #4703)',
+        detailTitle: 'Toyota, Hyundai, Kia & Nissan Long-Reach DENSO Iridium TT Plugs (IKH16TT / Stock #4703)',
+        detailSummary: 'Genuine DENSO Japan long-reach Iridium TT spark plugs (IKH16TT / Stock #4703) for Toyota, Lexus, Nissan, Infiniti, Hyundai, Kia, Mitsubishi, Subaru, Suzuki, Mazda, Peugeot, Citro\u00EBn, Renault, Fiat, Mercedes-Benz, Volvo, and Opel engines.',
         shortTitle: 'Toyota • Hyundai • Kia • Nissan • Lexus',
-        seoBlurb: 'Genuine DENSO IKH16TT (#4703) Iridium TT spark plugs for Toyota, Lexus, Nissan, Infiniti, Hyundai, Kia, Mitsubishi, Subaru, Suzuki, Mazda, Peugeot, Citroen, Renault, Fiat, Mercedes-Benz, Volvo, and Opel.',
+        seoBlurb: 'Toyota, Hyundai, Kia & Nissan Long-Reach DENSO Iridium TT Plugs (IKH16TT / Stock #4703) with 26.5mm extended reach and heat range 16.',
         images: [
           'https://iili.io/oqdV7EP.jpg',
           'https://iili.io/oqdVY41.jpg',
@@ -9475,16 +9575,17 @@
         ],
         summary: 'Genuine DENSO Iridium TT IKH16TT (#4703) — Toyota, Lexus, Nissan, Infiniti, Hyundai, Kia, Mitsubishi, Subaru, Suzuki, Mazda, Peugeot, Citro\u00EBn, Renault, Fiat, Mercedes-Benz, Volvo, Opel.',
         models: ['Toyota', 'Lexus', 'Nissan', 'Infiniti', 'Hyundai', 'Kia', 'Mitsubishi', 'Subaru', 'Suzuki', 'Mazda', 'Peugeot', 'Citro\u00EBn', 'Renault', 'Fiat', 'Mercedes-Benz', 'Volvo', 'Opel'],
-        threadSize: 'M14 x 1.25',
-        reach: '26.5 mm (long reach)',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '~22 Nm',
-        electrodeMaterial: '0.4 mm iridium center + 0.7 mm platinum ground • Flat gasket seat • Heat range 16',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 16 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Confirm M14 x 1.25 long-reach 26.5 mm thread, flat gasket seat, and 16 mm hex.',
-          'Check 0.4 mm iridium center + 0.7 mm platinum ground tip and heat range 16.',
-          'Confirm exact cylinder count & fitment with your Chassis / VIN (024 011 8846).'
+          'Confirm 14mm × 1.25mm long-reach 26.5mm thread, flat gasket seat, and 16mm hex.',
+          'Check 0.4mm iridium center + 0.7mm platinum ground tip and heat range 16.',
+          'Ensure IKH16TT / #4703 Japan markings match packaging.'
         ]
       },
       {
@@ -9494,17 +9595,18 @@
         filterTags: ['denso', 'toyota', 'honda', 'hyundai'],
         seriesLabel: 'IRIDIUM TT',
         authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
-        oemMaker: 'Denso Japan • Iridium TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IKH20TT',
+        bodyStamping: 'IKH20TT (Stock #4704)',
         oemNumber: 'IKH20TT / Stock #4704',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Spark Plug IKH20TT (#4704) (Set of 4)',
-        detailTitle: 'DENSO Iridium TT Spark Plug (IKH20TT)',
-        detailSummary: 'Genuine DENSO Iridium TT long-reach spark plugs (IKH20TT / Stock #4704) for Toyota, Lexus, Honda, Nissan, Hyundai, Mitsubishi, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, BMW, Mercedes-Benz, Fiat, Land Rover, Volvo, Ford, and Smart.',
+        title: 'DENSO Iridium TT Twin-Tip Upgrade Spark Plugs (IKH20TT / Stock #4704)',
+        detailTitle: 'DENSO Iridium TT Twin-Tip Upgrade Spark Plugs (IKH20TT / Stock #4704)',
+        detailSummary: 'Genuine DENSO Japan Iridium TT Twin-Tip long-reach upgrade spark plugs (IKH20TT / Stock #4704) for Toyota, Lexus, Honda, Nissan, Hyundai, Mitsubishi, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, BMW, Mercedes-Benz, Fiat, Land Rover, Volvo, Ford, and Smart engines.',
         shortTitle: 'Toyota • Honda • Hyundai • Lexus • BMW',
-        seoBlurb: 'Genuine DENSO IKH20TT (#4704) Iridium TT spark plugs for Toyota, Lexus, Honda, Nissan, Hyundai, Mitsubishi, Subaru, Suzuki, Daihatsu, Peugeot, Citroen, BMW, Mercedes-Benz, Fiat, Land Rover, Volvo, Ford, and Smart.',
+        seoBlurb: 'DENSO Iridium TT Twin-Tip Upgrade Spark Plugs (IKH20TT / Stock #4704) with 26.5mm extended reach and 0.4mm Twin-Tip ignitability.',
         images: [
           'https://iili.io/oqdOzKl.jpg',
           'https://iili.io/oqdOoP4.jpg',
@@ -9513,16 +9615,17 @@
         ],
         summary: 'Genuine DENSO Iridium TT IKH20TT (#4704) — Toyota, Lexus, Honda, Nissan, Hyundai, Mitsubishi, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, BMW, Mercedes-Benz, Fiat, Land Rover, Volvo, Ford, Smart.',
         models: ['Toyota', 'Lexus', 'Honda', 'Nissan', 'Hyundai', 'Mitsubishi', 'Subaru', 'Suzuki', 'Daihatsu', 'Peugeot', 'Citro\u00EBn', 'BMW', 'Mercedes-Benz', 'Fiat', 'Land Rover', 'Volvo', 'Ford', 'Smart'],
-        threadSize: 'M14 x 1.25',
-        reach: '26.5 mm (long reach)',
-        hexSize: '16 mm',
-        gap: '1.0 mm',
-        torque: '~22 Nm',
-        electrodeMaterial: '0.4 mm iridium center + 0.7 mm platinum ground • Flat gasket seat • Heat range 20',
+        threadSize: '14mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '16mm (5/8")',
+        gap: '1.0mm (0.039")',
+        torque: '20\u201325 Nm (15\u201318 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Check M14 x 1.25 thread, 26.5 mm long reach, flat gasket seat, and 16 mm hex.',
-          'Confirm heat range 20 with 0.4 mm iridium center + 0.7 mm platinum ground electrode.',
-          'Verify fitment with your 17-character Chassis / VIN via WhatsApp (024 011 8846).'
+          'Check 14mm × 1.25mm thread, 26.5mm long reach, flat gasket seat, and 16mm hex.',
+          'Confirm heat range 20 with 0.4mm iridium center + 0.7mm platinum ground electrode.',
+          'Inspect DENSO Japan #4704 label and IKH20TT ceramic stamping.'
         ]
       },
       {
@@ -9532,17 +9635,18 @@
         filterTags: ['denso', 'toyota'],
         seriesLabel: 'IRIDIUM TT',
         authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
-        oemMaker: 'Denso Japan • Iridium TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IXEH20TT',
+        bodyStamping: 'IXEH20TT (Stock #4711)',
         oemNumber: 'IXEH20TT / Stock #4711',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Spark Plug IXEH20TT (#4711) (Set of 4)',
-        detailTitle: 'DENSO Iridium TT Spark Plug (IXEH20TT)',
-        detailSummary: 'Genuine DENSO Iridium TT narrow-thread spark plugs (IXEH20TT / Stock #4711) for Toyota, Lexus, Nissan, Infiniti, Mazda, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, Renault, Dacia, Smart, Lotus, and Aston Martin.',
+        title: 'Toyota, Lexus, Nissan & Mazda Narrow-Thread DENSO Iridium TT Plugs (IXEH20TT / Stock #4711)',
+        detailTitle: 'Toyota, Lexus, Nissan & Mazda Narrow-Thread DENSO Iridium TT Plugs (IXEH20TT / Stock #4711)',
+        detailSummary: 'Genuine DENSO Japan narrow-thread Iridium TT spark plugs (IXEH20TT / Stock #4711) engineered for Toyota, Lexus, Nissan, Infiniti, Mazda, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, Renault, Dacia, Smart, Lotus, and Aston Martin M12 × 26.5mm cylinder heads.',
         shortTitle: 'Toyota • Lexus • Nissan • Mazda • Subaru',
-        seoBlurb: 'Genuine DENSO IXEH20TT (#4711) Iridium TT spark plugs for Toyota, Lexus, Nissan, Infiniti, Mazda, Subaru, Suzuki, Daihatsu, Peugeot, Citroen, Renault, Dacia, Smart, Lotus, and Aston Martin.',
+        seoBlurb: 'Toyota, Lexus, Nissan & Mazda Narrow-Thread DENSO Iridium TT Plugs (IXEH20TT / Stock #4711) with 12mm thread and 14mm hex.',
         images: [
           'https://iili.io/oqdv5Nt.jpg',
           'https://iili.io/oqdvRRI.jpg',
@@ -9551,16 +9655,17 @@
         ],
         summary: 'Genuine DENSO Iridium TT IXEH20TT (#4711) — Toyota, Lexus, Nissan, Infiniti, Mazda, Subaru, Suzuki, Daihatsu, Peugeot, Citro\u00EBn, Renault, Dacia, Smart, Lotus, Aston Martin.',
         models: ['Toyota', 'Lexus', 'Nissan', 'Infiniti', 'Mazda', 'Subaru', 'Suzuki', 'Daihatsu', 'Peugeot', 'Citro\u00EBn', 'Renault', 'Dacia', 'Smart', 'Lotus', 'Aston Martin'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm (long reach)',
-        hexSize: '14 mm',
-        gap: '1.0 mm',
-        torque: '~17 Nm',
-        electrodeMaterial: '0.4 mm iridium center + 0.7 mm platinum ground • Flat gasket seat • Heat range 20',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.0mm (0.039")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 20 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify narrow M12 x 1.25 thread, 26.5 mm long reach, flat gasket seat, and 14 mm hex.',
-          'Check authentic Denso Japan #4711 box markings and heat range 20 laser-welded tips.',
-          'Share your Chassis / VIN on WhatsApp (024 011 8846) for exact fitment confirmation.'
+          'Verify narrow 12mm × 1.25mm thread, 26.5mm long reach, flat gasket seat, and 14mm hex.',
+          'Check authentic DENSO Japan #4711 box markings and heat range 20 laser-welded tips.',
+          'Ensure 1.0mm gap is preserved straight out of factory packaging.'
         ]
       },
       {
@@ -9570,17 +9675,18 @@
         filterTags: ['denso', 'toyota', 'honda'],
         seriesLabel: 'IRIDIUM TT',
         authenticityLabel: 'GENUINE DENSO IRIDIUM TT',
-        oemMaker: 'Denso Japan • Iridium TT',
+        oemMaker: 'DENSO Japan \u2022 Iridium TT',
         partCode: 'IXEH22TT',
+        bodyStamping: 'IXEH22TT (Stock #4712)',
         oemNumber: 'IXEH22TT / Stock #4712',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
-        title: 'DENSO Iridium TT Spark Plug IXEH22TT (#4712) (Set of 4)',
-        detailTitle: 'DENSO Iridium TT Spark Plug (IXEH22TT)',
-        detailSummary: 'Genuine DENSO Iridium TT narrow-thread spark plugs (IXEH22TT / Stock #4712) for Toyota, Lexus, Honda, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Daihatsu, Mercedes-Benz, Renault, Dacia, Jaguar, and Land Rover.',
+        title: 'Toyota, Honda, Nissan & Subaru High-Temp DENSO Iridium TT Plugs (IXEH22TT / Stock #4712)',
+        detailTitle: 'Toyota, Honda, Nissan & Subaru High-Temp DENSO Iridium TT Plugs (IXEH22TT / Stock #4712)',
+        detailSummary: 'Genuine DENSO Japan heat range 22 narrow-thread Iridium TT spark plugs (IXEH22TT / Stock #4712) engineered for Toyota, Lexus, Honda, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Daihatsu, Mercedes-Benz, Renault, Dacia, Jaguar, and Land Rover engines.',
         shortTitle: 'Toyota • Honda • Lexus • Nissan • Mazda',
-        seoBlurb: 'Genuine DENSO IXEH22TT (#4712) Iridium TT spark plugs for Toyota, Lexus, Honda, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Daihatsu, Mercedes-Benz, Renault, Dacia, Jaguar, and Land Rover.',
+        seoBlurb: 'Toyota, Honda, Nissan & Subaru High-Temp DENSO Iridium TT Plugs (IXEH22TT / Stock #4712) featuring heat range 22 and 12mm × 26.5mm fitment.',
         images: [
           'https://iili.io/oqd4reR.jpg',
           'https://iili.io/oqd44bp.jpg',
@@ -9589,16 +9695,17 @@
         ],
         summary: 'Genuine DENSO Iridium TT IXEH22TT (#4712) — Toyota, Lexus, Honda, Nissan, Infiniti, Mazda, Subaru, Mitsubishi, Daihatsu, Mercedes-Benz, Renault, Dacia, Jaguar, Land Rover.',
         models: ['Toyota', 'Lexus', 'Honda', 'Nissan', 'Infiniti', 'Mazda', 'Subaru', 'Mitsubishi', 'Daihatsu', 'Mercedes-Benz', 'Renault', 'Dacia', 'Jaguar', 'Land Rover'],
-        threadSize: 'M12 x 1.25',
-        reach: '26.5 mm (long reach)',
-        hexSize: '14 mm',
-        gap: '1.0 mm',
-        torque: '~17 Nm',
-        electrodeMaterial: '0.4 mm iridium center + 0.7 mm platinum ground • Flat gasket seat • Heat range 22',
+        threadSize: '12mm \u00D7 1.25mm',
+        reach: '26.5mm',
+        hexSize: '14mm (9/16")',
+        gap: '1.0mm (0.039")',
+        torque: '15\u201320 Nm (11\u201315 lb-ft) in Aluminum Head',
+        electrodeMaterial: '0.4mm Iridium Center / 0.7mm Platinum Twin-Tip',
+        heatRangeResistor: 'DENSO Heat Range 22 \u2022 5.0 k\u03A9 Monolithic Resistor',
         antiCounterfeit: [
-          'Verify M12 x 1.25 thread, 26.5 mm long reach, flat gasket seat, and 14 mm hex.',
-          'Check heat range 22 Twin-Tip design (0.4 mm iridium center + 0.7 mm platinum ground).',
-          'Confirm exact engine compatibility via Chassis / VIN on WhatsApp (024 011 8846).'
+          'Verify 12mm × 1.25mm thread, 26.5mm long reach, flat gasket seat, and 14mm hex.',
+          'Check heat range 22 Twin-Tip design (0.4mm iridium center + 0.7mm platinum ground).',
+          'Inspect crisp DENSO Japan #4712 markings on porcelain and metal body.'
         ]
       }
     ];
@@ -9784,6 +9891,19 @@
       });
     }
 
+    const preloadedPlugImageUrls = new Set();
+    function preloadPlugImages(images) {
+      if (!Array.isArray(images)) return;
+      images.forEach(src => {
+        if (!src || preloadedPlugImageUrls.has(src)) return;
+        preloadedPlugImageUrls.add(src);
+        const img = new Image();
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.src = src;
+      });
+    }
+
     const studioBgColorCache = new Map();
     const studioBgFallback = '#F5F5F7';
 
@@ -9840,6 +9960,7 @@
       onColor(studioBgFallback);
       const probe = new Image();
       probe.crossOrigin = 'anonymous';
+      probe.decoding = 'async';
       probe.referrerPolicy = 'no-referrer';
       let settled = false;
       const finalize = color => {
@@ -9857,6 +9978,9 @@
     function createSwipeGallery(images, altText, options) {
       const opts = options || {};
       const imgs = Array.isArray(images) && images.length > 0 ? images : ['https://iili.io/oHVNlFS.png'];
+      if (opts.isDetail) {
+        preloadPlugImages(imgs);
+      }
       let activeIndex = 0;
       const slideColors = imgs.map(() => studioBgFallback);
 
@@ -9880,7 +10004,12 @@
         const img = document.createElement('img');
         img.src = src;
         img.alt = idx === 0 ? altText : `${altText} (${idx + 1} of ${imgs.length})`;
-        img.loading = idx === 0 ? 'eager' : 'lazy';
+        img.decoding = 'async';
+        img.loading = (idx === 0 || opts.isDetail) ? 'eager' : 'lazy';
+        if ((idx === 0 && opts.isPriority) || (idx === 0 && opts.isDetail)) {
+          img.setAttribute('fetchpriority', 'high');
+          img.fetchPriority = 'high';
+        }
         img.referrerPolicy = 'no-referrer';
         slide.appendChild(img);
         track.appendChild(slide);
@@ -10032,7 +10161,8 @@
           const tImg = document.createElement('img');
           tImg.src = src;
           tImg.alt = `${altText} thumbnail ${i + 1}`;
-          tImg.loading = 'lazy';
+          tImg.decoding = 'async';
+          tImg.loading = 'eager';
           tImg.referrerPolicy = 'no-referrer';
           thumbBtn.appendChild(tImg);
           resolveStudioBgColor(src, color => {
@@ -10069,9 +10199,13 @@
       );
 
       card.addEventListener('pointerenter', () => {
+        preloadPlugImages(plug.images);
         if (card.style.transform === 'none') {
           card.style.transform = '';
         }
+      }, { passive: true });
+      card.addEventListener('touchstart', () => {
+        preloadPlugImages(plug.images);
       }, { passive: true });
 
       attachSingleTapHandler(card, () => {
@@ -10088,7 +10222,10 @@
       const topBlock = document.createElement('div');
       topBlock.className = 'flex flex-col';
 
-      const galleryEl = createSwipeGallery(plug.images, seoImgAlt, { isDetail: false });
+      const galleryEl = createSwipeGallery(plug.images, seoImgAlt, {
+        isDetail: false,
+        isPriority: origin === 'home' && HOME_FEATURED_PLUG_IDS.has(plug.id)
+      });
       topBlock.appendChild(galleryEl);
 
       const content = document.createElement('div');
@@ -10241,6 +10378,7 @@
       const bodyEl = document.getElementById('plugDetailBody');
       if (!bodyEl || !plug) return;
 
+      preloadPlugImages(plug.images);
       bodyEl.innerHTML = '';
 
       const seoAlt = buildPlugSeoImageAlt(plug);
@@ -10277,19 +10415,18 @@
       const titleEl = document.createElement('h1');
       titleEl.id = 'plugDetailTitle';
       titleEl.className = 'text-2xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-tight';
-      titleEl.textContent = plug.detailTitle || `${plug.brand} Original Iridium Spark Plug`;
+      titleEl.textContent = plug.detailTitle || plug.title || `${plug.brand} Genuine OEM Spark Plug`;
 
       const detailModels = Array.isArray(plug.models) ? plug.models : [];
       const modelsPhrase = detailModels.length > 0 ? ` for ${plug.brand} ${detailModels.join(', ')}, etc.` : '';
       const summaryPara = document.createElement('p');
       summaryPara.id = 'plugDetailDescription';
       summaryPara.className = 'text-sm sm:text-base text-zinc-200 leading-relaxed max-w-3xl';
-      const baseSummary = plug.detailSummary || `Genuine Iridium spark plugs (${plug.oemNumber})${modelsPhrase}`;
-      summaryPara.textContent = `${baseSummary} Verified in Ghana by Chassis/VIN with same-day delivery in Accra & Tema.`;
+      summaryPara.textContent = plug.detailSummary || plug.summary || `Genuine OEM spark plugs (${plug.oemNumber})${modelsPhrase}`;
 
       const priceStrip = document.createElement('div');
       priceStrip.className = 'flex flex-wrap items-center gap-3 pt-1';
-      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span><span class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-[11px] font-bold uppercase tracking-wider text-emerald-300">Ready in Accra</span>`;
+      priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold uppercase tracking-wider text-zinc-200">${plug.packLabel}</span>`;
 
       summaryBlock.appendChild(eyebrowRow);
       summaryBlock.appendChild(titleEl);
@@ -10297,28 +10434,29 @@
       summaryBlock.appendChild(priceStrip);
       article.appendChild(summaryBlock);
 
-      // Technical OEM Specifications (Minimalist Hairline Spec List — No Repeated Codes or Brand Noise)
+      // PRODUCT SPECIFICATIONS (9 Verified Real-World OEM Engineering Spec Fields)
       const specCard = document.createElement('div');
       specCard.id = 'plugConsolidatedSpecCard';
       specCard.className = 'plug-spec-card py-4 space-y-3';
 
       const specHeader = document.createElement('h4');
       specHeader.className = 'text-xs font-extrabold uppercase tracking-widest text-[#FF1F1F]';
-      specHeader.textContent = 'Technical OEM Specifications';
+      specHeader.textContent = 'PRODUCT SPECIFICATIONS';
       specCard.appendChild(specHeader);
 
       const specDl = document.createElement('dl');
       specDl.className = 'grid grid-cols-1 md:grid-cols-2 gap-x-10 divide-y divide-white/[0.08] text-xs';
       [
         ['OEM Manufacturer', plug.oemMaker],
-        plug.ngkStamping ? ['NGK Body Stamping', plug.ngkStamping] : null,
+        ['Manufacturer Part / Body Stamping', plug.bodyStamping || plug.ngkStamping || plug.partCode],
         ['Thread Size', plug.threadSize],
-        ['Reach', plug.reach],
+        ['Thread Reach', plug.reach],
         ['Hex Size', plug.hexSize],
-        ['Gap', plug.gap],
-        ['Torque', plug.torque],
-        ['Electrode / Design', plug.electrodeMaterial]
-      ].filter(Boolean).forEach(([label, val]) => {
+        ['Electrode Gap', plug.gap],
+        ['Center / Ground Electrode', plug.electrodeMaterial],
+        ['Heat Range & Resistor', plug.heatRangeResistor || '5.0 k\u03A9 Monolithic Resistor'],
+        ['Installation Torque', plug.torque]
+      ].forEach(([label, val]) => {
         const row = document.createElement('div');
         row.className = 'py-2.5 flex justify-between items-start gap-4';
         const dt = document.createElement('dt');
@@ -10358,13 +10496,8 @@
       directWaBtn.className = 'w-full py-3.5 px-6 rounded-xl bg-[#111114] hover:bg-[#18181C] border border-[#26262B] hover:border-[#3A3A42] text-xs font-semibold uppercase tracking-wider text-zinc-200 hover:text-white inline-flex items-center justify-center gap-2 transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-white/40';
       directWaBtn.innerHTML = '<i class="fab fa-whatsapp text-sm text-emerald-400/90" aria-hidden="true"></i><span>Order on WhatsApp</span>';
 
-      const proceedNote = document.createElement('p');
-      proceedNote.className = 'text-center text-[11px] text-silverMuted';
-      proceedNote.textContent = 'Fast 2-step checkout or direct WhatsApp dispatch (024 011 8846) \u2014 same-day rider delivery in Accra & Tema.';
-
       proceedWrap.appendChild(proceedBtn);
       proceedWrap.appendChild(directWaBtn);
-      proceedWrap.appendChild(proceedNote);
       article.appendChild(proceedWrap);
 
       // Related & Suggested OEM Spark Plugs Section (strictly 3 same-brand/maker products)
@@ -11011,7 +11144,7 @@
           if (badgeStep1El) badgeStep1El.className = 'px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300';
           if (badgeStep2El) badgeStep2El.className = 'px-3 py-1 rounded-full bg-[#E31818] text-white';
           if (topStepPillEl) topStepPillEl.textContent = 'Step 2 of 2 \u2022 Express Checkout';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
           if (fullNameEl && typeof fullNameEl.focus === 'function') {
             fullNameEl.focus({ preventScroll: true });
           }
@@ -11021,7 +11154,7 @@
           if (badgeStep1El) badgeStep1El.className = 'px-3 py-1 rounded-full bg-[#E31818] text-white';
           if (badgeStep2El) badgeStep2El.className = 'px-3 py-1 rounded-full bg-white/5 border border-white/10 text-zinc-400';
           if (topStepPillEl) topStepPillEl.textContent = 'Step 1 of 2 \u2022 Express Checkout';
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
         }
         hideGatewayStatus();
       };
@@ -11143,7 +11276,7 @@
         const browseBtn = orderConfirmMount.querySelector('#orderSentBrowseBtn');
         if (browseBtn) browseBtn.addEventListener('click', () => showPage('catalogue', null, true));
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
       };
 
       // Single Primary Action: Complete Order on WhatsApp (strictly gated by validation)
@@ -11194,7 +11327,7 @@
         const homeCat = document.getElementById('homeCatalogueSection');
         if (homeCat && typeof homeCat.scrollIntoView === 'function') {
           window.requestAnimationFrame(() => {
-            homeCat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            homeCat.scrollIntoView({ behavior: 'instant', block: 'start' });
           });
         }
       } else {
@@ -11206,6 +11339,8 @@
       const plug = plugDetailCatalog.find(p => p.id === plugId);
       const productPageEl = document.getElementById('product-detail');
       if (!plug || !productPageEl) return;
+
+      preloadPlugImages(plug.images);
 
       if (origin === 'home' || origin === 'catalogue') {
         lastCatalogueOrigin = origin;
