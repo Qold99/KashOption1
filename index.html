@@ -2324,12 +2324,12 @@
     <!-- ================= ISOLATED LANDING PAGE ================= -->
     <div id="home" data-page="home" class="page-view">
 
-      <!-- Minimalist Apple-Style Obsidian Hero (Sticky Radial-Masked Spark Plug Pinned Until Next Section Rises) -->
-      <section class="relative min-h-[92vh] sm:min-h-[98vh] grid grid-cols-1 items-stretch pt-24 sm:pt-28 pb-14 sm:pb-20 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-x-clip">
+      <!-- Minimalist Apple-Style Obsidian Hero (Deep Sticky Radial-Masked Spark Plug Pinned Until Browse Latest Stock Rises) -->
+      <section class="relative min-h-[138vh] grid grid-cols-1 items-stretch pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-x-clip">
 
         <!-- Sticky Spark Plug Visual Stage Emerging From Pure #050505 Obsidian Canvas -->
         <div class="hero-plug-masked-wrap col-start-1 row-start-1 relative z-0 pointer-events-none" aria-hidden="true">
-          <div class="sticky top-[88px] h-[52vh] sm:h-[62vh] lg:h-[66vh] w-full flex items-center justify-end overflow-x-clip">
+          <div class="sticky top-[96px] h-[56vh] sm:h-[64vh] lg:h-[68vh] w-full flex items-center justify-end overflow-x-clip">
             <div class="hero-crimson-ambient-glow absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_76%_44%,rgba(255,31,31,0.22)_0%,rgba(227,24,24,0.12)_38%,rgba(120,10,10,0.05)_58%,transparent_78%)]"></div>
             <div class="relative right-[-8%] sm:right-[-2%] lg:right-[2%] w-[88vw] sm:w-[60vw] lg:w-[46vw] max-w-[640px] h-full flex items-center justify-center opacity-60 sm:opacity-85 lg:opacity-90">
               <div id="heroPlugParallaxWrap" data-parallax="0.14" data-parallax-hero="true" class="w-full h-full flex items-center justify-center">
@@ -2343,8 +2343,8 @@
           </div>
         </div>
 
-        <!-- Hero Editorial Copy & Primary CTAs (Paints Immediately on Frame 1, Scrolls Smoothly Over Sticky Spark Plug) -->
-        <div class="col-start-1 row-start-1 max-w-7xl mx-auto w-full relative z-10 my-auto py-8 sm:py-14">
+        <!-- Hero Editorial Copy & Primary CTAs (Paints Immediately in Opening Viewport, Scrolls Upward Over Sticky Spark Plug) -->
+        <div class="col-start-1 row-start-1 self-start min-h-[calc(100svh-10rem)] flex flex-col justify-center max-w-7xl mx-auto w-full relative z-10 py-6 sm:py-10">
           <div class="max-w-3xl opacity-100">
 
             <!-- Eyebrow text -->
@@ -2384,7 +2384,7 @@
       </section>
 
       <!-- Compact Mobile-First E-Commerce Storefront Catalogue (6 Shuffled Items Across Manufacturers by Default) -->
-      <section id="homeCatalogueSection" class="py-12 sm:py-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="homeCatalogueSection" class="pt-6 sm:pt-10 pb-12 sm:pb-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4 scroll-reveal" data-reveal="headline">
           <div>
             <div class="flex items-center gap-2 mb-2">
@@ -6723,13 +6723,188 @@
       return years;
     }
 
-    function getFlowEngineOptions() {
-      return [
-        '1.0L', '1.2L', '1.3L', '1.4L', '1.5L', '1.5L Turbo',
-        '1.6L', '1.8L', '2.0L', '2.0L Turbo', '2.4L', '2.5L',
-        '2.7L', '3.0L', '3.5L', '4.0L', '4.6L', '5.7L',
-        'Not Sure / Verify by VIN'
-      ];
+    const SALES_MODEL_ENGINE_MAP = {
+      Toyota: {
+        '4Runner': ['2.7L', '3.4L V6', '4.0L V6', '4.7L V8'],
+        'Auris': ['1.2L Turbo', '1.3L', '1.5L', '1.6L', '1.8L'],
+        'Avalon': ['2.5L', '3.0L V6', '3.5L V6'],
+        'Avensis': ['1.6L', '1.8L', '2.0L', '2.4L'],
+        'Aygo / Aygo X': ['1.0L', '1.2L'],
+        'Belta': ['1.0L', '1.3L', '1.5L'],
+        'C-HR': ['1.2L Turbo', '1.8L', '2.0L'],
+        'Camry': ['2.0L', '2.4L', '2.5L', '3.0L V6', '3.5L V6'],
+        'Corolla / Corolla Cross / Corolla Hatchback': ['1.3L', '1.5L', '1.6L', '1.8L', '2.0L'],
+        'Crown / Crown Signia': ['2.0L Turbo', '2.4L Turbo', '2.5L', '3.0L V6', '3.5L V6'],
+        'Echo / Platz': ['1.0L', '1.3L', '1.5L'],
+        'FJ Cruiser': ['4.0L V6'],
+        'Fortuner (Gasoline only)': ['2.7L', '4.0L V6'],
+        'GR86 / 86 / GT86': ['2.0L', '2.4L'],
+        'GR Corolla': ['1.6L Turbo'],
+        'GR Supra': ['2.0L Turbo', '3.0L Turbo'],
+        'GR Yaris': ['1.5L', '1.6L Turbo'],
+        'Grand Highlander': ['2.4L Turbo', '2.5L'],
+        'Harrier': ['2.0L', '2.4L', '2.5L', '3.0L V6', '3.5L V6'],
+        'HiAce (Gasoline only)': ['2.0L', '2.7L', '3.5L V6'],
+        'Highlander': ['2.4L', '2.7L', '3.0L V6', '3.3L V6', '3.5L V6'],
+        'Hilux (Gasoline only)': ['2.0L', '2.7L', '4.0L V6'],
+        'Innova': ['2.0L', '2.7L'],
+        'Ist': ['1.3L', '1.5L', '1.8L'],
+        'Land Cruiser (Gasoline only)': ['3.4L Turbo V6', '4.0L V6', '4.6L V8', '4.7L V8', '5.7L V8'],
+        'Land Cruiser Prado (Gasoline only)': ['2.4L Turbo', '2.7L', '3.4L V6', '4.0L V6'],
+        'Matrix': ['1.8L', '2.4L'],
+        'Passo': ['1.0L', '1.3L'],
+        'Prius / Prius Prime': ['1.5L', '1.8L', '2.0L'],
+        'Ractis': ['1.3L', '1.5L'],
+        'RAV4 / RAV4 Hybrid / RAV4 Prime': ['2.0L', '2.4L', '2.5L', '3.5L V6'],
+        'Rush': ['1.5L'],
+        'Sequoia': ['3.4L Turbo V6', '4.6L V8', '4.7L V8', '5.7L V8'],
+        'Sienna': ['2.5L', '2.7L', '3.3L V6', '3.5L V6'],
+        'Sienta': ['1.5L'],
+        'Starlet': ['1.3L', '1.4L', '1.5L'],
+        'Tacoma': ['2.4L Turbo', '2.7L', '3.4L V6', '3.5L V6', '4.0L V6'],
+        'Tercel': ['1.3L', '1.5L'],
+        'Tundra': ['3.4L Turbo V6', '4.0L V6', '4.6L V8', '4.7L V8', '5.7L V8'],
+        'Urban Cruiser': ['1.3L', '1.5L'],
+        'Venza': ['2.5L', '2.7L', '3.5L V6'],
+        'Verso': ['1.6L', '1.8L'],
+        'Verso-S': ['1.3L'],
+        'Vios': ['1.3L', '1.5L'],
+        'Vitz / Yaris / Yaris Cross': ['1.0L', '1.3L', '1.5L'],
+        'Voxy / Noah': ['1.8L', '2.0L'],
+        'Wish': ['1.8L', '2.0L']
+      },
+      Honda: {
+        'Accord / Accord Hybrid': ['1.5L Turbo', '2.0L', '2.0L Turbo', '2.4L', '3.0L V6', '3.5L V6'],
+        'Amaze': ['1.2L'],
+        'BR-V': ['1.5L'],
+        'Breeze': ['1.5L Turbo', '2.0L'],
+        'Brio': ['1.2L', '1.3L'],
+        'City': ['1.0L Turbo', '1.2L', '1.5L'],
+        'Civic / Civic Si / Civic Type R / Civic Hybrid': ['1.5L', '1.5L Turbo', '1.6L', '1.8L', '2.0L', '2.0L Turbo'],
+        'CR-V / CR-V Hybrid': ['1.5L Turbo', '1.8L', '2.0L', '2.4L'],
+        'CR-Z': ['1.5L'],
+        'Crosstour': ['2.4L', '3.5L V6'],
+        'Element': ['2.4L'],
+        'Fit / Jazz': ['1.3L', '1.5L'],
+        'Freed': ['1.5L'],
+        'HR-V / Vezel': ['1.5L', '1.5L Turbo', '1.8L', '2.0L'],
+        'Insight': ['1.3L', '1.5L'],
+        'Odyssey': ['3.5L V6'],
+        'Passport': ['3.5L V6'],
+        'Pilot': ['3.5L V6'],
+        'Prelude': ['2.0L', '2.2L'],
+        'Ridgeline': ['3.5L V6'],
+        'S2000': ['2.0L', '2.2L'],
+        'Stepwgn': ['1.5L Turbo', '2.0L'],
+        'Stream': ['1.7L', '1.8L', '2.0L'],
+        'WR-V': ['1.2L', '1.5L']
+      },
+      Hyundai: {
+        'Accent / Verna': ['1.2L', '1.4L', '1.6L'],
+        'Atos / Santro': ['1.0L', '1.1L'],
+        'Azera / Grandeur': ['2.4L', '2.5L', '3.0L V6', '3.3L V6', '3.5L V6', '3.8L V6'],
+        'Bayon': ['1.0L Turbo', '1.2L', '1.4L'],
+        'Casper': ['1.0L', '1.0L Turbo'],
+        'Creta / ix25': ['1.4L Turbo', '1.5L', '1.6L', '2.0L'],
+        'Elantra / Avante / i30': ['1.6L', '1.8L', '2.0L'],
+        'Eon': ['0.8L', '1.0L'],
+        'Exter': ['1.2L'],
+        'Getz': ['1.1L', '1.3L', '1.4L', '1.6L'],
+        'i10 / Grand i10': ['1.0L', '1.1L', '1.2L'],
+        'i20': ['1.0L Turbo', '1.2L', '1.4L', '1.6L'],
+        'i40': ['1.6L', '2.0L'],
+        'Ioniq (Original Hybrid & Plug-in Hybrid only)': ['1.6L'],
+        'Kona (Gasoline & Hybrid only)': ['1.6L', '1.6L Turbo', '2.0L'],
+        'Matrix': ['1.6L', '1.8L'],
+        'Palisade': ['3.5L V6', '3.8L V6'],
+        'Santa Cruz': ['2.5L', '2.5L Turbo'],
+        'Santa Fe / Santa Fe Hybrid': ['2.0L Turbo', '2.2L', '2.4L', '2.5L', '3.3L V6', '3.5L V6'],
+        'Sonata / Sonata Hybrid': ['1.6L Turbo', '2.0L', '2.0L Turbo', '2.4L', '2.5L', '3.3L V6'],
+        'Stargazer': ['1.5L'],
+        'Staria (Gasoline only)': ['3.5L V6'],
+        'Tucson / Tucson Hybrid': ['1.6L', '1.6L Turbo', '2.0L', '2.4L'],
+        'Veloster': ['1.6L', '1.6L Turbo', '2.0L', '2.0L Turbo'],
+        'Venue': ['1.0L Turbo', '1.2L', '1.6L']
+      },
+      Kia: {
+        'Carens / Rondo': ['1.5L', '1.6L', '2.0L', '2.4L'],
+        'Carnival / Sedona (Gasoline & Hybrid only)': ['1.6L Turbo', '3.3L V6', '3.5L V6', '3.8L V6'],
+        'Ceed / ProCeed / XCeed': ['1.0L Turbo', '1.4L', '1.5L Turbo', '1.6L', '1.6L Turbo'],
+        'Cerato / Forte / K3 / Spectra': ['1.6L', '1.8L', '2.0L'],
+        'K4': ['1.6L Turbo', '2.0L'],
+        'K5 / Optima': ['1.6L Turbo', '2.0L', '2.0L Turbo', '2.4L', '2.5L'],
+        'K8 / Cadenza': ['2.5L', '3.3L V6', '3.5L V6'],
+        'K9 / K900 / Quoris': ['3.3L Turbo V6', '3.8L V6', '5.0L V8'],
+        'Mohave / Borrego (Gasoline only)': ['3.8L V6', '4.6L V8'],
+        'Morning / Picanto': ['1.0L', '1.1L', '1.2L'],
+        'Niro (Hybrid & Plug-in Hybrid only)': ['1.6L'],
+        'Pegas / Soluto': ['1.4L'],
+        'Pride / Rio': ['1.2L', '1.4L', '1.6L'],
+        'Seltos': ['1.4L Turbo', '1.5L', '1.6L', '1.6L Turbo', '2.0L'],
+        'Sonet': ['1.0L Turbo', '1.2L', '1.5L'],
+        'Sorento / Sorento Hybrid (Gasoline & Hybrid only)': ['1.6L Turbo', '2.4L', '2.5L', '3.3L V6', '3.5L V6', '3.8L V6'],
+        'Soul (Gasoline only)': ['1.6L', '1.6L Turbo', '2.0L'],
+        'Sportage / Sportage Hybrid (Gasoline & Hybrid only)': ['1.6L', '1.6L Turbo', '2.0L', '2.4L'],
+        'Stinger': ['2.0L Turbo', '2.5L Turbo', '3.3L Turbo V6'],
+        'Stonic': ['1.0L Turbo', '1.2L', '1.4L'],
+        'Telluride': ['3.8L V6']
+      }
+    };
+
+    function getFlowEngineOptions(brandArg, modelArg) {
+      const targetBrand = normalizeDomText(brandArg || salesChatState.brand);
+      const targetModel = normalizeDomText(modelArg || salesChatState.model);
+      const canonicalBrand = findValidFlowBrand(targetBrand) || targetBrand;
+      const brandMap = SALES_MODEL_ENGINE_MAP[canonicalBrand];
+      let matchedEngines = null;
+
+      if (brandMap && targetModel) {
+        if (Array.isArray(brandMap[targetModel])) {
+          matchedEngines = brandMap[targetModel];
+        } else {
+          const canonicalModel = findValidModelForBrand(canonicalBrand, targetModel);
+          if (canonicalModel && Array.isArray(brandMap[canonicalModel])) {
+            matchedEngines = brandMap[canonicalModel];
+          } else {
+            const strippedTarget = targetModel.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+            const mapKey = Object.keys(brandMap).find(k => {
+              const kl = k.replace(/\s*\([^)]*\)/g, '').trim().toLowerCase();
+              return kl === strippedTarget || kl.split('/').some(p => p.trim() === strippedTarget);
+            });
+            if (mapKey) {
+              matchedEngines = brandMap[mapKey];
+            }
+          }
+        }
+      }
+
+      // Narrow plug-line (NGK / Denso) options by selected part geometry when user starts from a plug code
+      if (!matchedEngines && (canonicalBrand === 'NGK' || canonicalBrand === 'Denso') && targetModel) {
+        const partToken = targetModel.split(/\s|\(/)[0].trim().toUpperCase();
+        const plugItem = (typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog))
+          ? plugDetailCatalog.find(p => p && String(p.partCode || '').toUpperCase().includes(partToken))
+          : null;
+        if (plugItem) {
+          const isTurboPlug = /turbo|0\.8mm|0\.9mm/i.test(`${plugItem.gap} ${plugItem.detailSummary}`);
+          const isNarrowM12 = /^12mm/i.test(String(plugItem.threadSize || ''));
+          if (isTurboPlug) {
+            matchedEngines = ['1.5L Turbo', '1.6L Turbo', '2.0L Turbo'];
+          } else if (isNarrowM12) {
+            matchedEngines = ['1.2L', '1.3L', '1.5L', '1.6L', '1.8L', '2.0L'];
+          } else {
+            matchedEngines = ['1.6L', '1.8L', '2.0L', '2.4L', '2.5L', '3.5L V6'];
+          }
+        }
+      }
+
+      const cleanList = Array.isArray(matchedEngines) && matchedEngines.length > 0
+        ? matchedEngines.slice()
+        : ['1.5L', '1.6L', '1.8L', '2.0L', '2.5L', '3.5L V6'];
+
+      if (!cleanList.includes('Not Sure / Verify by VIN')) {
+        cleanList.push('Not Sure / Verify by VIN');
+      }
+      return cleanList;
     }
 
     function findValidFlowBrand(rawVal) {
@@ -6776,10 +6951,19 @@
       if (/^(?:not sure|unsure|vin|verify by vin|not sure \/ verify by vin)$/i.test(q)) {
         return 'Not Sure / Verify by VIN';
       }
-      const match = q.match(/^(\d(?:\.\d)?)\s*(l|liter|litre)?\s*(turbo|t)?$/i);
+      if (salesChatState.brand && salesChatState.model) {
+        const activeEngines = getFlowEngineOptions(salesChatState.brand, salesChatState.model);
+        const ql = q.toLowerCase();
+        const optionMatch = activeEngines.find(opt => opt.toLowerCase() === ql);
+        if (optionMatch) return optionMatch;
+      }
+      const match = q.match(/^(\d(?:\.\d)?)\s*(?:l|liter|litre)?\s*(turbo|t)?\s*(v6|v8)?$/i);
       if (match) {
         const cap = match[1].includes('.') ? `${match[1]}L` : `${match[1]}.0L`;
-        return match[3] ? `${cap} Turbo` : cap;
+        const parts = [cap];
+        if (match[2]) parts.push('Turbo');
+        if (match[3]) parts.push(match[3].toUpperCase());
+        return parts.join(' ');
       }
       return '';
     }
@@ -7024,7 +7208,7 @@
       salesChatState.step = 'qa';
       salesChatState.turnCount = (salesChatState.turnCount || 0) + 1;
       appendSalesChatMessage('user', customUserLabel || cleanYear);
-      const engineOptions = getFlowEngineOptions();
+      const engineOptions = getFlowEngineOptions(salesChatState.brand, salesChatState.model);
       scheduleAssistantReply(() => {
         appendSalesChatMessage(
           'assistant',
