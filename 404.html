@@ -2150,6 +2150,70 @@
     .kash-suggested-carousel::-webkit-scrollbar {
       display: none;
     }
+
+    /* ================= KASH AUTO BOT VISUAL RECOMMENDATION PHOTO CARDS ================= */
+    .sales-recommend-cards {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+      margin-top: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      width: 100%;
+      padding-bottom: 2px;
+    }
+    .sales-recommend-cards::-webkit-scrollbar {
+      display: none;
+    }
+    .sales-recommend-card {
+      flex: 0 0 auto;
+      width: 158px;
+      min-width: 158px;
+      scroll-snap-align: start;
+      background-color: #141518;
+      border: 1px solid #2A2D32;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 10px 24px -10px rgba(0, 0, 0, 0.78);
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease, background-color 200ms ease;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .sales-recommend-card:hover {
+        transform: translateY(-2px);
+        background-color: #191B20;
+        border-color: #E31818;
+      }
+    }
+    .sales-recommend-card:active {
+      transform: scale(0.985);
+    }
+    .sales-msg-grouped {
+      margin-top: 8px !important;
+    }
+    .sales-msg-avatar-spacer {
+      width: 28px;
+      min-width: 28px;
+      flex-shrink: 0;
+    }
+    .sales-bubble-cards .sales-recommend-cards {
+      margin-top: 0;
+    }
+    .kash-chat-standalone-picker .kash-chat-inline-wrap {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
   </style>
 
   <!-- Technical JSON-LD Structured Data: AutoPartsStore & Organization (Service-Area Business, Ghana) -->
@@ -4567,8 +4631,21 @@
       }, typeof delayMs === 'number' ? delayMs : 2000);
     }
 
+    function scrubChatPhoneNumbers(input) {
+      return String(input || '')
+        .replace(/\+?233[\s.-]*24[\s.-]*011[\s.-]*8846/gi, 'our WhatsApp team')
+        .replace(/\b0?24[\s.-]*011[\s.-]*8846\b/gi, 'our WhatsApp team')
+        .replace(/\(\s*our WhatsApp team\s*\)/gi, '(via WhatsApp)')
+        .replace(/\(\s*via\s+WhatsApp\s*\)/gi, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+    }
+
     function mentionsOemPartNumber(text, detailsObj) {
       const haystacks = [String(text || '')];
+      if (detailsObj && Array.isArray(detailsObj.recommendedPlugs) && detailsObj.recommendedPlugs.length > 0) {
+        return true;
+      }
       if (detailsObj && Array.isArray(detailsObj.summaryLines)) {
         detailsObj.summaryLines.forEach(item => {
           haystacks.push(String(item && item.value ? item.value : ''));
@@ -4576,6 +4653,29 @@
       }
       const combined = haystacks.join(' ');
       return /\b(?:SC20HR11|SC16HR11|SK16HR11|SK20HR11|SK20R11|SK16R11|FC16HR-?Q8|SILZKR6B10E|SILZKR7B11|SILZKR8E9G|ILZKR8C8G|DILZKAR7C11S|DILKAR7G11GS|DILKAR7H11GS|ILZKR7B11S|PFR5N(?:-11)?|ILZKAR8J8SY|DILKAR8P8SY|LZKAR6AP11|IZFR6K-?11S|IK20TT|IK16TT|IKH16TT|IKH20TT|IXEH20TT|IXEH22TT|90919-\d{5}|12290-[A-Z0-9-]+|18846-\d{5}|27410-\d{5}|18867-\d{5})\b/i.test(combined);
+    }
+
+    function resolvePlugFromCatalogToken(token) {
+      const catalogList = typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog)
+        ? plugDetailCatalog
+        : [];
+      const cleanToken = String(token || '').replace(/^#+/, '').trim();
+      if (!cleanToken || catalogList.length === 0) return null;
+      const lower = cleanToken.toLowerCase();
+      const compact = lower.replace(/[^a-z0-9]/g, '');
+      return catalogList.find(item => {
+        if (!item) return false;
+        const fields = [item.id, item.partCode, item.oemNumber, item.ngkStamping].filter(Boolean);
+        return fields.some(val => {
+          const vl = String(val).toLowerCase();
+          if (vl === lower) return true;
+          const vParts = vl.split(/[\s/,()]+/).map(s => s.replace(/^#+/, '').trim()).filter(Boolean);
+          if (vParts.some(vp => vp === lower || (compact.length >= 4 && vp.replace(/[^a-z0-9]/g, '') === compact))) {
+            return true;
+          }
+          return compact.length >= 5 && vl.replace(/[^a-z0-9]/g, '').includes(compact);
+        });
+      }) || null;
     }
 
     function findMentionedCatalogPlugs(text, detailsObj) {
@@ -4587,15 +4687,15 @@
         const seen = new Set();
         detailsObj.recommendedPlugs.forEach(candidate => {
           if (!candidate) return;
-          const resolved = candidate.id
-            ? (catalogList.find(p => p.id === candidate.id) || candidate)
-            : candidate;
+          const resolved = typeof candidate === 'string'
+            ? resolvePlugFromCatalogToken(candidate)
+            : (candidate.id ? (catalogList.find(p => p.id === candidate.id) || candidate) : candidate);
           if (resolved && resolved.id && !seen.has(resolved.id)) {
             seen.add(resolved.id);
             mapped.push(resolved);
           }
         });
-        if (mapped.length > 0) return mapped.slice(0, 3);
+        if (mapped.length > 0) return mapped.slice(0, 4);
       }
 
       const raw = String(text || '');
@@ -4631,7 +4731,7 @@
     function deactivatePreviousInlinePickers() {
       const messagesEl = document.getElementById('salesChatMessages');
       if (!messagesEl) return;
-      messagesEl.querySelectorAll('.kash-chat-inline-wrap').forEach(el => {
+      messagesEl.querySelectorAll('.kash-chat-picker-row, .kash-chat-inline-wrap').forEach(el => {
         el.remove();
       });
     }
@@ -4736,34 +4836,156 @@
       return null;
     }
 
-    function appendSalesChatMessage(sender, text, detailsObj) {
-      const messagesEl = document.getElementById('salesChatMessages');
-      if (!messagesEl) return;
+    function createSalesRecommendPhotoCard(plugItem) {
+      const cleanCode = String(plugItem.partCode || '').replace(/\s*\(B\)$/i, '').trim();
+      const linkHref = typeof getPlugHref === 'function' ? getPlugHref(plugItem) : `?part=${getPlugSeoSlug(plugItem)}`;
+      const card = document.createElement('a');
+      card.href = linkHref;
+      card.className = 'sales-recommend-card group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]';
+      card.setAttribute('data-plug-id', plugItem.id);
+      card.setAttribute('aria-label', `${plugItem.brand} ${cleanCode} — ${plugItem.priceLabel}`);
 
+      const thumbWrap = document.createElement('div');
+      thumbWrap.className = 'relative aspect-[4/3] w-full overflow-hidden flex items-center justify-center p-2.5 bg-[#0B0C0E]';
+      const thumbSrc = (plugItem.images && plugItem.images[0]) || 'https://iili.io/oHVNlFS.png';
+      const img = document.createElement('img');
+      img.src = thumbSrc;
+      img.alt = typeof buildPlugSeoImageAlt === 'function' ? buildPlugSeoImageAlt(plugItem) : `${plugItem.brand} ${cleanCode} Spark Plug`;
+      img.referrerPolicy = 'no-referrer';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.className = 'max-h-full max-w-full w-auto h-auto object-contain object-center transition-transform duration-300 group-hover:scale-105 select-none';
+      thumbWrap.appendChild(img);
+      if (typeof resolveStudioBgColor === 'function') {
+        resolveStudioBgColor(thumbSrc, color => {
+          thumbWrap.style.backgroundColor = color;
+        });
+      }
+
+      const info = document.createElement('div');
+      info.className = 'px-2.5 pt-2 pb-2.5 flex-1 flex flex-col justify-between gap-1.5';
+
+      const topText = document.createElement('div');
+      topText.className = 'space-y-0.5';
+
+      const eyebrow = document.createElement('div');
+      eyebrow.className = 'font-mono text-[9px] font-semibold uppercase tracking-wider text-porscheRed break-words leading-tight';
+      eyebrow.textContent = plugItem.cardPartLabel || cleanCode;
+
+      const title = document.createElement('div');
+      title.className = 'text-[11px] font-extrabold uppercase text-white leading-snug tracking-tight break-words';
+      title.textContent = plugItem.cardTitle || plugItem.title;
+
+      topText.appendChild(eyebrow);
+      topText.appendChild(title);
+
+      const priceRow = document.createElement('div');
+      priceRow.className = 'pt-1.5 border-t border-white/[0.06] flex items-center justify-between gap-1.5';
+      const priceSpan = document.createElement('span');
+      priceSpan.className = 'text-xs font-black text-white tabular-nums';
+      priceSpan.textContent = plugItem.priceLabel;
+      const viewSpan = document.createElement('span');
+      viewSpan.className = 'text-[9px] font-bold uppercase tracking-wider text-zinc-400 group-hover:text-white transition-colors';
+      viewSpan.textContent = 'View \u2192';
+      priceRow.appendChild(priceSpan);
+      priceRow.appendChild(viewSpan);
+
+      info.appendChild(topText);
+      info.appendChild(priceRow);
+
+      card.appendChild(thumbWrap);
+      card.appendChild(info);
+
+      card.addEventListener('click', e => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        playLuxuryMicroTap();
+        const origin = typeof currentActivePage !== 'undefined' && currentActivePage === 'catalogue' ? 'catalogue' : 'home';
+        if (typeof openPlugDetailModal === 'function') {
+          openPlugDetailModal(plugItem.id, origin);
+        }
+      });
+
+      return card;
+    }
+
+    function createAssistantBubbleShell(options) {
+      const opts = options || {};
       const row = document.createElement('div');
-      row.className = sender === 'user'
-        ? 'flex justify-end sales-msg-enter'
+      row.className = opts.isGrouped
+        ? 'sales-msg-assistant-row sales-msg-enter sales-msg-grouped'
         : 'sales-msg-assistant-row sales-msg-enter';
+      if (opts.extraRowClass) {
+        row.classList.add(opts.extraRowClass);
+      }
 
-      const bubble = document.createElement('div');
-      if (sender === 'user') {
-        bubble.className = 'max-w-[82%] sales-bubble-user text-white text-[13px] sm:text-sm leading-relaxed font-medium';
-        bubble.textContent = text;
-        row.appendChild(bubble);
+      if (opts.isGrouped) {
+        const spacer = document.createElement('div');
+        spacer.className = 'sales-msg-avatar-spacer';
+        spacer.setAttribute('aria-hidden', 'true');
+        row.appendChild(spacer);
       } else {
-        const contentCol = document.createElement('div');
-        contentCol.className = 'flex-1 min-w-0 flex flex-col items-start';
+        row.appendChild(createBotMsgAvatar());
+      }
 
+      const contentCol = document.createElement('div');
+      contentCol.className = 'flex-1 min-w-0 flex flex-col items-start';
+
+      if (!opts.isGrouped) {
         const meta = document.createElement('div');
         meta.className = 'sales-bubble-meta';
         meta.textContent = 'Kash Auto Bot';
         contentCol.appendChild(meta);
+      }
 
-        bubble.className = 'max-w-[92%] sm:max-w-[84%] sales-bubble-assistant text-zinc-100 text-[13px] sm:text-sm leading-relaxed';
+      const bubble = document.createElement('div');
+      bubble.className = `${opts.widthClass || 'max-w-[92%] sm:max-w-[84%]'} sales-bubble-assistant text-zinc-100 text-[13px] sm:text-sm leading-relaxed`;
+      if (opts.extraBubbleClass) {
+        opts.extraBubbleClass.split(/\s+/).filter(Boolean).forEach(cls => bubble.classList.add(cls));
+      }
 
-        if (detailsObj && detailsObj.summaryLines && detailsObj.summaryLines.length > 0) {
+      contentCol.appendChild(bubble);
+      row.appendChild(contentCol);
+      return { row, bubble };
+    }
+
+    function appendSalesChatMessage(sender, text, detailsObj) {
+      const messagesEl = document.getElementById('salesChatMessages');
+      if (!messagesEl) return;
+
+      if (sender === 'user') {
+        const row = document.createElement('div');
+        row.className = 'flex justify-end sales-msg-enter';
+        const bubble = document.createElement('div');
+        bubble.className = 'max-w-[82%] sales-bubble-user text-white text-[13px] sm:text-sm leading-relaxed font-medium';
+        bubble.textContent = text;
+        row.appendChild(bubble);
+        messagesEl.appendChild(row);
+        scrollSalesChatToBottom(true, 120);
+        return;
+      }
+
+      const safeAssistantText = scrubChatPhoneNumbers(text);
+      const hasSummaryLines = Boolean(detailsObj && detailsObj.summaryLines && detailsObj.summaryLines.length > 0);
+      const hasTextContent = Boolean(safeAssistantText || hasSummaryLines);
+      const mentionedPlugs = findMentionedCatalogPlugs(safeAssistantText, detailsObj);
+      const suppressExtraCaution = Boolean(detailsObj && detailsObj.suppressExtraCaution);
+      const hasPartCaution = !suppressExtraCaution && Boolean(
+        (detailsObj && detailsObj.includePartCaution) ||
+        mentionedPlugs.length > 0 ||
+        mentionsOemPartNumber(safeAssistantText, detailsObj)
+      );
+      const shouldShowWaCta = Boolean((detailsObj && detailsObj.showWhatsAppCta) || hasPartCaution);
+      salesChatState.lastAssistantHasWaCta = shouldShowWaCta;
+
+      let hasRenderedFirstRow = false;
+
+      // 1. Conversational text bubble (strictly ALONE — never glued to cards or step pickers)
+      if (hasTextContent) {
+        const textShell = createAssistantBubbleShell({ isGrouped: false });
+        if (hasSummaryLines) {
           const card = document.createElement('div');
-          card.className = 'mb-2.5 pb-2 border-b border-white/15 space-y-1';
+          card.className = `${safeAssistantText ? 'mb-2.5 pb-2 border-b border-white/15 ' : ''}space-y-1`;
 
           const heading = document.createElement('div');
           heading.className = 'text-[10px] font-bold uppercase tracking-wider text-[#FF1F1F]';
@@ -4787,72 +5009,66 @@
             card.appendChild(line);
           });
 
-          bubble.appendChild(card);
+          textShell.bubble.appendChild(card);
         }
 
-        const msgPara = document.createElement('p');
-        msgPara.className = 'whitespace-pre-line';
-        const formattedLines = String(text || '').replace(/^\s*[-*]\s+/gm, '\u2022 ');
-        const boldParts = formattedLines.split(/(\*\*[^*]+\*\*)/g);
-        boldParts.forEach(segment => {
-          if (segment.startsWith('**') && segment.endsWith('**') && segment.length > 4) {
-            const strong = document.createElement('strong');
-            strong.className = 'font-bold text-white';
-            strong.textContent = segment.slice(2, -2);
-            msgPara.appendChild(strong);
-          } else if (segment) {
-            msgPara.appendChild(document.createTextNode(segment));
-          }
-        });
-        bubble.appendChild(msgPara);
-
-        const mentionedPlugs = findMentionedCatalogPlugs(text, detailsObj);
-        if (mentionedPlugs.length > 0) {
-          const linksWrap = document.createElement('div');
-          linksWrap.className = 'sales-part-links mt-2.5 flex flex-wrap gap-2';
-          mentionedPlugs.forEach(plugItem => {
-            const cleanCode = String(plugItem.partCode || '').replace(/\s*\(B\)$/i, '').trim();
-            const linkHref = typeof getPlugHref === 'function' ? getPlugHref(plugItem) : `?part=${getPlugSeoSlug(plugItem)}`;
-            const prodLink = document.createElement('a');
-            prodLink.href = linkHref;
-            prodLink.className = 'inline-flex items-center gap-1.5 rounded-lg bg-white/[0.08] hover:bg-[#E31818] border border-white/15 hover:border-[#E31818] px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white transition-colors';
-            prodLink.textContent = mentionedPlugs.length === 1
-              ? `View ${cleanCode || 'Product'} \u2192`
-              : `View ${plugItem.brand} ${cleanCode} \u2192`;
-            prodLink.addEventListener('click', e => {
-              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-              e.preventDefault();
-              playLuxuryMicroTap();
-              const origin = typeof currentActivePage !== 'undefined' && currentActivePage === 'catalogue' ? 'catalogue' : 'home';
-              if (typeof openPlugDetailModal === 'function') {
-                openPlugDetailModal(plugItem.id, origin);
-              }
-            });
-            linksWrap.appendChild(prodLink);
+        if (safeAssistantText) {
+          const msgPara = document.createElement('p');
+          msgPara.className = 'whitespace-pre-line';
+          const formattedLines = String(safeAssistantText || '').replace(/^\s*[-*]\s+/gm, '\u2022 ');
+          const boldParts = formattedLines.split(/(\*\*[^*]+\*\*)/g);
+          boldParts.forEach(segment => {
+            if (segment.startsWith('**') && segment.endsWith('**') && segment.length > 4) {
+              const strong = document.createElement('strong');
+              strong.className = 'font-bold text-white';
+              strong.textContent = segment.slice(2, -2);
+              msgPara.appendChild(strong);
+            } else if (segment) {
+              msgPara.appendChild(document.createTextNode(segment));
+            }
           });
-          bubble.appendChild(linksWrap);
+          textShell.bubble.appendChild(msgPara);
         }
 
-        const suppressExtraCaution = Boolean(detailsObj && detailsObj.suppressExtraCaution);
-        const hasPartCaution = !suppressExtraCaution && Boolean(
-          (detailsObj && detailsObj.includePartCaution) ||
-          mentionedPlugs.length > 0 ||
-          mentionsOemPartNumber(text, detailsObj)
-        );
+        messagesEl.appendChild(textShell.row);
+        hasRenderedFirstRow = true;
+      }
+
+      // 2. Visual product photo cards in their own SEPARATE bubble right below the intro
+      if (mentionedPlugs.length > 0) {
+        const cardsShell = createAssistantBubbleShell({
+          isGrouped: hasRenderedFirstRow,
+          widthClass: 'w-full sm:max-w-[94%]',
+          extraBubbleClass: 'sales-bubble-cards'
+        });
+        const cardsWrap = document.createElement('div');
+        cardsWrap.className = 'sales-part-links sales-recommend-cards';
+        cardsWrap.setAttribute('aria-label', 'Recommended OEM spark plugs');
+        mentionedPlugs.forEach(plugItem => {
+          cardsWrap.appendChild(createSalesRecommendPhotoCard(plugItem));
+        });
+        cardsShell.bubble.appendChild(cardsWrap);
+        messagesEl.appendChild(cardsShell.row);
+        hasRenderedFirstRow = true;
+      }
+
+      // 3. Reference note & WhatsApp CTA in their own SEPARATE block below the cards
+      if (hasPartCaution || shouldShowWaCta) {
+        const actionShell = createAssistantBubbleShell({
+          isGrouped: hasRenderedFirstRow,
+          widthClass: 'max-w-[92%] sm:max-w-[84%]'
+        });
 
         if (hasPartCaution) {
           const cautionBox = document.createElement('div');
-          cautionBox.className = 'sales-part-caution mt-2 rounded-lg bg-[#111315] border border-[#34383D] border-l-2 border-l-[#E31818] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200';
-          cautionBox.textContent = 'Note: Suggested part numbers are for reference only. Our human sales team will confirm exact VIN/chassis fitment and provide your final order quotation on WhatsApp.';
-          bubble.appendChild(cautionBox);
+          cautionBox.className = 'sales-part-caution rounded-lg bg-[#111315] border border-[#34383D] border-l-2 border-l-[#E31818] shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] px-2.5 py-1.5 text-[11px] leading-snug text-zinc-200';
+          cautionBox.textContent = 'Note: Suggested part numbers are for reference only. Our human WhatsApp team will confirm exact VIN/chassis fitment before dispatch.';
+          actionShell.bubble.appendChild(cautionBox);
         }
-
-        const shouldShowWaCta = Boolean((detailsObj && detailsObj.showWhatsAppCta) || hasPartCaution);
-        salesChatState.lastAssistantHasWaCta = shouldShowWaCta;
 
         if (shouldShowWaCta) {
           const ctaWrap = document.createElement('div');
-          ctaWrap.className = 'mt-2 pt-2 border-t border-white/10';
+          ctaWrap.className = hasPartCaution ? 'mt-2.5 pt-2 border-t border-white/10' : '';
 
           const waPrefill = (detailsObj && detailsObj.whatsappPrefill) || buildVehicleWhatsAppPrefill('order');
           const waHref = `https://wa.me/233240118846?text=${encodeURIComponent(waPrefill)}`;
@@ -4872,8 +5088,9 @@
           waIcon.setAttribute('aria-hidden', 'true');
 
           const waLabel = document.createElement('span');
-          waLabel.textContent = (detailsObj && detailsObj.whatsappLabel)
-            || (hasPartCaution ? 'Verify Fitment & Order on WhatsApp' : 'Complete Order on WhatsApp (024 011 8846)');
+          const rawWaLabel = (detailsObj && detailsObj.whatsappLabel)
+            || (hasPartCaution ? 'Verify Fitment & Order on WhatsApp' : 'Complete Order on WhatsApp');
+          waLabel.textContent = scrubChatPhoneNumbers(rawWaLabel);
           waInlineLink.appendChild(waIcon);
           waInlineLink.appendChild(waLabel);
 
@@ -4882,25 +5099,29 @@
           });
 
           ctaWrap.appendChild(waInlineLink);
-          bubble.appendChild(ctaWrap);
+          actionShell.bubble.appendChild(ctaWrap);
         }
 
-        if (detailsObj && detailsObj.inlineControl) {
-          deactivatePreviousInlinePickers();
-          const inlineEl = createInlineActionWrap(detailsObj.inlineControl);
-          if (inlineEl) {
-            bubble.classList.add('w-full');
-            bubble.appendChild(inlineEl);
-          }
-        }
-
-        contentCol.appendChild(bubble);
-
-        row.appendChild(createBotMsgAvatar());
-        row.appendChild(contentCol);
+        messagesEl.appendChild(actionShell.row);
+        hasRenderedFirstRow = true;
       }
 
-      messagesEl.appendChild(row);
+      // 4. Interactive step pickers / follow-up actions in their own SEPARATE row/block
+      if (detailsObj && detailsObj.inlineControl) {
+        deactivatePreviousInlinePickers();
+        const inlineEl = createInlineActionWrap(detailsObj.inlineControl);
+        if (inlineEl) {
+          const pickerShell = createAssistantBubbleShell({
+            isGrouped: hasRenderedFirstRow,
+            widthClass: detailsObj.inlineControl.type === 'reset-car' ? 'max-w-[92%] sm:max-w-[84%]' : 'w-full sm:max-w-[94%]',
+            extraRowClass: 'kash-chat-picker-row',
+            extraBubbleClass: 'kash-chat-standalone-picker'
+          });
+          pickerShell.bubble.appendChild(inlineEl);
+          messagesEl.appendChild(pickerShell.row);
+        }
+      }
+
       scrollSalesChatToBottom(true, 120);
     }
 
@@ -4999,8 +5220,8 @@
       renderSalesChatControls();
 
       const welcomeCopy = opts.openVin
-        ? "Pick your car brand below or drop your 17-character Chassis / VIN to confirm fitment."
-        : "Welcome to Kash Auto Bot! Pick your car brand or plug line below to find genuine OEM spark plugs, or ask any store question.";
+        ? "Drop your 17-character Chassis / VIN anytime, or tap your car brand below to get started."
+        : "Welcome to Kash Auto Bot! I can match genuine OEM spark plugs for your car or answer any store question.";
 
       showSalesTypingIndicator('typing...');
       salesTypingTimer = window.setTimeout(() => {
@@ -5637,76 +5858,36 @@
 
     function formatCatalogueProductReply(matches, rawQuery) {
       const q = normalizeDomText(rawQuery);
-      const ql = q.toLowerCase();
-      const index = getKashKnowledgeIndex();
-      const contact = index.contact;
-      const p = matches[0];
-
-      const compactQ = ql.replace(/[^a-z0-9]/g, '');
-      const hasDirectCodeMatch = Array.isArray(p.codeTokens) && p.codeTokens.some(code => {
-        if (/^\d{4}$/.test(code)) {
-          return new RegExp(`(?:#|\\b)${code}\\b`, 'i').test(ql) && !/^(?:19\d\d|20[0-2]\d)$/.test(code);
-        }
-        const escaped = code.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        return new RegExp(`\\b${escaped}\\b`, 'i').test(ql) || (code.length >= 5 && compactQ.includes(code));
-      });
-
-      const yearMatch = q.match(/\b(199\d|20[0-2]\d)\b/);
-      const engineMatch = q.match(/\b(\d\.\d\s*(?:t|l|tsi|gdi|v6|v8)?|turbo|v6|hybrid)\b/i);
-      const modelTrimNote = [yearMatch ? yearMatch[1] : '', engineMatch ? engineMatch[1].toUpperCase() : ''].filter(Boolean).join(' ');
-
-      if (hasDirectCodeMatch && matches.length === 1) {
-        const cleanPart = String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim();
-        const heading = p.oemNumber && !p.oemNumber.toLowerCase().includes(cleanPart.toLowerCase())
-          ? `${p.brand} ${cleanPart} (${p.oemNumber})`
-          : `${p.brand} ${p.oemNumber || cleanPart}`;
-        const modelsPreview = Array.isArray(p.models) && p.models.length > 0
-          ? p.models.slice(0, 6).join(', ') + (p.models.length > 6 ? ', and more' : '')
-          : 'Select vehicles';
-        const stampNote = p.ngkStamping ? ` NGK body stamping: **${p.ngkStamping}**.` : '';
-
-        return {
-          text: `**${heading}** is **${p.priceLabel}** (${p.packLabel}). Fits ${modelsPreview}.${stampNote}`,
-          nextStep: 'qa',
-          showWhatsAppCta: true,
-          isGreenHandoff: true,
-          suppressExtraCaution: false,
-          includePartCaution: true,
-          recommendedPlugs: [p],
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
-          whatsappPrefill: buildVehicleWhatsAppPrefill('order', `${p.partCode} (${p.priceLabel})`, q)
-        };
-      }
-
-      const uniqueCards = [];
+      const catalogList = typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog)
+        ? plugDetailCatalog
+        : [];
+      const seenPlugKeys = new Set();
       const uniquePlugObjs = [];
-      const seenKeys = new Set();
-      matches.forEach(item => {
-        const cleanCode = String(item.partCode || '').replace(/\s*\(B\)$/i, '').trim();
-        const key = `${item.brand}|${cleanCode}|${item.priceLabel}`;
-        if (!seenKeys.has(key)) {
-          seenKeys.add(key);
-          uniquePlugObjs.push(item);
-          const stampSuffix = item.ngkStamping ? ` [NGK: ${item.ngkStamping}]` : '';
-          uniqueCards.push(`${item.brand} ${cleanCode}${stampSuffix} (**${item.priceLabel}**)`);
+      (matches || []).forEach(m => {
+        if (!m) return;
+        const catalogObj = (m.id && catalogList.find(item => item.id === m.id))
+          || resolvePlugFromCatalogToken(m.partCode || m.oemNumber || m.id)
+          || m;
+        const key = catalogObj.id || `${catalogObj.brand}|${String(catalogObj.partCode || '').replace(/\s*\(B\)$/i, '').trim()}`;
+        if (!seenPlugKeys.has(key)) {
+          seenPlugKeys.add(key);
+          uniquePlugObjs.push(catalogObj);
         }
       });
 
-      const explicitContext = extractVehicleContextFromText(q);
-      const carContext = [explicitContext.brand, explicitContext.model].filter(Boolean).join(' ')
-        || getRememberedVehicleLabel()
-        || (detectCatalogVehicleMake(ql)?.label || 'your vehicle');
-      const fullVehicleDesc = modelTrimNote ? `${carContext} (${modelTrimNote})` : carContext;
-      const topMatchesText = uniqueCards.slice(0, 3).join(', ');
+      const topPlugs = uniquePlugObjs.slice(0, 3);
+      const introText = topPlugs.length > 0
+        ? 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.'
+        : 'Our WhatsApp team can verify exact factory spark plug fitment for your car right away.';
 
       return {
-        text: `Matching options for **${fullVehicleDesc}**: ${topMatchesText}.`,
+        text: introText,
         nextStep: 'qa',
         showWhatsAppCta: true,
         isGreenHandoff: true,
         suppressExtraCaution: false,
-        includePartCaution: true,
-        recommendedPlugs: uniquePlugObjs.slice(0, 3),
+        includePartCaution: topPlugs.length > 0,
+        recommendedPlugs: topPlugs,
         whatsappLabel: 'Verify Fitment & Order on WhatsApp',
         whatsappPrefill: `Hello Kash Option, I need genuine OEM spark plugs for ${q}. Please verify Chassis / VIN fitment and provide final quotation.`
       };
@@ -5878,7 +6059,7 @@
       if (stage === 'complete' && brand && model) {
         const rangeInfo = findMatchingPlugsForFlowSelection(brand, model, year, engine);
         return {
-          text: `Your **${[year, brand, model, engine].filter(Boolean).join(' ')}** quote (**${rangeInfo.priceRangeText}**) is ready on WhatsApp below.`,
+          text: 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.',
           showWhatsAppCta: true,
           isGreenHandoff: true,
           suppressExtraCaution: false,
@@ -5918,7 +6099,14 @@
       } else if (/\b(crypto|bitcoin|betting|casino|python|javascript|coding|math|homework)\b/i.test(ql)) {
         ack = "I'm built strictly as Kash Option's spark plug specialist, so I leave tech and finance outside my lane.";
       } else {
-        ack = "That's a bit outside my lane\u2014I'm strictly Kash Option's genuine OEM spark plug specialist.";
+        return {
+          text: "I'm forwarding your exact question straight to our human WhatsApp sales team so you get an accurate answer.",
+          nextStep: 'qa',
+          showWhatsAppCta: true,
+          isGreenHandoff: true,
+          whatsappLabel: 'Send Question to WhatsApp Team',
+          whatsappPrefill: `Hello Kash Option, customer question: "${q}"`
+        };
       }
 
       const stage = salesChatState.flowStage || 'brand';
@@ -5960,7 +6148,6 @@
       const withResumeReminder = (replyObj) => {
         const out = Object.assign({}, replyObj);
         if (salesChatState.flowStage && salesChatState.flowStage !== 'complete' && resumeDetails.inlineControl && !out.inlineControl) {
-          out.text = `${out.text}\n${resumeDetails.text}`;
           out.inlineControl = resumeDetails.inlineControl;
         }
         return out;
@@ -5970,21 +6157,21 @@
         const handoffTurn = bumpTopicCount('handoff');
         const remembered = getRememberedVehicleLabel();
         const handoffText = handoffTurn === 1
-          ? `Connecting you to our Accra sales desk on WhatsApp (${contact.phone}). Tap below and share your Car Model or 17-character Chassis / VIN.`
-          : `Our Community 18 desk is active Mon\u2013Sat (${contact.hours}) on ${contact.phone}. Tap below${remembered ? ` with your ${remembered}` : ' to chat directly with sales'}.`;
+          ? `Connecting you to our WhatsApp team right away. Tap below and share your Car Model or 17-character Chassis / VIN.`
+          : `Our Community 18 desk is active Mon\u2013Sat (${contact.hours}). Tap below${remembered ? ` with your ${remembered}` : ' to message our WhatsApp team directly'}.`;
         return {
           text: handoffText,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Chat with Sales on WhatsApp (024 011 8846)',
+          whatsappLabel: 'Chat with Sales on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', '', q)
         };
       }
 
       if (intent.isIdentity) {
         return withResumeReminder({
-          text: `I'm Kash Auto Bot for KASH OPTION (mrkash.net). I match genuine DENSO, NGK, and Mobis spark plugs (${liveCatalogRange.label}) and answer KASH OPTION store questions.`,
+          text: `I'm Kash Auto Bot for Kash Option (mrkash.net). I match genuine DENSO, NGK, and Mobis spark plugs and answer your store or delivery questions.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -5992,7 +6179,7 @@
 
       if (intent.isHowToOrder) {
         return withResumeReminder({
-          text: `Pick your car details right here in chat or open any plug card and tap **Proceed to Order**. Both send your verified order directly to WhatsApp (**${contact.phone}**) with MoMo, Bank Transfer, or Cash on Delivery.`,
+          text: `Pick your car details right here in chat or open any plug card and tap **Proceed to Order**. Both connect straight to our WhatsApp team with MoMo, Bank Transfer, or Cash on Delivery.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6003,7 +6190,7 @@
         const bestGuide = scoreDomEntries(q, { entries: guideEntries })[0];
         const guideText = bestGuide
           ? `**${bestGuide.entry.title}:** ${bestGuide.entry.body.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ')}`
-          : `Our Technical Knowledge Centre covers spotting counterfeit plugs, Iridium vs Copper durability, heat ranges, and VIN matching. Share your vehicle or plug question anytime.`;
+          : `Our Technical Knowledge Centre covers spotting counterfeit plugs, Iridium vs Copper durability, heat ranges, and VIN matching.`;
         return withResumeReminder({
           text: guideText,
           nextStep: 'qa',
@@ -6013,7 +6200,7 @@
 
       if (intent.isWhyKash) {
         return withResumeReminder({
-          text: `Drivers and workshops trust **KASH OPTION** for 100% factory-sealed OEM plugs (DENSO, NGK, Mobis), VIN fitment verification, transparent GH\u00A2 pricing, and same-day dispatch across Ghana.`,
+          text: `Drivers and workshops trust **Kash Option** for 100% factory-sealed OEM plugs (DENSO, NGK, Mobis), VIN fitment verification, transparent GH\u00A2 pricing, and same-day dispatch across Ghana.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6021,7 +6208,7 @@
 
       if (intent.isDelivery) {
         return withResumeReminder({
-          text: `Accra & Tema orders dispatch by rider in **30\u201345 minutes**. Regional orders across all 16 regions ship same-day via **VIP / STC** parcel services.`,
+          text: `Within Accra & Tema, delivery takes **30\u201345 minutes** (dispatch fees are sometimes under GH\u00A250 or GH\u00A250, confirmed by our WhatsApp team). Outside Accra & Tema across all 16 regions, we offer **same day delivery** nationwide via parcel dispatch.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6032,7 +6219,7 @@
 
       if (intent.isLocation) {
         return withResumeReminder({
-          text: `We are based at **Community 18 (Tema/Spintex corridor, Greater Accra)**, open Mon\u2013Sat **${contact.hours}**. Call or message **${contact.phone}** for fast rider dispatch.`,
+          text: `We are based at **Community 18 (Tema/Spintex corridor, Greater Accra)**, open Mon\u2013Sat **${contact.hours}**. Tap below to reach our WhatsApp team for fast dispatch.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6043,7 +6230,7 @@
 
       if (intent.isHoursContact) {
         return withResumeReminder({
-          text: `Open **Mon\u2013Sat, ${contact.hours}**. Call/WhatsApp **${contact.phone}**, email **${contact.email}**, or follow **@kashoption_**.`,
+          text: `Open **Mon\u2013Sat, ${contact.hours}**. Tap the button below to chat with our WhatsApp team or email **${contact.email}**.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6054,7 +6241,7 @@
 
       if (intent.isDefectReturn) {
         return withResumeReminder({
-          text: `Every DENSO, NGK, and Mobis plug is 100% genuine factory stock and checked before dispatch. Uninstalled manufacturing defects reported within **48 hours** of delivery qualify for immediate exchange or store credit on WhatsApp (**${contact.phone}**).`,
+          text: `Every DENSO, NGK, and Mobis plug is 100% genuine factory stock. Uninstalled manufacturing defects reported within **48 hours** qualify for immediate review with our WhatsApp team.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6065,7 +6252,7 @@
 
       if (intent.isPrivacy) {
         return withResumeReminder({
-          text: `Your contact info, delivery landmark, and vehicle details are used strictly to verify spark plug fitment and complete delivery. We never sell or share customer data, and no card PINs are collected on the site.`,
+          text: `Your contact info, delivery landmark, and vehicle details are used strictly to verify spark plug fitment and complete delivery. We never sell or share customer data.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6073,7 +6260,7 @@
 
       if (intent.isPayment) {
         return withResumeReminder({
-          text: `We accept **MTN Mobile Money, Telecel Cash, Bank Transfer, and Cash on Delivery** (Accra & Tema). Regional VIP/STC orders pay via MoMo or Bank Transfer prior to waybill dispatch.`,
+          text: `We accept **MTN Mobile Money, Telecel Cash, Bank Transfer, and Cash on Delivery** (Accra & Tema). Regional parcel orders pay via MoMo or Bank Transfer prior to dispatch.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6081,7 +6268,7 @@
 
       if (intent.isWholesale) {
         return withResumeReminder({
-          text: `We supply single **Engine Packs**, **Workshop Cartons (40 plugs)**, and **Master Cases (200 plugs)** with VAT invoices. Tap below to request today's wholesale rate on WhatsApp (**${contact.phone}**).`,
+          text: `We supply single **Engine Packs**, **Workshop Cartons (40 plugs)**, and **Master Cases (200 plugs)** with VAT invoices. Message our WhatsApp team below for today's trade tier.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6098,22 +6285,35 @@
         return buildIntelligentOffTopicPivot(q, ql, resumeDetails);
       }
 
-      if (explicitNonCatalogBrand && matchedProducts.length === 0) {
-        return withResumeReminder({
-          text: `${intent.unsupportedBrand} isn't listed directly in our online catalog yet. Share your 17-character Chassis / VIN on WhatsApp (**${contact.phone}**) so our desk checks OEM cross-references.`,
+      if (/\b(install|installation|calibrat|wrench|diagnostic|on site|onsite|rethread|compression test|send a mechanic)\b/i.test(ql)) {
+        return {
+          text: "I'm forwarding your exact question straight to our human WhatsApp sales team so you get an accurate answer.",
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
-          whatsappPrefill: `Hello Kash Option, can you check Chassis / VIN spark plug availability for my ${q}?`
-        });
+          whatsappLabel: 'Send Question to WhatsApp Team',
+          whatsappPrefill: `Hello Kash Option, customer question: "${q}"`
+        };
+      }
+
+      if (explicitNonCatalogBrand && matchedProducts.length === 0) {
+        return {
+          text: `${intent.unsupportedBrand} needs manual EPC lookup. I'm forwarding your exact question to our human WhatsApp team right now.`,
+          nextStep: 'qa',
+          showWhatsAppCta: true,
+          isGreenHandoff: true,
+          whatsappLabel: 'Confirm Fitment with WhatsApp Team',
+          whatsappPrefill: `Hello Kash Option, customer question: "${q}"`
+        };
       }
 
       if (extracted.vin) {
         syncVehicleContextState({ chassis: extracted.vin });
         const previewSummary = matchedProducts.length > 0 ? summarizeMatchedProductsForChat(matchedProducts.slice(0, 2)) : '';
         return withResumeReminder({
-          text: `Chassis / VIN **${extracted.vin}** noted.${previewSummary ? ` Closest stock: ${previewSummary}.` : ''}`,
+          text: matchedProducts.length > 0
+            ? `Chassis / VIN noted. Have a look at these close matches while our WhatsApp team confirms exact factory fitment.`
+            : `Chassis / VIN noted. Tap below to verify exact factory fitment with our WhatsApp team.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6131,7 +6331,6 @@
         const prodReply = formatCatalogueProductReply(matchedProducts, q);
         if (salesChatState.flowStage && salesChatState.flowStage !== 'complete' && resumeDetails.inlineControl) {
           prodReply.inlineControl = resumeDetails.inlineControl;
-          prodReply.text = `${prodReply.text}\n${resumeDetails.text}`;
         }
         return prodReply;
       }
@@ -6154,7 +6353,7 @@
 
       if (intent.isVin) {
         return withResumeReminder({
-          text: "Same-name trims (like turbo vs. standard engines) can require different reach or heat ranges. Share your **17-character Chassis / VIN** on WhatsApp (**024 011 8846**) for exact matching.",
+          text: "Same-name trims (like turbo vs. standard engines) can require different reach or heat ranges. Share your **17-character Chassis / VIN** with our WhatsApp team below for exact matching.",
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
@@ -6165,7 +6364,7 @@
 
       if (intent.isPricing) {
         return withResumeReminder({
-          text: `Live Ghana pricing across our **${liveCount} genuine OEM sets** ranges from **${liveCatalogRange.label}**. Pick your brand below to narrow down the exact set for your car.`,
+          text: `Live Ghana pricing across our **${liveCount} genuine OEM sets** ranges from **${liveCatalogRange.label}**. Pick your brand below to see matching visual plug options.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6174,9 +6373,9 @@
       const domMatches = scoreDomEntries(q, index);
       if (domMatches.length > 0 && domMatches[0].score >= 6) {
         const best = domMatches[0].entry;
-        const firstTwo = best.body.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ');
+        const firstTwo = scrubChatPhoneNumbers(best.body.split(/(?<=[.!?])\s+/).slice(0, 2).join(' '));
         return withResumeReminder({
-          text: firstTwo || best.body,
+          text: firstTwo || scrubChatPhoneNumbers(best.body),
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6191,7 +6390,7 @@
           });
         }
         return withResumeReminder({
-          text: "Hello! Ready to help match genuine OEM spark plugs or answer any KASH OPTION store question.",
+          text: "Hello! Ready to match genuine OEM spark plugs or answer any Kash Option store question.",
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6199,7 +6398,7 @@
 
       if (intent.isPlugOrFitmentPrompt || intent.isPickupUrgency) {
         return Object.assign({
-          text: `Ready to match genuine OEM plugs (${liveCatalogRange.label}).\n${resumeDetails.text}`,
+          text: 'Ready to match genuine OEM plugs for your vehicle.',
           nextStep: 'qa',
           showWhatsAppCta: Boolean(resumeDetails.showWhatsAppCta),
           isGreenHandoff: Boolean(resumeDetails.isGreenHandoff),
@@ -6241,27 +6440,51 @@
       const index = getKashKnowledgeIndex();
       return {
         catalogCount: index.products.length,
-        contact: index.contact,
+        contact: {
+          email: index.contact.email,
+          hours: index.contact.hours,
+          channelsText: scrubChatPhoneNumbers(index.contact.channelsText)
+        },
         sections: index.entries.map(e => ({
           category: e.category,
-          title: e.title,
-          summary: e.body
+          title: scrubChatPhoneNumbers(e.title),
+          summary: scrubChatPhoneNumbers(e.body)
         }))
       };
     }
 
     function parseWhatsAppHandoffTag(rawReplyText) {
-      const raw = String(rawReplyText || '');
-      const tagRegex = /\[WHATSAPP_HANDOFF:\s*([\s\S]*?)\]/gi;
+      let working = String(rawReplyText || '');
       let handoffPrefill = null;
-      const cleanText = raw.replace(tagRegex, (_full, inner) => {
+      const recommendedPlugs = [];
+      const seenPlugIds = new Set();
+
+      const recommendRegex = /\[RECOMMEND_PLUGS:\s*([^\]]*)\]/gi;
+      working = working.replace(recommendRegex, (_full, inner) => {
+        String(inner || '')
+          .split(/[,;\n|]+/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .forEach(token => {
+            const matchedPlug = resolvePlugFromCatalogToken(token);
+            if (matchedPlug && !seenPlugIds.has(matchedPlug.id)) {
+              seenPlugIds.add(matchedPlug.id);
+              recommendedPlugs.push(matchedPlug);
+            }
+          });
+        return '';
+      });
+
+      const tagRegex = /\[WHATSAPP_HANDOFF:\s*([\s\S]*?)\]/gi;
+      working = working.replace(tagRegex, (_full, inner) => {
         if (handoffPrefill === null) {
-          handoffPrefill = normalizeDomText(inner) || 'Hello Kash Option, I would like to confirm fitment and order genuine OEM spark plugs.';
+          handoffPrefill = scrubChatPhoneNumbers(normalizeDomText(inner)) || 'Hello Kash Option, I would like to confirm fitment and order genuine OEM spark plugs.';
         }
         return '';
-      }).replace(/\n{3,}/g, '\n\n').trim();
+      });
 
-      return { cleanText, handoffPrefill };
+      const cleanText = scrubChatPhoneNumbers(working.replace(/\n{3,}/g, '\n\n').trim());
+      return { cleanText, handoffPrefill, recommendedPlugs: recommendedPlugs.slice(0, 4) };
     }
 
     async function waitRemainingNaturalDelay(startedAt, targetDelayMs) {
@@ -6346,19 +6569,25 @@
             } else if (resp.ok) {
               const data = await resp.json().catch(() => null);
               if (data && typeof data.reply === 'string' && data.reply.trim()) {
-                const { cleanText, handoffPrefill } = parseWhatsAppHandoffTag(data.reply);
-                if (cleanText) {
+                const { cleanText, handoffPrefill, recommendedPlugs } = parseWhatsAppHandoffTag(data.reply);
+                const resolvedCards = recommendedPlugs.length > 0 ? recommendedPlugs : findMentionedCatalogPlugs(cleanText);
+                const recommendsVisualCards = resolvedCards.length > 0;
+                const leaksCodesOrPrice = recommendsVisualCards && (mentionsOemPartNumber(cleanText) || /GH\s*[₵¢]|GH\u00A2|\b\d\.\d\s*L\b/i.test(cleanText));
+                const cleanRecIntro = 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.';
+                const finalText = (!cleanText || leaksCodesOrPrice)
+                  ? (recommendsVisualCards ? cleanRecIntro : '')
+                  : cleanText;
+                if (finalText) {
                   const resumeDetails = getFlowResumeInstruction();
-                  const mentionedPlugs = findMentionedCatalogPlugs(cleanText);
-                  const suggestsParts = mentionedPlugs.length > 0 || mentionsOemPartNumber(cleanText);
-                  resolvedReply = cleanText;
+                  const suggestsParts = recommendsVisualCards || mentionsOemPartNumber(finalText);
+                  resolvedReply = finalText;
                   resolvedOptions = {
-                    recommendedPlugs: mentionedPlugs,
+                    recommendedPlugs: resolvedCards,
                     includePartCaution: suggestsParts,
                     showWhatsAppCta: Boolean(handoffPrefill) || suggestsParts,
                     isGreenHandoff: Boolean(handoffPrefill) || suggestsParts,
                     whatsappLabel: (handoffPrefill || suggestsParts) ? 'Verify Fitment & Order on WhatsApp' : undefined,
-                    whatsappPrefill: handoffPrefill || (suggestsParts ? buildVehicleWhatsAppPrefill('order', cleanText.slice(0, 120), cleanQuestion) : undefined),
+                    whatsappPrefill: handoffPrefill || (suggestsParts ? buildVehicleWhatsAppPrefill('order', cleanQuestion, cleanQuestion) : undefined),
                     inlineControl: salesChatState.flowStage !== 'complete' ? resumeDetails.inlineControl : undefined
                   };
                 }
@@ -7195,7 +7424,7 @@
       salesChatState.step = 'greeting';
       appendSalesChatMessage('user', 'Check Another Car');
       scheduleAssistantReply(() => {
-        appendSalesChatMessage('assistant', 'Pick your car brand or plug line below:', {
+        appendSalesChatMessage('assistant', "Let's check another car\u2014pick a brand or plug line below.", {
           inlineControl: {
             type: 'brand-grid',
             label: 'Step 1 of 4 \u2022 Choose Brand / Plug Line',
@@ -7217,8 +7446,8 @@
       const modelOptions = getDynamicModelsForFlowBrand(brand);
       const isPlugLine = brand === 'NGK' || brand === 'Denso';
       const promptText = isPlugLine
-        ? `**${brand}** selected. Pick your ${brand} spark plug part number below:`
-        : `**${brand}** selected. Pick or type your ${brand} model below:`;
+        ? `**${brand}** selected. Pick your ${brand} spark plug part number below.`
+        : `**${brand}** selected. Pick or type your ${brand} model below.`;
       scheduleAssistantReply(() => {
         appendSalesChatMessage('assistant', promptText, {
           inlineControl: {
@@ -7243,7 +7472,7 @@
         salesChatState.step = 'greeting';
         appendSalesChatMessage('user', canonical);
         scheduleAssistantReply(() => {
-          appendSalesChatMessage('assistant', 'Pick your car brand below:', {
+          appendSalesChatMessage('assistant', 'No problem\u2014pick your car brand below.', {
             inlineControl: {
               type: 'brand-grid',
               label: 'Step 1 of 4 \u2022 Choose Brand / Plug Line',
@@ -7264,7 +7493,7 @@
       scheduleAssistantReply(() => {
         appendSalesChatMessage(
           'assistant',
-          `**${salesChatState.brand} ${canonical}** noted. What year is it?`,
+          `Got it, **${canonical}**. What year is it?`,
           {
             inlineControl: {
               type: 'pill-grid',
@@ -7292,7 +7521,7 @@
       scheduleAssistantReply(() => {
         appendSalesChatMessage(
           'assistant',
-          `**${cleanYear} ${salesChatState.brand} ${salesChatState.model}** noted. Choose your engine capacity below:`,
+          `**${cleanYear}** noted. Choose your engine capacity below.`,
           {
             inlineControl: {
               type: 'pill-grid',
@@ -7324,13 +7553,8 @@
         cleanEngine
       );
 
-      const topPartsNote = rangeInfo.partSummary
-        ? ` (${rangeInfo.partSummary.split(', ').slice(0, 2).join(', ')})`
-        : '';
-
       const completionText =
-        `Matched **${salesChatState.year} ${salesChatState.brand} ${salesChatState.model} (${cleanEngine})**.\n` +
-        `Live price range: **${rangeInfo.priceRangeText}**${topPartsNote}.`;
+        'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.';
 
       scheduleAssistantReply(() => {
         appendSalesChatMessage('assistant', completionText, {
