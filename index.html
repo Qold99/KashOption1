@@ -1432,27 +1432,37 @@
     }
 
     /* ================= INTERACTIVE SALES FITMENT CHAT POPUP ================= */
-    html.sales-chat-open,
+    html.sales-chat-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
     body.sales-chat-open {
+      position: fixed;
+      left: 0;
+      right: 0;
+      width: 100%;
       overflow: hidden;
       overscroll-behavior: none;
     }
     body.sales-chat-open header,
     body.sales-chat-open main,
-    body.sales-chat-open footer {
+    body.sales-chat-open footer,
+    body.sales-chat-open #kashProductOrderBar {
       pointer-events: none;
       user-select: none;
+      visibility: hidden;
     }
     #salesChatBackdrop {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      background: rgba(0, 0, 0, 0.7);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: #050505;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 9998;
       transition:
-        opacity 320ms cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 320ms ease;
+        opacity 200ms ease,
+        visibility 200ms ease;
     }
     #salesChatBackdrop.is-open {
       opacity: 1;
@@ -1461,6 +1471,7 @@
     }
     #salesRepChat {
       position: fixed;
+      inset: 0;
       top: 0;
       left: 0;
       right: 0;
@@ -1470,6 +1481,7 @@
       height: 100dvh;
       max-height: 100vh;
       max-height: 100dvh;
+      z-index: 9999;
       overflow: hidden;
       overscroll-behavior: none;
       padding:
@@ -1477,23 +1489,20 @@
         env(safe-area-inset-right)
         env(safe-area-inset-bottom)
         env(safe-area-inset-left);
-      background: rgba(5, 5, 5, 0.96);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      background: #050505;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(0, 18px, 0);
       transition:
-        opacity 280ms cubic-bezier(0.16, 1, 0.3, 1),
-        transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
-        visibility 280ms ease;
+        opacity 200ms ease,
+        visibility 200ms ease;
     }
     #salesRepChat.is-open {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0);
     }
     .sales-chat-shell {
       height: 100%;
@@ -1502,6 +1511,7 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      background: #050505;
     }
     .sales-chat-header {
       flex-shrink: 0;
@@ -1510,9 +1520,11 @@
       flex: 1 1 auto;
       min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
+      overflow-anchor: none;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
-      scroll-behavior: smooth;
+      scroll-behavior: auto;
       padding: 14px 14px 20px;
     }
     @media (min-width: 640px) {
@@ -1522,6 +1534,7 @@
     }
     #salesChatControls {
       flex-shrink: 0;
+      background: #050505;
     }
     .sales-chat-avatar-box {
       position: relative;
@@ -1593,15 +1606,13 @@
     @keyframes salesMsgEnter {
       from {
         opacity: 0;
-        transform: translate3d(0, 8px, 0);
       }
       to {
         opacity: 1;
-        transform: translate3d(0, 0, 0);
       }
     }
     .sales-msg-enter {
-      animation: salesMsgEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: salesMsgEnter 180ms ease-out both;
     }
     .sales-msg-assistant-row {
       display: flex;
@@ -1855,6 +1866,32 @@
       gap: 6px;
     }
     /* ================= SEAMLESS OBSIDIAN HERO BLEND & MINIMALIST CATALOGUE ================= */
+    #homeHeroFixedBg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      opacity: var(--hero-bg-opacity, 1);
+      transition: opacity 0.25s ease;
+      will-change: transform, opacity;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    #homeHeroFixedBg[hidden] {
+      display: none !important;
+    }
+    #fitment-finder .kash-fitment-field {
+      background-color: #141518;
+      border: none;
+      box-shadow: none;
+      transition: background-color 180ms ease, box-shadow 180ms ease;
+    }
+    #fitment-finder .kash-fitment-field:focus {
+      background-color: #191B20;
+      box-shadow: 0 0 0 1.5px rgba(227, 24, 24, 0.85);
+    }
     .hero-plug-masked-wrap {
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
@@ -1862,47 +1899,23 @@
     }
     .hero-plug-masked-img {
       opacity: 1;
+      will-change: transform, opacity;
       -webkit-mask-image: radial-gradient(ellipse 68% 72% at 54% 48%, #000000 36%, rgba(0, 0, 0, 0.65) 62%, transparent 94%);
       mask-image: radial-gradient(ellipse 68% 72% at 54% 48%, #000000 36%, rgba(0, 0, 0, 0.65) 62%, transparent 94%);
-      filter: contrast(1.2) brightness(1.06) saturate(1.06) drop-shadow(0 0 42px rgba(255, 31, 31, 0.34)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.82));
-      transform: translate3d(0, 0, 0) scale(1);
+      filter: contrast(1.2) brightness(1.06) saturate(1.06) drop-shadow(0 0 42px rgba(255, 31, 31, 0.36)) drop-shadow(0 18px 34px rgba(0, 0, 0, 0.82));
+      transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
-    @keyframes heroPlugStudioDrift {
-      0% {
-        transform: translate3d(0, 0, 0) scale(1);
-      }
-      50% {
-        transform: translate3d(4px, -5px, 0) scale(1.024);
-      }
-      100% {
-        transform: translate3d(-3px, 3px, 0) scale(1.04);
-      }
-    }
-    @keyframes heroCrimsonBreath {
-      0% {
-        opacity: 0.74;
-        transform: translate3d(0, 0, 0) scale(0.985);
-      }
-      50% {
-        opacity: 0.96;
-        transform: translate3d(-5px, -3px, 0) scale(1.025);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(4px, 2px, 0) scale(1.055);
-      }
-    }
     .hero-plug-motion {
-      animation: heroPlugStudioDrift 16s ease-in-out infinite alternate;
-      will-change: transform;
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
     }
     .hero-crimson-ambient-glow {
-      animation: heroCrimsonBreath 16s ease-in-out infinite alternate;
+      background: radial-gradient(circle at 65% 42%, rgba(227, 24, 24, 0.34) 0%, rgba(160, 12, 12, 0.14) 38%, rgba(5, 5, 5, 0) 72%);
+      opacity: 1;
+      pointer-events: none;
       will-change: transform, opacity;
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
@@ -2089,6 +2102,9 @@
         transform: none !important;
         opacity: 1 !important;
         will-change: auto;
+      }
+      #homeHeroFixedBg {
+        transition: none;
       }
     }
 
@@ -2435,30 +2451,30 @@
   </header>
 
   <main>
-    <!-- ================= ISOLATED LANDING PAGE ================= -->
-    <div id="home" data-page="home" class="page-view">
-
-      <!-- Minimalist Apple-Style Obsidian Hero (Deep Sticky Radial-Masked Spark Plug Pinned Until Browse Latest Stock Rises) -->
-      <section class="relative min-h-[138vh] grid grid-cols-1 items-stretch pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 hero-studio-glow overflow-x-clip">
-
-        <!-- Sticky Spark Plug Visual Stage Emerging From Pure #050505 Obsidian Canvas -->
-        <div class="hero-plug-masked-wrap col-start-1 row-start-1 relative z-0 pointer-events-none" aria-hidden="true">
-          <div class="sticky top-[96px] h-[56vh] sm:h-[64vh] lg:h-[68vh] w-full flex items-center justify-end overflow-x-clip">
-            <div class="hero-crimson-ambient-glow absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_76%_44%,rgba(255,31,31,0.22)_0%,rgba(227,24,24,0.12)_38%,rgba(120,10,10,0.05)_58%,transparent_78%)]"></div>
-            <div class="relative right-[-8%] sm:right-[-2%] lg:right-[2%] w-[88vw] sm:w-[60vw] lg:w-[46vw] max-w-[640px] h-full flex items-center justify-center opacity-60 sm:opacity-85 lg:opacity-90">
-              <div id="heroPlugParallaxWrap" data-parallax="0.14" data-parallax-hero="true" class="w-full h-full flex items-center justify-center">
-                <div class="hero-plug-motion w-full h-full flex items-center justify-center">
-                  <img id="heroPlugImg" src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" loading="eager" fetchpriority="high" decoding="sync" class="hero-plug-masked-img w-full h-full object-contain object-center">
-                </div>
-              </div>
+    <!-- Fixed Spark Plug Visual Background Stage (Mounted outside #home page-enter transform so position: fixed never breaks or flickers) -->
+    <div id="homeHeroFixedBg" class="fixed inset-0 z-0 pointer-events-none overflow-hidden" aria-hidden="true">
+      <div class="hero-plug-masked-wrap relative w-full h-full pt-[92px] flex items-center justify-end">
+        <div class="hero-crimson-ambient-glow absolute inset-0"></div>
+        <div class="relative right-[-8%] sm:right-[-2%] lg:right-[2%] w-[88vw] sm:w-[60vw] lg:w-[46vw] max-w-[640px] h-[58vh] sm:h-[66vh] lg:h-[72vh] flex items-center justify-center opacity-95 sm:opacity-100">
+          <div id="heroPlugParallaxWrap" class="w-full h-full flex items-center justify-center">
+            <div class="hero-plug-motion w-full h-full flex items-center justify-center">
+              <img id="heroPlugImg" src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine OEM Automotive Spark Plugs" loading="eager" fetchpriority="high" decoding="sync" referrerpolicy="no-referrer" class="hero-plug-masked-img w-full h-full object-contain object-center">
             </div>
-            <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/75 lg:via-[#050505]/45 to-transparent"></div>
-            <div class="absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"></div>
           </div>
         </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/75 lg:via-[#050505]/45 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#050505] via-[#050505]/80 to-transparent"></div>
+      </div>
+    </div>
 
-        <!-- Hero Editorial Copy & Primary CTAs (Paints Immediately in Opening Viewport, Scrolls Upward Over Sticky Spark Plug) -->
-        <div class="col-start-1 row-start-1 self-start min-h-[calc(100svh-10rem)] flex flex-col justify-center max-w-7xl mx-auto w-full relative z-10 py-6 sm:py-10">
+    <!-- ================= ISOLATED LANDING PAGE ================= -->
+    <div id="home" data-page="home" class="page-view relative z-[2]">
+
+      <!-- Minimalist Apple-Style Obsidian Hero (Editorial Copy & CTAs Sit Above Fixed Spark Plug Background) -->
+      <section class="relative z-[2] min-h-[104vh] sm:min-h-[112vh] flex flex-col justify-center pt-24 sm:pt-28 pb-10 sm:pb-14 px-4 sm:px-6 lg:px-8 overflow-x-clip">
+
+        <!-- Hero Editorial Copy & Primary CTAs -->
+        <div class="max-w-7xl mx-auto w-full relative z-[2] py-6 sm:py-10">
           <div class="max-w-3xl opacity-100">
 
             <!-- Eyebrow text -->
@@ -2498,7 +2514,7 @@
       </section>
 
       <!-- Compact Mobile-First E-Commerce Storefront Catalogue (6 Shuffled Items Across Manufacturers by Default) -->
-      <section id="homeCatalogueSection" class="pt-6 sm:pt-10 pb-12 sm:pb-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="homeCatalogueSection" class="relative z-[2] pt-6 sm:pt-10 pb-12 sm:pb-20 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-4 scroll-reveal" data-reveal="headline">
           <div>
             <div class="flex items-center gap-2 mb-2">
@@ -2553,7 +2569,7 @@
       </section>
 
       <!-- Architectural Commercial B2B Wholesale Callout -->
-      <section class="pb-16 sm:pb-24 pt-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section class="relative z-10 pb-16 sm:pb-24 pt-2 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div class="scroll-reveal bg-[#111315] border border-[#34383D] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_28px_-8px_rgba(0,0,0,0.75)] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6" data-reveal="fade-up">
           <div class="max-w-2xl">
             <span class="text-[10px] font-bold uppercase tracking-widest text-[#E31818] block mb-2">Trade &amp; Wholesale Supply</span>
@@ -2685,85 +2701,161 @@
     <section id="fitment-finder" data-page="fitment" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-[#050505]" hidden>
       <div class="max-w-7xl mx-auto">
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-          <!-- Left: Verification Form -->
+          <!-- Left: Clean Borderless Two-Form Fitment Verification -->
           <div class="lg:col-span-7 scroll-reveal" data-reveal="headline">
             <div class="flex items-center gap-2 mb-3">
               <span class="accent-indicator"></span>
               <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Precision Engineering Protocol</span>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-3">
+            <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
               Request Exact Fitment Verification
             </h2>
-            <div class="inline-block bg-[#111315] border border-[#34383D] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_12px_28px_-8px_rgba(0,0,0,0.75)] px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider text-white mb-4">
-              Don't Guess Your Spark Plug. Verify Before You Buy.
-            </div>
+            <p class="text-xs font-bold uppercase tracking-wider text-zinc-200 mb-3">
+              Don&apos;t Guess Your Spark Plug. Verify Before You Buy.
+            </p>
             <p class="text-xs sm:text-sm text-silverMuted leading-relaxed mb-8">
-              Vehicles sharing identical model names often require distinct spark plug reach, heat range, or gap settings depending on the assembly market. Enter your chassis details below; our engineering desk verifies the exact OEM part number before dispatch.
+              Enter your 17-character VIN or select your car details below.
             </p>
 
-            <form id="fitmentSearchForm" onsubmit="handleFitmentVerification(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 kash-interior-card p-6 sm:p-8 rounded-2xl">
-              <div>
-                <label for="fitMake" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">1. Vehicle Manufacturer</label>
-                <div class="relative">
-                  <select id="fitMake" required onchange="syncModelOptions()" class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors cursor-pointer">
-                    <option value="">Select Manufacturer</option>
-                    <option value="Toyota">Toyota</option>
-                    <option value="Honda">Honda</option>
-                    <option value="Hyundai">Hyundai</option>
-                    <option value="Kia">Kia</option>
-                  </select>
-                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+            <div class="space-y-8">
+              <!-- Form A: Verify by 17-Character VIN / Chassis Number -->
+              <form id="fitmentVinForm" onsubmit="handleVinFitmentVerification(event)" class="space-y-3.5">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-porscheRed">Option 1 &bull; Verify by 17-Char VIN / Chassis</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                  <div class="sm:col-span-2">
+                    <label for="fitChassis" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">17-Character VIN or Chassis Number</label>
+                    <input type="text" id="fitChassis" placeholder="e.g. 2T1BURHE8JC123456 or NZE141-6012345" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
+                  </div>
+                  <div>
+                    <button type="submit" id="fitmentVinSubmitBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-widest flex items-center justify-center gap-2 whitespace-nowrap">
+                      <span>Verify OEM Plugs</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </form>
 
-              <div>
-                <label for="fitModel" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">2. Vehicle Model</label>
-                <div class="relative">
-                  <select id="fitModel" required class="w-full appearance-none bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 pr-9 py-3 text-base outline-none transition-colors cursor-pointer">
-                    <option value="">Select Manufacturer First</option>
-                  </select>
-                  <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+              <!-- Form B: Verify by Car Make, Year, Model & Engine -->
+              <form id="fitmentVehicleForm" onsubmit="handleVehicleFitmentVerification(event)" class="space-y-3.5">
+                <span class="block text-[10px] font-bold uppercase tracking-widest text-porscheRed">Option 2 &bull; Verify by Make, Year, Model &amp; Engine</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <div>
+                    <label for="fitMake" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Make</label>
+                    <div class="relative">
+                      <select id="fitMake" onchange="syncModelOptions()" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Select Make</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Hyundai">Hyundai</option>
+                        <option value="Kia">Kia</option>
+                      </select>
+                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="fitYear" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Model Year</label>
+                    <div class="relative">
+                      <select id="fitYear" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Any Year</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018">2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                        <option value="2014">2014</option>
+                        <option value="2013">2013</option>
+                        <option value="2012">2012</option>
+                        <option value="2011">2011</option>
+                        <option value="2010">2010</option>
+                        <option value="2009">2009</option>
+                        <option value="2008">2008</option>
+                        <option value="2007">2007</option>
+                        <option value="2006">2006</option>
+                        <option value="2005">2005</option>
+                        <option value="2004">2004</option>
+                        <option value="2003">2003</option>
+                        <option value="2002">2002</option>
+                        <option value="2001">2001</option>
+                        <option value="2000">2000</option>
+                      </select>
+                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="fitModel" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Model</label>
+                    <div class="relative">
+                      <select id="fitModel" onchange="syncFitmentEngineOptions()" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Select Manufacturer First</option>
+                      </select>
+                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="fitEngine" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Engine Size / Code (Optional)</label>
+                    <div class="relative">
+                      <select id="fitEngine" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Any Engine</option>
+                        <option value="1.0L">1.0L</option>
+                        <option value="1.3L">1.3L</option>
+                        <option value="1.5L">1.5L</option>
+                        <option value="1.5L Turbo">1.5L Turbo</option>
+                        <option value="1.6L">1.6L</option>
+                        <option value="1.8L">1.8L</option>
+                        <option value="2.0L">2.0L</option>
+                        <option value="2.4L">2.4L</option>
+                        <option value="2.5L">2.5L</option>
+                        <option value="3.5L V6">3.5L V6</option>
+                      </select>
+                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                    </div>
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label for="fitNotes" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Delivery Location / Notes (Optional)</label>
+                    <input type="text" id="fitNotes" placeholder="e.g. Tema Comm 18, East Legon, Kumasi" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs">
+                  </div>
+
+                  <div class="sm:col-span-2 pt-1">
+                    <button type="submit" id="fitmentSubmitBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-3">
+                      <span>Verify OEM Plugs</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
+              </form>
+            </div>
 
-              <div>
-                <label for="fitChassis" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">3. 17-Character Chassis Number / VIN (Guarantees Exact Fitment)</label>
-                <input type="text" id="fitChassis" required placeholder="e.g. JTDZR42E60J... or frame code" class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
-              </div>
-
-              <div>
-                <label for="fitNotes" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-2">4. Phone / WhatsApp &amp; Notes (Optional)</label>
-                <input type="text" id="fitNotes" placeholder="e.g. 024 011 8846 or pickup/delivery location" class="w-full bg-[#121214] border border-[#222225] focus:border-porscheRed text-white rounded-xl px-3.5 py-3 text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs">
-              </div>
-
-              <div class="sm:col-span-2 pt-2">
-                <button type="submit" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-3">
-                  <span>Verify Fitment on WhatsApp</span>
-                  <i class="fab fa-whatsapp text-base"></i>
-                </button>
-              </div>
-            </form>
+            <div id="fitmentResultContainer" class="hidden mt-8 space-y-4"></div>
           </div>
 
-          <!-- Right: Authentic Studio Display featuring the hosted image -->
-          <div class="lg:col-span-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="120">
-            <div class="kash-interior-card p-6 sm:p-8 rounded-2xl relative overflow-hidden text-center">
-              <span class="oem-eyebrow text-[10px] font-extrabold uppercase tracking-widest text-porscheRed block mb-2">Direct Authorized Supply</span>
-              <h3 class="text-lg font-bold uppercase text-white mb-4">Precision OEM Spark Plugs</h3>
+          <!-- Right: Clean Borderless Studio Showcase -->
+          <div class="lg:col-span-5 scroll-reveal pt-2 lg:pt-8" data-reveal="fade-up" data-reveal-delay="120">
+            <div class="text-center space-y-4">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-porscheRed block">Direct Authorized Supply</span>
+              <h3 class="text-lg font-bold uppercase text-white">Precision OEM Spark Plugs</h3>
 
-              <!-- Prominent Product Image Feature -->
-              <div class="py-6 flex justify-center items-center overflow-hidden">
+              <div class="py-4 flex justify-center items-center overflow-hidden">
                 <div data-parallax="0.1" class="flex justify-center items-center">
                   <img src="https://iili.io/oHVNlFS.png" alt="OEM Spark Plug Inspection KASH OPTION" class="h-60 w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.75)]">
                 </div>
               </div>
 
-              <div class="mt-4 pt-4 border-t border-[#222225] space-y-1.5 text-xs text-left">
+              <div class="pt-4 space-y-2 text-xs text-left max-w-sm mx-auto">
                 <div class="flex justify-between text-silverMuted"><span>Electrode Technology:</span><strong class="text-white">Fine-Wire Laser Iridium</strong></div>
                 <div class="flex justify-between text-silverMuted"><span>Internal Resistor:</span><strong class="text-white">Calibrated 5.0 k&Omega; Monolithic</strong></div>
-                <div class="flex justify-between text-silverMuted"><span>Technical Verification:</span><strong class="text-white">Free via 024 011 8846</strong></div>
+                <div class="flex justify-between text-silverMuted"><span>Technical Verification:</span><strong class="text-white">Live VIN / OEM Match</strong></div>
               </div>
             </div>
           </div>
@@ -2913,8 +3005,7 @@
 
               <div class="md:col-span-2 pt-2">
                 <button type="submit" class="w-full liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center text-center gap-2">
-                  <i class="fab fa-whatsapp text-sm shrink-0" aria-hidden="true"></i>
-                  <span>WHATSAPP BULK TRADE DESK</span>
+                  <span>Message Wholesale Trade Desk</span>
                 </button>
               </div>
             </form>
@@ -3234,7 +3325,7 @@
             Frequently Asked Questions
           </h2>
           <p class="text-xs sm:text-sm text-silverMuted">
-            Clear answers on live storefront pricing, our 20,000 KM warranty, chassis/VIN fitment checks, wholesale rates, and delivery across Ghana.
+            Clear answers on live storefront pricing, authenticity checks, chassis/VIN fitment checks, wholesale rates, and delivery across Ghana.
           </p>
         </div>
 
@@ -3250,9 +3341,9 @@
 
           <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="55">
             <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 02 &bull; Coverage</span>
-            <h3 class="font-bold uppercase text-white text-sm mb-2">Do your spark plugs come with a warranty? (20,000 KM OEM Warranty)</h3>
+            <h3 class="font-bold uppercase text-white text-sm mb-2">What is your defect replacement and authenticity guarantee?</h3>
             <p class="text-silverMuted leading-relaxed">
-              Yes. Every genuine Denso, NGK, and Mobis spark plug set purchased from KASH OPTION is backed by a 20,000 KM warranty against factory manufacturing defects under normal installation, proper torque, and healthy fuel and ignition coil conditions&mdash;plus immediate replacement for any unopened defect reported within 48 hours of delivery.
+              Every genuine Denso, NGK, and Mobis spark plug set supplied by KASH OPTION is 100% factory-sealed OEM stock with immediate replacement support for any uninstalled manufacturing defect reported within 48 hours of delivery.
             </p>
           </div>
 
@@ -3303,10 +3394,10 @@
           },
           {
             "@type": "Question",
-            "name": "Do your spark plugs come with a warranty? (20,000 KM OEM Warranty)",
+            "name": "What is your defect replacement and authenticity guarantee?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every genuine Denso, NGK, and Mobis spark plug set purchased from KASH OPTION is backed by a 20,000 KM warranty against factory manufacturing defects under normal installation, proper torque, and healthy fuel and ignition coil conditions—plus immediate replacement for any unopened defect reported within 48 hours of delivery."
+              "text": "Every genuine Denso, NGK, and Mobis spark plug set supplied by KASH OPTION is 100% factory-sealed OEM stock with immediate replacement support for any uninstalled manufacturing defect reported within 48 hours of delivery."
             }
           },
           {
@@ -3458,7 +3549,7 @@
   </main>
 
   <!-- ================= MINIMALIST GLOBAL FOUR-SECTION FOOTER (IDENTICAL ACROSS ALL ACTIVE PAGES) ================= -->
-  <footer id="contact" class="bg-[#050505] pt-14 pb-24 px-4 sm:px-6 lg:px-8 border-t border-[#1C1C1C]">
+  <footer id="contact" class="relative z-10 bg-[#050505] pt-14 pb-24 px-4 sm:px-6 lg:px-8 border-t border-[#1C1C1C]">
     <div class="max-w-5xl mx-auto divide-y divide-[#1C1C1C]">
 
       <!-- Section 1: Brand Identity -->
@@ -3567,7 +3658,7 @@
       <span class="sales-speech-tail" aria-hidden="true"></span>
     </div>
 
-    <button type="button" onclick="openSalesChat()" aria-haspopup="dialog" aria-controls="salesRepChat" aria-expanded="false" aria-label="Open Kash Auto Bot fitment chat" id="salesRepTriggerBtn" class="sales-avatar-launcher group focus:outline-none focus-visible:ring-2 focus-visible:ring-porscheRed">
+    <button type="button" onclick="openSalesChat()" aria-haspopup="dialog" aria-controls="salesRepChat" aria-expanded="false" aria-label="Open Kash Auto Sales Bot fitment chat" id="salesRepTriggerBtn" class="sales-avatar-launcher group focus:outline-none focus-visible:ring-2 focus-visible:ring-porscheRed">
       <span class="sales-rep-avatar-box">
         <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="46" height="46" class="sales-rep-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
         <span class="sales-ko-fallback" aria-hidden="true">K<span class="text-[#FF1F1F]">O</span></span>
@@ -3577,22 +3668,22 @@
   </aside>
 
   <!-- ================= INTERACTIVE SALES FITMENT CHAT BACKDROP & POPUP ================= -->
-  <div id="salesChatBackdrop" onclick="closeSalesChat()" aria-hidden="true" class="fixed inset-0 z-[54]"></div>
+  <div id="salesChatBackdrop" onclick="closeSalesChat()" aria-hidden="true" class="fixed inset-0 z-[9998]"></div>
 
-  <aside id="salesRepChat" role="dialog" aria-modal="true" aria-labelledby="salesChatTitle" class="fixed inset-0 z-[55] flex flex-col">
+  <aside id="salesRepChat" role="dialog" aria-modal="true" aria-labelledby="salesChatTitle" class="fixed inset-0 z-[9999] flex flex-col">
     <div class="sales-chat-shell max-w-3xl w-full mx-auto bg-[#050505]">
       <!-- Chat Header -->
-      <div id="salesChatHeader" class="sales-chat-header px-4 sm:px-6 py-3.5 bg-[#050505]/95 border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
+      <div id="salesChatHeader" class="sales-chat-header px-4 sm:px-6 py-3.5 bg-[#050505] border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
           <div class="sales-chat-avatar-box bg-[#18181C]">
             <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="38" height="38" class="sales-chat-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
             <span class="sales-ko-fallback" aria-hidden="true">K<span class="text-[#FF1F1F]">O</span></span>
           </div>
           <div class="min-w-0">
-            <h2 id="salesChatTitle" class="text-sm font-extrabold text-white tracking-tight truncate">Kash Auto Bot</h2>
+            <h2 id="salesChatTitle" class="text-sm font-extrabold text-white tracking-tight truncate">Kash Auto Sales Bot</h2>
             <p class="text-[11px] text-zinc-300 flex items-center gap-2 mt-0.5">
               <span class="sales-status-dot" aria-hidden="true"></span>
-              <span class="truncate">Spark Plug Robot</span>
+              <span class="truncate">OEM Spark Plug Specialist</span>
             </p>
           </div>
         </div>
@@ -3610,7 +3701,7 @@
       <div id="salesChatMessages" class="space-y-5 bg-[#050505]" aria-live="polite"></div>
 
       <!-- Quick Option Chips + Bottom Input Bar -->
-      <div id="salesChatControls" class="px-4 sm:px-6 pt-3 pb-3.5 bg-[#050505]/95 border-t border-white/[0.08] shrink-0"></div>
+      <div id="salesChatControls" class="px-4 sm:px-6 pt-3 pb-3.5 bg-[#050505] border-t border-white/[0.08] shrink-0"></div>
     </div>
   </aside>
 
@@ -3672,6 +3763,8 @@
     let cachedFooterEl = null;
     let cachedSalesWidgetEl = null;
     let cachedHeaderProgressEl = null;
+    let cachedFixedHeroBgEl = null;
+    let cachedHomeCatalogueEl = null;
     let revealListenersBound = false;
     let scrollEvalRaf = 0;
     let revealRaf1 = 0;
@@ -3696,6 +3789,7 @@
       if (!cachedFooterEl) cachedFooterEl = document.querySelector('footer');
       if (!cachedSalesWidgetEl) cachedSalesWidgetEl = document.getElementById('salesRepWidget');
       if (!cachedHeaderProgressEl) cachedHeaderProgressEl = document.getElementById('headerScrollProgress');
+      if (!cachedFixedHeroBgEl) cachedFixedHeroBgEl = document.getElementById('homeHeroFixedBg');
     }
 
     function applyRevealedState(el, batchCardIndex) {
@@ -4284,14 +4378,14 @@
 
     function openDirectWhatsAppOrder(prefillText) {
       playLuxuryMicroTap();
-      const text = prefillText || 'Hello Kash Option, I am ready to order genuine OEM spark plugs and check live pricing for my vehicle.';
+      const text = prefillText || 'Hello Kash Option, I am ready to order genuine OEM spark plugs and confirm fitment for my vehicle.';
       openWhatsAppUrl(`https://wa.me/233240118846?text=${encodeURIComponent(text)}`);
     }
 
     let salesChatScrollTimer = null;
     let salesChatScrollRaf = 0;
 
-    function scrollSalesChatToBottom(smooth, settleMs) {
+    function scrollSalesChatToBottom(_smooth, settleMs) {
       const messagesEl = document.getElementById('salesChatMessages');
       if (!messagesEl) return;
 
@@ -4324,16 +4418,10 @@
           targetTop = Math.max(0, lastAssistantRow.offsetTop - 14);
         }
 
-        if (smooth && typeof el.scrollTo === 'function') {
-          try {
-            el.scrollTo({ top: targetTop, behavior: 'smooth' });
-            return;
-          } catch (e) {}
-        }
         el.scrollTop = targetTop;
       };
 
-      const delay = typeof settleMs === 'number' ? settleMs : 120;
+      const delay = typeof settleMs === 'number' ? settleMs : 40;
       salesChatScrollRaf = window.requestAnimationFrame(() => {
         salesChatScrollRaf = 0;
         if (delay <= 0) {
@@ -4354,9 +4442,11 @@
       if (!chatEl) return;
       if (salesChatState.isOpen && window.visualViewport) {
         const vv = window.visualViewport;
-        chatEl.style.top = `${Math.max(0, vv.offsetTop || 0)}px`;
-        chatEl.style.height = `${Math.round(vv.height)}px`;
-        chatEl.style.maxHeight = `${Math.round(vv.height)}px`;
+        const clampedHeight = Math.max(320, Math.round(vv.height));
+        chatEl.style.top = `${Math.max(0, Math.round(vv.offsetTop || 0))}px`;
+        chatEl.style.height = `${clampedHeight}px`;
+        chatEl.style.maxHeight = `${clampedHeight}px`;
+        scrollSalesChatToBottom(false, 0);
       } else {
         chatEl.style.height = '';
         chatEl.style.maxHeight = '';
@@ -4391,7 +4481,10 @@
         salesLauncherRevealTimer = null;
       }
 
-      salesChatState.savedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      if (!salesChatState.isOpen) {
+        salesChatState.savedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        document.body.style.top = `-${salesChatState.savedScrollY}px`;
+      }
       salesChatState.isOpen = true;
       if (opts.openVin) {
         salesChatState.step = 'chassis';
@@ -4399,6 +4492,9 @@
       playLuxuryMicroTap();
       markSalesBubbleSeenInSession();
       hideSalesBubbleImmediate();
+      if (typeof loadKashFitmentMap === 'function') {
+        loadKashFitmentMap();
+      }
       if (messagesEl && messagesEl.children.length === 0) {
         resetSalesChat({ openVin: Boolean(opts.openVin) });
       } else {
@@ -4440,6 +4536,8 @@
       if (activeInput && typeof activeInput.blur === 'function') {
         activeInput.blur();
       }
+      const wasOpen = salesChatState.isOpen;
+      const restoreY = salesChatState.savedScrollY || 0;
       salesChatState.isOpen = false;
       salesLauncherUnlocked = true;
       if (salesLauncherRevealTimer) {
@@ -4451,6 +4549,14 @@
       if (backdropEl) backdropEl.classList.remove('is-open');
       document.documentElement.classList.remove('sales-chat-open');
       document.body.classList.remove('sales-chat-open');
+      document.body.style.top = '';
+      if (wasOpen && typeof window.scrollTo === 'function') {
+        try {
+          window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' });
+        } catch (_err) {
+          window.scrollTo(0, restoreY);
+        }
+      }
       if (widgetEl) {
         widgetEl.classList.remove('is-chat-open');
         if (isCheckoutPageActive()) {
@@ -4492,7 +4598,7 @@
 
       const img = document.createElement('img');
       img.src = '/salesrep.png';
-      img.alt = 'Kash Auto Bot';
+      img.alt = 'Kash Auto Sales Bot';
       img.width = 28;
       img.height = 28;
       img.className = 'sales-chat-avatar-img';
@@ -4524,11 +4630,11 @@
 
       const meta = document.createElement('div');
       meta.className = 'sales-bubble-meta';
-      meta.textContent = 'Kash Auto Bot';
+      meta.textContent = 'Kash Auto Sales Bot';
 
       const bubble = document.createElement('div');
       bubble.className = 'sales-bubble-assistant text-zinc-100';
-      bubble.setAttribute('aria-label', customLabel || 'Kash Auto Bot is typing');
+      bubble.setAttribute('aria-label', customLabel || 'Kash Auto Sales Bot is typing');
 
       const typingWrap = document.createElement('div');
       typingWrap.className = 'flex items-center gap-2.5';
@@ -4569,7 +4675,7 @@
 
       const meta = document.createElement('div');
       meta.className = 'sales-bubble-meta';
-      meta.textContent = 'Kash Auto Bot';
+      meta.textContent = 'Kash Auto Sales Bot';
       contentCol.appendChild(meta);
 
       const bubble = document.createElement('div');
@@ -4686,7 +4792,7 @@
             mapped.push(resolved);
           }
         });
-        if (mapped.length > 0) return mapped.slice(0, 4);
+        if (mapped.length > 0) return mapped.slice(0, 2);
       }
 
       const raw = String(text || '');
@@ -4714,7 +4820,7 @@
           matched.push(item);
         }
       });
-      return matched.slice(0, 3);
+      return matched.slice(0, 2);
     }
 
     const CHAT_FLOW_BRANDS = ['Toyota', 'Honda', 'Hyundai', 'Kia', 'NGK', 'Denso'];
@@ -4834,7 +4940,7 @@
       card.href = linkHref;
       card.className = 'sales-recommend-card group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]';
       card.setAttribute('data-plug-id', plugItem.id);
-      card.setAttribute('aria-label', `${plugItem.brand} ${cleanCode} — ${plugItem.priceLabel}`);
+      card.setAttribute('aria-label', `${plugItem.brand} ${cleanCode}`);
 
       const thumbWrap = document.createElement('div');
       thumbWrap.className = 'relative aspect-[4/3] w-full rounded-xl overflow-hidden flex items-center justify-center p-2 bg-[#0B0C0E]';
@@ -4860,19 +4966,42 @@
       eyebrow.className = 'font-mono text-[11px] font-bold uppercase tracking-wider text-porscheRed break-words leading-tight';
       eyebrow.textContent = plugItem.cardPartLabel || cleanCode;
 
+      const titleLine = document.createElement('div');
+      titleLine.className = 'text-xs font-bold text-white leading-snug';
+      titleLine.textContent = plugItem.cardTitle || plugItem.title || `${plugItem.brand} ${cleanCode}`;
+
       const priceRow = document.createElement('div');
-      priceRow.className = 'flex items-center justify-between gap-2';
-      const priceSpan = document.createElement('span');
-      priceSpan.className = 'text-xs font-black text-white tabular-nums';
-      priceSpan.textContent = plugItem.priceLabel;
+      priceRow.className = 'flex items-baseline gap-1.5 pt-0.5';
+      if (plugItem.priceLabel) {
+        const priceSpan = document.createElement('span');
+        priceSpan.className = 'text-xs font-extrabold text-white tabular-nums';
+        priceSpan.textContent = plugItem.priceLabel;
+        priceRow.appendChild(priceSpan);
+      }
+      if (plugItem.packLabel) {
+        const packSpan = document.createElement('span');
+        packSpan.className = 'text-[10px] text-zinc-400';
+        packSpan.textContent = plugItem.packLabel;
+        priceRow.appendChild(packSpan);
+      }
+
+      const actionRow = document.createElement('div');
+      actionRow.className = 'flex items-center justify-between gap-2 pt-0.5';
+      const brandLabel = document.createElement('span');
+      brandLabel.className = 'text-[10px] font-medium text-zinc-400 truncate';
+      brandLabel.textContent = plugItem.oemMaker || plugItem.brand || 'Genuine OEM';
       const viewSpan = document.createElement('span');
-      viewSpan.className = 'text-[10px] font-extrabold uppercase tracking-wider text-zinc-400 group-hover:text-white transition-colors';
-      viewSpan.textContent = 'VIEW \u2192';
-      priceRow.appendChild(priceSpan);
-      priceRow.appendChild(viewSpan);
+      viewSpan.className = 'text-[10px] font-extrabold uppercase tracking-wider text-[#E31818] group-hover:text-white transition-colors shrink-0';
+      viewSpan.textContent = 'ORDER \u2192';
+      actionRow.appendChild(brandLabel);
+      actionRow.appendChild(viewSpan);
 
       info.appendChild(eyebrow);
-      info.appendChild(priceRow);
+      info.appendChild(titleLine);
+      if (plugItem.priceLabel || plugItem.packLabel) {
+        info.appendChild(priceRow);
+      }
+      info.appendChild(actionRow);
 
       card.appendChild(thumbWrap);
       card.appendChild(info);
@@ -4915,7 +5044,7 @@
       if (!opts.isGrouped) {
         const meta = document.createElement('div');
         meta.className = 'sales-bubble-meta';
-        meta.textContent = 'Kash Auto Bot';
+        meta.textContent = 'Kash Auto Sales Bot';
         contentCol.appendChild(meta);
       }
 
@@ -4966,7 +5095,7 @@
         const textShell = createAssistantBubbleShell({ isGrouped: false });
         if (hasSummaryLines) {
           const card = document.createElement('div');
-          card.className = `${safeAssistantText ? 'mb-2.5 pb-2 border-b border-white/15 ' : ''}space-y-1`;
+          card.className = `${safeAssistantText ? 'mb-2.5 pb-1 ' : ''}space-y-1`;
 
           const heading = document.createElement('div');
           heading.className = 'text-[10px] font-bold uppercase tracking-wider text-[#FF1F1F]';
@@ -5033,55 +5162,38 @@
         hasRenderedFirstRow = true;
       }
 
-      // 3. Reference note & WhatsApp CTA in their own SEPARATE block below the cards
-      if (hasPartCaution || shouldShowWaCta) {
+      // 3. Clean business CTA in its own SEPARATE block below the cards
+      if (shouldShowWaCta) {
         const actionShell = createAssistantBubbleShell({
           isGrouped: hasRenderedFirstRow,
           widthClass: 'max-w-[92%] sm:max-w-[84%]'
         });
 
-        if (hasPartCaution) {
-          const cautionBox = document.createElement('p');
-          cautionBox.className = 'sales-part-caution text-[11px] leading-relaxed text-zinc-400';
-          cautionBox.textContent = 'Note: Suggested part numbers are for reference only. Our human WhatsApp team will confirm exact VIN/chassis fitment before dispatch.';
-          actionShell.bubble.appendChild(cautionBox);
-        }
+        const ctaWrap = document.createElement('div');
 
-        if (shouldShowWaCta) {
-          const ctaWrap = document.createElement('div');
-          ctaWrap.className = hasPartCaution ? 'mt-2.5' : '';
+        const waPrefill = (detailsObj && detailsObj.whatsappPrefill) || buildVehicleWhatsAppPrefill('order');
+        const waHref = `https://wa.me/233240118846?text=${encodeURIComponent(waPrefill)}`;
+        const waInlineLink = document.createElement('a');
+        waInlineLink.href = waHref;
+        waInlineLink.target = '_blank';
+        waInlineLink.rel = 'noopener noreferrer';
 
-          const waPrefill = (detailsObj && detailsObj.whatsappPrefill) || buildVehicleWhatsAppPrefill('order');
-          const waHref = `https://wa.me/233240118846?text=${encodeURIComponent(waPrefill)}`;
-          const waInlineLink = document.createElement('a');
-          waInlineLink.href = waHref;
-          waInlineLink.target = '_blank';
-          waInlineLink.rel = 'noopener noreferrer';
+        waInlineLink.className = (detailsObj && detailsObj.isGreenHandoff !== false)
+          ? 'bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300'
+          : 'sales-whatsapp-subtle-btn text-xs font-semibold py-2 px-3.5 rounded-lg inline-flex items-center gap-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60';
 
-          waInlineLink.className = (detailsObj && detailsObj.isGreenHandoff !== false)
-            ? 'bg-emerald-600 hover:bg-emerald-500 text-white border border-emerald-400/40 shadow-[0_6px_18px_rgba(16,185,129,0.28)] text-xs font-bold py-2 px-3.5 rounded-lg inline-flex items-center gap-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300'
-            : 'sales-whatsapp-subtle-btn text-xs font-semibold py-1.5 px-3 rounded-lg inline-flex items-center gap-2 focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60';
+        const waLabel = document.createElement('span');
+        const rawWaLabel = (detailsObj && detailsObj.whatsappLabel)
+          || (hasPartCaution ? 'Message Sales Team to Order' : 'Complete Order on WhatsApp');
+        waLabel.textContent = scrubChatPhoneNumbers(rawWaLabel);
+        waInlineLink.appendChild(waLabel);
 
-          const waIcon = document.createElement('i');
-          waIcon.className = (detailsObj && detailsObj.isGreenHandoff !== false)
-            ? 'fab fa-whatsapp text-sm text-white'
-            : 'fab fa-whatsapp text-sm text-emerald-400';
-          waIcon.setAttribute('aria-hidden', 'true');
+        waInlineLink.addEventListener('click', () => {
+          playLuxuryMicroTap();
+        });
 
-          const waLabel = document.createElement('span');
-          const rawWaLabel = (detailsObj && detailsObj.whatsappLabel)
-            || (hasPartCaution ? 'Verify Fitment & Order on WhatsApp' : 'Complete Order on WhatsApp');
-          waLabel.textContent = scrubChatPhoneNumbers(rawWaLabel);
-          waInlineLink.appendChild(waIcon);
-          waInlineLink.appendChild(waLabel);
-
-          waInlineLink.addEventListener('click', () => {
-            playLuxuryMicroTap();
-          });
-
-          ctaWrap.appendChild(waInlineLink);
-          actionShell.bubble.appendChild(ctaWrap);
-        }
+        ctaWrap.appendChild(waInlineLink);
+        actionShell.bubble.appendChild(ctaWrap);
 
         messagesEl.appendChild(actionShell.row);
         hasRenderedFirstRow = true;
@@ -5150,17 +5262,17 @@
       if (!controlsEl) return;
       controlsEl.innerHTML = '';
 
-      let placeholder = 'Ask a question, pick above, or enter your vehicle / VIN...';
+      let placeholder = 'Enter Make, Model, Year & Engine \u2014 or drop a 17-char VIN...';
       if (salesChatState.flowStage === 'brand') {
-        placeholder = 'Select a brand above, or ask a question / enter VIN...';
+        placeholder = 'Select a brand above, type your car details, or enter 17-char VIN...';
       } else if (salesChatState.flowStage === 'model' && salesChatState.brand) {
         placeholder = `Type your ${salesChatState.brand} model, ask a question, or enter VIN...`;
       } else if (salesChatState.flowStage === 'year' && salesChatState.model) {
-        placeholder = `Enter year for ${salesChatState.brand} ${salesChatState.model}, or ask a question...`;
+        placeholder = `Enter year for ${salesChatState.brand} ${salesChatState.model}, or enter VIN...`;
       } else if (salesChatState.flowStage === 'engine' && salesChatState.model) {
         placeholder = 'Enter engine capacity (e.g. 1.5L Turbo, 2.0L) or ask a question...';
       } else if (salesChatState.step === 'chassis') {
-        placeholder = 'Enter your 17-character Chassis / VIN...';
+        placeholder = 'Enter your 17-character VIN or chassis number...';
       }
 
       const { form } = buildQuestionForm(placeholder, 'Send', salesChatState.step === 'chassis');
@@ -5203,8 +5315,8 @@
       renderSalesChatControls();
 
       const welcomeCopy = opts.openVin
-        ? "Drop your 17-character Chassis / VIN anytime, or tap your car brand below to get started."
-        : "Welcome to Kash Auto Bot! I can match genuine OEM spark plugs for your car or answer any store question.";
+        ? "Drop your **17-character VIN** (or chassis number) right here, or tell me your car **Make, Model, Year & Engine size**."
+        : "Welcome to **Kash Auto Sales Bot**! Share your **VIN** for an instant match, or simply pick your car brand and model below.";
 
       showSalesTypingIndicator('typing...');
       salesTypingTimer = window.setTimeout(() => {
@@ -5219,7 +5331,7 @@
           }
         });
         renderSalesChatControls();
-      }, 2000);
+      }, 1200);
     }
 
     let cachedKashKnowledgeIndex = null;
@@ -5474,6 +5586,20 @@
       return null;
     }
 
+    function isPlugExcludedForVehicle(plug, queryOrMake, modelText) {
+      if (!plug) return false;
+      const partCode = String(plug.partCode || plug.id || '').toUpperCase();
+      const combined = `${queryOrMake || ''} ${modelText || ''}`.toLowerCase();
+      if (!combined.trim()) return false;
+      if (/\bcorolla\b/i.test(combined) && (partCode.includes('SK16HR11') || plug.id === 'toyota-sk16hr11')) {
+        return true;
+      }
+      if (/\bcamry\b/i.test(combined) && (partCode.includes('SC20HR11') || plug.id === 'toyota-sc20hr11')) {
+        return true;
+      }
+      return false;
+    }
+
     function matchCatalogueProducts(ql, index, preferredBrand) {
       const compactQ = ql.replace(/[^a-z0-9]/g, '');
       const makeHit = detectCatalogVehicleMake(ql);
@@ -5506,6 +5632,10 @@
               codeScore = Math.max(codeScore, 120);
             }
           });
+        }
+
+        if (codeScore === 0 && isPlugExcludedForVehicle(prod, ql, activePrimaryBrand)) {
+          return;
         }
 
         if (Array.isArray(prod.models)) {
@@ -5791,6 +5921,15 @@
         if (validVin) result.vin = validVin;
       }
 
+      const yearHit = clean.match(/\b(199\d|20[0-2]\d)\b/);
+      result.year = yearHit ? yearHit[1] : '';
+
+      const engineHit = clean.match(/\b(\d\.\d\s*(?:l\b)?\s*(?:turbo|v6|v8|t\b)?|\d\.\d\s*t\b|(?:l15b\w*|k20c\w*|k24\w*|j35\w*|r18\w*|2zr[-\s]?f\w*|1zr[-\s]?f\w*|2ar[-\s]?f\w*|1zz[-\s]?f\w*|2az[-\s]?f\w*|a25a[-\s]?f\w*|m20a[-\s]?f\w*|1kr[-\s]?f\w*|1nz[-\s]?f\w*|2nz[-\s]?f\w*|1gr[-\s]?f\w*|2gr[-\s]?f\w*|g4f\w*|g4k\w*|theta\s*ii|gamma|nu))\b/i);
+      result.engine = engineHit ? normalizeDomText(engineHit[1]) : '';
+
+      const engCodeHit = clean.match(/\b(L15B[A-Z0-9]*|K20C\d*|K24[A-Z0-9]*|J35[A-Z0-9]*|R18[A-Z0-9]*|2ZR[-\s]?FX?E|1ZR[-\s]?FE|2AR[-\s]?FE|1ZZ[-\s]?FE|2AZ[-\s]?FE|A25A[-\s]?FKS|M20A[-\s]?FKS|1KR[-\s]?FE|1NZ[-\s]?FE|2NZ[-\s]?FE|1GR[-\s]?FE|2GR[-\s]?FE|G4[A-Z0-9]+)\b/i);
+      result.engineCode = engCodeHit ? normalizeDomText(engCodeHit[1]).toUpperCase() : '';
+
       result.hasAnyEntity = Boolean(result.brand || result.model || result.vin);
       return result;
     }
@@ -5824,19 +5963,311 @@
       return true;
     }
 
+    let kashFitmentMapCache = null;
+
+    async function loadKashFitmentMap() {
+      if (Array.isArray(kashFitmentMapCache)) return kashFitmentMapCache;
+      try {
+        const resp = await fetch('/fitment_map.json', { cache: 'force-cache' });
+        if (resp && resp.ok) {
+          const data = await resp.json();
+          if (Array.isArray(data)) {
+            kashFitmentMapCache = data;
+            return kashFitmentMapCache;
+          }
+        }
+      } catch (_err) {
+        // Ignore network errors and fall back to catalog matching
+      }
+      return [];
+    }
+
+    function is17CharVin(raw) {
+      const clean = String(raw || '').trim().toUpperCase();
+      if (!/^[A-HJ-NPR-Z0-9]{17}$/.test(clean)) return false;
+      return /[A-Z]/.test(clean) && /\d/.test(clean);
+    }
+
+    function looksLikeJdmChassis(raw) {
+      const clean = String(raw || '').trim().toUpperCase();
+      if (!clean || is17CharVin(clean)) return false;
+      return /^[A-Z]{2,5}\d{1,3}[A-Z]?[- ]?\d{5,8}$/.test(clean);
+    }
+
+    async function decodeVinViaNhtsa(rawVin) {
+      const vin = String(rawVin || '').trim().toUpperCase();
+      if (!is17CharVin(vin)) return null;
+      const controller = typeof AbortController === 'function' ? new AbortController() : null;
+      const timer = controller ? window.setTimeout(() => controller.abort(), 9000) : null;
+      try {
+        const resp = await fetch(
+          `https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvaluesextended/${encodeURIComponent(vin)}?format=json`,
+          { signal: controller ? controller.signal : undefined }
+        );
+        if (timer) window.clearTimeout(timer);
+        if (!resp || !resp.ok) return null;
+        const json = await resp.json().catch(() => null);
+        const row = json && Array.isArray(json.Results) ? json.Results[0] : null;
+        if (!row) return null;
+        const cleanField = (val) => {
+          const s = normalizeDomText(val);
+          return (!s || /^not applicable$/i.test(s) || /^0$/.test(s)) ? '' : s;
+        };
+        const rawMake = cleanField(row.Make);
+        const make = rawMake ? rawMake.replace(/\b\w+/g, w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()) : '';
+        const model = cleanField(row.Model);
+        const year = cleanField(row.ModelYear);
+        const dispRaw = cleanField(row.DisplacementL);
+        const displacementL = dispRaw ? (Number.isFinite(parseFloat(dispRaw)) ? parseFloat(dispRaw).toFixed(1) : dispRaw) : '';
+        const cylinders = cleanField(row.EngineCylinders);
+        const engineModel = cleanField(row.EngineModel);
+        const errorCode = cleanField(row.ErrorCode);
+        if (!make && !model && !year) return null;
+        return {
+          vin,
+          make,
+          model,
+          year,
+          displacementL,
+          cylinders,
+          engineModel,
+          errorCode
+        };
+      } catch (_err) {
+        if (timer) window.clearTimeout(timer);
+        return null;
+      }
+    }
+
+    function matchVehicleCriteriaSync(mapRows, criteria) {
+      const c = criteria || {};
+      const makeRaw = normalizeDomText(c.make || '');
+      const modelRaw = normalizeDomText(c.model || '');
+      const yearNum = parseInt(String(c.year || '').replace(/[^0-9]/g, ''), 10);
+      const rawEngineStr = normalizeDomText(c.displacementL || c.engine || '');
+      const engCodeRaw = normalizeDomText(c.engineModel || c.engineCode || '');
+      const isNotSureEngine = /not\s*sure|verify\s*by\s*vin/i.test(`${rawEngineStr} ${engCodeRaw}`);
+
+      let dispNum = parseFloat(rawEngineStr.replace(/[^0-9.]/g, ''));
+      const combinedEngText = `${rawEngineStr} ${engCodeRaw}`.toUpperCase();
+      if (!Number.isFinite(dispNum) && combinedEngText.trim()) {
+        if (/\b(?:L15B\w*|1NZ\w*)\b/i.test(combinedEngText)) dispNum = 1.5;
+        else if (/\b(?:K20C\w*|M20A\w*)\b/i.test(combinedEngText)) dispNum = 2.0;
+        else if (/\b(?:K24\w*|2AZ\w*)\b/i.test(combinedEngText)) dispNum = 2.4;
+        else if (/\b(?:2AR\w*|A25A\w*)\b/i.test(combinedEngText)) dispNum = 2.5;
+        else if (/\b(?:2ZR\w*|1ZZ\w*|R18\w*)\b/i.test(combinedEngText)) dispNum = 1.8;
+        else if (/\b1KR\w*\b/i.test(combinedEngText)) dispNum = 1.0;
+        else if (/\b2NZ\w*\b/i.test(combinedEngText)) dispNum = 1.3;
+        else if (/\b(?:J35\w*|2GR\w*)\b/i.test(combinedEngText)) dispNum = 3.5;
+        else if (/\b1GR\w*\b/i.test(combinedEngText)) dispNum = 4.0;
+      }
+
+      const wantsTurbo = /\b(?:turbo|t-?gdi|l15b\w*|k20c4|g4fj)\b|\d\.\d\s*t\b/i.test(`${rawEngineStr} ${engCodeRaw}`);
+
+      const catalogList = typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog)
+        ? plugDetailCatalog
+        : [];
+
+      const makeLower = makeRaw.toLowerCase();
+      const modelLower = modelRaw.toLowerCase();
+      const modelClean = modelLower.replace(/\s*\([^)]*\)/g, '').trim();
+      const modelTerms = Array.from(new Set(
+        [modelClean, ...modelClean.split('/').map(s => s.trim())].filter(Boolean)
+      ));
+
+      const resolveCatalogPlug = (partCode, catalogId) => {
+        if (catalogId) {
+          const byId = catalogList.find(p => p && p.id === catalogId);
+          if (byId) return byId;
+        }
+        if (partCode) {
+          return resolvePlugFromCatalogToken(partCode);
+        }
+        return null;
+      };
+
+      const extractSupportedDisplacements = (entry) => {
+        const disps = [];
+        const baseDisp = parseFloat(String(entry.displacementL || ''));
+        if (Number.isFinite(baseDisp)) disps.push(baseDisp);
+        const codeStr = String(entry.engineCode || '');
+        const numMatches = codeStr.match(/\b\d\.\d\b/g);
+        if (numMatches) {
+          numMatches.forEach(m => {
+            const val = parseFloat(m);
+            if (Number.isFinite(val) && !disps.includes(val)) disps.push(val);
+          });
+        }
+        if (/\b(?:L15B\w*|1NZ\w*)\b/i.test(codeStr) && !disps.includes(1.5)) disps.push(1.5);
+        if (/\b(?:K20C\w*|M20A\w*)\b/i.test(codeStr) && !disps.includes(2.0)) disps.push(2.0);
+        if (/\b(?:K24\w*|2AZ\w*)\b/i.test(codeStr) && !disps.includes(2.4)) disps.push(2.4);
+        if (/\b(?:2AR\w*|A25A\w*)\b/i.test(codeStr) && !disps.includes(2.5)) disps.push(2.5);
+        if (/\b(?:2ZR\w*|1ZZ\w*|R18\w*)\b/i.test(codeStr) && !disps.includes(1.8)) disps.push(1.8);
+        if (/\b1KR\w*\b/i.test(codeStr) && !disps.includes(1.0)) disps.push(1.0);
+        if (/\b2NZ\w*\b/i.test(codeStr) && !disps.includes(1.3)) disps.push(1.3);
+        if (/\b(?:J35\w*|2GR\w*)\b/i.test(codeStr) && !disps.includes(3.5)) disps.push(3.5);
+        if (/\b1GR\w*\b/i.test(codeStr) && !disps.includes(4.0)) disps.push(4.0);
+        return disps;
+      };
+
+      const scoredEntries = [];
+      (mapRows || []).forEach(entry => {
+        if (!entry || !entry.make) return;
+        if (makeLower && entry.make.toLowerCase() !== makeLower) return;
+        if (isPlugExcludedForVehicle(entry, makeRaw, modelRaw)) return;
+
+        const aliases = [entry.model, ...(Array.isArray(entry.modelAliases) ? entry.modelAliases : [])]
+          .filter(Boolean)
+          .map(s => String(s).trim().toLowerCase());
+        const modelMatch = !modelLower || aliases.some(a => {
+          const escA = a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          return modelTerms.some(mt => mt === a || new RegExp(`\\b${escA}\\b`, 'i').test(mt));
+        });
+        if (!modelMatch) return;
+
+        // Strict generation/year guard when a year is known
+        if (Number.isFinite(yearNum) && entry.yearStart && entry.yearEnd) {
+          if (yearNum < entry.yearStart - 1 || yearNum > entry.yearEnd + 1) {
+            return;
+          }
+        }
+
+        // Strict displacement & turbo guard when engine is known
+        const supportedDisps = extractSupportedDisplacements(entry);
+        if (Number.isFinite(dispNum) && !isNotSureEngine && supportedDisps.length > 0) {
+          const dispMatches = supportedDisps.some(ed => Math.abs(dispNum - ed) < 0.16);
+          if (!dispMatches) return;
+        }
+        if (wantsTurbo && !isNotSureEngine) {
+          const entryIsTurbo = /\b(?:turbo|t-?gdi|l15b\w*|k20c4|g4fj)\b/i.test(`${entry.engineCode || ''} ${entry.title || ''}`);
+          if (!entryIsTurbo) return;
+        }
+
+        let score = 40;
+        if (entry.model && modelTerms.includes(entry.model.toLowerCase())) score += 20;
+
+        if (Number.isFinite(yearNum) && entry.yearStart && entry.yearEnd) {
+          if (yearNum >= entry.yearStart && yearNum <= entry.yearEnd) {
+            score += 30;
+          } else {
+            score += 5;
+          }
+        }
+
+        if (Number.isFinite(dispNum) && !isNotSureEngine) {
+          const primaryDisp = parseFloat(String(entry.displacementL || ''));
+          if (Number.isFinite(primaryDisp) && Math.abs(dispNum - primaryDisp) < 0.16) {
+            score += 25;
+          } else if (supportedDisps.some(ed => Math.abs(dispNum - ed) < 0.16)) {
+            score += 18;
+          }
+        }
+
+        if (engCodeRaw) {
+          const ecCompact = engCodeRaw.replace(/[^a-z0-9]/gi, '').toUpperCase();
+          const entryCompact = String(entry.engineCode || '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+          if (ecCompact && entryCompact.includes(ecCompact)) {
+            score += 40;
+          }
+        }
+
+        const minThreshold = (Number.isFinite(dispNum) || engCodeRaw || Number.isFinite(yearNum)) ? 60 : 45;
+        if (score >= minThreshold) {
+          scoredEntries.push({ entry, score });
+        }
+      });
+
+      scoredEntries.sort((a, b) => b.score - a.score);
+      const topScore = scoredEntries.length > 0 ? scoredEntries[0].score : 0;
+      const verifiedEntries = scoredEntries.filter(item => item.score >= topScore - 20);
+
+      const seenIds = new Set();
+      const matchedPlugs = [];
+      const fitmentNotes = [];
+      verifiedEntries.forEach(({ entry }) => {
+        const plug = resolveCatalogPlug(entry.partCode, entry.plugCatalogId);
+        if (isPlugExcludedForVehicle(plug || entry, makeRaw, modelRaw)) return;
+        const key = (plug && plug.id) || entry.partCode;
+        if (key && !seenIds.has(key)) {
+          seenIds.add(key);
+          if (plug) {
+            matchedPlugs.push(plug);
+          } else {
+            matchedPlugs.push({
+              id: entry.id || key,
+              brand: entry.brand || entry.make,
+              partCode: entry.partCode,
+              cardPartLabel: entry.oemPartNumber || entry.partCode,
+              cardTitle: entry.title,
+              title: entry.title,
+              images: ['https://iili.io/oHVNlFS.png']
+            });
+          }
+          fitmentNotes.push(entry);
+        }
+      });
+
+      const hasStrictConstraint = Boolean(
+        Number.isFinite(yearNum) ||
+        (Number.isFinite(dispNum) && !isNotSureEngine) ||
+        engCodeRaw ||
+        wantsTurbo
+      );
+
+      if (matchedPlugs.length === 0 && !hasStrictConstraint && makeRaw && modelRaw) {
+        const directMatches = getMatchingCatalogItemsForVehicle(makeRaw, modelRaw);
+        directMatches.forEach(plug => {
+          if (plug && !seenIds.has(plug.id) && !isPlugExcludedForVehicle(plug, makeRaw, modelRaw)) {
+            seenIds.add(plug.id);
+            matchedPlugs.push(plug);
+          }
+        });
+      }
+
+      return {
+        matched: matchedPlugs.length > 0,
+        plugs: matchedPlugs.slice(0, 2),
+        mapEntries: fitmentNotes.slice(0, 2)
+      };
+    }
+
+    async function matchVehicleAgainstFitmentMapAndStore(criteria) {
+      const mapRows = await loadKashFitmentMap();
+      return matchVehicleCriteriaSync(mapRows, criteria);
+    }
+
+    function scrubPlugPricesInChatText(text) {
+      return String(text || '')
+        .replace(/,?\s*(?:with\s+)?(?:a\s+)?\**\b20,?000\s*km(?:\s*oem)?\s*warranty\b\**/gi, '')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+    }
+
+    function dedupeRepeatBotReply(text) {
+      const clean = scrubPlugPricesInChatText(text);
+      const last = normalizeDomText(salesChatState.lastReplyText || '');
+      if (last && normalizeDomText(clean) === last) {
+        if (/whatsapp|sales team/i.test(clean)) {
+          return "Share your car Make, Model, Year & Engine size\u2014or message our sales team below.";
+        }
+        return "Share your car Make, Model, Year & Engine size (or 17-char VIN) whenever you're ready.";
+      }
+      return clean;
+    }
+
     function summarizeMatchedProductsForChat(matches) {
       if (!matches || matches.length === 0) return '';
       const seen = new Set();
       const items = [];
       matches.forEach(p => {
         const cleanCode = String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim();
-        const key = `${p.brand}|${cleanCode}|${p.priceLabel}`;
+        const key = `${p.brand}|${cleanCode}`;
         if (!seen.has(key)) {
           seen.add(key);
-          items.push(`${p.brand} ${cleanCode} (${p.priceLabel})`);
+          items.push(`${p.brand} ${cleanCode}`);
         }
       });
-      return items.slice(0, 6).join(', ');
+      return items.slice(0, 2).join(', ');
     }
 
     function formatCatalogueProductReply(matches, rawQuery) {
@@ -5858,21 +6289,21 @@
         }
       });
 
-      const topPlugs = uniquePlugObjs.slice(0, 3);
+      const topPlugs = uniquePlugObjs.slice(0, 2);
       const introText = topPlugs.length > 0
-        ? 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.'
-        : 'Our WhatsApp team can verify exact factory spark plug fitment for your car right away.';
+        ? 'Verified OEM spark plugs in stock. Tap a plug below to check price and order.'
+        : 'Message our sales team below with your car details to confirm the verified OEM plug.';
 
       return {
         text: introText,
         nextStep: 'qa',
         showWhatsAppCta: true,
         isGreenHandoff: true,
-        suppressExtraCaution: false,
-        includePartCaution: topPlugs.length > 0,
+        suppressExtraCaution: true,
+        includePartCaution: false,
         recommendedPlugs: topPlugs,
-        whatsappLabel: 'Verify Fitment & Order on WhatsApp',
-        whatsappPrefill: `Hello Kash Option, I need genuine OEM spark plugs for ${q}. Please verify Chassis / VIN fitment and provide final quotation.`
+        whatsappLabel: topPlugs.length > 0 ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp',
+        whatsappPrefill: `Hello Kash Option, I need genuine OEM spark plugs for ${q}. Please confirm availability and order details.`
       };
     }
 
@@ -5935,11 +6366,11 @@
       const isMyCarFollowUp =
         /\b(?:and for my car|what about (?:mine|my car)|how about (?:mine|my car)|for my car|about my car|does it fit (?:mine|my car)|will it fit (?:mine|my car)|which one for (?:mine|my car))\b/i.test(ql);
       const isReactionFollowUp =
-        /^(?:hmm+|hm+|umm+|uh+|aha+|oh+|ah+|wow|interesting|got it|gotcha|i see|noted|fair enough|makes sense|true|nice one|okay then|alright then|cool then|wait|really|seriously|k)\b[?!.]*$/i.test(ql);
+        /^(?:hmm+|hm+|umm+|uh+|aha+|oh+|ah+|wow|interesting|got it|gotcha|i see|noted|fair enough|makes sense|true|nice one|okay then|alright then|cool then|wait|really|seriously|k|aight|ayt|bet|safe|bless)\b[?!.]*$/i.test(ql);
       const wantsSelectionMenu =
         /\b(menu|start over|restart|browse|show brands|pick car|choose car|another car|select car|check another)\b/i.test(ql);
-      const isPlugOrFitmentPrompt = /\b(plug|plugs|spark|sparkplug|ignition|fitment|fit|toyota|honda|hyundai|kia|nissan|mazda|renault|mercedes|bmw|vw|volkswagen|lexus|suzuki|denso|ngk|mobis|model|car|auto|vehicle|vin|chassis|replace|replacement|tune[- ]?up|catalogue|catalog|stock|kash)\b/i.test(ql);
-      const isCasualChat = /^(?:hi|hello|hey|good morning|good afternoon|good evening|greetings|yo|sup|thanks|thank you|thank u|ty|ok|okay|alright|cool|great|nice|yes|yeah|yep|no|nope|sure|help|menu)\b[!.]*$/i.test(ql);
+      const isPlugOrFitmentPrompt = /\b(plug|plugs|spark|sparkplug|ignition|fitment|fit|toyota|honda|hyundai|kia|nissan|mazda|renault|mercedes|bmw|vw|volkswagen|lexus|suzuki|denso|ngk|mobis|model|car|auto|vehicle|vin|chassis|spec|jdm|korean|replace|replacement|tune[- ]?up|catalogue|catalog|stock|kash)\b/i.test(ql);
+      const isCasualChat = /^(?:hi|hello|hey|good morning|good afternoon|good evening|greetings|yo|sup|(?:ayt|aight|ok|okay|alright|cool|great)\s*(?:thanks|thank you|thx|ty)|thanks|thank you|thank u|thx|ty|ok|okay|alright|cool|great|nice|yes|yeah|yep|no|nope|sure|help|menu)\b[!.]*$/i.test(ql);
       const isQuestionShape = /\?$/.test(q) || /^(?:who|what|where|when|why|how|and|so|then|can|could|do|does|did|is|are|will|would|tell me|do you|where do|what about|how about)\b/i.test(ql);
 
       return {
@@ -6059,14 +6490,17 @@
       }
       if (stage === 'complete' && brand && model) {
         const rangeInfo = findMatchingPlugsForFlowSelection(brand, model, year, engine);
+        const topPlugs = (rangeInfo.matches || []).slice(0, 2);
         return {
-          text: 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.',
+          text: topPlugs.length > 0
+            ? 'Verified OEM spark plugs ready. Tap any plug below to check price and order.'
+            : `Confirmed **${[year, brand, model, engine].filter(Boolean).join(' ')}**. This OEM plug isn\u2019t in our quick catalog\u2014message our sales team below.`,
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          suppressExtraCaution: false,
-          includePartCaution: true,
-          recommendedPlugs: (rangeInfo.matches || []).slice(0, 3),
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
+          suppressExtraCaution: true,
+          includePartCaution: false,
+          recommendedPlugs: topPlugs,
+          whatsappLabel: topPlugs.length > 0 ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp',
           whatsappPrefill: buildCompleteOrderWhatsAppText(rangeInfo),
           inlineControl: { type: 'reset-car', label: 'Check Another Car' }
         };
@@ -6112,7 +6546,7 @@
       }
 
       salesChatState.lastBotTopic = 'casual';
-      const pivot = "Want me to match genuine DENSO, NGK, or Mobis plugs for your car, or help with pricing or delivery?";
+      const pivot = "Want me to match genuine DENSO, NGK, or Mobis plugs for your car, or help with VIN fitment or delivery?";
       return {
         text: `${ack} ${pivot}`,
         nextStep: 'qa',
@@ -6123,6 +6557,7 @@
     function generateKashAutoBotReply(rawQuery) {
       const reply = computeKashAutoBotReply(rawQuery);
       if (reply && reply.text) {
+        reply.text = dedupeRepeatBotReply(reply.text);
         salesChatState.lastReplyText = reply.text;
       }
       return reply;
@@ -6136,8 +6571,6 @@
       const ql = intent.ql;
       const index = getKashKnowledgeIndex();
       const contact = index.contact;
-      const liveCatalogRange = getCatalogPriceRangeSummary(index.products);
-      const liveCount = index.products.length;
       const prevTopic = salesChatState.lastBotTopic || 'greeting';
       const resumeDetails = getFlowResumeInstruction();
 
@@ -6169,7 +6602,7 @@
       if (intent.isIdentity) {
         salesChatState.lastBotTopic = 'identity';
         return withOptionalMenu({
-          text: `I'm Kash Auto Bot for Kash Option (mrkash.net). I match genuine DENSO, NGK, and Mobis spark plugs and answer your store or delivery questions.`,
+          text: `I'm Kash Auto Sales Bot for Kash Option (mrkash.net). I verify VINs, match genuine DENSO, NGK, and Mobis OEM spark plugs, and help with delivery or store questions.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6202,7 +6635,7 @@
         } else if (prevTopic === 'symptom') {
           whyText = "Worn or wrong-heat-range plugs force coils to work overtime, which shows up as jerking, hard starts, and wasted fuel.";
         } else if (prevTopic === 'pricing') {
-          whyText = "Factory spark plug prices vary based on precious-metal electrode design (Laser Iridium or Double Platinum), turbo thermal specs, and cylinder pack size.";
+          whyText = "Costs depend on electrode design (Laser Iridium or Double Platinum), turbo thermal rating, and cylinder pack size—our WhatsApp team gives current exact quotes before dispatch.";
         }
         salesChatState.lastBotTopic = 'fitment';
         return {
@@ -6218,7 +6651,7 @@
           const rememberedMatches = matchCatalogueProducts(remembered.toLowerCase(), index, salesChatState.lastBrand || salesChatState.brand || '');
           if (rememberedMatches.length > 0) {
             salesChatState.lastBotTopic = 'recommendations';
-            salesChatState.lastRecommendedPlugs = rememberedMatches.slice(0, 3);
+            salesChatState.lastRecommendedPlugs = rememberedMatches.slice(0, 2);
             return formatCatalogueProductReply(rememberedMatches, remembered);
           }
           salesChatState.lastBotTopic = 'fitment';
@@ -6230,7 +6663,7 @@
         }
         salesChatState.lastBotTopic = 'fitment';
         return {
-          text: "Tell me your car make, model, and year—or pick your brand below—and I'll check our live OEM catalog for you.",
+          text: "Tell me your car Make, Model, Year & Engine size\u2014or pick a brand below\u2014and I'll check our live OEM catalog for you.",
           nextStep: 'qa',
           showWhatsAppCta: false,
           inlineControl: {
@@ -6243,11 +6676,11 @@
 
       if (intent.isReactionFollowUp) {
         salesChatState.lastBotTopic = 'casual';
-        const isAffirm = /^(?:got it|gotcha|i see|noted|fair enough|makes sense|true|nice one|okay|ok|alright)\b/i.test(ql);
+        const isAffirm = /^(?:got it|gotcha|i see|noted|fair enough|makes sense|true|nice one|okay|ok|alright|aight|ayt|bet|safe|bless)\b/i.test(ql);
         return {
           text: isAffirm
-            ? "Glad that helps! Ask anything else about fitment, delivery, or pricing—or drop your car details whenever you're ready."
-            : "Take your time! Let me know if you want to check fitment for a specific car or ask about pricing, authenticity, or delivery.",
+            ? "You got it! Whenever you're ready, send your car Make, Model, Year & Engine size (or a 17-char VIN), or ask anything about fitment and delivery."
+            : "No rush at all—drop your car details or VIN anytime you want me to match genuine OEM plugs.",
           nextStep: 'qa',
           showWhatsAppCta: false
         };
@@ -6256,7 +6689,7 @@
       if (intent.wantsSelectionMenu) {
         salesChatState.lastBotTopic = 'flow_brand';
         return {
-          text: "No problem—pick your car brand or plug line below.",
+          text: "No problem\u2014pick your car brand or plug line below.",
           nextStep: 'qa',
           showWhatsAppCta: false,
           inlineControl: {
@@ -6293,7 +6726,7 @@
       if (intent.isWhyKash) {
         salesChatState.lastBotTopic = 'auth';
         return withOptionalMenu({
-          text: `Drivers and workshops trust **Kash Option** for 100% factory-sealed OEM plugs (DENSO, NGK, Mobis), VIN fitment verification, transparent GH\u00A2 pricing, and same-day dispatch across Ghana.`,
+          text: `Drivers and workshops trust **Kash Option** for 100% factory-sealed OEM plugs (DENSO, NGK, Mobis), exact VIN fitment matching, and same-day dispatch across Ghana.`,
           nextStep: 'qa',
           showWhatsAppCta: false
         });
@@ -6379,7 +6812,32 @@
 
       const explicitNonCatalogBrand = Boolean(intent.unsupportedBrand);
       const extracted = extractVehicleContextFromText(q);
-      const matchedProducts = matchCatalogueProducts(ql, index, extracted.brand || '');
+      let matchedProducts = matchCatalogueProducts(ql, index, extracted.brand || '');
+
+      const hasStrictQueryCriteria = Boolean(
+        extracted.brand &&
+        extracted.model &&
+        (extracted.year || extracted.engine || extracted.engineCode)
+      );
+      let strictVehicleMismatch = false;
+      if (hasStrictQueryCriteria && Array.isArray(kashFitmentMapCache)) {
+        const strictRes = matchVehicleCriteriaSync(kashFitmentMapCache, {
+          make: extracted.brand,
+          model: extracted.model,
+          year: extracted.year,
+          displacementL: extracted.engine,
+          engineModel: extracted.engineCode,
+          engine: extracted.engine
+        });
+        if (strictRes.matched && strictRes.plugs.length > 0) {
+          matchedProducts = strictRes.plugs.slice(0, 2);
+        } else {
+          matchedProducts = [];
+          strictVehicleMismatch = true;
+        }
+      } else if (matchedProducts.length > 2) {
+        matchedProducts = matchedProducts.slice(0, 2);
+      }
 
       if (intent.isUnrealisticJoke || intent.isOffTopic) {
         return buildIntelligentOffTopicPivot(q, ql, resumeDetails);
@@ -6409,22 +6867,40 @@
         };
       }
 
+      if (strictVehicleMismatch) {
+        if (extracted.brand) syncVehicleContextState({ brand: extracted.brand });
+        if (extracted.model) syncVehicleContextState({ model: extracted.model });
+        if (extracted.year) syncVehicleContextState({ year: extracted.year });
+        if (extracted.engine || extracted.engineCode) syncVehicleContextState({ engine: extracted.engine || extracted.engineCode });
+        salesChatState.lastBotTopic = 'vin';
+        const vehicleDesc = [extracted.year, extracted.brand, extracted.model, extracted.engine || extracted.engineCode].filter(Boolean).join(' ');
+        return {
+          text: `Confirmed **${vehicleDesc}**. Not in our online catalog\u2014message our sales team below for this OEM spark plug.`,
+          nextStep: 'qa',
+          showWhatsAppCta: true,
+          isGreenHandoff: true,
+          suppressExtraCaution: true,
+          whatsappLabel: 'Verify OEM Part on WhatsApp',
+          whatsappPrefill: buildVehicleWhatsAppPrefill('order', '', q)
+        };
+      }
+
       if (extracted.vin) {
         syncVehicleContextState({ chassis: extracted.vin });
         const previewSummary = matchedProducts.length > 0 ? summarizeMatchedProductsForChat(matchedProducts.slice(0, 2)) : '';
         salesChatState.lastBotTopic = matchedProducts.length > 0 ? 'recommendations' : 'vin';
-        salesChatState.lastRecommendedPlugs = matchedProducts.slice(0, 3);
+        salesChatState.lastRecommendedPlugs = matchedProducts.slice(0, 2);
         return {
           text: matchedProducts.length > 0
-            ? `Chassis / VIN noted. Have a look at these close matches while our WhatsApp team confirms exact factory fitment.`
-            : `Chassis / VIN noted. Tap below to verify exact factory fitment with our WhatsApp team.`,
+            ? `VIN noted. Tap a matching OEM plug below to check price and order.`
+            : `VIN noted. Message our sales team below to confirm the verified OEM plug.`,
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          suppressExtraCaution: false,
-          includePartCaution: matchedProducts.length > 0,
-          recommendedPlugs: matchedProducts.slice(0, 3),
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
+          suppressExtraCaution: true,
+          includePartCaution: false,
+          recommendedPlugs: matchedProducts.slice(0, 2),
+          whatsappLabel: matchedProducts.length > 0 ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', previewSummary, q)
         };
       }
@@ -6432,6 +6908,8 @@
       if (matchedProducts.length > 0 && !intent.isAuthFake) {
         if (extracted.brand) syncVehicleContextState({ brand: extracted.brand });
         if (extracted.model) syncVehicleContextState({ model: extracted.model });
+        if (extracted.year) syncVehicleContextState({ year: extracted.year });
+        if (extracted.engine || extracted.engineCode) syncVehicleContextState({ engine: extracted.engine || extracted.engineCode });
         const prodReply = formatCatalogueProductReply(matchedProducts, q);
         salesChatState.lastBotTopic = 'recommendations';
         salesChatState.lastRecommendedPlugs = prodReply.recommendedPlugs || [];
@@ -6459,22 +6937,43 @@
       if (intent.isVin) {
         salesChatState.lastBotTopic = 'vin';
         return withOptionalMenu({
-          text: "Same-name trims (like turbo vs. standard engines) can require different reach or heat ranges. Share your **17-character Chassis / VIN** with our WhatsApp team below for exact matching.",
+          text: "Share your **17-character Chassis / VIN** above or message our sales team below for an exact OEM match.",
           nextStep: 'qa',
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
+          whatsappLabel: 'Verify OEM Part on WhatsApp',
           whatsappPrefill: buildVehicleWhatsAppPrefill('order', '', q)
         });
       }
 
       if (intent.isPricing) {
         salesChatState.lastBotTopic = 'pricing';
+        const remembered = getRememberedVehicleLabel();
+        const activePlugs = Array.isArray(salesChatState.lastRecommendedPlugs) ? salesChatState.lastRecommendedPlugs.slice(0, 2) : [];
+        if (activePlugs.length > 0) {
+          const priceSummary = activePlugs
+            .map(p => `**${p.brand} ${String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim()}** (${p.priceLabel || 'price on request'}${p.packLabel ? `, ${p.packLabel}` : ''})`)
+            .join(' or ');
+          return {
+            text: `For your${remembered ? ` **${remembered}**` : ' vehicle'}: ${priceSummary}. Tap any card below to order or message our sales team.`,
+            nextStep: 'qa',
+            recommendedPlugs: activePlugs,
+            suppressExtraCaution: true,
+            showWhatsAppCta: true,
+            isGreenHandoff: true,
+            whatsappLabel: 'Message Sales Team to Order',
+            whatsappPrefill: buildVehicleWhatsAppPrefill('price', summarizeMatchedProductsForChat(activePlugs), q)
+          };
+        }
+        const priceRange = getCatalogPriceRangeSummary();
         return {
-          text: `Live Ghana pricing across our **${liveCount} genuine OEM sets** ranges from **${liveCatalogRange.label}**. Tell me your car or pick a brand below to see exact prices.`,
+          text: `Genuine OEM plug sets range from **${priceRange.label}** per engine set. Share your car Make, Model, Year & Engine size (or 17-char VIN) for the exact price.`,
           nextStep: 'qa',
-          showWhatsAppCta: false,
-          inlineControl: resumeDetails && resumeDetails.inlineControl ? resumeDetails.inlineControl : undefined
+          showWhatsAppCta: true,
+          isGreenHandoff: true,
+          whatsappLabel: 'Message Sales Team to Order',
+          whatsappPrefill: buildVehicleWhatsAppPrefill('price', '', q),
+          inlineControl: resumeDetails && resumeDetails.inlineControl && salesChatState.flowStage !== 'complete' ? resumeDetails.inlineControl : undefined
         };
       }
 
@@ -6492,15 +6991,15 @@
 
       if (intent.isCasualChat) {
         salesChatState.lastBotTopic = 'casual';
-        if (/^(?:thanks|thank you|thank u|ty)/i.test(ql)) {
+        if (/(?:thanks|thank you|thank u|thx|ty)/i.test(ql)) {
           return {
-            text: "You're welcome! Let me know anytime you need genuine OEM plugs.",
+            text: "Anytime! Safe driving—message back whenever you need genuine OEM spark plugs.",
             nextStep: 'qa',
             showWhatsAppCta: false
           };
         }
         return {
-          text: "Hello! Ready to match genuine OEM spark plugs or answer any Kash Option store question.",
+          text: "Hey! Ready to match genuine OEM spark plugs\u2014share your Make, Model, Year & Engine size (or 17-char VIN) or ask any question.",
           nextStep: 'qa',
           showWhatsAppCta: false
         };
@@ -6509,7 +7008,7 @@
       if (intent.isPlugOrFitmentPrompt || intent.isPickupUrgency) {
         salesChatState.lastBotTopic = 'fitment';
         return {
-          text: 'Ready to match genuine OEM plugs—just tell me your car make, model, and year, or ask any fitment question.',
+          text: 'Ready to match genuine OEM plugs\u2014share your car Make, Model, Year & Engine size, or drop a 17-character VIN.',
           nextStep: 'qa',
           showWhatsAppCta: false,
           inlineControl: intent.wantsSelectionMenu && resumeDetails ? resumeDetails.inlineControl : undefined
@@ -6531,9 +7030,9 @@
         oemMaker: p.oemMaker,
         partCode: p.partCode,
         oemNumber: p.oemNumber,
+        packLabel: p.packLabel,
         priceGhs: p.priceGhs,
         priceLabel: p.priceLabel,
-        packLabel: p.packLabel,
         models: Array.isArray(p.models) ? p.models : [],
         threadSize: p.threadSize,
         reach: p.reach,
@@ -6591,8 +7090,8 @@
         return '';
       });
 
-      const cleanText = scrubChatPhoneNumbers(working.replace(/\n{3,}/g, '\n\n').trim());
-      return { cleanText, handoffPrefill, recommendedPlugs: recommendedPlugs.slice(0, 4) };
+      const cleanText = scrubPlugPricesInChatText(scrubChatPhoneNumbers(working.replace(/\n{3,}/g, '\n\n').trim()));
+      return { cleanText, handoffPrefill, recommendedPlugs: recommendedPlugs.slice(0, 2) };
     }
 
     async function waitRemainingNaturalDelay(startedAt, targetDelayMs) {
@@ -6628,7 +7127,81 @@
       let resolvedOptions = null;
 
       try {
+        await loadKashFitmentMap();
+        const cleanVinToken = cleanQuestion.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+        const vinMatchInText = cleanQuestion.toUpperCase().match(/\b[A-HJ-NPR-Z0-9]{17}\b/);
+        const raw17Vin = is17CharVin(cleanVinToken) ? cleanVinToken : (vinMatchInText && is17CharVin(vinMatchInText[0]) ? vinMatchInText[0] : '');
+
+        if (raw17Vin) {
+          syncVehicleContextState({ chassis: raw17Vin });
+          const decoded = await decodeVinViaNhtsa(raw17Vin);
+          if (decoded) {
+            if (decoded.make) syncVehicleContextState({ brand: decoded.make });
+            if (decoded.model) syncVehicleContextState({ model: decoded.model });
+            if (decoded.year) syncVehicleContextState({ year: decoded.year });
+            const engText = [decoded.displacementL ? `${decoded.displacementL}L` : '', decoded.engineModel || ''].filter(Boolean).join(' ');
+            if (engText) syncVehicleContextState({ engine: engText });
+
+            const matchRes = await matchVehicleAgainstFitmentMapAndStore({
+              make: decoded.make,
+              model: decoded.model,
+              year: decoded.year,
+              displacementL: decoded.displacementL,
+              engineModel: decoded.engineModel
+            });
+            const vehicleTitle = [decoded.year, decoded.make, decoded.model].filter(Boolean).join(' ') || `VIN ${raw17Vin}`;
+
+            if (matchRes.matched && matchRes.plugs.length > 0) {
+              salesChatState.lastBotTopic = 'recommendations';
+              salesChatState.lastRecommendedPlugs = matchRes.plugs;
+              resolvedReply = `VIN verified for **${vehicleTitle}**. Tap a compatible OEM plug below to check price and order.`;
+              resolvedOptions = {
+                recommendedPlugs: matchRes.plugs,
+                includePartCaution: false,
+                suppressExtraCaution: true,
+                showWhatsAppCta: true,
+                isGreenHandoff: true,
+                whatsappLabel: 'Message Sales Team to Order',
+                whatsappPrefill: `Hello Kash Option, VIN ${raw17Vin} decoded as ${vehicleTitle}${engText ? ` (${engText})` : ''}. Please confirm OEM plug order.`
+              };
+            } else {
+              salesChatState.lastBotTopic = 'vin';
+              resolvedReply = `VIN verified for **${vehicleTitle}**. Not in our online stock\u2014message our sales team below for this OEM part.`;
+              resolvedOptions = {
+                suppressExtraCaution: true,
+                showWhatsAppCta: true,
+                isGreenHandoff: true,
+                whatsappLabel: 'Verify OEM Part on WhatsApp',
+                whatsappPrefill: `Hello Kash Option, VIN ${raw17Vin} decoded as ${vehicleTitle}${engText ? ` (${engText})` : ''}. Please check exact OEM spark plug fitment.`
+              };
+            }
+          } else {
+            salesChatState.lastBotTopic = 'vin';
+            resolvedReply = `Got VIN **${raw17Vin}**. Share Year, Make, Model & Engine size, or message our sales team below.`;
+            resolvedOptions = {
+              suppressExtraCaution: true,
+              showWhatsAppCta: true,
+              isGreenHandoff: true,
+              whatsappLabel: 'Verify OEM Part on WhatsApp',
+              whatsappPrefill: `Hello Kash Option, please check OEM spark plug fitment for VIN / Chassis ${raw17Vin}.`
+            };
+          }
+        } else if (looksLikeJdmChassis(cleanQuestion)) {
+          const chassisClean = cleanQuestion.toUpperCase().trim();
+          syncVehicleContextState({ chassis: chassisClean });
+          salesChatState.lastBotTopic = 'vin';
+          resolvedReply = `Got chassis **${chassisClean}**. Share Year, Make, Model & Engine size, or message our sales team below.`;
+          resolvedOptions = {
+            suppressExtraCaution: true,
+            showWhatsAppCta: true,
+            isGreenHandoff: true,
+            whatsappLabel: 'Verify OEM Part on WhatsApp',
+            whatsappPrefill: `Hello Kash Option, please verify OEM spark plug fitment for chassis ${chassisClean}.`
+          };
+        }
+
         const canQueryApi =
+          !resolvedReply &&
           !isDirectLocalGuardrail &&
           typeof window !== 'undefined' &&
           window.location &&
@@ -6678,17 +7251,41 @@
               const data = await resp.json().catch(() => null);
               if (data && typeof data.reply === 'string' && data.reply.trim()) {
                 const { cleanText, handoffPrefill, recommendedPlugs } = parseWhatsAppHandoffTag(data.reply);
-                const resolvedCards = recommendedPlugs.length > 0 ? recommendedPlugs : findMentionedCatalogPlugs(cleanText);
+                const qExtracted = extractVehicleContextFromText(cleanQuestion);
+                const strictCtxMake = qExtracted.brand || salesChatState.brand || '';
+                const strictCtxModel = qExtracted.model || salesChatState.model || '';
+                const strictCtxYear = qExtracted.year || salesChatState.year || '';
+                const strictCtxEngine = qExtracted.engine || qExtracted.engineCode || salesChatState.engineCapacity || '';
+
+                let resolvedCards = (recommendedPlugs.length > 0 ? recommendedPlugs : findMentionedCatalogPlugs(cleanText))
+                  .filter(plug => !isPlugExcludedForVehicle(plug, cleanQuestion, `${strictCtxMake} ${strictCtxModel}`))
+                  .slice(0, 2);
+
+                if (strictCtxMake && strictCtxModel && (strictCtxYear || strictCtxEngine) && Array.isArray(kashFitmentMapCache)) {
+                  const strictGate = matchVehicleCriteriaSync(kashFitmentMapCache, {
+                    make: strictCtxMake,
+                    model: strictCtxModel,
+                    year: strictCtxYear,
+                    displacementL: strictCtxEngine,
+                    engineModel: qExtracted.engineCode || '',
+                    engine: strictCtxEngine
+                  });
+                  if (strictGate.matched && strictGate.plugs.length > 0) {
+                    const allowedIds = new Set(strictGate.plugs.map(p => p.id));
+                    const filteredAi = resolvedCards.filter(p => allowedIds.has(p.id));
+                    resolvedCards = (filteredAi.length > 0 ? filteredAi : strictGate.plugs).slice(0, 2);
+                  } else {
+                    resolvedCards = [];
+                  }
+                }
+
                 const recommendsVisualCards = resolvedCards.length > 0;
-                const leaksCodesOrPrice = recommendsVisualCards && (mentionsOemPartNumber(cleanText) || /GH\s*[₵¢]|GH\u00A2|\b\d\.\d\s*L\b/i.test(cleanText));
-                const cleanRecIntro = 'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.';
-                const finalText = (!cleanText || leaksCodesOrPrice)
-                  ? (recommendsVisualCards ? cleanRecIntro : '')
-                  : cleanText;
+                const sanitizedText = scrubPlugPricesInChatText(cleanText);
+                const finalText = sanitizedText || (recommendsVisualCards ? 'Verified OEM spark plugs in stock. Tap a card below to check price and order.' : '');
                 if (finalText) {
                   const resumeDetails = getFlowResumeInstruction();
                   const suggestsParts = recommendsVisualCards || mentionsOemPartNumber(finalText);
-                  resolvedReply = finalText;
+                  resolvedReply = dedupeRepeatBotReply(finalText);
                   if (recommendsVisualCards) {
                     salesChatState.lastBotTopic = 'recommendations';
                     salesChatState.lastRecommendedPlugs = resolvedCards;
@@ -6697,10 +7294,11 @@
                   }
                   resolvedOptions = {
                     recommendedPlugs: resolvedCards,
-                    includePartCaution: suggestsParts,
+                    includePartCaution: false,
+                    suppressExtraCaution: true,
                     showWhatsAppCta: Boolean(handoffPrefill) || suggestsParts,
                     isGreenHandoff: Boolean(handoffPrefill) || suggestsParts,
-                    whatsappLabel: (handoffPrefill || suggestsParts) ? 'Verify Fitment & Order on WhatsApp' : undefined,
+                    whatsappLabel: recommendsVisualCards ? 'Message Sales Team to Order' : ((handoffPrefill || suggestsParts) ? 'Verify OEM Part on WhatsApp' : undefined),
                     whatsappPrefill: handoffPrefill || (suggestsParts ? buildVehicleWhatsAppPrefill('order', cleanQuestion, cleanQuestion) : undefined),
                     inlineControl: intent.wantsSelectionMenu && salesChatState.flowStage !== 'complete' ? resumeDetails.inlineControl : undefined
                   };
@@ -6717,7 +7315,7 @@
           const localReply = generateKashAutoBotReply(cleanQuestion);
           resolvedReply = localReply && localReply.text
             ? localReply.text
-            : "Tell me your car make, model & year or OEM part code and I'll check live pricing from our catalog.";
+            : "Tell me your car Make, Model, Year & Engine size (or drop a 17-char VIN) and I'll verify the right OEM plugs.";
           resolvedOptions = {
             recommendedPlugs: localReply ? localReply.recommendedPlugs : undefined,
             includePartCaution: Boolean(localReply && localReply.includePartCaution),
@@ -6734,6 +7332,7 @@
         if (token !== salesChatTurnToken) return;
         clearSalesTypingIndicator();
 
+        resolvedReply = dedupeRepeatBotReply(resolvedReply);
         salesChatState.turnCount = (salesChatState.turnCount || 0) + 1;
         salesChatState.lastReplyText = resolvedReply;
         salesChatState.qaHistory.push(
@@ -7047,6 +7646,7 @@
 
       return catalogList.filter(item => {
         if (!item) return false;
+        if (isPlugExcludedForVehicle(item, b, mRaw)) return false;
         const tags = typeof getPlugFilterTags === 'function' ? getPlugFilterTags(item) : [String(item.brand || '').toLowerCase()];
         if (String(item.brand || '').toLowerCase() !== b && !tags.includes(b)) return false;
         const modelsList = Array.isArray(item.models) ? item.models : [];
@@ -7064,13 +7664,12 @@
       const labels = [];
       matches.forEach(item => {
         const cleanCode = String(item.partCode || '').replace(/\s*\(B\)$/i, '').trim();
-        const key = `${cleanCode}|${item.priceLabel}`;
-        if (!seen.has(key)) {
-          seen.add(key);
-          labels.push(`${cleanCode} (${item.priceLabel})`);
+        if (cleanCode && !seen.has(cleanCode)) {
+          seen.add(cleanCode);
+          labels.push(cleanCode);
         }
       });
-      return labels.slice(0, 4).join(', ');
+      return labels.slice(0, 2).join(', ');
     }
 
     function getDynamicModelsForFlowBrand(brand) {
@@ -7096,8 +7695,8 @@
             const lineTag = (item.brand === 'NGK' || item.brand === 'DENSO')
               ? (item.seriesLabel || bLower.toUpperCase())
               : `${item.brand} OEM`;
-            const stampTag = item.ngkStamping ? `NGK: ${item.ngkStamping} \u2022 ` : '';
-            plugOptions.push(`${cleanCode} (${lineTag} \u2022 ${stampTag}${item.priceLabel})`);
+            const stampTag = item.ngkStamping ? ` \u2022 NGK: ${item.ngkStamping}` : '';
+            plugOptions.push(`${cleanCode} (${lineTag}${stampTag})`);
           });
         }
         plugOptions.push('Match by Car Brand Instead');
@@ -7461,22 +8060,42 @@
           if (!isMaker) return false;
           const cleanCode = String(item.partCode || '').replace(/\s*\(B\)$/i, '').trim().toLowerCase();
           return cleanCode && (mClean === cleanCode || rawModel.toLowerCase().startsWith(cleanCode));
-        });
+        }).slice(0, 2);
         if (exactPlugMatches.length > 0) {
-          const range = getCatalogPriceRangeSummary(exactPlugMatches);
-          const labels = exactPlugMatches.slice(0, 3).map(p => `${p.partCode} (${p.priceLabel})`);
+          const labels = exactPlugMatches.map(p => String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim());
           return {
             matches: exactPlugMatches,
-            minPrice: range.min,
-            maxPrice: range.max,
-            priceRangeText: range.label,
             partSummary: labels.join(', ')
+          };
+        }
+      }
+
+      if (Array.isArray(kashFitmentMapCache) && kashFitmentMapCache.length > 0) {
+        const strictRes = matchVehicleCriteriaSync(kashFitmentMapCache, {
+          make: brand,
+          model: rawModel,
+          year,
+          displacementL: engine,
+          engine
+        });
+        if (strictRes.matched && strictRes.plugs.length > 0) {
+          const labels = strictRes.plugs.slice(0, 2).map(p => String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim());
+          return {
+            matches: strictRes.plugs.slice(0, 2),
+            partSummary: labels.join(', ')
+          };
+        }
+        if (year || (engine && !/not\s*sure|verify\s*by\s*vin/i.test(engine))) {
+          return {
+            matches: [],
+            partSummary: ''
           };
         }
       }
 
       const brandOrMakerMatches = catalogList.filter(item => {
         if (!item) return false;
+        if (isPlugExcludedForVehicle(item, brand, rawModel)) return false;
         const tags = typeof getPlugFilterTags === 'function' ? getPlugFilterTags(item) : [];
         if (bLower === 'ngk' || bLower === 'denso') {
           return String(item.makerTag || '').toLowerCase() === bLower || String(item.brand || '').toLowerCase() === bLower || tags.includes(bLower);
@@ -7485,6 +8104,7 @@
       });
 
       const modelNarrowed = brandOrMakerMatches.filter(item => {
+        if (isPlugExcludedForVehicle(item, brand, rawModel)) return false;
         const modelsList = Array.isArray(item.models) ? item.models : [];
         return modelsList.some(entryModel => {
           const em = String(entryModel || '').trim().toLowerCase();
@@ -7492,21 +8112,17 @@
         });
       });
 
-      const finalMatches = modelNarrowed.length > 0 ? modelNarrowed : brandOrMakerMatches;
-      const range = getCatalogPriceRangeSummary(finalMatches);
-      const labels = finalMatches.slice(0, 4).map(p => `${p.partCode} (${p.priceLabel})`);
+      const finalMatches = modelNarrowed.slice(0, 2);
+      const labels = finalMatches.map(p => String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim());
 
       return {
         matches: finalMatches,
-        minPrice: range.min,
-        maxPrice: range.max,
-        priceRangeText: range.label,
         partSummary: labels.join(', ')
       };
     }
 
     function buildCompleteOrderWhatsAppText(rangeInfo) {
-      const resolvedRange = rangeInfo && rangeInfo.priceRangeText
+      const resolvedRange = rangeInfo && rangeInfo.partSummary
         ? rangeInfo
         : findMatchingPlugsForFlowSelection(
             salesChatState.brand,
@@ -7520,13 +8136,10 @@
       if (salesChatState.year) lines.push(`*Year:* ${salesChatState.year}`);
       if (salesChatState.engineCapacity) lines.push(`*Engine Capacity:* ${salesChatState.engineCapacity}`);
       if (salesChatState.chassis) lines.push(`*Chassis / VIN:* ${salesChatState.chassis}`);
-      if (resolvedRange && resolvedRange.priceRangeText) {
-        lines.push(`*Estimated Price Range:* ${resolvedRange.priceRangeText}`);
-      }
       if (resolvedRange && resolvedRange.partSummary) {
         lines.push(`*Matching Catalog Plugs:* ${resolvedRange.partSummary}`);
       }
-      lines.push('', 'Please confirm exact fitment, availability, and arrange dispatch / delivery.');
+      lines.push('', 'Please confirm exact fitment, availability, current pricing, and arrange dispatch / delivery.');
       return lines.join('\n');
     }
 
@@ -7667,7 +8280,7 @@
       });
     }
 
-    function handleFlowEngineSelect(engineLabel, customUserLabel) {
+    async function handleFlowEngineSelect(engineLabel, customUserLabel) {
       playLuxuryMicroTap();
       deactivatePreviousInlinePickers();
       const cleanEngine = normalizeDomText(engineLabel);
@@ -7678,33 +8291,53 @@
       const shownUserText = customUserLabel || cleanEngine;
       appendSalesChatMessage('user', shownUserText);
 
+      const mapMatch = await matchVehicleAgainstFitmentMapAndStore({
+        make: salesChatState.brand,
+        model: salesChatState.model,
+        year: salesChatState.year,
+        engine: cleanEngine
+      });
+
+      const isPlugLine = salesChatState.brand === 'NGK' || salesChatState.brand === 'Denso';
       const rangeInfo = findMatchingPlugsForFlowSelection(
         salesChatState.brand,
         salesChatState.model,
         salesChatState.year,
         cleanEngine
       );
-      const topPlugs = (rangeInfo.matches || []).slice(0, 3);
-      const plugListSummary = topPlugs.map(p => `${p.partCode} (${p.priceLabel})`).join(', ');
+      const topPlugs = (
+        isPlugLine
+          ? (rangeInfo.matches || [])
+          : (mapMatch.matched && mapMatch.plugs.length > 0 ? mapMatch.plugs : [])
+      ).slice(0, 2);
+      const plugListSummary = topPlugs.map(p => String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim()).filter(Boolean).join(', ');
+
       pushFlowHistoryTurn(
         shownUserText,
-        `Recommended OEM spark plugs for ${salesChatState.year || ''} ${salesChatState.brand} ${salesChatState.model} (${cleanEngine}): ${plugListSummary || 'Catalog match ready'}.`,
-        'recommendations',
+        topPlugs.length > 0
+          ? `Recommended OEM spark plugs for ${salesChatState.year || ''} ${salesChatState.brand} ${salesChatState.model} (${cleanEngine || ''}): ${plugListSummary}.`
+          : `Collected details for ${salesChatState.year || ''} ${salesChatState.brand} ${salesChatState.model} (${cleanEngine || ''}) for WhatsApp VIN/EPC fitment check.`,
+        topPlugs.length > 0 ? 'recommendations' : 'vin',
         topPlugs
       );
 
-      const completionText =
-        'Have a look at these recommendations\u2014our WhatsApp team will verify your exact car details before dispatching your plugs.';
+      const vehicleDesc = [salesChatState.year, salesChatState.brand, salesChatState.model, cleanEngine].filter(Boolean).join(' ');
+      const completionText = topPlugs.length > 0
+        ? `Verified OEM plugs for **${vehicleDesc}**. Tap a card below to check price and order.`
+        : `Confirmed **${vehicleDesc}**. Not listed in quick stock\u2014message our sales team below for this OEM part.`;
 
       scheduleAssistantReply(() => {
         appendSalesChatMessage('assistant', completionText, {
-          suppressExtraCaution: false,
-          includePartCaution: true,
+          includePartCaution: false,
+          suppressExtraCaution: true,
           recommendedPlugs: topPlugs,
           showWhatsAppCta: true,
           isGreenHandoff: true,
-          whatsappLabel: 'Verify Fitment & Order on WhatsApp',
-          whatsappPrefill: buildCompleteOrderWhatsAppText(rangeInfo),
+          whatsappLabel: topPlugs.length > 0 ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp',
+          whatsappPrefill: buildCompleteOrderWhatsAppText({
+            matches: topPlugs,
+            partSummary: plugListSummary
+          }),
           inlineControl: {
             type: 'reset-car',
             label: 'Check Another Car'
@@ -7722,6 +8355,12 @@
       playLuxuryMicroTap();
       const cleanVal = normalizeDomText(value);
       if (!cleanVal) return;
+
+      const vinToken = cleanVal.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+      if (is17CharVin(vinToken) || looksLikeJdmChassis(cleanVal)) {
+        executeSalesQuestionFlow(cleanVal);
+        return;
+      }
 
       const intent = detectKashIntent(cleanVal);
       const isQuestionOrServiceQuery =
@@ -7892,6 +8531,16 @@
         }
       }
 
+      let homeCatalogueTop = null;
+      if (cachedActiveViewEl && cachedActiveViewEl.id === 'home') {
+        if (!cachedHomeCatalogueEl) {
+          cachedHomeCatalogueEl = document.getElementById('homeCatalogueSection');
+        }
+        if (cachedHomeCatalogueEl) {
+          homeCatalogueTop = cachedHomeCatalogueEl.getBoundingClientRect().top;
+        }
+      }
+
       const parallaxUpdates = [];
       if (!prefersReducedMotion && cachedParallaxEls.length) {
         for (let i = 0; i < cachedParallaxEls.length; i++) {
@@ -7910,6 +8559,25 @@
       }
       if (cachedHeaderProgressEl && !prefersReducedMotion) {
         cachedHeaderProgressEl.style.transform = `scaleX(${scrollProgressRatio.toFixed(4)})`;
+      }
+
+      if (!cachedFixedHeroBgEl) {
+        cachedFixedHeroBgEl = document.getElementById('homeHeroFixedBg');
+      }
+      if (cachedFixedHeroBgEl) {
+        const isHomeActive = cachedActiveViewEl && cachedActiveViewEl.id === 'home';
+        if (isHomeActive) {
+          const dimStartY = vh * 0.88;
+          const dimEndY = vh * 0.22;
+          const rawProgress = homeCatalogueTop !== null
+            ? (dimStartY - homeCatalogueTop) / Math.max(180, dimStartY - dimEndY)
+            : (scrollY - vh * 0.65) / Math.max(220, vh * 0.55);
+          const dimProgress = Math.max(0, Math.min(1, rawProgress));
+          const bgOpacity = 1 - dimProgress * 0.42;
+          cachedFixedHeroBgEl.style.setProperty('--hero-bg-opacity', bgOpacity.toFixed(3));
+        } else {
+          cachedFixedHeroBgEl.style.setProperty('--hero-bg-opacity', '1');
+        }
       }
 
       if (toReveal.length > 0) {
@@ -8746,6 +9414,11 @@
       if (fixedOrderBar) {
         fixedOrderBar.hidden = validPage !== 'product-detail';
       }
+      const homeFixedHeroEl = document.getElementById('homeHeroFixedBg');
+      if (homeFixedHeroEl) {
+        homeFixedHeroEl.hidden = validPage !== 'home';
+        homeFixedHeroEl.style.setProperty('--hero-bg-opacity', '1');
+      }
 
       // Isolate display: hide all page views except target + apply crisp 160ms page-landing fade
       let targetViewEl = null;
@@ -8928,18 +9601,337 @@
           modelSelect.appendChild(opt);
         });
       }
+      syncFitmentEngineOptions();
     }
 
-    function handleFitmentVerification(e) {
-      e.preventDefault();
-      const make = document.getElementById('fitMake').value;
-      const model = document.getElementById('fitModel').value;
-      const chassis = (document.getElementById('fitChassis').value || '').trim().toUpperCase() || 'Not Provided';
-      const notes = (document.getElementById('fitNotes') && document.getElementById('fitNotes').value.trim()) || 'None';
+    function syncFitmentEngineOptions() {
+      const make = (document.getElementById('fitMake') && document.getElementById('fitMake').value) || '';
+      const model = (document.getElementById('fitModel') && document.getElementById('fitModel').value) || '';
+      const engineSelect = document.getElementById('fitEngine');
+      if (!engineSelect) return;
 
-      const message = `*KASH OPTION CHASSIS / VIN FITMENT VERIFICATION*%0A%0A*Make:* ${encodeURIComponent(make)}%0A*Model:* ${encodeURIComponent(model)}%0A*17-Char Chassis / VIN:* ${encodeURIComponent(chassis)}%0A*Phone / Notes:* ${encodeURIComponent(notes)}%0A%0APlease verify the exact OEM spark plug part number and confirm stock and GHS price.`;
+      engineSelect.innerHTML = '<option value="">Auto from VIN or Select</option>';
+      const engines = (make && model && typeof getFlowEngineOptions === 'function')
+        ? getFlowEngineOptions(make, model).filter(e => !/not sure/i.test(e))
+        : ['1.0L', '1.3L', '1.5L', '1.5L Turbo', '1.6L', '1.8L', '2.0L', '2.4L', '2.5L', '3.5L V6'];
 
-      openWhatsAppUrl(`https://wa.me/233240118846?text=${message}`);
+      engines.forEach(eng => {
+        const opt = document.createElement('option');
+        opt.value = eng;
+        opt.textContent = eng;
+        engineSelect.appendChild(opt);
+      });
+    }
+
+    function renderFitmentFinderResult(payload) {
+      const container = document.getElementById('fitmentResultContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      container.classList.remove('hidden');
+      container.tabIndex = -1;
+      container.style.scrollMarginTop = '104px';
+
+      const summaryCard = document.createElement('div');
+      summaryCard.className = 'pt-3 space-y-4 sales-msg-enter outline-none';
+
+      const header = document.createElement('div');
+      header.className = 'flex flex-wrap items-center justify-between gap-2';
+
+      const badge = document.createElement('span');
+      badge.className = 'font-mono text-[10px] font-bold uppercase tracking-widest text-[#E31818]';
+      badge.textContent = payload.badgeText || 'Fitment Verification';
+
+      const subtitle = document.createElement('span');
+      subtitle.className = 'text-xs font-semibold text-zinc-400';
+      subtitle.textContent = payload.subStatus || '';
+
+      header.appendChild(badge);
+      if (payload.subStatus) header.appendChild(subtitle);
+      summaryCard.appendChild(header);
+
+      const titleEl = document.createElement('h4');
+      titleEl.className = 'text-lg sm:text-xl font-extrabold text-white tracking-tight';
+      titleEl.textContent = payload.title || 'Vehicle Details';
+      summaryCard.appendChild(titleEl);
+
+      if (Array.isArray(payload.metaItems) && payload.metaItems.length > 0) {
+        const metaGrid = document.createElement('div');
+        metaGrid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-y-2.5 gap-x-4 pt-1';
+        payload.metaItems.forEach(item => {
+          const cell = document.createElement('div');
+          cell.className = 'py-0.5';
+          const lbl = document.createElement('div');
+          lbl.className = 'text-[10px] font-bold uppercase tracking-wider text-zinc-400';
+          lbl.textContent = item.label;
+          const val = document.createElement('div');
+          val.className = 'text-xs font-bold text-white mt-0.5 break-words';
+          val.textContent = item.value;
+          cell.appendChild(lbl);
+          cell.appendChild(val);
+          metaGrid.appendChild(cell);
+        });
+        summaryCard.appendChild(metaGrid);
+      }
+
+      if (payload.noticeText) {
+        const notice = document.createElement('p');
+        notice.className = 'text-xs text-zinc-300 leading-relaxed';
+        notice.textContent = payload.noticeText;
+        summaryCard.appendChild(notice);
+      }
+
+      const hasMatchedPlugs = Array.isArray(payload.plugs) && payload.plugs.length > 0;
+      if (hasMatchedPlugs) {
+        const plugsGrid = document.createElement('div');
+        plugsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1';
+
+        payload.plugs.slice(0, 2).forEach(plug => {
+          const cleanCode = String(plug.partCode || '').replace(/\s*\(B\)$/i, '').trim();
+          const skuHref = typeof getPlugHref === 'function' ? getPlugHref(plug) : `?part=${getPlugSeoSlug(plug)}`;
+          const card = document.createElement('a');
+          card.href = skuHref;
+          card.className = 'group bg-white/[0.03] hover:bg-white/[0.06] rounded-xl p-3 flex gap-3.5 items-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]';
+          card.setAttribute('aria-label', `${plug.brand || ''} ${cleanCode}${plug.priceLabel ? ` ${plug.priceLabel}` : ''} — Order Now`);
+          card.addEventListener('click', ev => {
+            if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
+            ev.preventDefault();
+            playLuxuryMicroTap();
+            if (plug.id && typeof openPlugDetailModal === 'function') {
+              openPlugDetailModal(plug.id, 'fitment');
+            }
+          });
+
+          const thumbWrap = document.createElement('div');
+          thumbWrap.className = 'w-16 h-16 rounded-lg bg-[#050505] flex items-center justify-center p-1.5 shrink-0 overflow-hidden';
+          const img = document.createElement('img');
+          img.src = (plug.images && plug.images[0]) || 'https://iili.io/oHVNlFS.png';
+          img.alt = `${plug.brand || ''} ${cleanCode} Spark Plug`;
+          img.referrerPolicy = 'no-referrer';
+          img.loading = 'lazy';
+          img.className = 'max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105';
+          thumbWrap.appendChild(img);
+
+          const body = document.createElement('div');
+          body.className = 'min-w-0 flex-1 space-y-1';
+
+          const partLine = document.createElement('div');
+          partLine.className = 'font-mono text-xs font-bold uppercase tracking-wider text-[#E31818] break-words';
+          partLine.textContent = plug.cardPartLabel || cleanCode;
+
+          const nameLine = document.createElement('div');
+          nameLine.className = 'text-xs font-bold text-white leading-snug';
+          nameLine.textContent = plug.cardTitle || plug.title || `${plug.brand || ''} ${cleanCode}`;
+
+          const priceRow = document.createElement('div');
+          priceRow.className = 'flex items-baseline gap-1.5 pt-0.5';
+          if (plug.priceLabel) {
+            const priceSpan = document.createElement('span');
+            priceSpan.className = 'text-xs font-extrabold text-white tabular-nums';
+            priceSpan.textContent = plug.priceLabel;
+            priceRow.appendChild(priceSpan);
+          }
+          if (plug.packLabel) {
+            const packSpan = document.createElement('span');
+            packSpan.className = 'text-[10px] text-zinc-400';
+            packSpan.textContent = plug.packLabel;
+            priceRow.appendChild(packSpan);
+          }
+
+          const viewCue = document.createElement('span');
+          viewCue.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#E31818] group-hover:text-white pt-0.5 transition-colors';
+          viewCue.textContent = 'ORDER NOW \u2192';
+
+          body.appendChild(partLine);
+          body.appendChild(nameLine);
+          if (plug.priceLabel || plug.packLabel) {
+            body.appendChild(priceRow);
+          }
+          body.appendChild(viewCue);
+
+          card.appendChild(thumbWrap);
+          card.appendChild(body);
+          plugsGrid.appendChild(card);
+        });
+
+        summaryCard.appendChild(plugsGrid);
+      }
+
+      const waBtn = document.createElement('a');
+      waBtn.href = `https://wa.me/233240118846?text=${encodeURIComponent(payload.whatsappText || '')}`;
+      waBtn.target = '_blank';
+      waBtn.rel = 'noopener noreferrer';
+      waBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors';
+      waBtn.textContent = payload.ctaLabel || (hasMatchedPlugs ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp');
+      summaryCard.appendChild(waBtn);
+
+      container.appendChild(summaryCard);
+
+      window.requestAnimationFrame(() => {
+        const reduced = typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion();
+        if (typeof container.scrollIntoView === 'function') {
+          container.scrollIntoView({ behavior: reduced ? 'instant' : 'smooth', block: 'start' });
+        }
+        if (typeof container.focus === 'function') {
+          container.focus({ preventScroll: true });
+        }
+      });
+
+      return container;
+    }
+
+    async function runFitmentVerification(opts) {
+      const options = opts || {};
+      const rawChassis = String(options.rawChassis || '').trim().toUpperCase().replace(/\s+/g, '');
+      let year = String(options.year || '').trim();
+      let make = String(options.make || '').trim();
+      let model = String(options.model || '').trim();
+      let engine = String(options.engine || '').trim();
+      const notes = String(options.notes || '').trim();
+      const submitBtn = options.submitBtn || null;
+      const originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.style.opacity = '0.85';
+        submitBtn.innerHTML = is17CharVin(rawChassis)
+          ? '<span>Decoding VIN &amp; Checking Fitment...</span>'
+          : '<span>Verifying OEM Fitment...</span>';
+      }
+
+      try {
+        let decoded = null;
+        if (is17CharVin(rawChassis)) {
+          decoded = await decodeVinViaNhtsa(rawChassis);
+          if (decoded) {
+            if (!make && decoded.make) make = decoded.make;
+            if (!model && decoded.model) model = decoded.model;
+            if (!year && decoded.year) year = decoded.year;
+            const decodedEng = [decoded.displacementL ? `${decoded.displacementL}L` : '', decoded.engineModel || ''].filter(Boolean).join(' ');
+            if (!engine && decodedEng) engine = decodedEng;
+          }
+        }
+
+        const criteria = {
+          make: decoded && decoded.make ? decoded.make : make,
+          model: decoded && decoded.model ? decoded.model : model,
+          year: decoded && decoded.year ? decoded.year : year,
+          displacementL: decoded && decoded.displacementL ? decoded.displacementL : engine,
+          engineModel: decoded && decoded.engineModel ? decoded.engineModel : '',
+          engine
+        };
+
+        const matchRes = await matchVehicleAgainstFitmentMapAndStore(criteria);
+        const vehicleTitle = [criteria.year, criteria.make, criteria.model].filter(Boolean).join(' ')
+          || (rawChassis ? `Chassis / VIN ${rawChassis}` : 'Vehicle Fitment Lookup');
+
+        const metaItems = [];
+        if (rawChassis) metaItems.push({ label: is17CharVin(rawChassis) ? 'VIN' : 'Chassis Code', value: rawChassis });
+        if (criteria.year) metaItems.push({ label: 'Year', value: criteria.year });
+        if (criteria.make) metaItems.push({ label: 'Make', value: criteria.make });
+        if (criteria.model) metaItems.push({ label: 'Model', value: criteria.model });
+        if (decoded && decoded.displacementL) {
+          metaItems.push({
+            label: 'Engine',
+            value: `${decoded.displacementL}L${decoded.cylinders ? ` (${decoded.cylinders}-cyl)` : ''}`
+          });
+        } else if (engine) {
+          metaItems.push({ label: 'Engine', value: engine });
+        }
+        if (decoded && decoded.engineModel) metaItems.push({ label: 'Engine Code', value: decoded.engineModel });
+
+        const waLines = ['*KASH OPTION CHASSIS / VIN FITMENT VERIFICATION*'];
+        if (rawChassis) waLines.push(`*Chassis / VIN:* ${rawChassis}`);
+        if (criteria.year) waLines.push(`*Year:* ${criteria.year}`);
+        if (criteria.make) waLines.push(`*Make:* ${criteria.make}`);
+        if (criteria.model) waLines.push(`*Model:* ${criteria.model}`);
+        if (engine || (decoded && decoded.displacementL)) {
+          waLines.push(`*Engine:* ${[decoded && decoded.displacementL ? `${decoded.displacementL}L` : '', decoded && decoded.engineModel ? decoded.engineModel : engine].filter(Boolean).join(' ')}`);
+        }
+        if (matchRes.matched && matchRes.plugs.length > 0) {
+          waLines.push(`*Matched Catalog Plugs:* ${matchRes.plugs.map(p => String(p.partCode || '').replace(/\s*\(B\)$/i, '').trim()).join(', ')}`);
+        }
+        if (notes) waLines.push(`*Location / Notes:* ${notes}`);
+        waLines.push('', 'Please confirm exact OEM spark plug availability and order details.');
+
+        renderFitmentFinderResult({
+          badgeText: matchRes.matched
+            ? (decoded ? 'VIN Verified \u2022 In Stock' : 'OEM Match Verified \u2022 In Stock')
+            : (decoded ? 'VIN Verified \u2022 Sales Desk Check' : 'Vehicle Confirmed \u2022 Sales Desk Check'),
+          subStatus: matchRes.matched ? `${matchRes.plugs.length} Verified Option${matchRes.plugs.length > 1 ? 's' : ''}` : 'Direct OEM Sourcing',
+          title: vehicleTitle,
+          metaItems,
+          noticeText: matchRes.matched
+            ? 'Tap a verified OEM plug below to check price and order, or message our sales team directly.'
+            : 'This vehicle\u2019s OEM plug isn\u2019t in our quick online catalog\u2014message our sales team below to source it.',
+          plugs: matchRes.matched ? matchRes.plugs.slice(0, 2) : [],
+          ctaLabel: matchRes.matched ? 'Message Sales Team to Order' : 'Verify OEM Part on WhatsApp',
+          whatsappText: waLines.join('\n')
+        });
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.style.opacity = '1';
+          if (originalBtnHtml) submitBtn.innerHTML = originalBtnHtml;
+        }
+      }
+    }
+
+    async function handleVinFitmentVerification(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const vinInputEl = document.getElementById('fitChassis');
+      const submitBtn = document.getElementById('fitmentVinSubmitBtn');
+      const rawChassis = ((vinInputEl && vinInputEl.value) || '').trim().toUpperCase().replace(/\s+/g, '');
+
+      if (!rawChassis) {
+        renderFitmentFinderResult({
+          badgeText: 'Missing VIN / Chassis',
+          title: 'Enter Your 17-Char VIN or Chassis Number',
+          noticeText: 'Please provide your 17-character VIN or chassis code above, or use Option 2 right below to check by Make, Year, Model & Engine.',
+          whatsappText: 'Hello Kash Option, please help me verify exact OEM spark plug fitment for my car.'
+        });
+        return;
+      }
+
+      await runFitmentVerification({ rawChassis, submitBtn });
+    }
+
+    async function handleVehicleFitmentVerification(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const yearEl = document.getElementById('fitYear');
+      const makeEl = document.getElementById('fitMake');
+      const modelEl = document.getElementById('fitModel');
+      const engineEl = document.getElementById('fitEngine');
+      const notesEl = document.getElementById('fitNotes');
+      const submitBtn = document.getElementById('fitmentSubmitBtn');
+
+      const year = (yearEl && yearEl.value) || '';
+      const make = (makeEl && makeEl.value) || '';
+      const model = (modelEl && modelEl.value) || '';
+      const engine = (engineEl && engineEl.value) || '';
+      const notes = ((notesEl && notesEl.value) || '').trim();
+
+      if (!make || !model) {
+        renderFitmentFinderResult({
+          badgeText: 'Missing Vehicle Info',
+          title: 'Select Your Car Make & Model',
+          noticeText: 'Please choose your car Manufacturer and Model below, or verify instantly using your 17-character VIN above.',
+          whatsappText: 'Hello Kash Option, please help me verify exact OEM spark plug fitment for my car.'
+        });
+        return;
+      }
+
+      await runFitmentVerification({ make, year, model, engine, notes, submitBtn });
+    }
+
+    async function handleFitmentVerification(e) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const vinInputEl = document.getElementById('fitChassis');
+      const rawChassis = ((vinInputEl && vinInputEl.value) || '').trim();
+      if (rawChassis) {
+        await handleVinFitmentVerification(e);
+      } else {
+        await handleVehicleFitmentVerification(e);
+      }
     }
 
     function handleWholesaleRequest(e) {
@@ -9274,25 +10266,25 @@
         bodyStamping: 'SC20HR11 (90919-01253)',
         oemNumber: '90919-01253 / SC20HR11',
         cardPartLabel: '90919-01253 \u2022 SC20HR11',
-        cardCompatCars: 'Camry, Corolla, RAV4 & Vios',
+        cardCompatCars: 'Corolla, RAV4, Vios & Avalon',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
         cardTitle: 'Toyota DENSO Laser Iridium',
         title: 'Toyota DENSO Laser Iridium Spark Plugs',
         detailTitle: 'Toyota DENSO Laser Iridium Spark Plugs',
-        seoTitle: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11)',
-        detailSummary: 'Fits Camry, Corolla, RAV4, Vios & Avalon. Genuine DENSO Japan laser iridium plugs built for crisp ignition and long service life.',
-        shortTitle: 'Camry • Corolla • RAV4 • Vios',
-        seoBlurb: 'Toyota Camry, Corolla & RAV4 DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11) featuring 12mm × 1.25mm long-reach fitment and laser-welded iridium-platinum durability.',
+        seoTitle: 'Toyota Corolla, RAV4, Vios & Avalon DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11)',
+        detailSummary: 'Fits Corolla, RAV4, Vios & Avalon. Genuine DENSO Japan laser iridium plugs built for crisp ignition and long service life.',
+        shortTitle: 'Corolla • RAV4 • Vios • Avalon',
+        seoBlurb: 'Toyota Corolla, RAV4, Vios & Avalon DENSO Iridium Long-Life Plugs (90919-01253 / SC20HR11) featuring 12mm × 1.25mm long-reach fitment and laser-welded iridium-platinum durability.',
         images: [
           'https://iili.io/oKBlDDQ.jpg',
           'https://iili.io/oKB03Ja.jpg',
           'https://iili.io/oKB0Hf1.jpg',
           'https://iili.io/oKB0KOv.jpg'
         ],
-        summary: 'Genuine Toyota OEM SC20HR11 (90919-01253) — Camry, Corolla, RAV4, Vios, Avalon, Yaris.',
-        models: ['Camry', 'Corolla', 'RAV4', 'Vios', 'Avalon', 'Yaris'],
+        summary: 'Genuine Toyota OEM SC20HR11 (90919-01253) — Corolla, RAV4, Vios, Avalon.',
+        models: ['Corolla', 'RAV4', 'Vios', 'Avalon'],
         threadSize: '12mm \u00D7 1.25mm',
         reach: '26.5mm',
         hexSize: '14mm (9/16")',
@@ -9357,24 +10349,24 @@
         bodyStamping: 'SK16HR11 (90919-01233)',
         oemNumber: '90919-01233 / SK16HR11',
         cardPartLabel: '90919-01233 \u2022 SK16HR11',
-        cardCompatCars: 'Corolla, Belta, RAV4 & Allion',
+        cardCompatCars: 'Belta, RAV4, Allion & Camry',
         priceGhs: 400,
         priceLabel: 'GH\u00A2400',
         packLabel: '4 PIECES',
         cardTitle: 'Toyota DENSO Iridium',
         title: 'Toyota DENSO Iridium Spark Plugs',
         detailTitle: 'Toyota DENSO Iridium Spark Plugs',
-        seoTitle: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11)',
-        detailSummary: 'Fits Corolla, Belta, RAV4, Allion & Camry. Genuine DENSO Japan iridium-platinum plugs built for smooth cold starts and clean fuel economy.',
-        shortTitle: 'Corolla • Belta • RAV4 • Allion',
-        seoBlurb: 'Toyota Belta, Corolla, Camry & Prius DENSO Iridium Plugs (90919-01233 / SK16HR11) with 14mm long-reach M14 × 1.25mm specification.',
+        seoTitle: 'Toyota Belta, Allion, Camry & RAV4 DENSO Iridium Plugs (90919-01233 / SK16HR11)',
+        detailSummary: 'Fits Belta, Allion, Camry, RAV4 & Prius. Genuine DENSO Japan iridium-platinum plugs built for smooth cold starts and clean fuel economy.',
+        shortTitle: 'Belta • RAV4 • Allion • Camry',
+        seoBlurb: 'Toyota Belta, Allion, Camry & RAV4 DENSO Iridium Plugs (90919-01233 / SK16HR11) with 14mm long-reach M14 × 1.25mm specification.',
         images: [
           'https://iili.io/oKBinQR.jpg',
           'https://iili.io/oKBiChv.jpg',
           'https://iili.io/oKBiBTJ.jpg'
         ],
-        summary: 'Genuine Toyota OEM SK16HR11 (90919-01233) — Belta, Corolla, Allion, Camry, RAV4, Prius.',
-        models: ['Belta', 'Corolla', 'Allion', 'Camry', 'RAV4', 'Prius'],
+        summary: 'Genuine Toyota OEM SK16HR11 (90919-01233) — Belta, Allion, Camry, RAV4, Prius.',
+        models: ['Belta', 'Allion', 'Camry', 'RAV4', 'Prius'],
         threadSize: '14mm \u00D7 1.25mm',
         reach: '26.5mm',
         hexSize: '16mm (5/8")',
@@ -9481,24 +10473,24 @@
         bodyStamping: 'SK16R11 (90919-01240)',
         oemNumber: '90919-01240 / SK16R11',
         cardPartLabel: '90919-01240 \u2022 SK16R11',
-        cardCompatCars: 'Corolla, Camry, RAV4 & Vios',
+        cardCompatCars: 'Corolla, Camry, RAV4, Vios & Yaris / Vitz',
         priceGhs: 300,
         priceLabel: 'GH\u00A2300',
         packLabel: '4 PIECES',
         cardTitle: 'Toyota VVT-i DENSO Iridium',
         title: 'Toyota VVT-i DENSO Iridium Spark Plugs',
         detailTitle: 'Toyota VVT-i DENSO Iridium Spark Plugs',
-        seoTitle: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11)',
-        detailSummary: 'Fits Corolla, Camry, RAV4 & Vios. Genuine DENSO Japan iridium-platinum plugs delivering crisp starts and steady fuel economy.',
-        shortTitle: 'Corolla • Camry • RAV4 • Vios',
-        seoBlurb: 'Toyota Corolla, RAV4, Vios & Prius DENSO Iridium Plugs (90919-01240 / SK16R11) featuring 19.0mm reach and laser-welded platinum ground tip.',
+        seoTitle: 'Toyota Corolla, Camry, RAV4, Vios & Yaris / Vitz DENSO Iridium Plugs (90919-01240 / SK16R11)',
+        detailSummary: 'Fits Corolla, Camry, RAV4, Vios & Yaris / Vitz. Genuine DENSO Japan iridium-platinum plugs delivering crisp starts and steady fuel economy.',
+        shortTitle: 'Corolla • Camry • RAV4 • Yaris / Vitz',
+        seoBlurb: 'Toyota Corolla, Camry, RAV4, Vios & Yaris / Vitz DENSO Iridium Plugs (90919-01240 / SK16R11) featuring 19.0mm reach and laser-welded platinum ground tip.',
         images: [
           'https://iili.io/oKCzo4R.jpg',
           'https://iili.io/oKCznEv.jpg',
           'https://iili.io/oKCzCCJ.jpg'
         ],
-        summary: 'Genuine Toyota OEM SK16R11 (90919-01240) — Camry, Corolla, RAV4, Vios, Yaris, Prius.',
-        models: ['Camry', 'Corolla', 'RAV4', 'Vios', 'Yaris', 'Prius'],
+        summary: 'Genuine Toyota OEM SK16R11 (90919-01240) — Corolla, Camry, RAV4, Vios, Yaris / Vitz, Prius.',
+        models: ['Corolla', 'Camry', 'RAV4', 'Vios', 'Yaris', 'Vitz', 'Prius'],
         threadSize: '14mm \u00D7 1.25mm',
         reach: '19.0mm',
         hexSize: '16mm (5/8")',
@@ -11809,7 +12801,6 @@
 
           <div class="pt-1 space-y-3">
             <button type="button" id="checkoutWhatsappBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
-              <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
               <span>CONFIRM ORDER ON WHATSAPP</span>
             </button>
 
@@ -12185,8 +13176,7 @@
             <div class="flex flex-wrap items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
               <div>
                 <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">
-                  <i class="fab fa-whatsapp text-sm" aria-hidden="true"></i>
-                  <span>Sent to WhatsApp</span>
+                  <span>Order Ready for Dispatch</span>
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight mt-1">Order Ready on WhatsApp</h2>
                 <p class="text-xs sm:text-sm text-silverMuted mt-1">Your genuine ${escHtml(targetPlug.brand)} order summary has been prepared for our dispatch desk (024 011 8846).</p>
@@ -12238,7 +13228,6 @@
 
             <div class="pt-2 space-y-3">
               <a id="reopenOrderWhatsappBtn" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
-                <i class="fab fa-whatsapp text-base" aria-hidden="true"></i>
                 <span>Reopen / Re-send on WhatsApp</span>
               </a>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -12303,7 +13292,15 @@
 
     function backToCatalogueFromProduct() {
       playLuxuryMicroTap();
-      if (lastCatalogueOrigin === 'home') {
+      if (lastCatalogueOrigin === 'fitment') {
+        showPage('fitment', null, true);
+        const fitResult = document.getElementById('fitmentResultContainer');
+        if (fitResult && !fitResult.classList.contains('hidden') && typeof fitResult.scrollIntoView === 'function') {
+          window.requestAnimationFrame(() => {
+            fitResult.scrollIntoView({ behavior: 'instant', block: 'start' });
+          });
+        }
+      } else if (lastCatalogueOrigin === 'home') {
         showPage('home', null, true);
         const homeCat = document.getElementById('homeCatalogueSection');
         if (homeCat && typeof homeCat.scrollIntoView === 'function') {
@@ -12323,10 +13320,15 @@
 
       preloadPlugImages(plug.images);
 
-      if (origin === 'home' || origin === 'catalogue') {
+      if (origin === 'home' || origin === 'catalogue' || origin === 'fitment') {
         lastCatalogueOrigin = origin;
-      } else if (currentActivePage === 'home' || currentActivePage === 'catalogue') {
+      } else if (currentActivePage === 'home' || currentActivePage === 'catalogue' || currentActivePage === 'fitment') {
         lastCatalogueOrigin = currentActivePage;
+      }
+
+      const backBtnSpan = document.querySelector('#productBackBtn span:last-child');
+      if (backBtnSpan) {
+        backBtnSpan.textContent = lastCatalogueOrigin === 'fitment' ? 'BACK TO FITMENT' : 'BACK TO CATALOGUE';
       }
 
       playLuxuryMicroTap();
@@ -12415,6 +13417,9 @@
 
     // Hydrate both #homeProductGrid (6 featured across manufacturers on default view) and #productGrid (all live OEM plugs) and initialize router
     (function initRouter() {
+      if (typeof loadKashFitmentMap === 'function') {
+        loadKashFitmentMap();
+      }
       renderAllCatalogueGrids();
       if (typeof initCatalogAutoTimers === 'function') {
         initCatalogAutoTimers();
