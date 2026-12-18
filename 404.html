@@ -996,7 +996,7 @@
     @keyframes kashPageLandingFade {
       0% {
         opacity: 0;
-        transform: translate3d(0, 6px, 0);
+        transform: translate3d(0, 8px, 0);
       }
       100% {
         opacity: 1;
@@ -1004,7 +1004,7 @@
       }
     }
     .page-view.page-enter {
-      animation: kashPageLandingFade 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: kashPageLandingFade 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @media (prefers-reduced-motion: reduce) {
       .page-view.page-enter {
@@ -1014,7 +1014,7 @@
       }
     }
 
-    /* ================= INSTANT ZERO-DELAY REVEAL & COMPOSITOR SYSTEM ================= */
+    /* ================= CLASSIC EDITORIAL REVEAL & COMPOSITOR SYSTEM ================= */
     .scroll-reveal {
       opacity: 1;
       transform: none;
@@ -1023,18 +1023,23 @@
       -webkit-backface-visibility: hidden;
       transition: none;
     }
-    .scroll-reveal[data-reveal="fade-up"],
-    .scroll-reveal[data-reveal="headline"] {
-      transform: none;
-    }
     .scroll-reveal[data-reveal="hero"] {
       opacity: 1;
       transform: none;
       transition: none;
     }
+    .scroll-reveal.is-scroll-pending {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0);
+      will-change: opacity, transform;
+      transition:
+        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    }
+    .scroll-reveal.is-scroll-pending.is-revealed,
     .scroll-reveal.is-revealed {
       opacity: 1;
-      transform: none;
+      transform: translate3d(0, 0, 0);
       will-change: auto;
     }
     .scroll-reveal.kash-product-card {
@@ -1043,6 +1048,13 @@
         background-color 240ms ease,
         border-color 240ms ease,
         box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .scroll-reveal.kash-product-card.is-scroll-pending {
+      will-change: opacity, transform;
+      transition:
+        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        background-color 240ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
       .scroll-reveal.kash-product-card.is-revealed:hover {
@@ -1055,6 +1067,36 @@
       transition-delay: 0ms;
       transform: scale(0.99) translate3d(0, 0, 0);
     }
+    /* Reversible bottom-edge blur & fade mask for partially intersecting sections/cards */
+    .kash-viewport-bottom-edge {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      z-index: 25;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        rgba(5, 5, 5, 0) 0%,
+        rgba(5, 5, 5, 0.48) 52%,
+        rgba(5, 5, 5, 0.92) 100%
+      );
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kash-viewport-bottom-edge.is-hidden {
+      opacity: 0;
+    }
+    body.sales-chat-open .kash-viewport-bottom-edge {
+      opacity: 0;
+      visibility: hidden;
+    }
     [data-parallax] {
       transform: translate3d(0, 0, 0);
       will-change: transform;
@@ -1066,7 +1108,9 @@
         scroll-behavior: auto;
       }
       .scroll-reveal,
+      .scroll-reveal.is-scroll-pending,
       .scroll-reveal.kash-product-card,
+      .scroll-reveal.kash-product-card.is-scroll-pending,
       [data-parallax] {
         opacity: 1 !important;
         transform: none !important;
@@ -1074,6 +1118,12 @@
         transition: none !important;
         transition-delay: 0ms !important;
         will-change: auto;
+      }
+      .kash-viewport-bottom-edge {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        height: 36px;
+        transition: none;
       }
       .header-scroll-progress-track {
         display: none !important;
@@ -2573,7 +2623,7 @@
     <div id="home" data-page="home" class="page-view relative z-[2]">
 
       <!-- Storefront Hero: Single-Slide Showcase + SEO Headline + Direct Search -->
-      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-6 sm:pb-10 overflow-hidden">
+      <section id="homeHeroSection" class="relative z-[2] pt-[80px] sm:pt-[84px] pb-14 sm:pb-10 min-h-[calc(100svh-12px)] sm:min-h-0 flex flex-col justify-center sm:block overflow-hidden">
 
         <!-- Single-Slide Editorial Showcase (100% Width, Discreet Dots Only) -->
         <div id="homeHeroSlideshow" class="mb-5 sm:mb-7" role="region" aria-roledescription="carousel" aria-label="Featured OEM Spark Plug Showcase">
@@ -2611,8 +2661,8 @@
       </section>
 
       <!-- Direct Vehicle / OEM Search + Featured Spark Plugs Grid -->
-      <section id="homeCatalogueSection" class="relative z-[2] pt-2 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="mb-6 sm:mb-8">
+      <section id="homeCatalogueSection" class="relative z-[2] pt-6 sm:pt-4 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="mb-6 sm:mb-8 scroll-reveal" data-reveal="fade-up">
           <label for="homeCatalogueSearch" class="sr-only">Search by car make, model, or OEM spark plug code</label>
           <div class="relative max-w-2xl">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/70 text-xs pointer-events-none" aria-hidden="true"></i>
@@ -2620,7 +2670,7 @@
           </div>
         </div>
 
-        <div class="flex items-baseline justify-between gap-4 mb-4 sm:mb-5">
+        <div class="flex items-baseline justify-between gap-4 mb-4 sm:mb-5 scroll-reveal" data-reveal="fade-up">
           <h2 class="text-base sm:text-lg font-bold tracking-tight text-white">Featured OEM Spark Plugs</h2>
           <a href="#catalogue" class="text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
             Browse all &rarr;
@@ -2646,7 +2696,7 @@
       </section>
 
       <!-- Shop by Vehicle Manufacturer -->
-      <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+      <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Vehicle Fitment</p>
@@ -2693,7 +2743,7 @@
       </section>
 
       <!-- Shop by Spark Plug Brand -->
-      <section id="homeShopByPlugBrand" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+      <section id="homeShopByPlugBrand" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-8">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Tier-1 Manufacturers</p>
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Shop by Spark Plug Brand</h2>
@@ -2727,7 +2777,7 @@
       </section>
 
       <!-- Engines & Wholesale Auto Parts Supply -->
-      <section id="homeWholesaleEngines" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+      <section id="homeWholesaleEngines" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-8">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Trade &amp; Sourcing</p>
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Engines &amp; Wholesale Supply</h2>
@@ -2771,7 +2821,7 @@
       </section>
 
       <!-- Verification, Spec Precision & Dispatch -->
-      <section id="homeTrustDelivery" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+      <section id="homeTrustDelivery" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Why Kash Option</p>
@@ -2805,7 +2855,7 @@
       </section>
 
       <!-- Concise Homepage FAQs -->
-      <section id="homeFaqs" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+      <section id="homeFaqs" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Support</p>
@@ -3815,7 +3865,7 @@
 
   <!-- ================= COMPACT 5-GROUP GLOBAL FOOTER ================= -->
   <footer id="contact" class="relative z-10 bg-[#050505] border-t border-white/[0.08] pt-12 pb-24 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-6xl mx-auto">
+    <div class="max-w-6xl mx-auto scroll-reveal" data-reveal="fade-up">
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-10">
 
         <!-- Group 1: KASH OPTION Brand Description -->
@@ -3901,6 +3951,9 @@
       </div>
     </div>
   </footer>
+
+  <!-- ================= REVERSIBLE VIEWPORT BOTTOM-EDGE BLUR / FADE ================= -->
+  <div id="kashViewportBottomEdge" class="kash-viewport-bottom-edge" aria-hidden="true"></div>
 
   <!-- ================= SCROLL-TRIGGERED FLOATING SALES REPRESENTATIVE ================= -->
   <aside id="salesRepWidget" aria-label="Sales Representative Quick Fitment Assistant" class="fixed bottom-5 right-5 z-30 flex items-center justify-end gap-3 pointer-events-none">
@@ -4003,16 +4056,16 @@
   <!-- ================= JAVASCRIPT: ROUTING, LIVE SEARCH, FITMENT, OVERLAY & SCROLL REVEAL ================= -->
   <script>
 
-    /* ================= GLOBAL PORSCHE-INSPIRED SCROLL REVEAL & COMPOSITOR ENGINE ================= */
+    /* ================= GLOBAL EDITORIAL SCROLL REVEAL & COMPOSITOR ENGINE ================= */
     const revealConfig = {
       once: true,
-      duration: 520,
-      offset: 18,
-      threshold: 0.01,
-      rootMargin: '0px 0px 140px 0px',
-      triggerMargin: 140,
+      duration: 540,
+      offset: 8,
+      threshold: 0.04,
+      rootMargin: '0px 0px -18px 0px',
+      triggerMargin: -12,
       cardStaggerMs: 55,
-      maxStaggerMs: 220,
+      maxStaggerMs: 165,
       failsafeMs: 650,
     };
 
@@ -4025,6 +4078,7 @@
     let cachedSalesWidgetEl = null;
     let cachedHeaderProgressEl = null;
     let cachedHomeCatalogueEl = null;
+    let cachedViewportBottomEdgeEl = null;
     let revealListenersBound = false;
     let scrollEvalRaf = 0;
     let revealRaf1 = 0;
@@ -4318,6 +4372,23 @@
       if (!cachedFooterEl) cachedFooterEl = document.querySelector('footer');
       if (!cachedSalesWidgetEl) cachedSalesWidgetEl = document.getElementById('salesRepWidget');
       if (!cachedHeaderProgressEl) cachedHeaderProgressEl = document.getElementById('headerScrollProgress');
+      if (!cachedViewportBottomEdgeEl) cachedViewportBottomEdgeEl = document.getElementById('kashViewportBottomEdge');
+    }
+
+    function syncViewportBottomEdge(scrollY, maxScroll) {
+      if (!cachedViewportBottomEdgeEl) {
+        cachedViewportBottomEdgeEl = document.getElementById('kashViewportBottomEdge');
+      }
+      if (!cachedViewportBottomEdgeEl) return;
+      const lbEl = document.getElementById('kashLightboxModal');
+      const isLightboxOpen = Boolean(lbEl && !lbEl.hidden);
+      const isChatOpen = typeof salesChatState !== 'undefined' && Boolean(salesChatState.isOpen);
+      const isProductOrCheckout = typeof isProductOrCheckoutPageActive === 'function' && isProductOrCheckoutPageActive();
+      const nearBottom = typeof maxScroll === 'number' && maxScroll > 0 && typeof scrollY === 'number'
+        ? scrollY >= maxScroll - 72
+        : false;
+      const shouldHide = isLightboxOpen || isChatOpen || isProductOrCheckout || nearBottom;
+      cachedViewportBottomEdgeEl.classList.toggle('is-hidden', shouldHide);
     }
 
     function applyRevealedState(el, batchCardIndex) {
@@ -4337,9 +4408,8 @@
       for (let i = 0; i < activeRevealTargets.length; i++) {
         const el = activeRevealTargets[i];
         if (!el.classList.contains('is-revealed')) {
+          el.classList.remove('is-scroll-pending');
           el.classList.add('is-revealed');
-          el.style.opacity = '1';
-          el.style.transform = 'none';
           if (activeRevealObserver) {
             activeRevealObserver.unobserve(el);
           }
@@ -4350,9 +4420,6 @@
 
     function scheduleRevealFailsafe() {
       window.clearTimeout(revealFailsafeTimer);
-      revealFailsafeTimer = window.setTimeout(() => {
-        forceRevealAllRemaining();
-      }, revealConfig.failsafeMs);
     }
 
     function evaluateScrollReveals() {
@@ -9816,6 +9883,8 @@
       for (let i = 0; i < parallaxUpdates.length; i++) {
         parallaxUpdates[i].el.style.transform = parallaxUpdates[i].transformVal;
       }
+
+      syncViewportBottomEdge(scrollY, maxScroll);
     }
 
     function scheduleScrollRevealEval() {
@@ -9856,19 +9925,112 @@
 
       if (activeRevealObserver) {
         activeRevealObserver.disconnect();
+        activeRevealObserver = null;
       }
       window.cancelAnimationFrame(revealRaf1);
       window.clearTimeout(revealFailsafeTimer);
 
-      targets.forEach(el => {
+      if (prefersReducedMotion || typeof window.IntersectionObserver !== 'function') {
+        targets.forEach(el => {
+          el.style.setProperty('--reveal-delay', '0ms');
+          el.classList.remove('is-scroll-pending');
+          el.classList.add('is-revealed');
+        });
+        unrevealedCount = 0;
+        ensureScrollRevealListeners();
+        updateScrollParallax();
+        const vhImmediate = window.innerHeight || document.documentElement.clientHeight || 0;
+        const maxImmediate = Math.max(0, (document.documentElement.scrollHeight || 0) - vhImmediate);
+        syncViewportBottomEdge(window.scrollY || 0, maxImmediate);
+        return;
+      }
+
+      if (resetPage && cachedActiveViewEl) {
+        cachedActiveViewEl.querySelectorAll('.scroll-reveal').forEach(el => {
+          if (el.getAttribute('data-reveal') === 'hero' || el.closest('#homeHeroSection')) return;
+          el.classList.remove('is-revealed', 'is-scroll-pending');
+          el.style.setProperty('--reveal-delay', '0ms');
+        });
+      }
+      if (resetProducts && cachedActiveViewEl) {
+        cachedActiveViewEl.querySelectorAll('.kash-product-card.scroll-reveal').forEach(el => {
+          el.classList.remove('is-revealed', 'is-scroll-pending');
+          el.style.setProperty('--reveal-delay', '0ms');
+        });
+      }
+
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      const foldThreshold = vh * 0.94;
+      const immediateReveal = [];
+      const pendingObserve = [];
+
+      // Read geometry first before mutating classes
+      for (let i = 0; i < targets.length; i++) {
+        const el = targets[i];
+        const isHeroProtected = el.getAttribute('data-reveal') === 'hero' || Boolean(el.closest('#homeHeroSection'));
+        const rect = el.getBoundingClientRect();
+        const isHiddenCard = rect.width === 0 && rect.height === 0;
+        if (isHeroProtected) {
+          immediateReveal.push(el);
+          continue;
+        }
+        if (el.classList.contains('is-revealed')) {
+          continue;
+        }
+        if (!isHiddenCard && rect.top < foldThreshold) {
+          immediateReveal.push(el);
+        } else {
+          pendingObserve.push(el);
+        }
+      }
+
+      for (let i = 0; i < immediateReveal.length; i++) {
+        const el = immediateReveal[i];
         el.style.setProperty('--reveal-delay', '0ms');
+        el.classList.remove('is-scroll-pending');
         el.classList.add('is-revealed');
-        el.style.opacity = '1';
-        el.style.transform = 'none';
-      });
-      unrevealedCount = 0;
+      }
+
+      if (pendingObserve.length > 0) {
+        for (let i = 0; i < pendingObserve.length; i++) {
+          pendingObserve[i].classList.add('is-scroll-pending');
+        }
+        activeRevealObserver = new window.IntersectionObserver(
+          entries => {
+            let batchCardIdx = 0;
+            let revealedNow = 0;
+            for (let i = 0; i < entries.length; i++) {
+              const entry = entries[i];
+              if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || document.documentElement.clientHeight)) {
+                const target = entry.target;
+                const cardIdx = target.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
+                if (applyRevealedState(target, cardIdx)) {
+                  revealedNow++;
+                }
+              }
+            }
+            if (revealedNow > 0) {
+              unrevealedCount = Math.max(0, unrevealedCount - revealedNow);
+            }
+          },
+          {
+            threshold: revealConfig.threshold,
+            rootMargin: revealConfig.rootMargin
+          }
+        );
+        for (let i = 0; i < pendingObserve.length; i++) {
+          activeRevealObserver.observe(pendingObserve[i]);
+        }
+      }
+
+      unrevealedCount = pendingObserve.length;
       ensureScrollRevealListeners();
       updateScrollParallax();
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight || 0,
+        document.body ? document.body.scrollHeight : 0
+      );
+      syncViewportBottomEdge(window.scrollY || 0, Math.max(0, docHeight - vh));
     }
 
     function openWhatsAppUrl(url) {
@@ -11270,6 +11432,7 @@
         }
       }
 
+      const isInitialBoot = currentActivePage === null;
       const isSamePage = currentActivePage === validPage;
       const returningToHomeFromOtherPage = validPage === 'home' && currentActivePage !== null && currentActivePage !== 'home';
       currentActivePage = validPage;
@@ -11292,7 +11455,7 @@
         }
       }
 
-      // Isolate display: hide all page views except target + apply crisp 160ms page-landing fade
+      // Isolate display: hide all page views except target + apply editorial 540ms fade on route switches
       let targetViewEl = null;
       document.querySelectorAll('.page-view').forEach(view => {
         const isTarget = view.getAttribute('data-page') === validPage;
@@ -11303,7 +11466,7 @@
         }
       });
 
-      if (targetViewEl && (!isSamePage || matchedProduct || matchedCheckoutProduct || matchedGuide || matchedSeoHub)) {
+      if (targetViewEl && !isInitialBoot && (!isSamePage || matchedProduct || matchedCheckoutProduct || matchedGuide || matchedSeoHub)) {
         void targetViewEl.offsetWidth;
         targetViewEl.classList.add('page-enter');
       }
@@ -13435,6 +13598,7 @@
       syncLightboxView();
       modal.hidden = false;
       modal.setAttribute('aria-hidden', 'false');
+      if (typeof syncViewportBottomEdge === 'function') syncViewportBottomEdge();
     }
 
     function closeImageLightbox() {
@@ -13443,6 +13607,11 @@
       modal.hidden = true;
       modal.setAttribute('aria-hidden', 'true');
       if (document.body) document.body.style.overflow = lightboxPreviousOverflow || '';
+      if (typeof syncViewportBottomEdge === 'function') {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        const maxScroll = Math.max(0, (document.documentElement.scrollHeight || 0) - vh);
+        syncViewportBottomEdge(window.scrollY || 0, maxScroll);
+      }
     }
 
     (function initLightboxControls() {
