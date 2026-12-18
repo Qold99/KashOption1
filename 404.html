@@ -35,11 +35,11 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" crossorigin>
 
-  <!-- Non-blocking Google Fonts: Plus Jakarta Sans & JetBrains Mono (display=swap) -->
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin>
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" crossorigin></noscript>
+  <!-- Non-blocking Google Fonts: Inter & JetBrains Mono (display=swap) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'" crossorigin>
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" crossorigin></noscript>
 
   <!-- Tailwind CSS & Non-Blocking FontAwesome -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -54,14 +54,14 @@
             porscheBlack: '#050505',
             porscheDark: '#121214',
             porscheSurface: '#18181C',
-            porscheRed: '#E31818',
-            porscheRedHover: '#D91414',
+            porscheRed: '#DC143C',
+            porscheRedHover: '#B81032',
             metallicSilver: '#BFC3C7',
             silverMuted: '#A1A1AA',
             charcoalBorder: '#242428',
           },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
           }
         }
@@ -103,7 +103,8 @@
       touch-action: pan-y;
       background-color: #050505;
       color: #FFFFFF;
-      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 400;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -154,17 +155,24 @@
     }
 
     /* Porsche-inspired typographic tension */
-    .headline-editorial {
-      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    .headline-editorial,
+    .headline-editorial[class] {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.08;
     }
-    h1,
-    h2.uppercase,
+    main h1,
+    main h1[class],
+    main h2,
+    main h2[class],
+    main h3,
+    main h3[class],
     .kash-display-heading {
-      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      letter-spacing: -0.03em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
     .font-mono,
     .kash-tech-badge {
@@ -387,23 +395,26 @@
         0 4px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Restrained Crimson Primary Action Buttons (Zero Outer Glow Halo) */
+    /* Sharp Crimson Primary Action Buttons (Zero Borders, Zero Radius, Zero Shadow) */
     .liquid-cta-primary,
     header a.liquid-cta-primary,
     main a.liquid-cta-primary,
     main button.liquid-cta-primary,
     footer a.liquid-cta-primary,
-    #product-detail a.liquid-cta-primary {
-      background: #E31818;
+    #product-detail a.liquid-cta-primary,
+    #kashProductOrderBar button.liquid-cta-primary {
+      background: #DC143C;
+      background-color: #DC143C;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 6px 18px rgba(0, 0, 0, 0.55);
+      border: none;
+      outline: none;
+      border-radius: 0px;
+      box-shadow: none;
+      min-height: 48px;
+      text-transform: uppercase;
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 200ms ease,
-        box-shadow 220ms ease;
+        background-color 200ms ease;
       transform: translate3d(0, 0, 0);
     }
     .liquid-cta-primary:hover,
@@ -411,24 +422,33 @@
     main a.liquid-cta-primary:hover,
     main button.liquid-cta-primary:hover,
     footer a.liquid-cta-primary:hover,
-    #product-detail a.liquid-cta-primary:hover {
-      background: #D91414;
+    #product-detail a.liquid-cta-primary:hover,
+    #kashProductOrderBar button.liquid-cta-primary:hover {
+      background: #B81032;
+      background-color: #B81032;
       color: #FFFFFF;
+      border: none;
+      outline: none;
+      box-shadow: none;
       transform: translate3d(0, -1px, 0);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 10px 24px rgba(0, 0, 0, 0.65);
     }
     .liquid-cta-primary:active,
     header a.liquid-cta-primary:active,
     main a.liquid-cta-primary:active,
     main button.liquid-cta-primary:active,
     footer a.liquid-cta-primary:active,
-    #product-detail a.liquid-cta-primary:active {
+    #product-detail a.liquid-cta-primary:active,
+    #kashProductOrderBar button.liquid-cta-primary:active {
+      background: #9E0D2A;
+      border: none;
+      outline: none;
+      box-shadow: none;
       transform: translate3d(0, 1px, 0) scale(0.985);
-      box-shadow:
-        inset 0 2px 4px rgba(0, 0, 0, 0.35),
-        0 4px 10px rgba(0, 0, 0, 0.5);
+    }
+    .liquid-cta-primary:focus,
+    .liquid-cta-primary:focus-visible {
+      outline: none;
+      box-shadow: none;
     }
 
     /* Tactile 3D Elevated White Pill Buttons (border-radius: 999px) */
@@ -564,7 +584,7 @@
       position: absolute;
       right: 0.85rem;
       bottom: -0.65rem;
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-weight: 800;
       font-size: 5.5rem;
       line-height: 0.85;
@@ -2131,26 +2151,30 @@
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
     .flagship-pill-crimson {
-      background: #E31818;
+      background: #DC143C;
       color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        0 6px 18px rgba(0, 0, 0, 0.55);
+      border: none;
+      outline: none;
+      border-radius: 0px;
+      box-shadow: none;
+      min-height: 48px;
+      text-transform: uppercase;
       transform: translate3d(0, 0, 0);
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 200ms ease,
-        box-shadow 220ms ease;
+        background-color 200ms ease;
     }
     .flagship-pill-crimson:hover {
-      background: #D91414;
+      background: #B81032;
+      border: none;
+      outline: none;
+      box-shadow: none;
       transform: translate3d(0, -1px, 0);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.22),
-        0 10px 24px rgba(0, 0, 0, 0.65);
     }
     .flagship-pill-crimson:active {
+      border: none;
+      outline: none;
+      box-shadow: none;
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
 
@@ -2577,12 +2601,11 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-6">
-              <button type="button" id="heroFindPlugsBtn" onclick="openSalesChat()" class="bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3.5 rounded-lg text-center inline-flex items-center justify-center gap-2 whitespace-nowrap min-h-[44px]">
+              <button type="button" id="heroFindPlugsBtn" onclick="openSalesChat()" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none text-center inline-flex items-center justify-center whitespace-nowrap min-h-[48px]">
                 <span>FIND THE RIGHT PART FOR YOUR CAR</span>
               </button>
-              <a href="/wholesale-spark-plugs-ghana" class="text-xs sm:text-sm font-semibold text-white hover:text-porscheRed transition-colors inline-flex items-center justify-center sm:justify-start gap-1.5 py-2 whitespace-nowrap min-h-[44px]">
+              <a href="/wholesale-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none text-center inline-flex items-center justify-center whitespace-nowrap min-h-[48px]">
                 <span>Wholesale &amp; Bulk Enquiries</span>
-                <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
           </div>
@@ -2611,16 +2634,15 @@
         <div id="homeProductGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3.5 sm:gap-5"></div>
 
         <div class="mt-7 sm:mt-9 flex justify-center">
-          <a href="#catalogue" class="inline-flex items-center justify-center gap-2 border border-white/20 hover:border-white text-white text-xs font-bold uppercase tracking-[0.12em] px-6 py-3.5 rounded-lg transition-colors min-h-[44px]">
+          <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.12em] px-7 py-3 min-h-[48px]">
             <span>View All OEM Spark Plugs</span>
-            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
         <div id="homeNoResultsMsg" class="hidden py-8 px-4 text-center mt-6">
           <p class="text-white font-bold text-sm mb-2">No Matching Spark Plug Found</p>
           <p class="text-silverMuted text-xs mb-4">Send your 17-digit chassis number to confirm exact OEM stock and price.</p>
-          <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20want%20to%20verify%20spark%20plug%20availability%20by%20Chassis%20VIN." target="_blank" rel="noopener noreferrer" class="inline-block bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-lg">
+          <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20want%20to%20verify%20spark%20plug%20availability%20by%20Chassis%20VIN." target="_blank" rel="noopener noreferrer" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px]">
             Verify Chassis / VIN on WhatsApp
           </a>
         </div>
@@ -2922,7 +2944,7 @@
       <div id="noResultsMsg" class="hidden py-8 px-4 text-center mt-6">
         <p class="text-white font-bold text-sm mb-2">No Matching Product Found</p>
         <p class="text-silverMuted text-xs mb-4">If you cannot find your vehicle or part number, send us the chassis details and our team will confirm stock.</p>
-        <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20looking%20for%20a%20specific%20spark%20plug%20not%20listed%20on%20your%20quick%20catalogue." target="_blank" rel="noopener noreferrer" class="inline-block bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider px-6 py-2.5 rounded-lg">
+        <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20looking%20for%20a%20specific%20spark%20plug%20not%20listed%20on%20your%20quick%20catalogue." target="_blank" rel="noopener noreferrer" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px]">
           Inquire Directly on WhatsApp
         </a>
       </div>
@@ -3008,9 +3030,8 @@
                     <input type="text" id="fitChassis" placeholder="e.g. 2T1BURHE8JC123456 or NZE141-6012345" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
                   </div>
                   <div>
-                    <button type="submit" id="fitmentVinSubmitBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3 px-4 rounded-xl text-[11px] font-extrabold uppercase tracking-widest flex items-center justify-center gap-2 whitespace-nowrap">
+                    <button type="submit" id="fitmentVinSubmitBtn" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-4 rounded-none border-0 outline-none shadow-none min-h-[48px] text-[11px] font-extrabold uppercase tracking-widest flex items-center justify-center whitespace-nowrap">
                       <span>Verify OEM Plugs</span>
-                      <span aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
@@ -3107,9 +3128,8 @@
                   </div>
 
                   <div class="sm:col-span-2 pt-1">
-                    <button type="submit" id="fitmentSubmitBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center gap-3">
+                    <button type="submit" id="fitmentSubmitBtn" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs font-extrabold uppercase tracking-widest flex items-center justify-center">
                       <span>Verify OEM Plugs</span>
-                      <span aria-hidden="true">&rarr;</span>
                     </button>
                   </div>
                 </div>
@@ -3184,7 +3204,7 @@
                   <div class="flex justify-between gap-2"><span>Restock:</span><strong class="text-white">Scheduled Repeat Accounts</strong></div>
                 </div>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20wholesale%20pricing%20for%20Tier%2001%20Workshop%20Supply%20(10%20sets%20%2F%2040%20pieces%20%2F%204%20boxes%20of%2010%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl text-center">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20requesting%20wholesale%20pricing%20for%20Tier%2001%20Workshop%20Supply%20(10%20sets%20%2F%2040%20pieces%20%2F%204%20boxes%20of%2010%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] py-3 px-5 rounded-none border-0 outline-none shadow-none min-h-[48px] flex items-center justify-center text-center">
                 Request Workshop Rate
               </a>
             </div>
@@ -3204,7 +3224,7 @@
                   <div class="flex justify-between gap-2"><span>Logistics:</span><strong class="text-white">Priority Regional Dispatch</strong></div>
                 </div>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20inquiring%20about%20Tier%2002%20Distributor%20Supply%20pricing%20(25%20sets%20%2F%20100%20pieces%20%2F%2010%20boxes%20of%2010%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full liquid-glass-btn hover:bg-white hover:text-black text-white text-xs font-bold uppercase tracking-wider py-3 rounded-xl text-center">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20am%20inquiring%20about%20Tier%2002%20Distributor%20Supply%20pricing%20(25%20sets%20%2F%20100%20pieces%20%2F%2010%20boxes%20of%2010%20plugs)." target="_blank" rel="noopener noreferrer" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] py-3 px-5 rounded-none border-0 outline-none shadow-none min-h-[48px] flex items-center justify-center text-center">
                 Request Distributor Rate
               </a>
             </div>
@@ -3289,7 +3309,7 @@
               </div>
 
               <div class="md:col-span-2 pt-2">
-                <button type="submit" class="w-full liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-xs font-extrabold uppercase tracking-widest flex items-center justify-center text-center gap-2">
+                <button type="submit" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs font-extrabold uppercase tracking-widest flex items-center justify-center text-center">
                   <span>Message Wholesale Trade Desk</span>
                 </button>
               </div>
@@ -3686,7 +3706,7 @@
                 <h2 class="text-lg font-bold uppercase text-white mb-3">Fast Customer Assistance</h2>
                 <p class="text-silverMuted leading-relaxed mb-6">Send your car model or chassis VIN directly to our active order desk. We provide instant availability, pricing quotes, and courier dispatch arrangements.</p>
               </div>
-              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20would%20like%20to%20inquire%20about%20spark%20plugs." onclick="event.preventDefault(); openSalesChat();" aria-haspopup="dialog" aria-controls="salesRepChat" class="liquid-cta-primary text-white py-3.5 px-6 rounded-xl text-center font-extrabold uppercase tracking-wider block whitespace-nowrap">
+              <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20would%20like%20to%20inquire%20about%20spark%20plugs." onclick="event.preventDefault(); openSalesChat();" aria-haspopup="dialog" aria-controls="salesRepChat" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-center font-extrabold uppercase tracking-[0.12em] flex items-center justify-center whitespace-nowrap">
                 CHAT WITH SALES EXPERTS
               </a>
             </div>
@@ -3706,7 +3726,7 @@
                   <li><strong class="text-white">Payment Options:</strong> Mobile Money (MTN, Telecel), Bank Wire, COD</li>
                 </ul>
               </div>
-              <a href="tel:0240118846" class="liquid-glass-btn hover:bg-white hover:text-black text-white py-3.5 px-6 rounded-xl text-center font-extrabold uppercase tracking-wider block whitespace-nowrap">
+              <a href="tel:0240118846" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-center font-extrabold uppercase tracking-[0.12em] flex items-center justify-center whitespace-nowrap">
                 CALL ORDERS DESK
               </a>
             </div>
@@ -3977,9 +3997,8 @@
       <button type="button" id="fixedBarBackBtn" onclick="backToCatalogueFromProduct()" aria-label="Back to Catalogue" class="w-11 h-11 rounded-full bg-[#111315] hover:bg-[#191B20] border border-[#2A2D32] hover:border-[#454A52] text-white flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]">
         <span aria-hidden="true" class="text-base leading-none">&larr;</span>
       </button>
-      <button type="button" id="fixedProceedToOrderBtn" onclick="openPlugCheckoutPage(activeProductPlugId)" class="ml-auto bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white px-5 sm:px-7 py-3 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+      <button type="button" id="fixedProceedToOrderBtn" onclick="openPlugCheckoutPage(activeProductPlugId)" class="ml-auto liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-6 sm:px-8 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center whitespace-nowrap shrink-0">
         <span id="fixedProceedToOrderLabel">PROCEED TO ORDER</span>
-        <span aria-hidden="true">&rarr;</span>
       </button>
     </div>
   </div>
@@ -5760,7 +5779,7 @@
         waInlineLink.rel = 'noopener noreferrer';
 
         waInlineLink.className = (detailsObj && detailsObj.isGreenHandoff !== false)
-          ? 'bg-[#E31818] hover:bg-[#B81414] text-white text-xs font-bold py-2.5 px-4 rounded-lg inline-flex items-center justify-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
+          ? 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-wider py-3 px-5 rounded-none border-0 outline-none shadow-none min-h-[48px] inline-flex items-center justify-center transition-colors'
           : 'sales-whatsapp-subtle-btn text-xs font-semibold py-2 px-3.5 rounded-lg inline-flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-white/60';
 
         const waLabel = document.createElement('span');
@@ -11021,13 +11040,11 @@
           </section>
 
           <div class="pt-4 flex flex-col sm:flex-row sm:items-center gap-4">
-            <a href="/#${escGuide(brandFilter || 'catalogue')}" id="guideCatalogCtaBtn" class="text-white hover:text-porscheRed py-2 text-xs font-semibold uppercase tracking-wider text-center inline-flex items-center justify-center gap-2 transition-colors">
+            <a href="/#${escGuide(brandFilter || 'catalogue')}" id="guideCatalogCtaBtn" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs font-extrabold uppercase tracking-[0.12em] text-center inline-flex items-center justify-center transition-colors">
               <span>${escGuide(guide.ctaText)}</span>
-              <span aria-hidden="true">&rarr;</span>
             </a>
-            <a href="${escGuide(waHref)}" target="_blank" rel="noopener noreferrer" class="liquid-cta-primary text-white text-xs font-extrabold uppercase tracking-widest px-6 py-4 rounded-xl text-center inline-flex items-center justify-center gap-2">
+            <a href="${escGuide(waHref)}" target="_blank" rel="noopener noreferrer" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px] text-center inline-flex items-center justify-center">
               <span>WhatsApp Technical Desk (024 011 8846)</span>
-              <span aria-hidden="true">&rarr;</span>
             </a>
           </div>
         </article>
@@ -11693,7 +11710,7 @@
       waBtn.href = `https://wa.me/233240118846?text=${encodeURIComponent(payload.whatsappText || '')}`;
       waBtn.target = '_blank';
       waBtn.rel = 'noopener noreferrer';
-      waBtn.className = 'w-full sm:w-auto inline-flex items-center justify-center bg-[#E31818] hover:bg-[#B81414] text-white text-xs font-extrabold uppercase tracking-wider px-5 py-3.5 rounded-xl transition-colors';
+      waBtn.className = 'w-full sm:w-auto liquid-cta-primary inline-flex items-center justify-center bg-[#DC143C] hover:bg-[#B81032] text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px] transition-colors';
       waBtn.textContent = payload.ctaLabel || (hasMatchedPlugs ? 'Verify Exact OEM Fitment with Sales Team' : 'Verify OEM Part with Sales Team');
       summaryCard.appendChild(waBtn);
 
@@ -14656,9 +14673,8 @@
           </div>
 
           <div class="pt-2">
-            <button type="button" id="checkoutContinueToDeliveryBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <button type="button" id="checkoutContinueToDeliveryBtn" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center">
               <span>Continue to Delivery</span>
-              <span aria-hidden="true">&rarr;</span>
             </button>
           </div>
         </div>
@@ -14741,7 +14757,7 @@
           </div>
 
           <div class="pt-1 space-y-3">
-            <button type="button" id="checkoutWhatsappBtn" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-white">
+            <button type="button" id="checkoutWhatsappBtn" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center">
               <span>CONFIRM ORDER ON WHATSAPP</span>
             </button>
 
@@ -15208,7 +15224,7 @@
             </dl>
 
             <div class="pt-2 space-y-3">
-              <a id="reopenOrderWhatsappBtn" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full bg-porscheRed hover:bg-porscheRedHover liquid-cta-primary text-white py-4 px-5 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider inline-flex items-center justify-center gap-2.5">
+              <a id="reopenOrderWhatsappBtn" href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-6 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center">
                 <span>Reopen / Re-send on WhatsApp</span>
               </a>
               <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
