@@ -1531,6 +1531,7 @@
     body.sales-chat-open header,
     body.sales-chat-open main,
     body.sales-chat-open footer,
+    body.sales-chat-open #product-detail,
     body.sales-chat-open #kashProductOrderBar {
       pointer-events: none;
       user-select: none;
@@ -2251,80 +2252,88 @@
         gap: 12px;
       }
     }
-    /* Category & Brand Views: Staggered 2-Column Zigzag Editorial Cards */
-    .kash-catalog-zigzag-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 22px 14px;
-      padding-bottom: 38px;
-      width: 100%;
-    }
-    .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
-    .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
-      margin-top: 28px;
-    }
-    .kash-zigzag-card {
-      position: relative;
+    /* Category & Brand Views: Alternating Side-by-Side Editorial Rows (No Text Over Images) */
+    .kash-editorial-list {
       display: flex;
       flex-direction: column;
-      justify-content: flex-end;
+      gap: 28px;
+      padding-bottom: 40px;
       width: 100%;
-      aspect-ratio: 4 / 5;
-      min-height: 242px;
-      overflow: hidden;
-      background-color: #0D0E11;
+      max-width: 880px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .kash-editorial-row {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      padding: 4px 0;
+      background: transparent;
       border: none;
       border-radius: 0;
       text-decoration: none;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    .kash-zigzag-card-img {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
+    .kash-editorial-list:not(.is-row-managed) > .kash-editorial-row:nth-child(even),
+    .kash-editorial-list > .kash-editorial-row.is-row-reverse,
+    .kash-editorial-row--reverse {
+      flex-direction: row-reverse;
+    }
+    .kash-editorial-row-media {
+      position: relative;
+      flex: 0 0 42%;
+      max-width: 220px;
+      aspect-ratio: 1 / 1;
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      outline: none;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .kash-editorial-row-img {
+      display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
+      border: none;
+      outline: none;
+      box-shadow: none;
       pointer-events: none;
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
-      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 560ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (hover: hover) and (pointer: fine) {
-      .kash-zigzag-card:hover .kash-zigzag-card-img {
+      .kash-editorial-row:hover .kash-editorial-row-img {
         transform: scale(1.04);
       }
     }
-    .kash-zigzag-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0.04) 14%, rgba(5, 5, 5, 0.56) 52%, rgba(5, 5, 5, 0.96) 100%);
-    }
-    .kash-zigzag-content {
-      position: relative;
-      z-index: 2;
-      padding: 13px;
+    .kash-editorial-row-copy {
+      flex: 1 1 0%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 7px;
-      width: 100%;
-      min-width: 0;
     }
-    .kash-zigzag-badge {
+    .kash-editorial-row-badge {
       display: inline-flex;
       align-items: center;
       padding: 3px 7px;
-      background-color: rgba(5, 5, 5, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      color: #F4F4F5;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E4E4E7;
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 9px;
       font-weight: 700;
@@ -2333,38 +2342,29 @@
       text-transform: uppercase;
       white-space: nowrap;
     }
-    .kash-zigzag-title {
+    .kash-editorial-row-title {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.2;
       letter-spacing: -0.015em;
       text-transform: uppercase;
       color: #FFFFFF;
       word-break: break-word;
     }
-    .kash-zigzag-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 10px;
-      width: 100%;
-      min-width: 0;
-      margin-top: 2px;
-    }
-    .kash-zigzag-price {
-      font-size: 14px;
+    .kash-editorial-row-price {
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #FFFFFF;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .kash-zigzag-cta {
-      min-height: 36px;
-      padding: 8px 11px;
-      font-size: 9px;
+    .kash-editorial-row-cta {
+      min-height: 40px;
+      padding: 10px 15px;
+      margin-top: 2px;
+      font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.12em;
       line-height: 1;
@@ -2374,83 +2374,76 @@
       align-items: center;
       justify-content: center;
       border: none;
-      border-radius: 0;
+      border-radius: 0px;
       outline: none;
       box-shadow: none;
       background-color: #DC143C;
       color: #FFFFFF;
     }
-    .kash-zigzag-card:focus-visible {
+    .kash-editorial-row:focus-visible {
       outline: 2px solid #FFFFFF;
-      outline-offset: 2px;
+      outline-offset: 4px;
     }
     @media (min-width: 640px) {
-      .kash-catalog-zigzag-grid {
-        gap: 30px 22px;
-        padding-bottom: 50px;
+      .kash-editorial-list {
+        gap: 34px;
+        padding-bottom: 52px;
       }
-      .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
-      .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
-        margin-top: 42px;
+      .kash-editorial-row {
+        gap: 26px;
       }
-      .kash-zigzag-card {
-        min-height: 332px;
+      .kash-editorial-row-media {
+        flex: 0 0 38%;
+        max-width: 260px;
       }
-      .kash-zigzag-content {
-        padding: 20px;
+      .kash-editorial-row-copy {
         gap: 10px;
       }
-      .kash-zigzag-title {
-        font-size: 17px;
+      .kash-editorial-row-badge {
+        font-size: 10px;
       }
-      .kash-zigzag-price {
+      .kash-editorial-row-title {
         font-size: 18px;
       }
-      .kash-zigzag-cta {
-        min-height: 40px;
-        padding: 10px 15px;
-        font-size: 10px;
+      .kash-editorial-row-price {
+        font-size: 20px;
+      }
+      .kash-editorial-row-cta {
+        min-height: 44px;
+        padding: 11px 19px;
       }
     }
     @media (min-width: 1024px) {
-      .kash-catalog-zigzag-grid {
-        gap: 36px 28px;
-        padding-bottom: 62px;
-        max-width: 960px;
-        margin-left: auto;
-        margin-right: auto;
+      .kash-editorial-list {
+        gap: 40px;
+        padding-bottom: 64px;
       }
-      .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
-      .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
-        margin-top: 56px;
+      .kash-editorial-row {
+        gap: 36px;
       }
-      .kash-zigzag-card {
-        min-height: 400px;
+      .kash-editorial-row-media {
+        flex: 0 0 34%;
+        max-width: 280px;
       }
-      .kash-zigzag-content {
-        padding: 24px;
+      .kash-editorial-row-copy {
         gap: 12px;
       }
-      .kash-zigzag-title {
-        font-size: 20px;
+      .kash-editorial-row-title {
+        font-size: 21px;
       }
-      .kash-zigzag-price {
-        font-size: 20px;
-      }
-      .kash-zigzag-cta {
-        min-height: 42px;
-        padding: 11px 18px;
+      .kash-editorial-row-price {
+        font-size: 22px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .kash-zigzag-card-img {
+      .kash-editorial-row-img {
         transition: none !important;
         transform: none !important;
       }
     }
     /* Shop by Spark Plug Brand: borderless alternating left/right editorial rows */
     #homeShopByPlugBrand {
-      padding: 56px 20px 72px;
+      padding: 56px 20px 96px;
     }
     #homeShopByPlugBrand .kash-brand-header {
       margin-bottom: 36px;
@@ -2545,7 +2538,7 @@
     }
     @media (min-width: 640px) {
       #homeShopByPlugBrand {
-        padding: 64px 24px 84px;
+        padding: 64px 24px 104px;
       }
       #homeShopByPlugBrand .kash-brand-header {
         margin-bottom: 44px;
@@ -2571,7 +2564,7 @@
     }
     @media (min-width: 1024px) {
       #homeShopByPlugBrand {
-        padding: 72px 32px 96px;
+        padding: 72px 32px 112px;
       }
       .kash-brand-rows {
         gap: 72px;
@@ -2806,6 +2799,86 @@
       #kashProductOrderBar {
         transition: opacity 160ms ease !important;
       }
+      #product-detail.kash-pd-overlay,
+      #product-detail .kash-pd-overlay-inner {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* ================= PRODUCT DETAILS FIXED EDITORIAL OVERLAY ================= */
+    html.kash-pd-open,
+    body.kash-pd-open {
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    body.kash-pd-open #salesRepWidget {
+      z-index: 64;
+    }
+    #product-detail.kash-pd-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100%;
+      max-width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      background-color: #050505;
+      overflow-y: auto;
+      overflow-x: clip;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 260ms ease;
+    }
+    #product-detail.kash-pd-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #product-detail .kash-pd-overlay-inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 16px calc(108px + env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition:
+        opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+    #product-detail.kash-pd-overlay.is-open .kash-pd-overlay-inner {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    #product-detail .kash-pd-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background-color: rgba(5, 5, 5, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: max(14px, env(safe-area-inset-top, 0px)) 0 12px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      #product-detail .kash-pd-overlay-inner {
+        padding-left: 24px;
+        padding-right: 24px;
+      }
+    }
+    @media (min-width: 1024px) {
+      #product-detail .kash-pd-overlay-inner {
+        padding-left: 32px;
+        padding-right: 32px;
+      }
     }
 
     /* ================= DOCKED BOTTOM PRODUCT ORDER BAR ================= */
@@ -2817,7 +2890,7 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
-      z-index: 45;
+      z-index: 65;
       background-color: rgba(5, 5, 5, 0.96);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
@@ -2840,7 +2913,7 @@
     /* ================= PORSCHE-STYLE STICKY GALLERY & GLIDING PRODUCT SHEET ================= */
     #plugDetailGalleryWrap {
       position: sticky;
-      top: 78px;
+      top: 58px;
       z-index: 1;
       max-width: 100%;
     }
@@ -3613,8 +3686,8 @@
         </div>
       </div>
 
-      <!-- Staggered 2-Column Zigzag Editorial Catalogue Grid (Hydrated Dynamically From Live Catalog) -->
-      <div id="productGrid" class="kash-catalog-zigzag-grid"></div>
+      <!-- Alternating Side-by-Side Editorial Catalogue Rows (Hydrated Dynamically From Live Catalog) -->
+      <div id="productGrid" class="kash-editorial-list"></div>
 
       <!-- No Results Message -->
       <div id="noResultsMsg" class="hidden py-8 px-4 text-center mt-6">
@@ -3627,20 +3700,22 @@
 
     </section>
 
-    <!-- ================= DISCRETE PAGE: PRODUCT SPECIFICATION VIEW ================= -->
-    <section id="product-detail" data-page="product-detail" class="page-view pt-24 sm:pt-28 pb-24 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" hidden>
-      <div class="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2">
-        <button type="button" id="productBackBtn" onclick="backToCatalogueFromProduct()" class="text-white hover:text-porscheRed px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
-          <span aria-hidden="true">&larr;</span>
-          <span>BACK TO CATALOGUE</span>
-        </button>
-        <a href="#plugDetailMoreSection" onclick="event.preventDefault(); const m = document.getElementById('plugDetailMoreSection'); if(m) m.scrollIntoView({ behavior: 'smooth', block: 'start' });" class="text-silverMuted hover:text-white px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
-          <span>Related OEM Plugs</span>
-          <span aria-hidden="true">&darr;</span>
-        </a>
-      </div>
+    <!-- ================= FIXED EDITORIAL OVERLAY: PRODUCT SPECIFICATION VIEW ================= -->
+    <section id="product-detail" data-page="product-detail" class="kash-pd-overlay" role="dialog" aria-modal="true" aria-label="Product Details" hidden>
+      <div class="kash-pd-overlay-inner">
+        <div class="kash-pd-topbar flex flex-wrap items-center justify-between gap-2">
+          <button type="button" id="productBackBtn" onclick="backToCatalogueFromProduct()" class="text-white hover:text-porscheRed px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
+            <span aria-hidden="true">&larr;</span>
+            <span>BACK TO CATALOGUE</span>
+          </button>
+          <a href="#plugDetailMoreSection" onclick="event.preventDefault(); const o = document.getElementById('product-detail'); const m = document.getElementById('plugDetailMoreSection'); if (o && m) { const top = m.getBoundingClientRect().top - o.getBoundingClientRect().top + o.scrollTop - 68; o.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }" class="text-silverMuted hover:text-white px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
+            <span>Related OEM Plugs</span>
+            <span aria-hidden="true">&darr;</span>
+          </a>
+        </div>
 
-      <div id="plugDetailBody" class="space-y-6"></div>
+        <div id="plugDetailBody" class="space-y-6"></div>
+      </div>
     </section>
 
     <!-- ================= DISCRETE PAGE: STANDALONE KNOWLEDGE ARTICLE VIEW ================= -->
@@ -4917,7 +4992,7 @@
 
     function autoRegisterEditorialReveals(rootEl) {
       if (!rootEl) return;
-      const selector = 'h1, h2, h3, header, p, details, li, article, .kash-interior-card, .home-editorial-tile, .plug-spec-card, .kash-zigzag-card, .kash-mfg-card, .kash-brand-row, [data-editorial-callout]';
+      const selector = 'h1, h2, h3, header, p, details, li, article, .kash-interior-card, .home-editorial-tile, .plug-spec-card, .kash-editorial-row, .kash-mfg-card, .kash-brand-row, [data-editorial-callout]';
       const candidates = rootEl.querySelectorAll(selector);
       for (let i = 0; i < candidates.length; i++) {
         const el = candidates[i];
@@ -4925,7 +5000,7 @@
         if (el.classList.contains('sr-only') || el.classList.contains('hidden') || el.hasAttribute('hidden')) continue;
         if (el.closest('#homeHeroSection, #menuOverlay, #salesRepWidget, #kashProductOrderBar, #kashLightboxModal, script, style, form, .sr-only')) continue;
         // Avoid double-nesting opacity: 0 inside an already-registered scroll-reveal node or compact card
-        if (el.parentElement && el.parentElement.closest('.scroll-reveal, details, .kash-zigzag-card, .kash-mfg-card, .kash-brand-row, .kash-product-card')) continue;
+        if (el.parentElement && el.parentElement.closest('.scroll-reveal, details, .kash-editorial-row, .kash-mfg-card, .kash-brand-row, .kash-product-card')) continue;
         // Skip empty containers
         if (!el.textContent || !el.textContent.trim()) continue;
         el.classList.add('scroll-reveal');
@@ -5299,10 +5374,11 @@
     }
 
     function isProductOrCheckoutPageActive() {
-      if (typeof currentActivePage !== 'undefined' && (currentActivePage === 'checkout' || currentActivePage === 'product-detail')) return true;
+      if (typeof currentActivePage !== 'undefined' && currentActivePage === 'checkout') return true;
+      if (typeof isProductOverlayOpen === 'function' && isProductOverlayOpen()) return true;
       const checkoutEl = document.getElementById('checkout');
       const productEl = document.getElementById('product-detail');
-      return Boolean((checkoutEl && !checkoutEl.hidden) || (productEl && !productEl.hidden));
+      return Boolean((checkoutEl && !checkoutEl.hidden) || (productEl && productEl.classList.contains('is-open')));
     }
 
     function tryShowSalesBubbleNow() {
@@ -5442,31 +5518,31 @@
     function syncProductOrderBarDock(viewportHeight) {
       const fixedOrderBar = document.getElementById('kashProductOrderBar');
       const widget = document.getElementById('salesRepWidget');
-      const isProductDetail = typeof currentActivePage !== 'undefined' && currentActivePage === 'product-detail';
+      const overlayEl = document.getElementById('product-detail');
+      const isProductDetail = typeof isProductOverlayOpen === 'function'
+        ? isProductOverlayOpen()
+        : Boolean(overlayEl && overlayEl.classList.contains('is-open'));
       if (!fixedOrderBar) return;
 
       fixedOrderBar.hidden = !isProductDetail;
-      if (!isProductDetail) {
+      if (!isProductDetail || !overlayEl) {
         fixedOrderBar.classList.remove('is-docked');
         if (widget) widget.classList.remove('is-order-bar-docked');
         return;
       }
 
-      const vh = viewportHeight || window.innerHeight || document.documentElement.clientHeight || 0;
       const inPageBtn = document.getElementById('inPageOrderBtn');
-      const footerEl = cachedFooterEl || document.querySelector('footer');
-      const footerRect = footerEl ? footerEl.getBoundingClientRect() : null;
-      const isFooterInWay = Boolean(footerRect && footerRect.top <= vh - 12);
-
+      const overlayRect = overlayEl.getBoundingClientRect();
+      const topThreshold = overlayRect.top + 68;
       let isPrimaryScrolledOut = false;
       if (inPageBtn) {
         const btnRect = inPageBtn.getBoundingClientRect();
-        isPrimaryScrolledOut = btnRect.bottom <= 78;
+        isPrimaryScrolledOut = btnRect.bottom <= topThreshold;
       } else {
-        isPrimaryScrolledOut = (window.scrollY || 0) > 220;
+        isPrimaryScrolledOut = (overlayEl.scrollTop || 0) > 220;
       }
 
-      const shouldDock = isPrimaryScrolledOut && !isFooterInWay;
+      const shouldDock = isPrimaryScrolledOut;
       fixedOrderBar.classList.toggle('is-docked', shouldDock);
       if (widget) {
         widget.classList.toggle('is-order-bar-docked', shouldDock);
@@ -5475,7 +5551,9 @@
 
     function updateSalesRepVisibility() {
       const widget = document.getElementById('salesRepWidget');
-      const isProductDetail = typeof currentActivePage !== 'undefined' && currentActivePage === 'product-detail';
+      const isProductDetail = typeof isProductOverlayOpen === 'function'
+        ? isProductOverlayOpen()
+        : Boolean(typeof currentActivePage !== 'undefined' && currentActivePage === 'product-detail');
       syncProductOrderBarDock();
       if (!widget) return;
       widget.classList.toggle('is-product-detail-offset', isProductDetail);
@@ -10535,7 +10613,7 @@
         });
       }
       if (resetProducts && cachedActiveViewEl) {
-        cachedActiveViewEl.querySelectorAll('.kash-product-card.scroll-reveal, .kash-zigzag-card.scroll-reveal').forEach(el => {
+        cachedActiveViewEl.querySelectorAll('.kash-product-card.scroll-reveal, .kash-editorial-row.scroll-reveal').forEach(el => {
           el.classList.remove('is-revealed', 'is-scroll-pending');
           el.style.setProperty('--reveal-delay', '0ms');
         });
@@ -11664,18 +11742,18 @@
         const imgSrc = isHondaPlug && rawImgs[2] ? rawImgs[2] : rawImgs[0];
         const imgAlt = typeof buildPlugSeoImageAlt === 'function' ? buildPlugSeoImageAlt(plug) : `${plug.brand} ${plug.partCode} Spark Plug`;
         const isPriority = idx < 4;
-        const badgeHtml = label ? `<span class="kash-zigzag-badge">${escSeo(label)}</span>` : '';
+        const badgeHtml = label ? `<span class="kash-editorial-row-badge">${escSeo(label)}</span>` : '';
+        const reverseClass = idx % 2 === 1 ? ' kash-editorial-row--reverse' : '';
         return `
-          <a href="${escSeo(href)}" class="kash-zigzag-card scroll-reveal group" data-reveal="fade-up" data-reveal-delay="${Math.min(270, (idx % 4) * 90)}">
-            <img src="${escSeo(imgSrc)}" alt="${escSeo(imgAlt)}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" draggable="false" referrerpolicy="no-referrer" class="kash-zigzag-card-img">
-            <div class="kash-zigzag-scrim" aria-hidden="true"></div>
-            <div class="kash-zigzag-content">
+          <a href="${escSeo(href)}" class="kash-editorial-row${reverseClass} scroll-reveal group" data-reveal="fade-up" data-reveal-delay="${Math.min(270, (idx % 4) * 90)}">
+            <div class="kash-editorial-row-media">
+              <img src="${escSeo(imgSrc)}" width="480" height="480" alt="${escSeo(imgAlt)}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" draggable="false" referrerpolicy="no-referrer" class="kash-editorial-row-img">
+            </div>
+            <div class="kash-editorial-row-copy">
               ${badgeHtml}
-              <h3 class="kash-zigzag-title">${escSeo(plug.cardTitle || plug.title)}</h3>
-              <div class="kash-zigzag-meta-row">
-                <span class="kash-zigzag-price">${escSeo(plug.priceLabel)}</span>
-                <span class="kash-zigzag-cta liquid-cta-primary">VIEW SPECS</span>
-              </div>
+              <h3 class="kash-editorial-row-title">${escSeo(plug.cardTitle || plug.title)}</h3>
+              <span class="kash-editorial-row-price">${escSeo(plug.priceLabel)}</span>
+              <span class="kash-editorial-row-cta liquid-cta-primary">VIEW SPECS</span>
             </div>
           </a>
         `;
@@ -11721,7 +11799,7 @@
         </header>
         <section class="space-y-4 min-w-0">
           <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-zinc-200 break-words">${escSeo(sectionHeading)}</h2>
-          <div class="kash-catalog-zigzag-grid min-w-0">${cardsHtml}</div>
+          <div class="kash-editorial-list min-w-0">${cardsHtml}</div>
         </section>
         <section class="pt-8 border-t border-white/[0.08] space-y-5">
           <h2 class="sr-only">Browse OEM Brands, Vehicles &amp; Ghana Regions</h2>
@@ -12050,6 +12128,30 @@
         }
       }
 
+      if (validPage === 'product-detail' && matchedProduct) {
+        if (currentActivePage === null) {
+          showPage('home', null, false);
+        }
+        if (typeof openPlugDetailOverlay === 'function') {
+          openPlugDetailOverlay(matchedProduct, { updateHistory: Boolean(updateHistory) });
+        }
+        return;
+      }
+
+      if (typeof isProductOverlayOpen === 'function' && isProductOverlayOpen()) {
+        const returningToSameUnderlying = validPage === productOverlayState.returnPage;
+        closePlugDetailModal({
+          skipScrollRestore: !returningToSameUnderlying,
+          skipHistoryRestore: true
+        });
+        if (returningToSameUnderlying && !updateHistory && !matchedSeoHub && !matchedGuide && !matchedCheckoutProduct && !brandFilter) {
+          if (typeof syncActiveMenuHighlight === 'function') {
+            syncActiveMenuHighlight(validPage, activeBrandFilter || null);
+          }
+          return;
+        }
+      }
+
       const isInitialBoot = currentActivePage === null;
       const isSamePage = currentActivePage === validPage;
       const returningToHomeFromOtherPage = validPage === 'home' && currentActivePage !== null && currentActivePage !== 'home';
@@ -12061,7 +12163,8 @@
 
       const fixedOrderBar = document.getElementById('kashProductOrderBar');
       if (fixedOrderBar) {
-        fixedOrderBar.hidden = validPage !== 'product-detail';
+        fixedOrderBar.hidden = true;
+        fixedOrderBar.classList.remove('is-docked');
       }
 
       // Isolate display: hide all page views except target + apply editorial 540ms fade on route switches
@@ -12846,19 +12949,19 @@
           if (matchesQuery && matchesBrand && matchesHomeCap) {
             card.style.display = '';
             if (gridId === 'productGrid') {
-              card.classList.toggle('is-zigzag-offset', visibleCount % 2 === 1);
+              card.classList.toggle('is-row-reverse', visibleCount % 2 === 1);
             }
             visibleCount++;
           } else {
             card.style.display = 'none';
             if (gridId === 'productGrid') {
-              card.classList.remove('is-zigzag-offset');
+              card.classList.remove('is-row-reverse');
             }
           }
         });
 
         if (gridId === 'productGrid') {
-          gridEl.classList.add('is-zigzag-managed');
+          gridEl.classList.add('is-row-managed');
         }
 
         const noResults = document.getElementById(noResId);
@@ -14613,10 +14716,10 @@
       const makeModelPairs = Array.isArray(plug.models)
         ? plug.models.map(m => `${plug.brand} ${m}`).join(' ')
         : '';
-      const isCatalogueZigzag = origin === 'catalogue';
+      const isCatalogueRow = origin === 'catalogue';
       const card = document.createElement('article');
-      card.className = isCatalogueZigzag
-        ? 'product-item kash-zigzag-card scroll-reveal group cursor-pointer min-w-0'
+      card.className = isCatalogueRow
+        ? `product-item kash-editorial-row${typeof cardIndex === 'number' && cardIndex % 2 === 1 ? ' is-row-reverse' : ''} scroll-reveal group cursor-pointer min-w-0`
         : 'product-item kash-product-card hover-lift scroll-reveal overflow-hidden flex flex-col justify-between group cursor-pointer min-w-0';
       card.setAttribute('data-reveal', 'fade-up');
       card.tabIndex = 0;
@@ -14659,34 +14762,35 @@
         ? cardIndex < 4
         : (origin === 'home' && HOME_FEATURED_PLUG_IDS.has(plug.id));
 
-      if (isCatalogueZigzag) {
+      if (isCatalogueRow) {
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'kash-editorial-row-media';
+
         const imgEl = document.createElement('img');
         imgEl.src = primaryCardImg;
+        imgEl.width = 480;
+        imgEl.height = 480;
         imgEl.alt = seoImgAlt;
         imgEl.loading = isPriorityImg ? 'eager' : 'lazy';
         imgEl.decoding = 'async';
         imgEl.draggable = false;
         imgEl.referrerPolicy = 'no-referrer';
-        imgEl.className = 'kash-zigzag-card-img';
-        card.appendChild(imgEl);
+        imgEl.className = 'kash-editorial-row-img';
+        mediaWrap.appendChild(imgEl);
+        card.appendChild(mediaWrap);
 
-        const scrimEl = document.createElement('div');
-        scrimEl.className = 'kash-zigzag-scrim';
-        scrimEl.setAttribute('aria-hidden', 'true');
-        card.appendChild(scrimEl);
-
-        const overlayEl = document.createElement('div');
-        overlayEl.className = 'kash-zigzag-content';
+        const copyWrap = document.createElement('div');
+        copyWrap.className = 'kash-editorial-row-copy';
 
         if (mechanicLabel) {
           const badgeEl = document.createElement('span');
-          badgeEl.className = 'kash-zigzag-badge';
+          badgeEl.className = 'kash-editorial-row-badge';
           badgeEl.textContent = mechanicLabel;
-          overlayEl.appendChild(badgeEl);
+          copyWrap.appendChild(badgeEl);
         }
 
         const titleEl = document.createElement('h3');
-        titleEl.className = 'kash-zigzag-title';
+        titleEl.className = 'kash-editorial-row-title';
         const titleLink = document.createElement('a');
         titleLink.href = skuPath;
         titleLink.className = 'hover:text-white focus:outline-none';
@@ -14698,18 +14802,16 @@
           openPlugDetailModal(plug.id, origin);
         });
         titleEl.appendChild(titleLink);
-        overlayEl.appendChild(titleEl);
-
-        const metaRow = document.createElement('div');
-        metaRow.className = 'kash-zigzag-meta-row';
+        copyWrap.appendChild(titleEl);
 
         const priceSpan = document.createElement('span');
-        priceSpan.className = 'kash-zigzag-price';
+        priceSpan.className = 'kash-editorial-row-price';
         priceSpan.textContent = plug.priceLabel;
+        copyWrap.appendChild(priceSpan);
 
         const viewCta = document.createElement('a');
         viewCta.href = skuPath;
-        viewCta.className = 'kash-zigzag-cta liquid-cta-primary';
+        viewCta.className = 'kash-editorial-row-cta liquid-cta-primary';
         viewCta.textContent = 'VIEW SPECS';
         viewCta.addEventListener('click', e => {
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -14717,11 +14819,9 @@
           e.stopPropagation();
           openPlugDetailModal(plug.id, origin);
         });
+        copyWrap.appendChild(viewCta);
 
-        metaRow.appendChild(priceSpan);
-        metaRow.appendChild(viewCta);
-        overlayEl.appendChild(metaRow);
-        card.appendChild(overlayEl);
+        card.appendChild(copyWrap);
         return card;
       }
 
@@ -16312,24 +16412,171 @@
       });
     }
 
+    const productOverlayState = {
+      isOpen: false,
+      savedScrollY: 0,
+      returnPage: 'home',
+      returnUrl: '/',
+      returnBrand: null,
+      returnSeoHub: null,
+      closeTimer: null,
+      scrollBound: false,
+      revealObserver: null
+    };
+
+    function isProductOverlayOpen() {
+      return Boolean(productOverlayState.isOpen);
+    }
+
+    function bindProductOverlayScroll() {
+      if (productOverlayState.scrollBound) return;
+      const overlayEl = document.getElementById('product-detail');
+      if (!overlayEl) return;
+      productOverlayState.scrollBound = true;
+      overlayEl.addEventListener('scroll', () => {
+        if (!productOverlayState.isOpen) return;
+        if (typeof syncProductOrderBarDock === 'function') {
+          syncProductOrderBarDock();
+        }
+      }, { passive: true });
+    }
+
+    function initProductOverlayReveals() {
+      const overlayEl = document.getElementById('product-detail');
+      if (!overlayEl) return;
+      if (productOverlayState.revealObserver) {
+        productOverlayState.revealObserver.disconnect();
+        productOverlayState.revealObserver = null;
+      }
+      const targets = Array.from(overlayEl.querySelectorAll('.scroll-reveal'));
+      if (targets.length === 0) return;
+      const reduced = typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion();
+      if (reduced || typeof window.IntersectionObserver !== 'function') {
+        targets.forEach(el => {
+          el.classList.remove('is-scroll-pending');
+          el.classList.add('is-revealed');
+        });
+        return;
+      }
+      const overlayRect = overlayEl.getBoundingClientRect();
+      const viewH = overlayRect.height || window.innerHeight || 0;
+      const pending = [];
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const relTop = rect.top - overlayRect.top;
+        if (relTop < viewH * 0.92) {
+          el.style.setProperty('--reveal-delay', '0ms');
+          el.classList.remove('is-scroll-pending');
+          el.classList.add('is-revealed');
+        } else {
+          el.classList.remove('is-revealed');
+          el.classList.add('is-scroll-pending');
+          pending.push(el);
+        }
+      });
+      if (pending.length > 0) {
+        productOverlayState.revealObserver = new window.IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting && entry.boundingClientRect.bottom >= overlayRect.top + 40) return;
+            const target = entry.target;
+            target.classList.add('is-revealed');
+            if (productOverlayState.revealObserver) {
+              productOverlayState.revealObserver.unobserve(target);
+            }
+          });
+        }, {
+          root: overlayEl,
+          threshold: [0.15, 0.35],
+          rootMargin: '-4% 0px -10% 0px'
+        });
+        pending.forEach(el => productOverlayState.revealObserver.observe(el));
+      }
+    }
+
+    function openPlugDetailOverlay(plug, opts) {
+      const options = opts || {};
+      const overlayEl = document.getElementById('product-detail');
+      if (!plug || !overlayEl) return;
+
+      if (productOverlayState.closeTimer) {
+        window.clearTimeout(productOverlayState.closeTimer);
+        productOverlayState.closeTimer = null;
+      }
+
+      if (!productOverlayState.isOpen) {
+        productOverlayState.savedScrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+        productOverlayState.returnPage = currentActivePage || 'home';
+        productOverlayState.returnUrl = `${window.location.pathname || '/'}${window.location.search || ''}${window.location.hash || ''}`;
+        productOverlayState.returnBrand = activeBrandFilter || null;
+        productOverlayState.returnSeoHub = activeSeoHubData || null;
+
+        const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        if (scrollbarWidth > 0) {
+          document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+      }
+
+      activeProductPlugId = plug.id;
+      productOverlayState.isOpen = true;
+
+      const backBtnSpan = document.querySelector('#productBackBtn span:last-child');
+      if (backBtnSpan) {
+        backBtnSpan.textContent = productOverlayState.returnPage === 'fitment'
+          ? 'BACK TO FITMENT'
+          : (productOverlayState.returnPage === 'seo-hub' ? 'BACK' : 'BACK TO CATALOGUE');
+      }
+
+      renderPlugDetailContent(plug);
+      overlayEl.scrollTop = 0;
+      overlayEl.hidden = false;
+      document.documentElement.classList.add('kash-pd-open');
+      document.body.classList.add('kash-pd-open');
+      void overlayEl.offsetWidth;
+      overlayEl.classList.add('is-open');
+
+      bindProductOverlayScroll();
+      initProductOverlayReveals();
+
+      if (typeof closeMenu === 'function') closeMenu();
+      if (typeof closeSalesChat === 'function') closeSalesChat();
+
+      updateSeoMetaAndSchema('product-detail', {
+        plug,
+        guide: null,
+        brandPage: null,
+        carPage: null,
+        locationPage: null
+      });
+
+      if (options.updateHistory !== false) {
+        const isFileProtocol = window.location.protocol === 'file:';
+        const targetUrl = isFileProtocol ? `#product-${plug.id}` : getPlugCanonicalPath(plug);
+        try {
+          history.pushState({
+            page: 'product-detail',
+            brand: activeBrandFilter || null,
+            plugId: plug.id,
+            overlay: true
+          }, '', targetUrl);
+        } catch (_histErr) {}
+      }
+
+      updateSalesRepVisibility();
+      if (typeof syncViewportBottomEdge === 'function') {
+        syncViewportBottomEdge();
+      }
+    }
+
     function backToCatalogueFromProduct() {
       playLuxuryMicroTap();
+      if (productOverlayState.isOpen) {
+        closePlugDetailModal();
+        return;
+      }
       if (lastCatalogueOrigin === 'fitment') {
         showPage('fitment', null, true);
-        const fitResult = document.getElementById('fitmentResultContainer');
-        if (fitResult && !fitResult.classList.contains('hidden') && typeof fitResult.scrollIntoView === 'function') {
-          window.requestAnimationFrame(() => {
-            fitResult.scrollIntoView({ behavior: 'instant', block: 'start' });
-          });
-        }
       } else if (lastCatalogueOrigin === 'home') {
         showPage('home', null, true);
-        const homeCat = document.getElementById('homeCatalogueSection');
-        if (homeCat && typeof homeCat.scrollIntoView === 'function') {
-          window.requestAnimationFrame(() => {
-            homeCat.scrollIntoView({ behavior: 'instant', block: 'start' });
-          });
-        }
       } else {
         showPage('catalogue', activeBrandFilter && activeBrandFilter !== 'all' ? activeBrandFilter : null, true);
       }
@@ -16348,21 +16595,78 @@
         lastCatalogueOrigin = currentActivePage;
       }
 
-      const backBtnSpan = document.querySelector('#productBackBtn span:last-child');
-      if (backBtnSpan) {
-        backBtnSpan.textContent = lastCatalogueOrigin === 'fitment' ? 'BACK TO FITMENT' : 'BACK TO CATALOGUE';
-      }
-
       playLuxuryMicroTap();
-      activeProductPlugId = plug.id;
-      if (typeof closeMenu === 'function') closeMenu();
-      if (typeof closeSalesChat === 'function') closeSalesChat();
-
-      showPage(`product-${plug.id}`, null, true);
+      openPlugDetailOverlay(plug, { updateHistory: true });
     }
 
-    function closePlugDetailModal() {
-      // No-op: products open as normal full-page views rather than blocking overlays.
+    function closePlugDetailModal(opts) {
+      const options = opts || {};
+      const overlayEl = document.getElementById('product-detail');
+      if (!overlayEl || !productOverlayState.isOpen) return;
+
+      const restoreY = productOverlayState.savedScrollY || 0;
+      const returnPage = productOverlayState.returnPage || 'home';
+      const returnUrl = productOverlayState.returnUrl || '/';
+      const returnSeoHub = productOverlayState.returnSeoHub || null;
+
+      productOverlayState.isOpen = false;
+      if (productOverlayState.revealObserver) {
+        productOverlayState.revealObserver.disconnect();
+        productOverlayState.revealObserver = null;
+      }
+
+      overlayEl.classList.remove('is-open');
+      document.documentElement.classList.remove('kash-pd-open');
+      document.body.classList.remove('kash-pd-open');
+      document.body.style.paddingRight = '';
+
+      const fixedOrderBar = document.getElementById('kashProductOrderBar');
+      if (fixedOrderBar) {
+        fixedOrderBar.classList.remove('is-docked');
+        fixedOrderBar.hidden = true;
+      }
+
+      if (!options.skipScrollRestore && typeof window.scrollTo === 'function') {
+        window.scrollTo({ top: restoreY, left: 0, behavior: 'instant' });
+      }
+
+      if (!options.skipHistoryRestore) {
+        try {
+          history.replaceState({
+            page: returnPage,
+            brand: productOverlayState.returnBrand || null,
+            plugId: null
+          }, '', returnUrl || '/');
+        } catch (_histErr) {}
+      }
+
+      if (!options.skipScrollRestore) {
+        updateSeoMetaAndSchema(returnPage, {
+          plug: null,
+          guide: null,
+          brandPage: returnSeoHub ? returnSeoHub.brandPage : null,
+          carPage: returnSeoHub ? returnSeoHub.carPage : null,
+          locationPage: returnSeoHub ? returnSeoHub.locationPage : null
+        });
+      }
+
+      if (productOverlayState.closeTimer) {
+        window.clearTimeout(productOverlayState.closeTimer);
+      }
+      const reduced = typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion();
+      productOverlayState.closeTimer = window.setTimeout(() => {
+        if (!productOverlayState.isOpen) {
+          overlayEl.hidden = true;
+        }
+        productOverlayState.closeTimer = null;
+      }, reduced ? 0 : 260);
+
+      updateSalesRepVisibility();
+      if (typeof syncViewportBottomEdge === 'function') {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+        const maxS = Math.max(0, (document.documentElement.scrollHeight || 0) - vh);
+        syncViewportBottomEdge(window.scrollY || 0, maxS);
+      }
     }
 
     /* ================= DYNAMIC ISLAND DROPDOWN CONTROLLERS ================= */
@@ -16474,8 +16778,12 @@
         }
       }
       if (e.key === 'Escape') {
+        const wasChatOpen = typeof salesChatState !== 'undefined' && Boolean(salesChatState.isOpen);
         closeMenu();
         closeSalesChat();
+        if (!wasChatOpen && typeof isProductOverlayOpen === 'function' && isProductOverlayOpen()) {
+          closePlugDetailModal();
+        }
       }
     });
 
