@@ -75,6 +75,7 @@
       --porsche-red: #FF1F1F;
       --metallic-silver: #BFC3C7;
       --charcoal-border: rgba(255, 255, 255, 0.12);
+      --header-height: 88px;
     }
 
     *,
@@ -94,7 +95,7 @@
       max-width: 100%;
       overscroll-behavior-x: none;
       scroll-behavior: auto;
-      scroll-padding-top: 96px;
+      scroll-padding-top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 20px);
       background-color: #050505;
       scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
@@ -135,9 +136,21 @@
       overflow-x: clip;
     }
 
+    .page-view:not(#home) {
+      padding-top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 20px);
+      scroll-margin-top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 20px);
+    }
+
+    .page-view:not(#home) header,
+    .page-view:not(#home) h1,
+    #seoHubBody > header {
+      scroll-margin-top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 20px);
+    }
+
     header.dynamic-island-header {
       max-width: 100%;
       overflow-x: clip;
+      padding-top: calc(12px + env(safe-area-inset-top, 0px));
     }
 
     /* Prevent mobile auto-zoom & layout shift on all form inputs */
@@ -1076,7 +1089,7 @@
     }
     .scroll-reveal.is-scroll-pending {
       opacity: 0;
-      transform: translate3d(0, 14px, 0);
+      transform: translate3d(0, 12px, 0);
       will-change: opacity, transform;
       transition:
         opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
@@ -1090,11 +1103,11 @@
     }
     .kash-sticky-editorial-head {
       position: sticky;
-      top: clamp(72px, 11vh, 108px);
-      z-index: 5;
-      background-color: rgba(5, 5, 5, 0.94);
-      padding-top: 6px;
-      padding-bottom: 10px;
+      top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px));
+      z-index: 10;
+      background-color: #050505;
+      padding-top: 8px;
+      padding-bottom: 12px;
       max-width: 100%;
       box-sizing: border-box;
     }
@@ -2256,8 +2269,8 @@
     .kash-editorial-list {
       display: flex;
       flex-direction: column;
-      gap: 28px;
-      padding-bottom: 40px;
+      row-gap: clamp(44px, 7vw, 72px);
+      padding-bottom: 48px;
       width: 100%;
       max-width: 880px;
       margin-left: auto;
@@ -2352,6 +2365,16 @@
       color: #FFFFFF;
       word-break: break-word;
     }
+    .kash-editorial-row-oem {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.35;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #BFC3C7;
+      word-break: break-word;
+    }
     .kash-editorial-row-price {
       font-size: 16px;
       font-weight: 900;
@@ -2386,8 +2409,7 @@
     }
     @media (min-width: 640px) {
       .kash-editorial-list {
-        gap: 34px;
-        padding-bottom: 52px;
+        padding-bottom: 56px;
       }
       .kash-editorial-row {
         gap: 26px;
@@ -2405,6 +2427,9 @@
       .kash-editorial-row-title {
         font-size: 18px;
       }
+      .kash-editorial-row-oem {
+        font-size: 11px;
+      }
       .kash-editorial-row-price {
         font-size: 20px;
       }
@@ -2415,7 +2440,6 @@
     }
     @media (min-width: 1024px) {
       .kash-editorial-list {
-        gap: 40px;
         padding-bottom: 64px;
       }
       .kash-editorial-row {
@@ -4764,7 +4788,7 @@
     const revealConfig = {
       once: true,
       duration: 640,
-      offset: 14,
+      offset: 12,
       threshold: [0.35, 0.55],
       rootMargin: '-8% 0px -18% 0px',
       settleDelayMs: 110,
@@ -4789,6 +4813,8 @@
     let cachedViewportBottomEdgeEl = null;
     let revealListenersBound = false;
     let scrollEvalRaf = 0;
+    let scrollSweepTimer = 0;
+    let scrollSweepRaf = 0;
     let revealRaf1 = 0;
     let revealFailsafeTimer = 0;
 
@@ -5008,10 +5034,14 @@
         el.setAttribute('data-auto-reveal', '1');
       }
 
-      // Safely allow short sticky editorial heading behavior inside tall containers only
+      // Keep category/brand/trust headers in normal flow so they never collide with the fixed Dynamic Island bar
+      rootEl.querySelectorAll('#trust > header, #seoHubBody > header').forEach(head => {
+        head.classList.remove('kash-sticky-editorial-head');
+      });
+      // Only allow explicitly opted-in [data-sticky-editorial] headings inside tall containers
       const vh = window.innerHeight || document.documentElement.clientHeight || 0;
       if (vh > 0 && !isPrefersReducedMotion()) {
-        rootEl.querySelectorAll('[data-sticky-editorial], #trust > header, #seoHubBody > header').forEach(head => {
+        rootEl.querySelectorAll('[data-sticky-editorial]').forEach(head => {
           const parent = head.parentElement;
           if (!parent) return;
           if (parent.scrollHeight > vh * 1.25 && !head.closest('#homeHeroSection')) {
@@ -10473,8 +10503,8 @@
           if (el.classList.contains('is-revealed')) continue;
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 && rect.height === 0) continue;
-          const alreadyScrolledPast = rect.bottom < vh * 0.25;
-          const tallInView = rect.height > vh * 0.55 && rect.top < vh * 0.88;
+          const alreadyScrolledPast = rect.bottom < vh * 0.35;
+          const tallInView = rect.height > vh * 0.55 && rect.top < vh * 0.92;
           if (atPageBottom || alreadyScrolledPast || tallInView) {
             toReveal.push(el);
           }
@@ -10534,8 +10564,63 @@
       }
     }
 
+    function sweepVisibleAndPassedReveals() {
+      if (unrevealedCount <= 0) return;
+      if (isPrefersReducedMotion()) {
+        forceRevealAllRemaining();
+        return;
+      }
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      const scrollY = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      const docHeight = Math.max(
+        document.documentElement.scrollHeight || 0,
+        document.body ? document.body.scrollHeight : 0
+      );
+      const maxScroll = Math.max(0, docHeight - vh);
+      const atPageBottom = maxScroll > 0 && scrollY >= maxScroll - 32;
+      const toReveal = [];
+      for (let i = 0; i < activeRevealTargets.length; i++) {
+        const el = activeRevealTargets[i];
+        if (el.classList.contains('is-revealed')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) continue;
+        if (atPageBottom || rect.bottom <= vh * 0.96 || rect.top < vh * 0.94) {
+          toReveal.push(el);
+        }
+      }
+      let batchIdx = 0;
+      let revealedAny = 0;
+      for (let i = 0; i < toReveal.length; i++) {
+        if (applyRevealedState(toReveal[i], batchIdx++)) {
+          revealedAny++;
+        }
+      }
+      if (revealedAny > 0) {
+        unrevealedCount = Math.max(0, unrevealedCount - revealedAny);
+      }
+    }
+
+    function scheduleRevealSweep() {
+      if (unrevealedCount <= 0) return;
+      if (scrollSweepRaf) return;
+      scrollSweepRaf = window.requestAnimationFrame(() => {
+        scrollSweepRaf = 0;
+        if (typeof salesChatState !== 'undefined' && salesChatState.isOpen) return;
+        sweepVisibleAndPassedReveals();
+      });
+    }
+
+    function scheduleDebouncedRevealSweep() {
+      window.clearTimeout(scrollSweepTimer);
+      if (unrevealedCount <= 0) return;
+      scrollSweepTimer = window.setTimeout(() => {
+        scheduleRevealSweep();
+      }, 120);
+    }
+
     function scheduleScrollRevealEval() {
       if (typeof salesChatState !== 'undefined' && salesChatState.isOpen) return;
+      scheduleDebouncedRevealSweep();
       if (scrollEvalRaf) return;
       scrollEvalRaf = window.requestAnimationFrame(() => {
         scrollEvalRaf = 0;
@@ -10548,6 +10633,10 @@
       if (revealListenersBound) return;
       revealListenersBound = true;
       window.addEventListener('scroll', scheduleScrollRevealEval, { passive: true });
+      window.addEventListener('scrollend', () => {
+        if (typeof salesChatState !== 'undefined' && salesChatState.isOpen) return;
+        scheduleRevealSweep();
+      }, { passive: true });
       window.addEventListener('resize', scheduleScrollRevealEval, { passive: true });
       window.addEventListener('hashchange', () => {
         revealHashTargetAndAncestors();
@@ -10638,7 +10727,7 @@
         if (el.classList.contains('is-revealed')) {
           continue;
         }
-        if (!isHiddenCard && (rect.top < foldThreshold || rect.bottom < vh * 0.25)) {
+        if (!isHiddenCard && (rect.top < foldThreshold || rect.bottom <= vh * 0.96)) {
           immediateReveal.push(el);
         } else if (!isHiddenCard && rect.height > vh * 0.55) {
           pendingTallObserve.push(el);
@@ -11710,6 +11799,17 @@
       }
     }
 
+    function formatEditorialRowOem(plug) {
+      if (!plug) return '';
+      const base = String(plug.oemNumber || plug.cardPartLabel || plug.partCode || plug.sku || '').trim();
+      const sku = String(plug.sku || '').trim();
+      if (!base) return sku ? `SKU ${sku}` : '';
+      if (sku && !base.toUpperCase().includes(sku.toUpperCase())) {
+        return `${base} \u2022 ${sku}`;
+      }
+      return base;
+    }
+
     function renderSeoHubPage(hubData) {
       const bodyEl = document.getElementById('seoHubBody');
       if (!bodyEl || !hubData) return;
@@ -11736,6 +11836,7 @@
 
       const cardsHtml = targetPlugs.map((plug, idx) => {
         const label = getMechanicThreadLabel(plug);
+        const oemLine = formatEditorialRowOem(plug);
         const href = getPlugHref(plug);
         const rawImgs = Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : ['https://iili.io/oHVNlFS.png'];
         const isHondaPlug = String(plug.brand || '').toLowerCase() === 'honda';
@@ -11743,6 +11844,7 @@
         const imgAlt = typeof buildPlugSeoImageAlt === 'function' ? buildPlugSeoImageAlt(plug) : `${plug.brand} ${plug.partCode} Spark Plug`;
         const isPriority = idx < 4;
         const badgeHtml = label ? `<span class="kash-editorial-row-badge">${escSeo(label)}</span>` : '';
+        const oemHtml = oemLine ? `<span class="kash-editorial-row-oem">${escSeo(oemLine)}</span>` : '';
         const reverseClass = idx % 2 === 1 ? ' kash-editorial-row--reverse' : '';
         return `
           <a href="${escSeo(href)}" class="kash-editorial-row${reverseClass} scroll-reveal group" data-reveal="fade-up" data-reveal-delay="${Math.min(270, (idx % 4) * 90)}">
@@ -11752,6 +11854,7 @@
             <div class="kash-editorial-row-copy">
               ${badgeHtml}
               <h3 class="kash-editorial-row-title">${escSeo(plug.cardTitle || plug.title)}</h3>
+              ${oemHtml}
               <span class="kash-editorial-row-price">${escSeo(plug.priceLabel)}</span>
               <span class="kash-editorial-row-cta liquid-cta-primary">VIEW SPECS</span>
             </div>
@@ -14804,6 +14907,14 @@
         titleEl.appendChild(titleLink);
         copyWrap.appendChild(titleEl);
 
+        const oemLineText = formatEditorialRowOem(plug);
+        if (oemLineText) {
+          const oemEl = document.createElement('span');
+          oemEl.className = 'kash-editorial-row-oem';
+          oemEl.textContent = oemLineText;
+          copyWrap.appendChild(oemEl);
+        }
+
         const priceSpan = document.createElement('span');
         priceSpan.className = 'kash-editorial-row-price';
         priceSpan.textContent = plug.priceLabel;
@@ -16421,11 +16532,41 @@
       returnSeoHub: null,
       closeTimer: null,
       scrollBound: false,
-      revealObserver: null
+      revealObserver: null,
+      sweepTimer: 0,
+      sweepRaf: 0
     };
 
     function isProductOverlayOpen() {
       return Boolean(productOverlayState.isOpen);
+    }
+
+    function sweepProductOverlayReveals() {
+      const overlayEl = document.getElementById('product-detail');
+      if (!overlayEl || !productOverlayState.isOpen) return;
+      const overlayRect = overlayEl.getBoundingClientRect();
+      const viewH = overlayRect.height || window.innerHeight || 0;
+      const targets = overlayEl.querySelectorAll('.scroll-reveal:not(.is-revealed)');
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 && rect.height === 0) return;
+        const relTop = rect.top - overlayRect.top;
+        const relBottom = rect.bottom - overlayRect.top;
+        if (relBottom <= viewH * 0.96 || relTop < viewH * 0.94) {
+          el.classList.add('is-revealed');
+          if (productOverlayState.revealObserver) {
+            productOverlayState.revealObserver.unobserve(el);
+          }
+        }
+      });
+    }
+
+    function scheduleProductOverlaySweep() {
+      if (productOverlayState.sweepRaf) return;
+      productOverlayState.sweepRaf = window.requestAnimationFrame(() => {
+        productOverlayState.sweepRaf = 0;
+        sweepProductOverlayReveals();
+      });
     }
 
     function bindProductOverlayScroll() {
@@ -16438,6 +16579,12 @@
         if (typeof syncProductOrderBarDock === 'function') {
           syncProductOrderBarDock();
         }
+        window.clearTimeout(productOverlayState.sweepTimer);
+        productOverlayState.sweepTimer = window.setTimeout(scheduleProductOverlaySweep, 120);
+      }, { passive: true });
+      overlayEl.addEventListener('scrollend', () => {
+        if (!productOverlayState.isOpen) return;
+        scheduleProductOverlaySweep();
       }, { passive: true });
     }
 
@@ -16448,6 +16595,7 @@
         productOverlayState.revealObserver.disconnect();
         productOverlayState.revealObserver = null;
       }
+      window.clearTimeout(productOverlayState.sweepTimer);
       const targets = Array.from(overlayEl.querySelectorAll('.scroll-reveal'));
       if (targets.length === 0) return;
       const reduced = typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion();
@@ -16464,7 +16612,8 @@
       targets.forEach(el => {
         const rect = el.getBoundingClientRect();
         const relTop = rect.top - overlayRect.top;
-        if (relTop < viewH * 0.92) {
+        const relBottom = rect.bottom - overlayRect.top;
+        if (relTop < viewH * 0.94 || relBottom <= viewH * 0.96) {
           el.style.setProperty('--reveal-delay', '0ms');
           el.classList.remove('is-scroll-pending');
           el.classList.add('is-revealed');
