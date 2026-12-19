@@ -1065,11 +1065,11 @@
     }
     .scroll-reveal.is-scroll-pending {
       opacity: 0;
-      transform: translate3d(0, 8px, 0);
+      transform: translate3d(0, 18px, 0);
       will-change: opacity, transform;
       transition:
-        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+        opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
     }
     .scroll-reveal.is-scroll-pending.is-revealed,
     .scroll-reveal.is-revealed {
@@ -1087,8 +1087,8 @@
     .scroll-reveal.kash-product-card.is-scroll-pending {
       will-change: opacity, transform;
       transition:
-        opacity 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-        transform 540ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
         background-color 240ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
@@ -2120,55 +2120,36 @@
       width: 12px;
       background-color: #DC143C;
     }
-    /* Porsche-Style Horizontal Swipeable Manufacturer Showcase Cards */
-    #homeManufacturerTrack.kash-mfg-carousel {
+    /* Porsche-Style Staggered Zigzag 2-Column Manufacturer Grid */
+    #homeManufacturerGrid.kash-mfg-zigzag-grid {
       position: relative;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      overflow-y: hidden;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      gap: 16px;
-      margin-left: -1rem;
-      margin-right: -1rem;
-      padding-left: 1rem;
-      padding-right: 1rem;
-      scroll-padding-left: 1rem;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-x: contain;
-      touch-action: pan-x pan-y;
-    }
-    #homeManufacturerTrack.kash-mfg-carousel::-webkit-scrollbar {
-      display: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 14px;
+      padding-bottom: 10px;
+      width: 100%;
     }
     .kash-mfg-card {
       position: relative;
-      flex: 0 0 84%;
-      width: 84%;
-      min-width: 84%;
-      max-width: 84%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      aspect-ratio: 4 / 5;
-      min-height: 360px;
-      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      min-height: 235px;
+      overflow: hidden;
       background-color: #0D0E11;
       text-decoration: none;
-      touch-action: pan-x pan-y;
       -webkit-tap-highlight-color: transparent;
-      transform: translate3d(0, 0, 0);
+    }
+    #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
+      margin-top: 28px;
     }
     .kash-mfg-card-img {
       position: absolute;
       inset: 0;
+      z-index: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -2177,11 +2158,11 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     @media (hover: hover) and (pointer: fine) {
       .kash-mfg-card:hover .kash-mfg-card-img {
-        transform: scale(1.035);
+        transform: scale(1.04);
       }
     }
     .kash-mfg-scrim {
@@ -2189,43 +2170,51 @@
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0) 26%, rgba(5, 5, 5, 0.52) 60%, rgba(5, 5, 5, 0.96) 100%);
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0) 20%, rgba(5, 5, 5, 0.56) 58%, rgba(5, 5, 5, 0.96) 100%);
     }
     .kash-mfg-content {
       position: relative;
       z-index: 2;
-      padding: 20px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 8px;
+      width: 100%;
+      min-width: 0;
     }
     @media (min-width: 640px) {
-      #homeManufacturerTrack.kash-mfg-carousel {
-        margin-left: 0;
-        margin-right: 0;
-        padding-left: 0;
-        padding-right: 0;
-        scroll-padding-left: 0;
+      #homeManufacturerGrid.kash-mfg-zigzag-grid {
+        gap: 20px;
+        padding-bottom: 14px;
+      }
+      #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
+        margin-top: 40px;
       }
       .kash-mfg-card {
-        flex: 0 0 46%;
-        width: 46%;
-        min-width: 46%;
-        max-width: 46%;
+        aspect-ratio: 4 / 5;
+        min-height: 320px;
+      }
+      .kash-mfg-content {
+        padding: 20px;
+        gap: 10px;
       }
     }
     @media (min-width: 1024px) {
-      #homeManufacturerTrack.kash-mfg-carousel {
-        gap: 20px;
+      #homeManufacturerGrid.kash-mfg-zigzag-grid {
+        gap: 26px;
+        padding-bottom: 18px;
+      }
+      #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
+        margin-top: 52px;
       }
       .kash-mfg-card {
-        flex: 1 1 0%;
-        width: auto;
-        min-width: 0;
-        max-width: none;
-        aspect-ratio: 3 / 4;
+        aspect-ratio: 4 / 5;
         min-height: 390px;
+      }
+      .kash-mfg-content {
+        padding: 24px;
+        gap: 12px;
       }
     }
     .home-editorial-tile {
@@ -2435,8 +2424,7 @@
         transition: none !important;
         transform: none !important;
       }
-      #homeProductGrid.kash-home-carousel,
-      #homeManufacturerTrack.kash-mfg-carousel {
+      #homeProductGrid.kash-home-carousel {
         scroll-behavior: auto !important;
       }
       #kashProductOrderBar {
@@ -2880,7 +2868,7 @@
 
       <!-- Visible Indexable Editorial Intro + Direct Search + Random 8-Item OEM Swipe Track -->
       <section id="homeCatalogueSection" class="relative z-[2] pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-white/[0.06] space-y-2.5">
+        <div class="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-white/[0.06] space-y-2.5 scroll-reveal" data-reveal="fade-up">
           <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-porscheRed">
             BUY GENUINE NGK &amp; DENSO SPARK PLUGS IN GHANA
           </p>
@@ -2910,7 +2898,7 @@
         <!-- Random 8-Item Porsche-Style Horizontal Swipe Track -->
         <div id="homeProductGrid" class="kash-home-carousel"></div>
 
-        <div class="mt-7 sm:mt-9 flex justify-center">
+        <div class="mt-7 sm:mt-9 flex justify-center scroll-reveal" data-reveal="fade-up">
           <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.12em] px-7 py-3 min-h-[48px]">
             <span>View All OEM Spark Plugs</span>
           </a>
@@ -2926,77 +2914,77 @@
       </section>
 
       <!-- Shop by Vehicle Manufacturer -->
-      <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
-        <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Vehicle Fitment</p>
-            <h2 class="headline-editorial text-[clamp(0.88rem,4.05vw,1.5rem)] font-extrabold uppercase tracking-[0.02em] text-white whitespace-nowrap">Shop by Vehicle Manufacturer</h2>
+      <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+        <div class="mb-6 sm:mb-8 flex flex-col gap-1.5 scroll-reveal" data-reveal="fade-up">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed">Vehicle Fitment</p>
+          <div class="flex flex-nowrap items-baseline justify-between gap-2 min-w-0">
+            <h2 class="headline-editorial text-[clamp(0.60rem,2.68vw,1.5rem)] sm:text-2xl font-extrabold uppercase tracking-[0.02em] text-white whitespace-nowrap leading-tight min-w-0">Shop by Vehicle Manufacturer</h2>
+            <a href="#fitment-finder" class="text-[9.5px] min-[390px]:text-[10px] sm:text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0 leading-tight">
+              Chassis / VIN Finder &rarr;
+            </a>
           </div>
-          <a href="#fitment-finder" class="text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
-            Chassis / VIN Finder &rarr;
-          </a>
         </div>
 
-        <div id="homeManufacturerTrack" class="kash-mfg-carousel" aria-label="Shop genuine spark plugs by vehicle manufacturer">
-          <a href="/brands/toyota-spark-plugs-ghana" class="kash-mfg-card group">
-            <img src="/assets/aistudio/photo_2026-12-19_05-37-08_c4ad932a.jpg" alt="Genuine DENSO OEM spark plugs for Toyota Corolla, Camry, RAV4, Vitz, Yaris and Hilux in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+        <div id="homeManufacturerGrid" class="kash-mfg-zigzag-grid" aria-label="Shop genuine spark plugs by vehicle manufacturer">
+          <a href="/brands/toyota-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
+            <img src="./Toyotacorolla.png" width="640" height="800" alt="Genuine DENSO OEM spark plugs for Toyota Corolla, Camry, RAV4, Vitz, Yaris and Hilux in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
             <div class="kash-mfg-scrim" aria-hidden="true"></div>
             <div class="kash-mfg-content">
-              <div class="space-y-1">
-                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Toyota</h3>
-                <p class="text-xs text-zinc-200 leading-snug">Corolla, Camry, RAV4, Vitz &amp; Hilux.</p>
+              <div class="space-y-1 min-w-0">
+                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Toyota</h3>
+                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Corolla, Camry, RAV4, Vitz &amp; Hilux.</p>
               </div>
-              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP TOYOTA</span>
+              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP TOYOTA</span>
             </div>
           </a>
 
-          <a href="/brands/honda-spark-plugs-ghana" class="kash-mfg-card group">
-            <img src="/assets/aistudio/photo_2026-12-19_05-38-45_3443b578.jpg" alt="Genuine NGK Laser Iridium OEM spark plugs for Honda Civic, Accord, CR-V, HR-V and Fit in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+          <a href="/brands/honda-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
+            <img src="./Hondaaccord.png" width="640" height="800" alt="Genuine NGK Laser Iridium OEM spark plugs for Honda Civic, Accord, CR-V, HR-V and Fit in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
             <div class="kash-mfg-scrim" aria-hidden="true"></div>
             <div class="kash-mfg-content">
-              <div class="space-y-1">
-                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Honda</h3>
-                <p class="text-xs text-zinc-200 leading-snug">Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.</p>
+              <div class="space-y-1 min-w-0">
+                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Honda</h3>
+                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.</p>
               </div>
-              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HONDA</span>
+              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HONDA</span>
             </div>
           </a>
 
-          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="kash-mfg-card group">
-            <img src="/assets/aistudio/photo_2026-12-19_05-35-24_70ae9c6b.jpg" alt="Genuine Hyundai MOBIS OEM spark plugs for Elantra, Sonata, Tucson, Kona and Accent in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
+            <img src="./Hyundaielantra.png" width="640" height="800" alt="Genuine Hyundai MOBIS OEM spark plugs for Elantra, Sonata, Tucson, Kona and Accent in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
             <div class="kash-mfg-scrim" aria-hidden="true"></div>
             <div class="kash-mfg-content">
-              <div class="space-y-1">
-                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Hyundai</h3>
-                <p class="text-xs text-zinc-200 leading-snug">Elantra, Sonata, Tucson, Kona &amp; Accent.</p>
+              <div class="space-y-1 min-w-0">
+                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Hyundai</h3>
+                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Elantra, Sonata, Tucson, Kona &amp; Accent.</p>
               </div>
-              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HYUNDAI</span>
+              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HYUNDAI</span>
             </div>
           </a>
 
-          <a href="/brands/kia-spark-plugs-ghana" class="kash-mfg-card group">
-            <img src="/assets/aistudio/photo_2026-12-19_05-32-33_97684867.jpg" alt="Genuine Kia MOBIS OEM spark plugs for Sportage, Optima, Rio, Morning, Picanto and Seltos in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+          <a href="/brands/kia-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
+            <img src="./Kiasoul.png" width="640" height="800" alt="Genuine Kia MOBIS OEM spark plugs for Sportage, Optima, Rio, Morning, Picanto and Seltos in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
             <div class="kash-mfg-scrim" aria-hidden="true"></div>
             <div class="kash-mfg-content">
-              <div class="space-y-1">
-                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Kia</h3>
-                <p class="text-xs text-zinc-200 leading-snug">Sportage, Optima, Rio, Picanto &amp; Seltos.</p>
+              <div class="space-y-1 min-w-0">
+                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Kia</h3>
+                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Sportage, Optima, Rio, Picanto &amp; Seltos.</p>
               </div>
-              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP KIA</span>
+              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP KIA</span>
             </div>
           </a>
         </div>
       </section>
 
       <!-- Shop by Spark Plug Brand -->
-      <section id="homeShopByPlugBrand" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
-        <div class="mb-6 sm:mb-8">
+      <section id="homeShopByPlugBrand" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+        <div class="mb-6 sm:mb-8 scroll-reveal" data-reveal="fade-up">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Tier-1 Manufacturers</p>
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Shop by Spark Plug Brand</h2>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-          <a href="/brands/ngk-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
+          <a href="/brands/ngk-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <div>
               <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">NGK Spark Plugs</h3>
               <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
@@ -3004,7 +2992,7 @@
             <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Explore NGK &rarr;</span>
           </a>
 
-          <a href="/brands/denso-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
+          <a href="/brands/denso-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <div>
               <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">DENSO Spark Plugs</h3>
               <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
@@ -3012,7 +3000,7 @@
             <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Explore DENSO &rarr;</span>
           </a>
 
-          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
+          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
             <div>
               <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">MOBIS Genuine OEM</h3>
               <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
@@ -3023,14 +3011,14 @@
       </section>
 
       <!-- Engines & Wholesale Auto Parts Supply -->
-      <section id="homeWholesaleEngines" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
-        <div class="mb-6 sm:mb-8">
+      <section id="homeWholesaleEngines" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+        <div class="mb-6 sm:mb-8 scroll-reveal" data-reveal="fade-up">
           <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Trade &amp; Sourcing</p>
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Engines &amp; Wholesale Supply</h2>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          <div class="home-editorial-tile rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="home-editorial-tile rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <div class="space-y-2">
               <h3 class="text-base sm:text-lg font-bold text-white">Workshop &amp; Dealer Cartons</h3>
               <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
@@ -3045,7 +3033,7 @@
             </div>
           </div>
 
-          <div class="home-editorial-tile rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="home-editorial-tile rounded-xl p-5 sm:p-6 flex flex-col justify-between gap-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <div class="space-y-2">
               <h3 class="text-base sm:text-lg font-bold text-white">Toyota Engines &amp; Ignition Sourcing</h3>
               <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
@@ -3067,8 +3055,8 @@
       </section>
 
       <!-- Verification, Spec Precision & Dispatch -->
-      <section id="homeTrustDelivery" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
-        <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <section id="homeTrustDelivery" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+        <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 scroll-reveal" data-reveal="fade-up">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Why Kash Option</p>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Verified Fitment. Zero Counterfeits.</h2>
@@ -3079,19 +3067,19 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-xs sm:text-sm">
-          <div class="space-y-1.5">
+          <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <h3 class="font-bold text-white">Factory-Vetted Supply</h3>
             <p class="text-silverMuted leading-relaxed">
               Every plug meets laser-welded tip and 3.5&ndash;7.5 k&Omega; internal resistor standards to protect coils and ECUs.
             </p>
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <h3 class="font-bold text-white">Chassis &amp; Thread Accuracy</h3>
             <p class="text-silverMuted leading-relaxed">
               Pre-dispatch VIN checks confirm exact heat range and reach (14 Long, 16 Short, or 16 Long).
             </p>
           </div>
-          <div class="space-y-1.5">
+          <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
             <h3 class="font-bold text-white">Same-Day Ghana Fulfillment</h3>
             <p class="text-silverMuted leading-relaxed">
               Direct rider drops in Accra &amp; Tema plus same-day VIP and STC parcel shipping across all 16 regions.
@@ -3101,8 +3089,8 @@
       </section>
 
       <!-- Concise Homepage FAQs -->
-      <section id="homeFaqs" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
-        <div class="mb-6 sm:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <section id="homeFaqs" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
+        <div class="mb-6 sm:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2 scroll-reveal" data-reveal="fade-up">
           <div>
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Support</p>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Frequently Asked Questions</h2>
@@ -3114,7 +3102,7 @@
         </div>
 
         <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          <details class="home-faq-item py-4">
+          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>How do I confirm the exact spark plug for my Toyota, Honda, Hyundai or Kia?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
@@ -3124,7 +3112,7 @@
             </p>
           </details>
 
-          <details class="home-faq-item py-4">
+          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>How are your spark plugs protected against counterfeits?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
@@ -3134,7 +3122,7 @@
             </p>
           </details>
 
-          <details class="home-faq-item py-4">
+          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>What are your delivery timelines across Ghana?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
@@ -3144,7 +3132,7 @@
             </p>
           </details>
 
-          <details class="home-faq-item py-4">
+          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>Do workshops and spare-parts shops get wholesale pricing?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
@@ -4305,14 +4293,14 @@
     /* ================= GLOBAL EDITORIAL SCROLL REVEAL & COMPOSITOR ENGINE ================= */
     const revealConfig = {
       once: true,
-      duration: 540,
-      offset: 8,
-      threshold: 0.04,
-      rootMargin: '0px 0px 48px 0px',
+      duration: 720,
+      offset: 18,
+      threshold: 0.12,
+      rootMargin: '0px 0px -6% 0px',
       triggerMargin: 48,
-      cardStaggerMs: 55,
-      maxStaggerMs: 165,
-      failsafeMs: 220,
+      cardStaggerMs: 90,
+      maxStaggerMs: 360,
+      failsafeMs: 260,
     };
 
     let activeRevealObserver = null;
@@ -4433,10 +4421,17 @@
       cachedViewportBottomEdgeEl.classList.toggle('is-hidden', shouldHide);
     }
 
-    function applyRevealedState(el, batchCardIndex) {
+    function applyRevealedState(el, batchIdx) {
       if (!el || el.classList.contains('is-revealed')) return false;
-      if (el.classList.contains('kash-product-card') && typeof batchCardIndex === 'number') {
-        const stagger = Math.min(revealConfig.maxStaggerMs, Math.max(0, batchCardIndex) * revealConfig.cardStaggerMs);
+      const rawDelay = el.getAttribute('data-reveal-delay');
+      if (rawDelay !== null && rawDelay !== '') {
+        const parsedDelay = Number(rawDelay);
+        if (Number.isFinite(parsedDelay) && parsedDelay >= 0) {
+          const clampedDelay = Math.min(revealConfig.maxStaggerMs, Math.round(parsedDelay));
+          el.style.setProperty('--reveal-delay', `${clampedDelay}ms`);
+        }
+      } else if (typeof batchIdx === 'number') {
+        const stagger = Math.min(revealConfig.maxStaggerMs, Math.max(0, batchIdx) * revealConfig.cardStaggerMs);
         el.style.setProperty('--reveal-delay', `${stagger}ms`);
       }
       el.classList.add('is-revealed');
@@ -4493,12 +4488,11 @@
         }
       }
 
-      let batchCardIdx = 0;
+      let batchIdx = 0;
       let revealedAny = 0;
       for (let i = 0; i < toReveal.length; i++) {
         const el = toReveal[i];
-        const cardIdx = el.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
-        if (applyRevealedState(el, cardIdx)) {
+        if (applyRevealedState(el, batchIdx++)) {
           revealedAny++;
         }
       }
@@ -9955,12 +9949,11 @@
       }
 
       if (toReveal.length > 0) {
-        let batchCardIdx = 0;
+        let batchIdx = 0;
         let revealedCount = 0;
         for (let i = 0; i < toReveal.length; i++) {
           const el = toReveal[i];
-          const cardIdx = el.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
-          if (applyRevealedState(el, cardIdx)) {
+          if (applyRevealedState(el, batchIdx++)) {
             revealedCount++;
           }
         }
@@ -10088,14 +10081,13 @@
         }
         activeRevealObserver = new window.IntersectionObserver(
           entries => {
-            let batchCardIdx = 0;
+            let batchIdx = 0;
             let revealedNow = 0;
             for (let i = 0; i < entries.length; i++) {
               const entry = entries[i];
               if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || document.documentElement.clientHeight)) {
                 const target = entry.target;
-                const cardIdx = target.classList.contains('kash-product-card') ? batchCardIdx++ : undefined;
-                if (applyRevealedState(target, cardIdx)) {
+                if (applyRevealedState(target, batchIdx++)) {
                   revealedNow++;
                 }
               }
@@ -14597,7 +14589,9 @@
 
       const summaryBlock = document.createElement('div');
       summaryBlock.id = 'plugDetailSummaryBlock';
-      summaryBlock.className = 'pt-3 pb-4 sm:pt-4 sm:pb-5 space-y-3.5';
+      summaryBlock.className = 'pt-3 pb-4 sm:pt-4 sm:pb-5 space-y-3.5 scroll-reveal';
+      summaryBlock.setAttribute('data-reveal', 'fade-up');
+      summaryBlock.setAttribute('data-reveal-delay', '0');
 
       const eyebrowEl = document.createElement('div');
       eyebrowEl.id = 'plugDetailEyebrow';
