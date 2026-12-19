@@ -395,26 +395,29 @@
         0 4px 10px rgba(0, 0, 0, 0.55);
     }
 
-    /* Sharp Crimson Primary Action Buttons (Zero Borders, Zero Radius, Zero Shadow) */
+    /* Sharp Mirrored Editorial Crimson Action Buttons (Zero Borders, Zero Radius, Gloss Sheen) */
     .liquid-cta-primary,
     header a.liquid-cta-primary,
     main a.liquid-cta-primary,
     main button.liquid-cta-primary,
     footer a.liquid-cta-primary,
     #product-detail a.liquid-cta-primary,
+    #product-detail button.liquid-cta-primary,
     #kashProductOrderBar button.liquid-cta-primary {
-      background: #DC143C;
       background-color: #DC143C;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.18) 100%);
       color: #FFFFFF;
       border: none;
       outline: none;
       border-radius: 0px;
-      box-shadow: none;
-      min-height: 48px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      min-height: 44px;
+      white-space: nowrap;
       text-transform: uppercase;
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 200ms ease;
+        background-color 200ms ease,
+        box-shadow 200ms ease;
       transform: translate3d(0, 0, 0);
     }
     .liquid-cta-primary:hover,
@@ -423,13 +426,14 @@
     main button.liquid-cta-primary:hover,
     footer a.liquid-cta-primary:hover,
     #product-detail a.liquid-cta-primary:hover,
+    #product-detail button.liquid-cta-primary:hover,
     #kashProductOrderBar button.liquid-cta-primary:hover {
-      background: #B81032;
       background-color: #B81032;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(0, 0, 0, 0.22) 100%);
       color: #FFFFFF;
       border: none;
       outline: none;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
       transform: translate3d(0, -1px, 0);
     }
     .liquid-cta-primary:active,
@@ -438,17 +442,19 @@
     main button.liquid-cta-primary:active,
     footer a.liquid-cta-primary:active,
     #product-detail a.liquid-cta-primary:active,
+    #product-detail button.liquid-cta-primary:active,
     #kashProductOrderBar button.liquid-cta-primary:active {
-      background: #9E0D2A;
+      background-color: #9E0D2A;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(0, 0, 0, 0.28) 100%);
       border: none;
       outline: none;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
     .liquid-cta-primary:focus,
     .liquid-cta-primary:focus-visible {
       outline: none;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
     }
 
     /* Tactile 3D Elevated White Pill Buttons (border-radius: 999px) */
@@ -733,6 +739,14 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-user-drag: none;
+    }
+    .kash-gallery.kash-gallery-detail img {
+      max-height: min(44vh, 340px);
+    }
+    @media (min-width: 640px) {
+      .kash-gallery.kash-gallery-detail img {
+        max-height: 420px;
+      }
     }
     .kash-product-card .kash-gallery-slide {
       aspect-ratio: 1 / 1;
@@ -1307,8 +1321,11 @@
       pointer-events: none;
     }
     #salesRepWidget.is-product-detail-offset {
-      bottom: 5rem;
+      bottom: 1rem;
       right: 1rem;
+    }
+    #salesRepWidget.is-product-detail-offset.is-order-bar-docked {
+      bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
     }
     .sales-avatar-launcher {
       position: relative;
@@ -2103,6 +2120,114 @@
       width: 12px;
       background-color: #DC143C;
     }
+    /* Porsche-Style Horizontal Swipeable Manufacturer Showcase Cards */
+    #homeManufacturerTrack.kash-mfg-carousel {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 16px;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      scroll-padding-left: 1rem;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+    }
+    #homeManufacturerTrack.kash-mfg-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    .kash-mfg-card {
+      position: relative;
+      flex: 0 0 84%;
+      width: 84%;
+      min-width: 84%;
+      max-width: 84%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      aspect-ratio: 4 / 5;
+      min-height: 360px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background-color: #0D0E11;
+      text-decoration: none;
+      touch-action: pan-x pan-y;
+      -webkit-tap-highlight-color: transparent;
+      transform: translate3d(0, 0, 0);
+    }
+    .kash-mfg-card-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .kash-mfg-card:hover .kash-mfg-card-img {
+        transform: scale(1.035);
+      }
+    }
+    .kash-mfg-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0) 26%, rgba(5, 5, 5, 0.52) 60%, rgba(5, 5, 5, 0.96) 100%);
+    }
+    .kash-mfg-content {
+      position: relative;
+      z-index: 2;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    @media (min-width: 640px) {
+      #homeManufacturerTrack.kash-mfg-carousel {
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+        scroll-padding-left: 0;
+      }
+      .kash-mfg-card {
+        flex: 0 0 46%;
+        width: 46%;
+        min-width: 46%;
+        max-width: 46%;
+      }
+    }
+    @media (min-width: 1024px) {
+      #homeManufacturerTrack.kash-mfg-carousel {
+        gap: 20px;
+      }
+      .kash-mfg-card {
+        flex: 1 1 0%;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        aspect-ratio: 3 / 4;
+        min-height: 390px;
+      }
+    }
     .home-editorial-tile {
       background-color: #0D0E11;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -2244,30 +2369,35 @@
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
     .flagship-pill-crimson {
-      background: #DC143C;
+      background-color: #DC143C;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 45%, rgba(0, 0, 0, 0.18) 100%);
       color: #FFFFFF;
       border: none;
       outline: none;
       border-radius: 0px;
-      box-shadow: none;
-      min-height: 48px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      min-height: 44px;
+      white-space: nowrap;
       text-transform: uppercase;
       transform: translate3d(0, 0, 0);
       transition:
         transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
-        background-color 200ms ease;
+        background-color 200ms ease,
+        box-shadow 200ms ease;
     }
     .flagship-pill-crimson:hover {
-      background: #B81032;
+      background-color: #B81032;
+      background-image: linear-gradient(115deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(0, 0, 0, 0.22) 100%);
       border: none;
       outline: none;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34);
       transform: translate3d(0, -1px, 0);
     }
     .flagship-pill-crimson:active {
+      background-color: #9E0D2A;
       border: none;
       outline: none;
-      box-shadow: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
       transform: translate3d(0, 1px, 0) scale(0.985);
     }
 
@@ -2295,31 +2425,72 @@
       .sales-avatar-online-dot::after,
       .sales-typing-dots span,
       .kash-editorial-hero-img,
+      .kash-mfg-card-img,
       .hero-crimson-ambient-glow {
         animation: none !important;
         animation-play-state: paused !important;
       }
-      .kash-editorial-hero-img {
+      .kash-editorial-hero-img,
+      .kash-mfg-card-img {
         transition: none !important;
         transform: none !important;
       }
-      #homeProductGrid.kash-home-carousel {
+      #homeProductGrid.kash-home-carousel,
+      #homeManufacturerTrack.kash-mfg-carousel {
         scroll-behavior: auto !important;
+      }
+      #kashProductOrderBar {
+        transition: opacity 160ms ease !important;
       }
     }
 
-    /* ================= JUMIA-STYLE FIXED BOTTOM PRODUCT ORDER BAR ================= */
+    /* ================= DOCKED BOTTOM PRODUCT ORDER BAR ================= */
     #kashProductOrderBar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 45;
-      background-color: rgba(5, 5, 5, 0.95);
+      background-color: rgba(5, 5, 5, 0.96);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-top: 1px solid #1F2024;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-bottom: max(10px, env(safe-area-inset-bottom, 0px));
+      opacity: 0;
+      pointer-events: none;
+      transform: translate3d(0, 100%, 0);
+      transition:
+        opacity 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    #kashProductOrderBar.is-docked {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ================= PORSCHE-STYLE STICKY GALLERY & GLIDING PRODUCT SHEET ================= */
+    #plugDetailGalleryWrap {
+      position: sticky;
+      top: 78px;
+      z-index: 1;
+    }
+    .kash-product-detail-sheet {
+      position: relative;
+      z-index: 2;
+      background-color: #050505;
+      padding-top: 8px;
+    }
+    .kash-product-detail-sheet::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -42px;
+      height: 42px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.72) 55%, #050505 100%);
     }
 
     /* ================= INLINE PRODUCT DETAILS ACCORDION & SUGGESTED CAROUSEL ================= */
@@ -2757,46 +2928,62 @@
       <!-- Shop by Vehicle Manufacturer -->
       <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08] scroll-reveal" data-reveal="fade-up">
         <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-          <div>
+          <div class="min-w-0">
             <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Vehicle Fitment</p>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Shop by Vehicle Manufacturer</h2>
+            <h2 class="headline-editorial text-[clamp(0.88rem,4.05vw,1.5rem)] font-extrabold uppercase tracking-[0.02em] text-white whitespace-nowrap">Shop by Vehicle Manufacturer</h2>
           </div>
-          <a href="#fitment-finder" class="text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap">
+          <a href="#fitment-finder" class="text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
             Chassis / VIN Finder &rarr;
           </a>
         </div>
 
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-          <a href="/brands/toyota-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">Toyota</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Corolla, Camry, RAV4, Vitz, Yaris &amp; Hilux.</p>
+        <div id="homeManufacturerTrack" class="kash-mfg-carousel" aria-label="Shop genuine spark plugs by vehicle manufacturer">
+          <a href="/brands/toyota-spark-plugs-ghana" class="kash-mfg-card group">
+            <img src="/assets/aistudio/photo_2026-12-19_05-37-08_c4ad932a.jpg" alt="Genuine DENSO OEM spark plugs for Toyota Corolla, Camry, RAV4, Vitz, Yaris and Hilux in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+            <div class="kash-mfg-scrim" aria-hidden="true"></div>
+            <div class="kash-mfg-content">
+              <div class="space-y-1">
+                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Toyota</h3>
+                <p class="text-xs text-zinc-200 leading-snug">Corolla, Camry, RAV4, Vitz &amp; Hilux.</p>
+              </div>
+              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP TOYOTA</span>
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Shop Toyota &rarr;</span>
           </a>
 
-          <a href="/brands/honda-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">Honda</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Civic, Accord 1.5T/2.4L/V6, CR-V, HR-V &amp; Fit.</p>
+          <a href="/brands/honda-spark-plugs-ghana" class="kash-mfg-card group">
+            <img src="/assets/aistudio/photo_2026-12-19_05-38-45_3443b578.jpg" alt="Genuine NGK Laser Iridium OEM spark plugs for Honda Civic, Accord, CR-V, HR-V and Fit in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+            <div class="kash-mfg-scrim" aria-hidden="true"></div>
+            <div class="kash-mfg-content">
+              <div class="space-y-1">
+                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Honda</h3>
+                <p class="text-xs text-zinc-200 leading-snug">Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.</p>
+              </div>
+              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HONDA</span>
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Shop Honda &rarr;</span>
           </a>
 
-          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">Hyundai</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Elantra, Sonata, Tucson, Kona &amp; Accent.</p>
+          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="kash-mfg-card group">
+            <img src="/assets/aistudio/photo_2026-12-19_05-35-24_70ae9c6b.jpg" alt="Genuine Hyundai MOBIS OEM spark plugs for Elantra, Sonata, Tucson, Kona and Accent in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+            <div class="kash-mfg-scrim" aria-hidden="true"></div>
+            <div class="kash-mfg-content">
+              <div class="space-y-1">
+                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Hyundai</h3>
+                <p class="text-xs text-zinc-200 leading-snug">Elantra, Sonata, Tucson, Kona &amp; Accent.</p>
+              </div>
+              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HYUNDAI</span>
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Shop Hyundai &rarr;</span>
           </a>
 
-          <a href="/brands/kia-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">Kia</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Sportage, Optima, Rio, Morning, Picanto &amp; Seltos.</p>
+          <a href="/brands/kia-spark-plugs-ghana" class="kash-mfg-card group">
+            <img src="/assets/aistudio/photo_2026-12-19_05-32-33_97684867.jpg" alt="Genuine Kia MOBIS OEM spark plugs for Sportage, Optima, Rio, Morning, Picanto and Seltos in Ghana" loading="lazy" decoding="async" draggable="false" class="kash-mfg-card-img">
+            <div class="kash-mfg-scrim" aria-hidden="true"></div>
+            <div class="kash-mfg-content">
+              <div class="space-y-1">
+                <h3 class="headline-editorial text-xl sm:text-2xl font-extrabold uppercase tracking-tight text-white">Kia</h3>
+                <p class="text-xs text-zinc-200 leading-snug">Sportage, Optima, Rio, Picanto &amp; Seltos.</p>
+              </div>
+              <span class="liquid-cta-primary text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP KIA</span>
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Shop Kia &rarr;</span>
           </a>
         </div>
       </section>
@@ -4100,14 +4287,14 @@
     <div id="kashLightboxDots" class="flex items-center justify-center gap-2 shrink-0 py-1"></div>
   </div>
 
-  <!-- ================= FIXED BOTTOM-RIGHT PRODUCT DETAIL ORDER BAR ================= -->
+  <!-- ================= DOCKED BOTTOM PRODUCT DETAIL ORDER BAR ================= -->
   <div id="kashProductOrderBar" role="region" aria-label="Product Quick Order Bar" hidden>
     <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 min-w-0">
       <button type="button" id="fixedBarBackBtn" onclick="backToCatalogueFromProduct()" aria-label="Back to Catalogue" class="w-11 h-11 rounded-full bg-[#111315] hover:bg-[#191B20] border border-[#2A2D32] hover:border-[#454A52] text-white flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]">
         <span aria-hidden="true" class="text-base leading-none">&larr;</span>
       </button>
-      <button type="button" id="fixedProceedToOrderBtn" onclick="openPlugCheckoutPage(activeProductPlugId)" class="ml-auto liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-4 sm:px-8 py-3 rounded-none border-0 outline-none shadow-none min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] inline-flex items-center justify-center flex-1 sm:flex-initial min-w-0 max-w-full">
-        <span id="fixedProceedToOrderLabel" class="truncate">PROCEED TO ORDER</span>
+      <button type="button" id="fixedProceedToOrderBtn" onclick="openPlugCheckoutPage(activeProductPlugId)" class="ml-auto liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-5 sm:px-8 py-3 rounded-none border-0 outline-none shadow-none min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] inline-flex items-center justify-center flex-1 sm:flex-initial min-w-0 max-w-full">
+        <span id="fixedProceedToOrderLabel" class="truncate">ORDER</span>
       </button>
     </div>
   </div>
@@ -4773,13 +4960,44 @@
       }
     }
 
+    function syncProductOrderBarDock(viewportHeight) {
+      const fixedOrderBar = document.getElementById('kashProductOrderBar');
+      const widget = document.getElementById('salesRepWidget');
+      const isProductDetail = typeof currentActivePage !== 'undefined' && currentActivePage === 'product-detail';
+      if (!fixedOrderBar) return;
+
+      fixedOrderBar.hidden = !isProductDetail;
+      if (!isProductDetail) {
+        fixedOrderBar.classList.remove('is-docked');
+        if (widget) widget.classList.remove('is-order-bar-docked');
+        return;
+      }
+
+      const vh = viewportHeight || window.innerHeight || document.documentElement.clientHeight || 0;
+      const inPageBtn = document.getElementById('inPageOrderBtn');
+      const footerEl = cachedFooterEl || document.querySelector('footer');
+      const footerRect = footerEl ? footerEl.getBoundingClientRect() : null;
+      const isFooterInWay = Boolean(footerRect && footerRect.top <= vh - 12);
+
+      let isPrimaryScrolledOut = false;
+      if (inPageBtn) {
+        const btnRect = inPageBtn.getBoundingClientRect();
+        isPrimaryScrolledOut = btnRect.bottom <= 78;
+      } else {
+        isPrimaryScrolledOut = (window.scrollY || 0) > 220;
+      }
+
+      const shouldDock = isPrimaryScrolledOut && !isFooterInWay;
+      fixedOrderBar.classList.toggle('is-docked', shouldDock);
+      if (widget) {
+        widget.classList.toggle('is-order-bar-docked', shouldDock);
+      }
+    }
+
     function updateSalesRepVisibility() {
       const widget = document.getElementById('salesRepWidget');
       const isProductDetail = typeof currentActivePage !== 'undefined' && currentActivePage === 'product-detail';
-      const fixedOrderBar = document.getElementById('kashProductOrderBar');
-      if (fixedOrderBar) {
-        fixedOrderBar.hidden = !isProductDetail;
-      }
+      syncProductOrderBarDock();
       if (!widget) return;
       widget.classList.toggle('is-product-detail-offset', isProductDetail);
       if (isCheckoutPageActive()) {
@@ -5509,13 +5727,13 @@
       }
 
       const actionRow = document.createElement('div');
-      actionRow.className = 'flex items-center justify-between gap-2 pt-0.5';
+      actionRow.className = 'flex flex-col gap-1.5 pt-1';
       const brandLabel = document.createElement('span');
       brandLabel.className = 'text-[10px] font-medium text-zinc-400 truncate';
       brandLabel.textContent = plugItem.oemMaker || plugItem.brand || 'Genuine OEM';
       const viewSpan = document.createElement('span');
-      viewSpan.className = 'text-[10px] font-extrabold uppercase tracking-wider text-[#E31818] group-hover:text-white transition-colors shrink-0';
-      viewSpan.textContent = 'ORDER \u2192';
+      viewSpan.className = 'liquid-cta-primary bg-[#DC143C] group-hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3 py-2 rounded-none border-0 outline-none inline-flex items-center justify-center w-full min-h-[44px]';
+      viewSpan.textContent = 'ORDER NOW';
       actionRow.appendChild(brandLabel);
       actionRow.appendChild(viewSpan);
 
@@ -9754,6 +9972,9 @@
       }
 
       syncViewportBottomEdge(scrollY, maxScroll);
+      if (typeof syncProductOrderBarDock === 'function') {
+        syncProductOrderBarDock(vh);
+      }
     }
 
     function scheduleScrollRevealEval() {
@@ -10928,7 +11149,7 @@
             </div>
             <div class="px-3 pb-3 sm:px-5 sm:pb-5 pt-2 flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-2.5 min-w-0">
               <span class="text-sm sm:text-lg font-black text-white tracking-tight tabular-nums">${escSeo(plug.priceLabel)}</span>
-              <span class="liquid-cta-primary bg-[#DC143C] group-hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[40px] transition-colors">VIEW SPECS</span>
+              <span class="liquid-cta-primary bg-[#DC143C] group-hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-2.5 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[44px] transition-colors">VIEW SPECS</span>
             </div>
           </a>
         `;
@@ -11429,7 +11650,10 @@
       closeMenu();
 
       // Refresh cached parallax/reveal nodes without stalling active view
-      initScrollReveals({ resetPage: !isSamePage });
+      initScrollReveals({ resetPage: !isSamePage || Boolean(matchedProduct) });
+      if (typeof syncProductOrderBarDock === 'function') {
+        syncProductOrderBarDock();
+      }
     }
 
     // Intercept internal anchor & path clicks for clean SPA transitions while preserving crawler links
@@ -11703,8 +11927,8 @@
           }
 
           const viewCue = document.createElement('span');
-          viewCue.className = 'inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#E31818] group-hover:text-white pt-0.5 transition-colors';
-          viewCue.textContent = 'ORDER NOW \u2192';
+          viewCue.className = 'liquid-cta-primary bg-[#DC143C] group-hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-4 py-2 mt-1.5 rounded-none border-0 outline-none inline-flex items-center justify-center w-fit min-h-[44px] whitespace-nowrap';
+          viewCue.textContent = 'ORDER NOW';
 
           body.appendChild(partLine);
           body.appendChild(nameLine);
@@ -13955,8 +14179,8 @@
       const viewCta = document.createElement('a');
       viewCta.href = skuPath;
       viewCta.className = isCatalogueTwoCol
-        ? 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[40px]'
-        : 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[38px]';
+        ? 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-2.5 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[44px]'
+        : 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
       viewCta.textContent = 'VIEW SPECS';
       viewCta.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -14264,6 +14488,86 @@
       return buildSuggestedCarouselCard(item);
     }
 
+    function buildDetailAccordionItem(options) {
+      const { id, title, rows, paragraphs, defaultExpanded } = options;
+      const itemWrap = document.createElement('div');
+      itemWrap.className = 'py-4 scroll-reveal';
+      itemWrap.setAttribute('data-reveal', 'fade-up');
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.id = `${id}ToggleBtn`;
+      toggleBtn.className = 'w-full flex items-center justify-between gap-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818] min-h-[44px]';
+      toggleBtn.setAttribute('aria-expanded', defaultExpanded ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-controls', `${id}Panel`);
+
+      const headerTitle = document.createElement('span');
+      headerTitle.className = 'text-sm sm:text-base text-white font-semibold tracking-tight';
+      headerTitle.textContent = title;
+
+      const chevronWrap = document.createElement('span');
+      chevronWrap.id = `${id}Chevron`;
+      chevronWrap.className = `kash-details-chevron text-zinc-300 group-hover:text-white shrink-0 inline-flex items-center justify-center${defaultExpanded ? ' is-rotated' : ''}`;
+      chevronWrap.setAttribute('aria-hidden', 'true');
+      chevronWrap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+
+      toggleBtn.appendChild(headerTitle);
+      toggleBtn.appendChild(chevronWrap);
+      itemWrap.appendChild(toggleBtn);
+
+      const panel = document.createElement('div');
+      panel.id = `${id}Panel`;
+      panel.className = `kash-inline-accordion-panel${defaultExpanded ? ' is-expanded' : ''}`;
+      panel.setAttribute('aria-hidden', defaultExpanded ? 'false' : 'true');
+
+      const inner = document.createElement('div');
+      inner.className = 'kash-inline-accordion-inner';
+
+      if (Array.isArray(rows) && rows.length > 0) {
+        const dl = document.createElement('dl');
+        dl.className = 'mt-3 text-xs sm:text-[13px] space-y-2';
+        rows.forEach(([label, val]) => {
+          const row = document.createElement('div');
+          row.className = 'py-1.5 flex justify-between items-start gap-4 min-w-0';
+          const dt = document.createElement('dt');
+          dt.className = 'text-silverMuted shrink-0';
+          dt.textContent = label;
+          const dd = document.createElement('dd');
+          dd.className = 'font-semibold text-white text-right tabular-nums break-words min-w-0';
+          dd.textContent = val;
+          row.appendChild(dt);
+          row.appendChild(dd);
+          dl.appendChild(row);
+        });
+        inner.appendChild(dl);
+      }
+
+      if (Array.isArray(paragraphs) && paragraphs.length > 0) {
+        const listWrap = document.createElement('div');
+        listWrap.className = 'mt-3 space-y-2 text-xs sm:text-[13px] text-zinc-300 leading-relaxed';
+        paragraphs.forEach(text => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          listWrap.appendChild(p);
+        });
+        inner.appendChild(listWrap);
+      }
+
+      panel.appendChild(inner);
+      itemWrap.appendChild(panel);
+
+      toggleBtn.addEventListener('click', () => {
+        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        const nextExpanded = !isExpanded;
+        toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
+        panel.setAttribute('aria-hidden', nextExpanded ? 'false' : 'true');
+        panel.classList.toggle('is-expanded', nextExpanded);
+        chevronWrap.classList.toggle('is-rotated', nextExpanded);
+      });
+
+      return itemWrap;
+    }
+
     function renderPlugDetailContent(plug) {
       const bodyEl = document.getElementById('plugDetailBody');
       if (!bodyEl || !plug) return;
@@ -14273,9 +14577,9 @@
 
       const seoAlt = buildPlugSeoImageAlt(plug);
       const article = document.createElement('article');
-      article.className = 'space-y-7';
+      article.className = 'relative';
 
-      // Top Product Photo Gallery (Tap any picture for full-screen view)
+      // Sticky Top Product Photo Gallery (Horizontally swipeable with index counter)
       const mediaWrap = document.createElement('div');
       mediaWrap.id = 'plugDetailGalleryWrap';
       mediaWrap.className = 'max-w-xl mx-auto w-full';
@@ -14286,10 +14590,14 @@
       }));
       article.appendChild(mediaWrap);
 
-      // Apple-Minimalist Summary Block: Untruncated Red OEM Eyebrow, Full Title, Full Summary & Price Strip
+      // Gliding Lower Editorial Content Sheet with Top-Edge Fade Over Sticky Hero Photo
+      const sheetWrap = document.createElement('div');
+      sheetWrap.id = 'plugDetailSheet';
+      sheetWrap.className = 'kash-product-detail-sheet space-y-6 mt-2';
+
       const summaryBlock = document.createElement('div');
       summaryBlock.id = 'plugDetailSummaryBlock';
-      summaryBlock.className = 'pt-4 pb-6 sm:pt-5 sm:pb-7 space-y-3.5';
+      summaryBlock.className = 'pt-3 pb-4 sm:pt-4 sm:pb-5 space-y-3.5';
 
       const eyebrowEl = document.createElement('div');
       eyebrowEl.id = 'plugDetailEyebrow';
@@ -14306,117 +14614,82 @@
       summaryPara.className = 'text-sm sm:text-base text-zinc-300 leading-relaxed max-w-3xl break-words';
       summaryPara.textContent = plug.detailSummary || plug.summary || `Genuine ${plug.brand} OEM spark plugs engineered for verified performance.`;
 
+      const fitmentVehicles = plug.cardCompatCars || (Array.isArray(plug.models) ? plug.models.slice(0, 5).join(', ') : '');
       const mechanicLabel = typeof getMechanicThreadLabel === 'function' ? getMechanicThreadLabel(plug) : '';
       const priceStrip = document.createElement('div');
       priceStrip.className = 'flex flex-wrap items-center gap-3 pt-1';
       priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">${plug.packLabel}</span>${mechanicLabel ? `<span class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">&bull; ${mechanicLabel}</span>` : ''}`;
 
+      const inPageOrderWrap = document.createElement('div');
+      inPageOrderWrap.className = 'pt-2';
+      const inPageOrderBtn = document.createElement('button');
+      inPageOrderBtn.type = 'button';
+      inPageOrderBtn.id = 'inPageOrderBtn';
+      inPageOrderBtn.className = 'w-full sm:w-auto liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-7 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center';
+      inPageOrderBtn.textContent = `ORDER \u2022 ${plug.priceLabel}`;
+      inPageOrderBtn.setAttribute('aria-label', `Order ${plug.brand} ${plug.oemNumber} (${plug.priceLabel})`);
+      inPageOrderBtn.addEventListener('click', () => {
+        openPlugCheckoutPage(activeProductPlugId);
+      });
+      inPageOrderWrap.appendChild(inPageOrderBtn);
+
       summaryBlock.appendChild(eyebrowEl);
       summaryBlock.appendChild(titleEl);
       summaryBlock.appendChild(summaryPara);
+      if (fitmentVehicles) {
+        const fitmentLine = document.createElement('p');
+        fitmentLine.id = 'plugDetailFitmentLine';
+        fitmentLine.className = 'text-xs sm:text-[13px] font-medium text-zinc-200 leading-snug break-words';
+        fitmentLine.textContent = `Verified Fitment: ${fitmentVehicles}`;
+        summaryBlock.appendChild(fitmentLine);
+      }
       summaryBlock.appendChild(priceStrip);
-      article.appendChild(summaryBlock);
+      summaryBlock.appendChild(inPageOrderWrap);
+      sheetWrap.appendChild(summaryBlock);
 
-      // Inline Collapsible Product Details Section directly on #050505 background (borderless editorial rhythm)
-      const detailsSection = document.createElement('div');
-      detailsSection.id = 'plugDetailsInlineSection';
-      detailsSection.className = 'py-4';
+      // Expandable Accordions: Product Details, Thread & Fitment Specs, Authenticity & Delivery
+      const accordionsWrap = document.createElement('div');
+      accordionsWrap.id = 'plugDetailsInlineSection';
+      accordionsWrap.className = 'divide-y divide-white/[0.08] border-y border-white/[0.08]';
 
-      const toggleBtn = document.createElement('button');
-      toggleBtn.type = 'button';
-      toggleBtn.id = 'plugDetailsToggleBtn';
-      toggleBtn.className = 'w-full flex items-center justify-between gap-3 text-left cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818] rounded';
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      toggleBtn.setAttribute('aria-controls', 'plugDetailsExtraSpecs');
+      accordionsWrap.appendChild(buildDetailAccordionItem({
+        id: 'plugAccordionDetails',
+        title: 'Product Details',
+        defaultExpanded: true,
+        rows: [
+          ['Manufacturer & Stamping', `${plug.oemMaker} \u2022 ${plug.bodyStamping || plug.ngkStamping || plug.partCode}`],
+          ['SKU', plug.sku || getPlugPrimaryOemNumber(plug)],
+          ['OEM Part Number', getPlugPrimaryOemNumber(plug)],
+          ['Pack Quantity', plug.packLabel || '4 Pieces (1 Complete Set)']
+        ]
+      }));
 
-      const headerTitle = document.createElement('span');
-      headerTitle.className = 'text-sm sm:text-base text-white font-semibold tracking-tight';
-      headerTitle.textContent = 'Product Details';
+      accordionsWrap.appendChild(buildDetailAccordionItem({
+        id: 'plugAccordionSpecs',
+        title: 'Thread & Fitment Specs',
+        defaultExpanded: false,
+        rows: [
+          ['Thread Size', plug.threadSize],
+          ['Reach & Type', `${plug.reach}${mechanicLabel ? ` (${mechanicLabel})` : ''}`],
+          ['Hex Wrench Size', plug.hexSize],
+          ['Electrode & Gap', `${plug.electrodeMaterial} \u2022 Pre-gapped ${plug.gap}`],
+          ['Heat Range & Resistor', plug.heatRangeResistor || '5.0 k\u03A9 Monolithic Resistor'],
+          ['Installation Torque', plug.torque]
+        ]
+      }));
 
-      const chevronWrap = document.createElement('span');
-      chevronWrap.id = 'plugDetailsChevron';
-      chevronWrap.className = 'kash-details-chevron text-zinc-300 group-hover:text-white shrink-0 inline-flex items-center justify-center';
-      chevronWrap.setAttribute('aria-hidden', 'true');
-      chevronWrap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+      accordionsWrap.appendChild(buildDetailAccordionItem({
+        id: 'plugAccordionAuthenticity',
+        title: 'Authenticity & Delivery',
+        defaultExpanded: false,
+        paragraphs: [
+          '100% Genuine OEM Guarantee: Factory-sealed Tier-1 export supply with verified internal resistance and laser-welded iridium/platinum tip alignment.',
+          'Ghana Nationwide Delivery: 30\u201345 minute rider dispatch in Accra & Tema; same-day VIP and STC parcel waybills to Kumasi, Takoradi, Cape Coast, Tamale, and all 16 regions.',
+          'Fitment & Quality Support: Free VIN/chassis verification prior to dispatch and 48-hour replacement guarantee on uninstalled factory defects.'
+        ]
+      }));
 
-      toggleBtn.appendChild(headerTitle);
-      toggleBtn.appendChild(chevronWrap);
-      detailsSection.appendChild(toggleBtn);
-
-      // Always-Visible Compact 3-Bullet Summary (Directly on #050505 background, zero container)
-      const previewList = document.createElement('ul');
-      previewList.id = 'plugDetailsPreviewBullets';
-      previewList.className = 'mt-3 space-y-2 text-xs sm:text-[13px] text-zinc-300 leading-relaxed';
-      [
-        ['Manufacturer & Stamping:', `${plug.oemMaker} \u2022 ${plug.bodyStamping || plug.ngkStamping || plug.partCode}`],
-        ['Thread & Reach:', `${plug.threadSize} \u2022 ${plug.reach} Reach \u2022 ${plug.hexSize} Hex${mechanicLabel ? ` (${mechanicLabel})` : ''}`],
-        ['Electrode & Gap:', `${plug.electrodeMaterial} \u2022 Pre-gapped ${plug.gap}`]
-      ].forEach(([bulletLabel, bulletVal]) => {
-        const li = document.createElement('li');
-        li.className = 'flex items-start gap-2';
-        const dot = document.createElement('span');
-        dot.className = 'text-porscheRed font-bold shrink-0';
-        dot.setAttribute('aria-hidden', 'true');
-        dot.textContent = '\u2022';
-        const textWrap = document.createElement('span');
-        textWrap.className = 'break-words';
-        const strongLabel = document.createElement('strong');
-        strongLabel.className = 'text-white font-semibold';
-        strongLabel.textContent = `${bulletLabel} `;
-        const valSpan = document.createElement('span');
-        valSpan.textContent = bulletVal;
-        textWrap.appendChild(strongLabel);
-        textWrap.appendChild(valSpan);
-        li.appendChild(dot);
-        li.appendChild(textWrap);
-        previewList.appendChild(li);
-      });
-      detailsSection.appendChild(previewList);
-
-      // Inline Accordion Extra Specs (Smoothly expands right below on #050505 with clean 1px solid #1F2024 row dividers)
-      const extraPanel = document.createElement('div');
-      extraPanel.id = 'plugDetailsExtraSpecs';
-      extraPanel.className = 'kash-inline-accordion-panel';
-      extraPanel.setAttribute('aria-hidden', 'true');
-
-      const extraInner = document.createElement('div');
-      extraInner.className = 'kash-inline-accordion-inner';
-
-      const extraDl = document.createElement('dl');
-      extraDl.className = 'mt-3.5 text-xs sm:text-[13px] space-y-2';
-      [
-        ['SKU', plug.sku || getPlugPrimaryOemNumber(plug)],
-        ['OEM Part Number', getPlugPrimaryOemNumber(plug)],
-        ['Heat Range & Resistor', plug.heatRangeResistor || '5.0 k\u03A9 Monolithic Resistor'],
-        ['Installation Torque', plug.torque]
-      ].forEach(([label, val]) => {
-        const row = document.createElement('div');
-        row.className = 'py-1.5 flex justify-between items-start gap-4 min-w-0';
-        const dt = document.createElement('dt');
-        dt.className = 'text-silverMuted shrink-0';
-        dt.textContent = label;
-        const dd = document.createElement('dd');
-        dd.className = 'font-semibold text-white text-right tabular-nums break-words min-w-0';
-        dd.textContent = val;
-        row.appendChild(dt);
-        row.appendChild(dd);
-        extraDl.appendChild(row);
-      });
-
-      extraInner.appendChild(extraDl);
-      extraPanel.appendChild(extraInner);
-      detailsSection.appendChild(extraPanel);
-
-      toggleBtn.addEventListener('click', () => {
-        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
-        const nextExpanded = !isExpanded;
-        toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
-        extraPanel.setAttribute('aria-hidden', nextExpanded ? 'false' : 'true');
-        extraPanel.classList.toggle('is-expanded', nextExpanded);
-        chevronWrap.classList.toggle('is-rotated', nextExpanded);
-      });
-
-      article.appendChild(detailsSection);
+      sheetWrap.appendChild(accordionsWrap);
 
       // Horizontal Swipeable Suggested OEM Spark Plugs Carousel (6 Diverse Random OEM Plugs Across Brands/Categories)
       const otherPlugsShuffled = fisherYatesShuffle(plugDetailCatalog.filter(p => p.id !== plug.id));
@@ -14439,7 +14712,8 @@
       if (relatedPlugs.length > 0) {
         const moreSection = document.createElement('section');
         moreSection.id = 'plugDetailMoreSection';
-        moreSection.className = 'pt-2 space-y-3.5';
+        moreSection.className = 'pt-4 space-y-3.5 scroll-reveal';
+        moreSection.setAttribute('data-reveal', 'fade-up');
 
         const moreHead = document.createElement('div');
         moreHead.className = 'flex flex-wrap items-center justify-between gap-2';
@@ -14461,18 +14735,22 @@
 
         moreSection.appendChild(moreHead);
         moreSection.appendChild(carouselTrack);
-        article.appendChild(moreSection);
+        sheetWrap.appendChild(moreSection);
       }
 
+      article.appendChild(sheetWrap);
       bodyEl.appendChild(article);
 
       const fixedOrderLabel = document.getElementById('fixedProceedToOrderLabel');
       if (fixedOrderLabel) {
-        fixedOrderLabel.textContent = `PROCEED TO ORDER \u2022 ${plug.priceLabel}`;
+        fixedOrderLabel.textContent = `ORDER \u2022 ${plug.priceLabel}`;
       }
       const fixedOrderBtn = document.getElementById('fixedProceedToOrderBtn');
       if (fixedOrderBtn) {
-        fixedOrderBtn.setAttribute('aria-label', `Proceed to Order ${plug.brand} ${plug.oemNumber} (${plug.priceLabel})`);
+        fixedOrderBtn.setAttribute('aria-label', `Order ${plug.brand} ${plug.oemNumber} (${plug.priceLabel})`);
+      }
+      if (typeof syncProductOrderBarDock === 'function') {
+        syncProductOrderBarDock();
       }
     }
 
