@@ -2217,6 +2217,130 @@
         gap: 12px;
       }
     }
+    /* Shop by Spark Plug Brand: alternating left/right editorial rows */
+    .kash-brand-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .kash-brand-row {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      text-decoration: none;
+    }
+    .kash-brand-row--reverse {
+      flex-direction: row-reverse;
+    }
+    .kash-brand-media {
+      flex: 0 0 44%;
+      max-width: 520px;
+      aspect-ratio: 4 / 3;
+      background-color: #0A0A0A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+      border: none;
+      transition: background-color 220ms ease;
+    }
+    .kash-brand-media-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .kash-brand-copy {
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .kash-brand-cta-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 40px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 0px;
+      outline: none;
+      background: linear-gradient(115deg, #ffffff 0%, #f1f3f5 48%, #d8dde2 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      color: #050505;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: filter 180ms ease, transform 180ms ease;
+    }
+    .kash-brand-row:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      outline-offset: 4px;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .kash-brand-row:hover .kash-brand-media {
+        background-color: #111111;
+      }
+      .kash-brand-row:hover .kash-brand-media-img {
+        transform: scale(1.04);
+      }
+      .kash-brand-row:hover .kash-brand-cta-white {
+        filter: brightness(1.04);
+        transform: translateY(-1px);
+      }
+    }
+    @media (min-width: 640px) {
+      .kash-brand-rows {
+        gap: 40px;
+      }
+      .kash-brand-row {
+        gap: 32px;
+      }
+      .kash-brand-media {
+        flex: 0 0 46%;
+        padding: 24px;
+      }
+      .kash-brand-copy {
+        gap: 14px;
+      }
+      .kash-brand-cta-white {
+        font-size: 11px;
+        min-height: 42px;
+        padding: 10px 18px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .kash-brand-rows {
+        gap: 52px;
+      }
+      .kash-brand-row {
+        gap: 56px;
+      }
+      .kash-brand-media {
+        flex: 0 0 44%;
+        padding: 32px;
+      }
+      .kash-brand-copy {
+        gap: 16px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kash-brand-media-img,
+      .kash-brand-cta-white {
+        transition: none;
+      }
+    }
     .home-editorial-tile {
       background-color: #0D0E11;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -2983,29 +3107,44 @@
           <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Shop by Spark Plug Brand</h2>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8">
-          <a href="/brands/ngk-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">NGK Spark Plugs</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
+        <div class="kash-brand-rows">
+          <a href="/brands/ngk-spark-plugs-ghana" class="kash-brand-row group scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
+            <div class="kash-brand-media">
+              <img src="./ngk.png" width="640" height="480" alt="Genuine NGK Laser Iridium and Platinum spark plugs for Honda and Nissan engines in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Explore NGK &rarr;</span>
+            <div class="kash-brand-copy">
+              <div class="space-y-1.5 sm:space-y-2 min-w-0">
+                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">NGK Spark Plugs</h3>
+                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
+              </div>
+              <span class="kash-brand-cta-white">EXPLORE NGK</span>
+            </div>
           </a>
 
-          <a href="/brands/denso-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">DENSO Spark Plugs</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
+          <a href="/brands/denso-spark-plugs-ghana" class="kash-brand-row kash-brand-row--reverse group scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
+            <div class="kash-brand-media">
+              <img src="./denso.png" width="640" height="480" alt="Genuine DENSO SC/SK/FC series and Iridium TT spark plugs for Toyota vehicles in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Explore DENSO &rarr;</span>
+            <div class="kash-brand-copy">
+              <div class="space-y-1.5 sm:space-y-2 min-w-0">
+                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">DENSO Spark Plugs</h3>
+                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
+              </div>
+              <span class="kash-brand-cta-white">EXPLORE DENSO</span>
+            </div>
           </a>
 
-          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="py-2 sm:py-3 flex flex-col justify-between gap-3 group transition-colors scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
-            <div>
-              <h3 class="text-base font-bold text-white group-hover:text-porscheRed transition-colors">MOBIS Genuine OEM</h3>
-              <p class="text-xs text-silverMuted mt-1.5 leading-relaxed">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
+          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="kash-brand-row group scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
+            <div class="kash-brand-media">
+              <img src="./mobis.png" width="640" height="480" alt="Genuine Hyundai and Kia MOBIS OEM factory-sealed spark plugs verified by 14 Long and 16 Short spec in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
-            <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-300 group-hover:text-white transition-colors">Explore MOBIS &rarr;</span>
+            <div class="kash-brand-copy">
+              <div class="space-y-1.5 sm:space-y-2 min-w-0">
+                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">MOBIS Genuine OEM</h3>
+                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
+              </div>
+              <span class="kash-brand-cta-white">EXPLORE MOBIS</span>
+            </div>
           </a>
         </div>
       </section>
