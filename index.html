@@ -83,21 +83,28 @@
       box-sizing: border-box;
     }
 
+    html,
+    body,
+    main,
+    #root {
+      overflow-x: clip;
+    }
+
     html {
       max-width: 100%;
-      overflow-x: clip;
       overscroll-behavior-x: none;
       scroll-behavior: auto;
       scroll-padding-top: 96px;
       background-color: #050505;
+      scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
     }
 
     body {
       max-width: 100%;
       min-height: 100dvh;
+      margin: 0;
       display: flex;
       flex-direction: column;
-      overflow-x: clip;
       overscroll-behavior-x: none;
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
@@ -113,7 +120,6 @@
       flex: 1 0 auto;
       width: 100%;
       max-width: 100%;
-      overflow-x: clip;
     }
 
     footer {
@@ -125,6 +131,11 @@
 
     section,
     .page-view {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    header.dynamic-island-header {
       max-width: 100%;
       overflow-x: clip;
     }
@@ -1065,11 +1076,11 @@
     }
     .scroll-reveal.is-scroll-pending {
       opacity: 0;
-      transform: translate3d(0, 18px, 0);
+      transform: translate3d(0, 14px, 0);
       will-change: opacity, transform;
       transition:
-        opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-        transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+        opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
     }
     .scroll-reveal.is-scroll-pending.is-revealed,
     .scroll-reveal.is-revealed {
@@ -1077,18 +1088,28 @@
       transform: translate3d(0, 0, 0);
       will-change: auto;
     }
+    .kash-sticky-editorial-head {
+      position: sticky;
+      top: clamp(72px, 11vh, 108px);
+      z-index: 5;
+      background-color: rgba(5, 5, 5, 0.94);
+      padding-top: 6px;
+      padding-bottom: 10px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
     .scroll-reveal.kash-product-card {
       will-change: auto;
       transition:
         background-color 240ms ease,
         border-color 240ms ease,
-        box-shadow 300ms cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .scroll-reveal.kash-product-card.is-scroll-pending {
       will-change: opacity, transform;
       transition:
-        opacity 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-        transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+        opacity 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+        transform 640ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
         background-color 240ms ease;
     }
     @media (hover: hover) and (pointer: fine) {
@@ -1108,8 +1129,12 @@
       left: 0;
       right: 0;
       bottom: 0;
+      width: 100%;
+      max-width: 100%;
       height: 54px;
       z-index: 25;
+      border: none;
+      box-shadow: none;
       pointer-events: none;
       background: linear-gradient(
         to bottom,
@@ -1153,6 +1178,10 @@
         transition: none !important;
         transition-delay: 0ms !important;
         will-change: auto;
+      }
+      .kash-sticky-editorial-head {
+        position: static !important;
+        background-color: transparent !important;
       }
       .kash-viewport-bottom-edge {
         backdrop-filter: none;
@@ -1927,7 +1956,7 @@
       justify-content: space-between;
       min-height: calc(100svh - 92px);
       background-color: #050505;
-      overflow: hidden;
+      overflow: clip;
     }
     @media (min-width: 640px) {
       .kash-editorial-hero {
@@ -2023,6 +2052,9 @@
       padding-right: 1rem;
       scroll-padding-left: 1rem;
       padding-bottom: 6px;
+      border: none;
+      outline: none;
+      box-shadow: none;
       scrollbar-width: none;
       -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
@@ -2031,6 +2063,8 @@
     }
     #homeProductGrid.kash-home-carousel::-webkit-scrollbar {
       display: none;
+      width: 0;
+      height: 0;
     }
     #homeProductGrid.kash-home-carousel > .kash-product-card {
       flex: 0 0 86%;
@@ -2217,24 +2251,222 @@
         gap: 12px;
       }
     }
-    /* Shop by Spark Plug Brand: compact alternating left/right editorial rows */
+    /* Category & Brand Views: Staggered 2-Column Zigzag Editorial Cards */
+    .kash-catalog-zigzag-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 22px 14px;
+      padding-bottom: 38px;
+      width: 100%;
+    }
+    .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
+    .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
+      margin-top: 28px;
+    }
+    .kash-zigzag-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      min-height: 242px;
+      overflow: hidden;
+      background-color: #0D0E11;
+      border: none;
+      border-radius: 0;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .kash-zigzag-card-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .kash-zigzag-card:hover .kash-zigzag-card-img {
+        transform: scale(1.04);
+      }
+    }
+    .kash-zigzag-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(5, 5, 5, 0.04) 14%, rgba(5, 5, 5, 0.56) 52%, rgba(5, 5, 5, 0.96) 100%);
+    }
+    .kash-zigzag-content {
+      position: relative;
+      z-index: 2;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 7px;
+      width: 100%;
+      min-width: 0;
+    }
+    .kash-zigzag-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 7px;
+      background-color: rgba(5, 5, 5, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F4F4F5;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.1;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .kash-zigzag-title {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      word-break: break-word;
+    }
+    .kash-zigzag-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 10px;
+      width: 100%;
+      min-width: 0;
+      margin-top: 2px;
+    }
+    .kash-zigzag-price {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .kash-zigzag-cta {
+      min-height: 36px;
+      padding: 8px 11px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 0;
+      outline: none;
+      box-shadow: none;
+      background-color: #DC143C;
+      color: #FFFFFF;
+    }
+    .kash-zigzag-card:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    @media (min-width: 640px) {
+      .kash-catalog-zigzag-grid {
+        gap: 30px 22px;
+        padding-bottom: 50px;
+      }
+      .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
+      .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
+        margin-top: 42px;
+      }
+      .kash-zigzag-card {
+        min-height: 332px;
+      }
+      .kash-zigzag-content {
+        padding: 20px;
+        gap: 10px;
+      }
+      .kash-zigzag-title {
+        font-size: 17px;
+      }
+      .kash-zigzag-price {
+        font-size: 18px;
+      }
+      .kash-zigzag-cta {
+        min-height: 40px;
+        padding: 10px 15px;
+        font-size: 10px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .kash-catalog-zigzag-grid {
+        gap: 36px 28px;
+        padding-bottom: 62px;
+        max-width: 960px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .kash-catalog-zigzag-grid:not(.is-zigzag-managed) > .kash-zigzag-card:nth-child(even),
+      .kash-catalog-zigzag-grid > .kash-zigzag-card.is-zigzag-offset {
+        margin-top: 56px;
+      }
+      .kash-zigzag-card {
+        min-height: 400px;
+      }
+      .kash-zigzag-content {
+        padding: 24px;
+        gap: 12px;
+      }
+      .kash-zigzag-title {
+        font-size: 20px;
+      }
+      .kash-zigzag-price {
+        font-size: 20px;
+      }
+      .kash-zigzag-cta {
+        min-height: 42px;
+        padding: 11px 18px;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .kash-zigzag-card-img {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+    /* Shop by Spark Plug Brand: borderless alternating left/right editorial rows */
     #homeShopByPlugBrand {
-      padding: 56px 20px 64px;
+      padding: 56px 20px 72px;
     }
     #homeShopByPlugBrand .kash-brand-header {
-      margin-bottom: 28px;
+      margin-bottom: 36px;
     }
     .kash-brand-rows {
       display: flex;
       flex-direction: column;
-      gap: 28px;
+      gap: 48px;
     }
     .kash-brand-row {
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 18px;
+      gap: 20px;
       width: 100%;
+      padding-bottom: 10px;
       text-decoration: none;
     }
     .kash-brand-row--reverse {
@@ -2245,33 +2477,26 @@
       flex: 0 0 44%;
       max-width: 460px;
       aspect-ratio: 4 / 3;
-      background-color: #111214;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 6px;
+      background-color: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      outline: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 10px;
-      overflow: hidden;
-      transition: background-color 220ms ease, border-color 220ms ease;
-    }
-    .kash-brand-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      z-index: 1;
-      background: radial-gradient(circle at 50% 50%, rgba(17, 18, 20, 0) 50%, rgba(17, 18, 20, 0.62) 100%);
-      box-shadow: inset 0 0 22px rgba(5, 5, 5, 0.72);
+      padding: 0;
+      overflow: visible;
     }
     .kash-brand-media-img {
       position: relative;
-      z-index: 0;
       display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border: none;
+      outline: none;
+      box-shadow: none;
       transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .kash-brand-copy {
@@ -2280,7 +2505,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 10px;
+      gap: 12px;
     }
     .kash-brand-cta-white {
       display: inline-flex;
@@ -2290,6 +2515,7 @@
       max-width: 100%;
       min-height: 36px;
       padding: 9px 14px;
+      margin-top: 4px;
       border: none;
       border-radius: 0px;
       outline: none;
@@ -2309,10 +2535,6 @@
       outline-offset: 4px;
     }
     @media (hover: hover) and (pointer: fine) {
-      .kash-brand-row:hover .kash-brand-media {
-        background-color: #141416;
-        border-color: rgba(255, 255, 255, 0.2);
-      }
       .kash-brand-row:hover .kash-brand-media-img {
         transform: scale(1.04);
       }
@@ -2322,18 +2544,24 @@
       }
     }
     @media (min-width: 640px) {
+      #homeShopByPlugBrand {
+        padding: 64px 24px 84px;
+      }
+      #homeShopByPlugBrand .kash-brand-header {
+        margin-bottom: 44px;
+      }
       .kash-brand-rows {
-        gap: 32px;
+        gap: 60px;
       }
       .kash-brand-row {
-        gap: 24px;
+        gap: 28px;
+        padding-bottom: 12px;
       }
       .kash-brand-media {
         flex: 0 0 42%;
-        padding: 16px;
       }
       .kash-brand-copy {
-        gap: 12px;
+        gap: 14px;
       }
       .kash-brand-cta-white {
         font-size: 11px;
@@ -2342,22 +2570,24 @@
       }
     }
     @media (min-width: 1024px) {
+      #homeShopByPlugBrand {
+        padding: 72px 32px 96px;
+      }
       .kash-brand-rows {
-        gap: 34px;
+        gap: 72px;
       }
       .kash-brand-row {
-        gap: 32px;
+        gap: 36px;
+        padding-bottom: 14px;
       }
       .kash-brand-media {
         flex: 0 0 40%;
-        padding: 22px;
       }
       .kash-brand-copy {
-        gap: 14px;
+        gap: 16px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
-      .kash-brand-media,
       .kash-brand-media-img,
       .kash-brand-cta-white {
         transition: none;
@@ -2584,6 +2814,9 @@
       bottom: 0;
       left: 0;
       right: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
       z-index: 45;
       background-color: rgba(5, 5, 5, 0.96);
       backdrop-filter: blur(24px);
@@ -2609,6 +2842,7 @@
       position: sticky;
       top: 78px;
       z-index: 1;
+      max-width: 100%;
     }
     .kash-product-detail-sheet {
       position: relative;
@@ -2985,7 +3219,7 @@
     <div id="home" data-page="home" class="page-view relative z-[2]">
 
       <!-- Porsche-Inspired Editorial Hero (Random OEM on Load) -->
-      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-10 sm:pb-14 bg-[#050505] overflow-hidden">
+      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-10 sm:pb-14 bg-[#050505] overflow-x-clip">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div id="homeHeroEditorial" class="kash-editorial-hero">
             <div class="kash-editorial-hero-stage">
@@ -3379,8 +3613,8 @@
         </div>
       </div>
 
-      <!-- Compact Mobile-First E-Commerce Grid (2-Col Mobile, 3-4 Col Desktop — Hydrated Dynamically From Live Catalog) -->
-      <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+      <!-- Staggered 2-Column Zigzag Editorial Catalogue Grid (Hydrated Dynamically From Live Catalog) -->
+      <div id="productGrid" class="kash-catalog-zigzag-grid"></div>
 
       <!-- No Results Message -->
       <div id="noResultsMsg" class="hidden py-8 px-4 text-center mt-6">
@@ -4454,17 +4688,21 @@
     /* ================= GLOBAL EDITORIAL SCROLL REVEAL & COMPOSITOR ENGINE ================= */
     const revealConfig = {
       once: true,
-      duration: 720,
-      offset: 18,
-      threshold: 0.12,
-      rootMargin: '0px 0px -6% 0px',
+      duration: 640,
+      offset: 14,
+      threshold: [0.35, 0.55],
+      rootMargin: '-8% 0px -18% 0px',
+      settleDelayMs: 110,
       triggerMargin: 48,
-      cardStaggerMs: 90,
-      maxStaggerMs: 360,
-      failsafeMs: 260,
+      cardStaggerMs: 85,
+      maxStaggerMs: 340,
+      failsafeMs: 1400,
     };
 
     let activeRevealObserver = null;
+    let activeTallRevealObserver = null;
+    let pendingRevealTimers = new WeakMap();
+    let pendingRevealSet = new Set();
     let activeRevealTargets = [];
     let unrevealedCount = 0;
     let cachedActiveViewEl = null;
@@ -4582,8 +4820,28 @@
       cachedViewportBottomEdgeEl.classList.toggle('is-hidden', shouldHide);
     }
 
+    function clearPendingRevealTimer(el) {
+      if (!el) return;
+      const tid = pendingRevealTimers.get(el);
+      if (tid) {
+        window.clearTimeout(tid);
+        pendingRevealTimers.delete(el);
+      }
+      pendingRevealSet.delete(el);
+    }
+
+    function clearAllPendingRevealTimers() {
+      pendingRevealSet.forEach(el => {
+        const tid = pendingRevealTimers.get(el);
+        if (tid) window.clearTimeout(tid);
+        pendingRevealTimers.delete(el);
+      });
+      pendingRevealSet.clear();
+    }
+
     function applyRevealedState(el, batchIdx) {
       if (!el || el.classList.contains('is-revealed')) return false;
+      clearPendingRevealTimer(el);
       const rawDelay = el.getAttribute('data-reveal-delay');
       if (rawDelay !== null && rawDelay !== '') {
         const parsedDelay = Number(rawDelay);
@@ -4599,10 +4857,14 @@
       if (activeRevealObserver) {
         activeRevealObserver.unobserve(el);
       }
+      if (activeTallRevealObserver) {
+        activeTallRevealObserver.unobserve(el);
+      }
       return true;
     }
 
     function forceRevealAllRemaining() {
+      clearAllPendingRevealTimers();
       for (let i = 0; i < activeRevealTargets.length; i++) {
         const el = activeRevealTargets[i];
         if (!el.classList.contains('is-revealed')) {
@@ -4610,6 +4872,9 @@
           el.classList.add('is-revealed');
           if (activeRevealObserver) {
             activeRevealObserver.unobserve(el);
+          }
+          if (activeTallRevealObserver) {
+            activeTallRevealObserver.unobserve(el);
           }
         }
       }
@@ -4625,6 +4890,64 @@
       }
     }
 
+    function revealHashTargetAndAncestors() {
+      const rawHash = window.location.hash || '';
+      if (!rawHash || rawHash.length < 2) return;
+      let target = null;
+      try {
+        target = document.getElementById(decodeURIComponent(rawHash.slice(1)));
+      } catch (_err) {}
+      if (!target) return;
+      let node = target;
+      while (node && node !== document.body) {
+        if (node.classList && node.classList.contains('scroll-reveal') && !node.classList.contains('is-revealed')) {
+          node.style.setProperty('--reveal-delay', '0ms');
+          applyRevealedState(node, 0);
+          unrevealedCount = Math.max(0, unrevealedCount - 1);
+        }
+        node = node.parentElement;
+      }
+      target.querySelectorAll('.scroll-reveal:not(.is-revealed)').forEach(el => {
+        el.style.setProperty('--reveal-delay', '0ms');
+        if (applyRevealedState(el, 0)) {
+          unrevealedCount = Math.max(0, unrevealedCount - 1);
+        }
+      });
+    }
+
+    function autoRegisterEditorialReveals(rootEl) {
+      if (!rootEl) return;
+      const selector = 'h1, h2, h3, header, p, details, li, article, .kash-interior-card, .home-editorial-tile, .plug-spec-card, .kash-zigzag-card, .kash-mfg-card, .kash-brand-row, [data-editorial-callout]';
+      const candidates = rootEl.querySelectorAll(selector);
+      for (let i = 0; i < candidates.length; i++) {
+        const el = candidates[i];
+        if (el.classList.contains('scroll-reveal')) continue;
+        if (el.classList.contains('sr-only') || el.classList.contains('hidden') || el.hasAttribute('hidden')) continue;
+        if (el.closest('#homeHeroSection, #menuOverlay, #salesRepWidget, #kashProductOrderBar, #kashLightboxModal, script, style, form, .sr-only')) continue;
+        // Avoid double-nesting opacity: 0 inside an already-registered scroll-reveal node or compact card
+        if (el.parentElement && el.parentElement.closest('.scroll-reveal, details, .kash-zigzag-card, .kash-mfg-card, .kash-brand-row, .kash-product-card')) continue;
+        // Skip empty containers
+        if (!el.textContent || !el.textContent.trim()) continue;
+        el.classList.add('scroll-reveal');
+        el.setAttribute('data-reveal', el.matches('h1, h2, header') ? 'headline' : 'fade-up');
+        el.setAttribute('data-auto-reveal', '1');
+      }
+
+      // Safely allow short sticky editorial heading behavior inside tall containers only
+      const vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      if (vh > 0 && !isPrefersReducedMotion()) {
+        rootEl.querySelectorAll('[data-sticky-editorial], #trust > header, #seoHubBody > header').forEach(head => {
+          const parent = head.parentElement;
+          if (!parent) return;
+          if (parent.scrollHeight > vh * 1.25 && !head.closest('#homeHeroSection')) {
+            head.classList.add('kash-sticky-editorial-head');
+          } else {
+            head.classList.remove('kash-sticky-editorial-head');
+          }
+        });
+      }
+    }
+
     function evaluateScrollReveals() {
       if (unrevealedCount <= 0) return;
       const vh = window.innerHeight || document.documentElement.clientHeight || 0;
@@ -4634,17 +4957,18 @@
         document.body ? document.body.scrollHeight : 0
       );
       const maxScroll = Math.max(0, docHeight - vh);
-      const atPageBottom = maxScroll > 0 && scrollY >= maxScroll - 24;
-      const cutoff = vh + revealConfig.triggerMargin;
+      const atPageBottom = maxScroll > 0 && scrollY >= maxScroll - 32;
       const toReveal = [];
 
-      // Batch all layout reads before DOM writes to avoid layout thrashing
+      // Fail-safe: reveal elements already scrolled past above the reading zone or at page bottom
       for (let i = 0; i < activeRevealTargets.length; i++) {
         const el = activeRevealTargets[i];
         if (el.classList.contains('is-revealed')) continue;
         const rect = el.getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) continue;
-        if (atPageBottom || rect.top <= cutoff) {
+        const alreadyScrolledPast = rect.bottom < vh * 0.25;
+        const tallInView = rect.height > vh * 0.55 && rect.top < vh * 0.88;
+        if (atPageBottom || alreadyScrolledPast || tallInView || (rect.top < vh * 0.86 && rect.bottom > vh * 0.12)) {
           toReveal.push(el);
         }
       }
@@ -10065,14 +10389,15 @@
 
       const toReveal = [];
       if (unrevealedCount > 0 && !prefersReducedMotion) {
-        const atPageBottom = maxScroll > 0 && scrollY >= maxScroll - 24;
-        const cutoff = vh + revealConfig.triggerMargin;
+        const atPageBottom = maxScroll > 0 && scrollY >= maxScroll - 32;
         for (let i = 0; i < activeRevealTargets.length; i++) {
           const el = activeRevealTargets[i];
           if (el.classList.contains('is-revealed')) continue;
           const rect = el.getBoundingClientRect();
           if (rect.width === 0 && rect.height === 0) continue;
-          if (atPageBottom || rect.top <= cutoff) {
+          const alreadyScrolledPast = rect.bottom < vh * 0.25;
+          const tallInView = rect.height > vh * 0.55 && rect.top < vh * 0.88;
+          if (atPageBottom || alreadyScrolledPast || tallInView) {
             toReveal.push(el);
           }
         }
@@ -10146,7 +10471,10 @@
       revealListenersBound = true;
       window.addEventListener('scroll', scheduleScrollRevealEval, { passive: true });
       window.addEventListener('resize', scheduleScrollRevealEval, { passive: true });
-      window.addEventListener('hashchange', scheduleScrollRevealEval, { passive: true });
+      window.addEventListener('hashchange', () => {
+        revealHashTargetAndAncestors();
+        scheduleScrollRevealEval();
+      }, { passive: true });
     }
 
     function initScrollReveals(options) {
@@ -10157,6 +10485,10 @@
       const prefersReducedMotion = isPrefersReducedMotion();
 
       refreshScrollDomCache();
+
+      if (cachedActiveViewEl) {
+        autoRegisterEditorialReveals(cachedActiveViewEl);
+      }
 
       const targets = [];
       if (cachedActiveViewEl) {
@@ -10172,6 +10504,11 @@
         activeRevealObserver.disconnect();
         activeRevealObserver = null;
       }
+      if (activeTallRevealObserver) {
+        activeTallRevealObserver.disconnect();
+        activeTallRevealObserver = null;
+      }
+      clearAllPendingRevealTimers();
       window.cancelAnimationFrame(revealRaf1);
       window.clearTimeout(revealFailsafeTimer);
 
@@ -10198,16 +10535,17 @@
         });
       }
       if (resetProducts && cachedActiveViewEl) {
-        cachedActiveViewEl.querySelectorAll('.kash-product-card.scroll-reveal').forEach(el => {
+        cachedActiveViewEl.querySelectorAll('.kash-product-card.scroll-reveal, .kash-zigzag-card.scroll-reveal').forEach(el => {
           el.classList.remove('is-revealed', 'is-scroll-pending');
           el.style.setProperty('--reveal-delay', '0ms');
         });
       }
 
       const vh = window.innerHeight || document.documentElement.clientHeight || 0;
-      const foldThreshold = vh * 0.94;
+      const foldThreshold = vh * 0.92;
       const immediateReveal = [];
       const pendingObserve = [];
+      const pendingTallObserve = [];
 
       // Read geometry first before mutating classes
       for (let i = 0; i < targets.length; i++) {
@@ -10222,8 +10560,10 @@
         if (el.classList.contains('is-revealed')) {
           continue;
         }
-        if (!isHiddenCard && rect.top < foldThreshold) {
+        if (!isHiddenCard && (rect.top < foldThreshold || rect.bottom < vh * 0.25)) {
           immediateReveal.push(el);
+        } else if (!isHiddenCard && rect.height > vh * 0.55) {
+          pendingTallObserve.push(el);
         } else {
           pendingObserve.push(el);
         }
@@ -10236,27 +10576,48 @@
         el.classList.add('is-revealed');
       }
 
+      const handleReadingZoneEntries = (entries, minRatio) => {
+        let batchIdx = 0;
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const target = entry.target;
+          if (target.classList.contains('is-revealed')) continue;
+          const isTallFallback = minRatio < 0.35;
+          const settled = entry.isIntersecting && (entry.intersectionRatio >= minRatio || isTallFallback);
+          const scrolledPastTop = entry.boundingClientRect.bottom < (window.innerHeight || document.documentElement.clientHeight || 0) * 0.25;
+
+          if (scrolledPastTop) {
+            if (applyRevealedState(target, batchIdx++)) {
+              unrevealedCount = Math.max(0, unrevealedCount - 1);
+            }
+            continue;
+          }
+
+          if (settled) {
+            if (!pendingRevealTimers.has(target)) {
+              const delayIdx = batchIdx++;
+              pendingRevealSet.add(target);
+              const tid = window.setTimeout(() => {
+                pendingRevealTimers.delete(target);
+                pendingRevealSet.delete(target);
+                if (applyRevealedState(target, delayIdx)) {
+                  unrevealedCount = Math.max(0, unrevealedCount - 1);
+                }
+              }, revealConfig.settleDelayMs);
+              pendingRevealTimers.set(target, tid);
+            }
+          } else if (!entry.isIntersecting) {
+            clearPendingRevealTimer(target);
+          }
+        }
+      };
+
       if (pendingObserve.length > 0) {
         for (let i = 0; i < pendingObserve.length; i++) {
           pendingObserve[i].classList.add('is-scroll-pending');
         }
         activeRevealObserver = new window.IntersectionObserver(
-          entries => {
-            let batchIdx = 0;
-            let revealedNow = 0;
-            for (let i = 0; i < entries.length; i++) {
-              const entry = entries[i];
-              if (entry.isIntersecting || entry.boundingClientRect.top < (window.innerHeight || document.documentElement.clientHeight)) {
-                const target = entry.target;
-                if (applyRevealedState(target, batchIdx++)) {
-                  revealedNow++;
-                }
-              }
-            }
-            if (revealedNow > 0) {
-              unrevealedCount = Math.max(0, unrevealedCount - revealedNow);
-            }
-          },
+          entries => handleReadingZoneEntries(entries, 0.35),
           {
             threshold: revealConfig.threshold,
             rootMargin: revealConfig.rootMargin
@@ -10267,7 +10628,25 @@
         }
       }
 
-      unrevealedCount = pendingObserve.length;
+      if (pendingTallObserve.length > 0) {
+        for (let i = 0; i < pendingTallObserve.length; i++) {
+          pendingTallObserve[i].classList.add('is-scroll-pending');
+        }
+        activeTallRevealObserver = new window.IntersectionObserver(
+          entries => handleReadingZoneEntries(entries, 0.08),
+          {
+            threshold: [0.08, 0.2],
+            rootMargin: '-6% 0px -12% 0px'
+          }
+        );
+        for (let i = 0; i < pendingTallObserve.length; i++) {
+          activeTallRevealObserver.observe(pendingTallObserve[i]);
+        }
+      }
+
+      unrevealedCount = pendingObserve.length + pendingTallObserve.length;
+      revealHashTargetAndAncestors();
+      scheduleRevealFailsafe();
       ensureScrollRevealListeners();
       updateScrollParallax();
       const docHeight = Math.max(
@@ -11277,32 +11656,26 @@
               .filter(p => p && (typeof isPlugExcludedForVehicle !== 'function' || !isPlugExcludedForVehicle(p, car.make, car.model)))
           : catalogList.slice(0, 6);
 
-      const cardsHtml = targetPlugs.map(plug => {
+      const cardsHtml = targetPlugs.map((plug, idx) => {
         const label = getMechanicThreadLabel(plug);
         const href = getPlugHref(plug);
         const rawImgs = Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : ['https://iili.io/oHVNlFS.png'];
         const isHondaPlug = String(plug.brand || '').toLowerCase() === 'honda';
         const imgSrc = isHondaPlug && rawImgs[2] ? rawImgs[2] : rawImgs[0];
         const imgAlt = typeof buildPlugSeoImageAlt === 'function' ? buildPlugSeoImageAlt(plug) : `${plug.brand} ${plug.partCode} Spark Plug`;
-        const compatLine = plug.cardCompatCars || (Array.isArray(plug.models) ? plug.models.slice(0, 4).join(', ') : '');
-        const cardPart = plug.cardPartLabel || String(plug.oemNumber || '').replace(/\s*\/\s*/g, ' \u2022 ');
-        const kickerText = `${String(plug.brand || 'OEM').toUpperCase()} OEM${label ? ` \u2022 ${label.toUpperCase()}` : ''}`;
+        const isPriority = idx < 4;
+        const badgeHtml = label ? `<span class="kash-zigzag-badge">${escSeo(label)}</span>` : '';
         return `
-          <a href="${escSeo(href)}" class="kash-product-card overflow-hidden flex flex-col justify-between transition-colors group min-w-0">
-            <div class="flex flex-col min-w-0">
-              <div class="w-full aspect-square bg-[#0D0E11] overflow-hidden flex items-center justify-center">
-                <img src="${escSeo(imgSrc)}" alt="${escSeo(imgAlt)}" loading="lazy" decoding="async" draggable="false" referrerpolicy="no-referrer" class="w-full h-full block object-contain pointer-events-none select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]">
+          <a href="${escSeo(href)}" class="kash-zigzag-card scroll-reveal group" data-reveal="fade-up" data-reveal-delay="${Math.min(270, (idx % 4) * 90)}">
+            <img src="${escSeo(imgSrc)}" alt="${escSeo(imgAlt)}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" draggable="false" referrerpolicy="no-referrer" class="kash-zigzag-card-img">
+            <div class="kash-zigzag-scrim" aria-hidden="true"></div>
+            <div class="kash-zigzag-content">
+              ${badgeHtml}
+              <h3 class="kash-zigzag-title">${escSeo(plug.cardTitle || plug.title)}</h3>
+              <div class="kash-zigzag-meta-row">
+                <span class="kash-zigzag-price">${escSeo(plug.priceLabel)}</span>
+                <span class="kash-zigzag-cta liquid-cta-primary">VIEW SPECS</span>
               </div>
-              <div class="pt-3 px-3 pb-2 sm:pt-4 sm:px-5 sm:pb-2.5 space-y-1.5 min-w-0">
-                <div class="font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400 break-words leading-tight">${escSeo(kickerText)}</div>
-                <h3 class="text-xs sm:text-[15px] font-extrabold uppercase text-white group-hover:text-porscheRed transition-colors leading-snug tracking-tight break-words">${escSeo(plug.cardTitle || plug.title)}</h3>
-                <div class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-silverMuted leading-tight break-words">${escSeo(cardPart)}</div>
-                ${compatLine ? `<p class="text-[11px] sm:text-xs font-normal text-silverMuted leading-snug break-words">Fits: ${escSeo(compatLine)}</p>` : ''}
-              </div>
-            </div>
-            <div class="px-3 pb-3 sm:px-5 sm:pb-5 pt-2 flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-2.5 min-w-0">
-              <span class="text-sm sm:text-lg font-black text-white tracking-tight tabular-nums">${escSeo(plug.priceLabel)}</span>
-              <span class="liquid-cta-primary bg-[#DC143C] group-hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-2.5 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[44px] transition-colors">VIEW SPECS</span>
             </div>
           </a>
         `;
@@ -11348,7 +11721,7 @@
         </header>
         <section class="space-y-4 min-w-0">
           <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-zinc-200 break-words">${escSeo(sectionHeading)}</h2>
-          <div class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 min-w-0">${cardsHtml}</div>
+          <div class="kash-catalog-zigzag-grid min-w-0">${cardsHtml}</div>
         </section>
         <section class="pt-8 border-t border-white/[0.08] space-y-5">
           <h2 class="sr-only">Browse OEM Brands, Vehicles &amp; Ghana Regions</h2>
@@ -12115,6 +12488,10 @@
 
       container.appendChild(summaryCard);
 
+      if (typeof initScrollReveals === 'function') {
+        initScrollReveals({ resetPage: false, resetProducts: false });
+      }
+
       window.requestAnimationFrame(() => {
         const reduced = typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion();
         if (typeof container.scrollIntoView === 'function') {
@@ -12468,11 +12845,21 @@
 
           if (matchesQuery && matchesBrand && matchesHomeCap) {
             card.style.display = '';
+            if (gridId === 'productGrid') {
+              card.classList.toggle('is-zigzag-offset', visibleCount % 2 === 1);
+            }
             visibleCount++;
           } else {
             card.style.display = 'none';
+            if (gridId === 'productGrid') {
+              card.classList.remove('is-zigzag-offset');
+            }
           }
         });
+
+        if (gridId === 'productGrid') {
+          gridEl.classList.add('is-zigzag-managed');
+        }
 
         const noResults = document.getElementById(noResId);
         if (noResults) {
@@ -14226,9 +14613,11 @@
       const makeModelPairs = Array.isArray(plug.models)
         ? plug.models.map(m => `${plug.brand} ${m}`).join(' ')
         : '';
-      const isCatalogueTwoCol = origin === 'catalogue';
+      const isCatalogueZigzag = origin === 'catalogue';
       const card = document.createElement('article');
-      card.className = 'product-item kash-product-card hover-lift scroll-reveal overflow-hidden flex flex-col justify-between group cursor-pointer min-w-0';
+      card.className = isCatalogueZigzag
+        ? 'product-item kash-zigzag-card scroll-reveal group cursor-pointer min-w-0'
+        : 'product-item kash-product-card hover-lift scroll-reveal overflow-hidden flex flex-col justify-between group cursor-pointer min-w-0';
       card.setAttribute('data-reveal', 'fade-up');
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
@@ -14263,19 +14652,85 @@
         }
       });
 
-      const topBlock = document.createElement('div');
-      topBlock.className = 'flex flex-col min-w-0';
-
       const rawImgs = Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : ['https://iili.io/oHVNlFS.png'];
       const isHondaCard = String(plug.brand || '').toLowerCase() === 'honda';
       const primaryCardImg = isHondaCard && rawImgs[2] ? rawImgs[2] : rawImgs[0];
-      const cardImgs = origin === 'home'
-        ? [primaryCardImg]
-        : rawImgs;
-
       const isPriorityImg = typeof cardIndex === 'number'
         ? cardIndex < 4
         : (origin === 'home' && HOME_FEATURED_PLUG_IDS.has(plug.id));
+
+      if (isCatalogueZigzag) {
+        const imgEl = document.createElement('img');
+        imgEl.src = primaryCardImg;
+        imgEl.alt = seoImgAlt;
+        imgEl.loading = isPriorityImg ? 'eager' : 'lazy';
+        imgEl.decoding = 'async';
+        imgEl.draggable = false;
+        imgEl.referrerPolicy = 'no-referrer';
+        imgEl.className = 'kash-zigzag-card-img';
+        card.appendChild(imgEl);
+
+        const scrimEl = document.createElement('div');
+        scrimEl.className = 'kash-zigzag-scrim';
+        scrimEl.setAttribute('aria-hidden', 'true');
+        card.appendChild(scrimEl);
+
+        const overlayEl = document.createElement('div');
+        overlayEl.className = 'kash-zigzag-content';
+
+        if (mechanicLabel) {
+          const badgeEl = document.createElement('span');
+          badgeEl.className = 'kash-zigzag-badge';
+          badgeEl.textContent = mechanicLabel;
+          overlayEl.appendChild(badgeEl);
+        }
+
+        const titleEl = document.createElement('h3');
+        titleEl.className = 'kash-zigzag-title';
+        const titleLink = document.createElement('a');
+        titleLink.href = skuPath;
+        titleLink.className = 'hover:text-white focus:outline-none';
+        titleLink.textContent = plug.cardTitle || plug.title;
+        titleLink.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openPlugDetailModal(plug.id, origin);
+        });
+        titleEl.appendChild(titleLink);
+        overlayEl.appendChild(titleEl);
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'kash-zigzag-meta-row';
+
+        const priceSpan = document.createElement('span');
+        priceSpan.className = 'kash-zigzag-price';
+        priceSpan.textContent = plug.priceLabel;
+
+        const viewCta = document.createElement('a');
+        viewCta.href = skuPath;
+        viewCta.className = 'kash-zigzag-cta liquid-cta-primary';
+        viewCta.textContent = 'VIEW SPECS';
+        viewCta.addEventListener('click', e => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          e.stopPropagation();
+          openPlugDetailModal(plug.id, origin);
+        });
+
+        metaRow.appendChild(priceSpan);
+        metaRow.appendChild(viewCta);
+        overlayEl.appendChild(metaRow);
+        card.appendChild(overlayEl);
+        return card;
+      }
+
+      const topBlock = document.createElement('div');
+      topBlock.className = 'flex flex-col min-w-0';
+
+      const cardImgs = origin === 'home'
+        ? [primaryCardImg]
+        : rawImgs;
 
       const galleryEl = createSwipeGallery(cardImgs, seoImgAlt, {
         isDetail: false,
@@ -14284,9 +14739,7 @@
       topBlock.appendChild(galleryEl);
 
       const content = document.createElement('div');
-      content.className = isCatalogueTwoCol
-        ? 'pt-3 px-3 pb-2 sm:pt-4 sm:px-5 sm:pb-2.5 space-y-1.5 min-w-0'
-        : 'pt-3.5 px-4 pb-2 sm:pt-4 sm:px-5 sm:pb-2.5 space-y-1.5 min-w-0';
+      content.className = 'pt-3.5 px-4 pb-2 sm:pt-4 sm:px-5 sm:pb-2.5 space-y-1.5 min-w-0';
 
       const kickerText = `${String(plug.brand || 'OEM').toUpperCase()} OEM${mechanicLabel ? ` \u2022 ${mechanicLabel.toUpperCase()}` : ''}`;
       const eyebrow = document.createElement('div');
@@ -14294,9 +14747,7 @@
       eyebrow.textContent = kickerText;
 
       const partTitle = document.createElement('h3');
-      partTitle.className = isCatalogueTwoCol
-        ? 'text-xs sm:text-[15px] font-extrabold uppercase text-white leading-snug tracking-tight break-words'
-        : 'text-sm sm:text-[15px] font-extrabold uppercase text-white leading-snug tracking-tight break-words';
+      partTitle.className = 'text-sm sm:text-[15px] font-extrabold uppercase text-white leading-snug tracking-tight break-words';
       const partTitleLink = document.createElement('a');
       partTitleLink.href = skuPath;
       partTitleLink.className = 'hover:text-white focus:outline-none';
@@ -14319,21 +14770,15 @@
       topBlock.appendChild(content);
 
       const footer = document.createElement('div');
-      footer.className = isCatalogueTwoCol
-        ? 'px-3 pb-3 sm:px-5 sm:pb-5 pt-2 flex flex-col items-stretch sm:flex-row sm:items-center sm:justify-between gap-2.5 min-w-0'
-        : 'px-4 pb-4 sm:px-5 sm:pb-5 pt-2.5 flex items-center justify-between gap-3 min-w-0';
+      footer.className = 'px-4 pb-4 sm:px-5 sm:pb-5 pt-2.5 flex items-center justify-between gap-3 min-w-0';
 
       const priceSpan = document.createElement('span');
-      priceSpan.className = isCatalogueTwoCol
-        ? 'text-sm sm:text-lg font-black text-white tracking-tight tabular-nums'
-        : 'text-base sm:text-lg font-black text-white tracking-tight tabular-nums';
+      priceSpan.className = 'text-base sm:text-lg font-black text-white tracking-tight tabular-nums';
       priceSpan.textContent = plug.priceLabel;
 
       const viewCta = document.createElement('a');
       viewCta.href = skuPath;
-      viewCta.className = isCatalogueTwoCol
-        ? 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-2.5 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap w-full sm:w-auto min-h-[44px]'
-        : 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
+      viewCta.className = 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
       viewCta.textContent = 'VIEW SPECS';
       viewCta.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
