@@ -1990,43 +1990,78 @@
       padding-top: 8px;
       padding-bottom: 18px;
     }
-    @media (max-width: 767px) {
+    #homeProductGrid.kash-home-carousel {
+      position: relative;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      gap: 16px;
+      margin-left: -1rem;
+      margin-right: -1rem;
+      padding-left: 1rem;
+      padding-right: 1rem;
+      scroll-padding-left: 1rem;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-x: contain;
+      touch-action: pan-x pan-y;
+    }
+    #homeProductGrid.kash-home-carousel::-webkit-scrollbar {
+      display: none;
+    }
+    #homeProductGrid.kash-home-carousel > .kash-product-card {
+      flex: 0 0 86%;
+      width: 86%;
+      min-width: 86%;
+      max-width: 86%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      touch-action: pan-x pan-y;
+    }
+    #homeProductGrid.kash-home-carousel .kash-gallery {
+      touch-action: pan-x pan-y;
+    }
+    #homeProductGrid.kash-home-carousel img {
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+    }
+    @media (min-width: 640px) {
       #homeProductGrid.kash-home-carousel {
-        position: relative;
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        overflow-y: hidden;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        gap: 14px;
-        margin-left: -1rem;
-        margin-right: -1rem;
-        padding-left: 1rem;
-        padding-right: 1rem;
-        scroll-padding-left: 1rem;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        -webkit-overflow-scrolling: touch;
-        overscroll-behavior-x: contain;
-        touch-action: pan-x pan-y pinch-zoom;
-      }
-      #homeProductGrid.kash-home-carousel::-webkit-scrollbar {
-        display: none;
+        margin-left: 0;
+        margin-right: 0;
+        padding-left: 0;
+        padding-right: 0;
+        scroll-padding-left: 0;
       }
       #homeProductGrid.kash-home-carousel > .kash-product-card {
-        flex: 0 0 84%;
-        width: 84%;
-        min-width: 84%;
-        max-width: 84%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        touch-action: pan-x pan-y pinch-zoom;
+        flex: 0 0 46%;
+        width: 46%;
+        min-width: 46%;
+        max-width: 46%;
       }
-      #homeProductGrid.kash-home-carousel .kash-gallery,
-      #homeProductGrid.kash-home-carousel img {
-        touch-action: pan-x pan-y pinch-zoom;
+    }
+    @media (min-width: 768px) {
+      #homeProductGrid.kash-home-carousel > .kash-product-card {
+        flex: 0 0 32%;
+        width: 32%;
+        min-width: 32%;
+        max-width: 32%;
+      }
+    }
+    @media (min-width: 1024px) {
+      #homeProductGrid.kash-home-carousel > .kash-product-card {
+        flex: 0 0 288px;
+        width: 288px;
+        min-width: 288px;
+        max-width: 288px;
       }
     }
     .kash-home-carousel-dots {
@@ -2645,7 +2680,7 @@
     <div id="home" data-page="home" class="page-view relative z-[2]">
 
       <!-- Porsche-Inspired Editorial Hero (Random OEM on Load) -->
-      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-5 sm:pb-7 bg-[#050505] overflow-hidden">
+      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-10 sm:pb-14 bg-[#050505] overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div id="homeHeroEditorial" class="kash-editorial-hero">
             <div class="kash-editorial-hero-stage">
@@ -2672,9 +2707,9 @@
         </div>
       </section>
 
-      <!-- Visible Indexable Editorial Intro + Direct Search + Random 8-Item OEM Catalog -->
-      <section id="homeCatalogueSection" class="relative z-[2] pt-2 sm:pt-3 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="pb-4 sm:pb-5 mb-4 sm:mb-6 border-b border-white/[0.06] space-y-1.5">
+      <!-- Visible Indexable Editorial Intro + Direct Search + Random 8-Item OEM Swipe Track -->
+      <section id="homeCatalogueSection" class="relative z-[2] pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-white/[0.06] space-y-2.5">
           <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-porscheRed">
             BUY GENUINE NGK &amp; DENSO SPARK PLUGS IN GHANA
           </p>
@@ -2686,7 +2721,7 @@
           </p>
         </div>
 
-        <div class="mb-5 sm:mb-7 scroll-reveal" data-reveal="fade-up">
+        <div class="mb-10 sm:mb-12 scroll-reveal" data-reveal="fade-up">
           <label for="homeCatalogueSearch" class="sr-only">Search by car make, model, or OEM spark plug code</label>
           <div class="relative max-w-2xl">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/70 text-xs pointer-events-none" aria-hidden="true"></i>
@@ -2694,15 +2729,15 @@
           </div>
         </div>
 
-        <div class="flex items-baseline justify-between gap-4 mb-4 sm:mb-5 scroll-reveal" data-reveal="fade-up">
+        <div class="flex items-baseline justify-between gap-4 mb-5 sm:mb-6 scroll-reveal" data-reveal="fade-up">
           <h2 class="text-base sm:text-lg font-bold tracking-tight text-white">Featured OEM Spark Plugs</h2>
           <a href="#catalogue" class="text-xs font-semibold uppercase tracking-[0.08em] text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
             Browse all
           </a>
         </div>
 
-        <!-- Random 8-Item Homepage Grid (2-Col Mobile, 3-4 Col Desktop) -->
-        <div id="homeProductGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5"></div>
+        <!-- Random 8-Item Porsche-Style Horizontal Swipe Track -->
+        <div id="homeProductGrid" class="kash-home-carousel"></div>
 
         <div class="mt-7 sm:mt-9 flex justify-center">
           <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.12em] px-7 py-3 min-h-[48px]">
@@ -13588,7 +13623,7 @@
       if (!opts.isDetail) {
         const singleWrap = document.createElement('div');
         const gallery = document.createElement('div');
-        gallery.className = 'kash-gallery rounded-t-2xl overflow-hidden flex items-center justify-center';
+        gallery.className = 'kash-gallery aspect-square bg-[#0D0E11] rounded-t-2xl overflow-hidden flex items-center justify-center';
 
         const img = document.createElement('img');
         img.src = imgs[0];
@@ -13602,7 +13637,7 @@
           img.fetchPriority = 'high';
         }
         img.referrerPolicy = 'no-referrer';
-        img.className = 'w-full h-auto block object-contain pointer-events-none select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]';
+        img.className = 'w-full h-full block object-contain pointer-events-none select-none transition-transform duration-500 ease-out group-hover:scale-[1.03]';
         gallery.appendChild(img);
 
         singleWrap.appendChild(gallery);
@@ -13814,7 +13849,7 @@
       const makeModelPairs = Array.isArray(plug.models)
         ? plug.models.map(m => `${plug.brand} ${m}`).join(' ')
         : '';
-      const isCatalogueTwoCol = origin === 'home' || origin === 'catalogue';
+      const isCatalogueTwoCol = origin === 'catalogue';
       const card = document.createElement('article');
       card.className = 'product-item kash-product-card hover-lift scroll-reveal overflow-hidden flex flex-col justify-between group cursor-pointer min-w-0';
       card.setAttribute('data-reveal', 'fade-up');
