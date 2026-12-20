@@ -2541,25 +2541,30 @@
       }
     }
     #homeShopByPlugBrand {
-      padding: 40px 20px max(88px, calc(env(safe-area-inset-bottom, 0px) + 76px));
+      padding: 72px 20px max(112px, calc(env(safe-area-inset-bottom, 0px) + 96px));
     }
     #homeShopByPlugBrand .kash-brand-header {
-      margin-bottom: 24px;
+      margin-bottom: 44px;
     }
     .kash-brand-rows {
       display: flex;
       flex-direction: column;
-      row-gap: 36px;
+      row-gap: 72px;
     }
     .kash-brand-row {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 14px;
+      gap: 24px;
       width: 100%;
       min-height: 0;
-      padding-bottom: 4px;
+      padding-top: 12px;
+      padding-bottom: 20px;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
       text-decoration: none;
     }
     .kash-brand-media {
@@ -2569,8 +2574,7 @@
       aspect-ratio: 4 / 3;
       box-sizing: border-box;
       isolation: isolate;
-      background-color: #0b0b0d;
-      background-image: radial-gradient(ellipse 78% 72% at 50% 48%, #16161b 0%, #0b0b0d 62%, #050505 100%);
+      background: transparent;
       border: none;
       border-radius: 0;
       box-shadow: none;
@@ -2578,8 +2582,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: clamp(12px, 2.6vw, 24px);
+      padding: 0;
       overflow: hidden;
+      -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 64%, rgba(0, 0, 0, 0.86) 79%, rgba(0, 0, 0, 0) 100%);
+      mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 64%, rgba(0, 0, 0, 0.86) 79%, rgba(0, 0, 0, 0) 100%);
     }
     .kash-brand-media::after {
       content: "";
@@ -2588,9 +2594,7 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 84% 80% at 50% 50%, rgba(5, 5, 5, 0) 56%, rgba(5, 5, 5, 0.42) 82%, #050505 100%),
-        linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 14%, rgba(5, 5, 5, 0) 86%, rgba(5, 5, 5, 0.72) 100%),
-        linear-gradient(90deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 14%, rgba(5, 5, 5, 0) 86%, rgba(5, 5, 5, 0.55) 100%);
+        radial-gradient(ellipse 90% 88% at 50% 50%, rgba(5, 5, 5, 0) 66%, rgba(5, 5, 5, 0.36) 86%, #050505 100%);
     }
     .kash-brand-media-img {
       position: relative;
@@ -2603,7 +2607,15 @@
       border: none;
       outline: none;
       box-shadow: none;
-      filter: brightness(0.96) contrast(1.04);
+      filter: brightness(0.98) contrast(1.04);
+      -webkit-mask-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%);
+      mask-composite: intersect;
       transform: scale(1) translate3d(0, 0, 0);
       transform-origin: center center;
       will-change: transform;
@@ -2618,7 +2630,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 18px;
     }
     .kash-brand-cta-white {
       display: inline-flex;
@@ -2628,7 +2640,7 @@
       max-width: 100%;
       min-height: 44px;
       padding: 12px 20px;
-      margin-top: 2px;
+      margin-top: 6px;
       border: none;
       border-radius: 0px;
       outline: none;
@@ -2649,7 +2661,7 @@
     }
     @media (hover: hover) and (pointer: fine) {
       .kash-brand-row:hover .kash-brand-media-img {
-        filter: brightness(1.01) contrast(1.05);
+        filter: brightness(1.02) contrast(1.05);
       }
       .kash-brand-row:hover .kash-brand-cta-white {
         filter: brightness(1.04);
@@ -2658,20 +2670,21 @@
     }
     @media (min-width: 640px) {
       #homeShopByPlugBrand {
-        padding: clamp(80px, 12vh, 132px) 28px clamp(104px, 16vh, 168px);
+        padding: clamp(96px, 14vh, 148px) 28px clamp(124px, 18vh, 188px);
       }
       #homeShopByPlugBrand .kash-brand-header {
-        margin-bottom: clamp(44px, 7vh, 72px);
+        margin-bottom: clamp(56px, 8vh, 84px);
       }
       .kash-brand-rows {
-        row-gap: clamp(56px, 10vh, 96px);
+        row-gap: clamp(80px, 12vh, 124px);
       }
       .kash-brand-row {
         flex-direction: row;
         align-items: center;
-        gap: 44px;
+        gap: 52px;
         min-height: min(62svh, 540px);
-        padding-bottom: 12px;
+        padding-top: 20px;
+        padding-bottom: 24px;
       }
       .kash-brand-row--reverse {
         flex-direction: row-reverse;
@@ -2682,23 +2695,25 @@
       }
       .kash-brand-copy {
         flex: 1 1 0%;
-        gap: 20px;
+        gap: 24px;
       }
     }
     @media (min-width: 1024px) {
       #homeShopByPlugBrand {
-        padding: clamp(92px, 13vh, 144px) 32px clamp(120px, 16vh, 180px);
+        padding: clamp(112px, 15vh, 168px) 32px clamp(140px, 18vh, 204px);
       }
       .kash-brand-row {
-        gap: 64px;
+        gap: 72px;
         min-height: min(68svh, 620px);
+        padding-top: 24px;
+        padding-bottom: 28px;
       }
       .kash-brand-media {
         flex: 0 0 56%;
         max-width: 680px;
       }
       .kash-brand-copy {
-        gap: 22px;
+        gap: 26px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
