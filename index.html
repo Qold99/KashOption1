@@ -6,16 +6,17 @@
   <meta name="google-site-verification" content="4S5CfgSapiMri3H9hrZAMW-SLzm_N8JxD9vIdPVGL4A" />
   <title>Genuine OEM Spark Plugs &amp; Auto Parts in Ghana | KASH OPTION</title>
 
-  <meta name="description" content="Buy genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified Toyota, Honda, Hyundai &amp; Kia fitment with fast Accra &amp; nationwide delivery.">
+  <meta name="description" content="Buy 100% genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified fitment for Toyota, Honda, Hyundai, Kia &amp; Toyota engines with fast Accra &amp; nationwide delivery.">
   <meta name="keywords" content="Genuine OEM spark plugs and auto parts in Ghana, NGK spark plugs Ghana, DENSO spark plugs Ghana, Toyota spark plugs Ghana, Honda spark plugs Ghana, Hyundai MOBIS spark plugs Ghana, Toyota engines for sale in Ghana, Wholesale auto parts Ghana, Kash Option, mrkash.net">
   <meta name="author" content="KASH OPTION">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://mrkash.net/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 
   <!-- Open Graph / Meta -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Genuine OEM Spark Plugs &amp; Auto Parts in Ghana | KASH OPTION">
-  <meta property="og:description" content="Buy genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified Toyota, Honda, Hyundai &amp; Kia fitment with fast Accra &amp; nationwide delivery.">
+  <meta property="og:description" content="Buy 100% genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified fitment for Toyota, Honda, Hyundai, Kia &amp; Toyota engines with fast Accra &amp; nationwide delivery.">
   <meta property="og:image" content="https://iili.io/oHVNlFS.png">
   <meta property="og:url" content="https://mrkash.net/">
   <meta property="og:site_name" content="KASH OPTION &bull; GHANA">
@@ -23,7 +24,7 @@
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Genuine OEM Spark Plugs &amp; Auto Parts in Ghana | KASH OPTION">
-  <meta name="twitter:description" content="Buy genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified Toyota, Honda, Hyundai &amp; Kia fitment with fast Accra &amp; nationwide delivery.">
+  <meta name="twitter:description" content="Buy 100% genuine NGK, DENSO &amp; MOBIS OEM spark plugs in Ghana (GH₵400+). Verified fitment for Toyota, Honda, Hyundai, Kia &amp; Toyota engines with fast Accra &amp; nationwide delivery.">
   <meta name="twitter:image" content="https://iili.io/oHVNlFS.png">
 
   <!-- Favicon -->
@@ -1363,11 +1364,11 @@
       pointer-events: none;
     }
     #salesRepWidget.is-product-detail-offset {
-      bottom: 1rem;
+      bottom: max(1rem, env(safe-area-inset-bottom, 0px));
       right: 1rem;
     }
     #salesRepWidget.is-product-detail-offset.is-order-bar-docked {
-      bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+      bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
     }
     .sales-avatar-launcher {
       position: relative;
@@ -1962,94 +1963,231 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    /* ================= PORSCHE-INSPIRED EDITORIAL HERO & MOBILE CATALOG CAROUSEL ================= */
-    .kash-editorial-hero {
+    /* ================= 4-CAR ANIMATED HERO SLIDER (RIGHT-TO-LEFT MOTION) ================= */
+    @keyframes kashCarKenBurns {
+      0% {
+        transform: scale(1) translate3d(1%, 0, 0);
+      }
+      100% {
+        transform: scale(1.065) translate3d(-1.6%, -0.8%, 0);
+      }
+    }
+    @keyframes kashHeroProgressFill {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .kash-hero-slider {
       position: relative;
+      width: 100%;
+      min-height: clamp(540px, calc(100svh - 68px), 780px);
+      background-color: #050505;
+      overflow: hidden;
+      isolation: isolate;
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    @media (min-width: 768px) {
+      .kash-hero-slider {
+        min-height: clamp(580px, 84svh, 780px);
+      }
+    }
+    .kash-hero-track {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      transform: translate3d(0%, 0, 0);
+      transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .kash-hero-track.is-dragging {
+      transition: none !important;
+    }
+    .kash-hero-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      min-height: inherit;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      min-height: calc(100svh - 92px);
+      justify-content: flex-end;
+      overflow: hidden;
       background-color: #050505;
-      overflow: clip;
+    }
+    .kash-hero-slide-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .kash-hero-slide-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      transform: scale(1.01) translate3d(0, 0, 0);
+      will-change: transform;
+    }
+    .kash-hero-slide.is-active .kash-hero-slide-img {
+      animation: kashCarKenBurns 6.4s ease-out forwards;
+    }
+    .kash-hero-slide-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 5, 0.36) 0%, rgba(5, 5, 5, 0) 24%, rgba(5, 5, 5, 0.14) 50%, rgba(5, 5, 5, 0.84) 79%, #050505 100%);
+    }
+    .kash-hero-slide-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 20px 68px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
     @media (min-width: 640px) {
-      .kash-editorial-hero {
-        min-height: 540px;
+      .kash-hero-slide-content {
+        padding: 0 32px 76px;
+        gap: 14px;
       }
     }
     @media (min-width: 1024px) {
-      .kash-editorial-hero {
-        min-height: 580px;
+      .kash-hero-slide-content {
+        padding: 0 40px 84px;
       }
     }
-    .kash-editorial-hero-stage {
-      position: relative;
-      flex: 1 1 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 16px 0;
-      z-index: 1;
+    .kash-hero-controls {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 22px;
+      z-index: 4;
+      pointer-events: none;
     }
-    .kash-editorial-hero-media {
+    .kash-hero-controls-inner {
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 20px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      width: min(74vw, 316px);
-      aspect-ratio: 1 / 1;
-      margin: 0 auto;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (min-width: 640px) {
+      .kash-hero-controls-inner {
+        padding: 0 32px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .kash-hero-controls-inner {
+        padding: 0 40px;
+      }
+    }
+    .kash-hero-dots {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+    .kash-hero-dot {
+      position: relative;
+      width: 34px;
+      height: 24px;
+      padding: 0;
       border: none;
-      outline: none;
-      box-shadow: none;
-      background-color: transparent;
-      text-decoration: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
     @media (min-width: 640px) {
-      .kash-editorial-hero-media {
-        width: min(44vw, 360px);
+      .kash-hero-dot {
+        width: 48px;
       }
     }
-    @media (min-width: 1024px) {
-      .kash-editorial-hero-media {
-        width: 392px;
-      }
-    }
-    .kash-editorial-hero-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
+    .kash-hero-dot-track {
+      position: relative;
       display: block;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      user-select: none;
-      -webkit-user-drag: none;
-      transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+      height: 2px;
+      background-color: rgba(255, 255, 255, 0.24);
+      overflow: hidden;
     }
-    @media (hover: hover) and (pointer: fine) {
-      .kash-editorial-hero-media:hover .kash-editorial-hero-img {
-        transform: scale(1.02);
-      }
-    }
-    .kash-editorial-hero-vignette {
+    .kash-hero-dot-fill {
       position: absolute;
       inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      background:
-        radial-gradient(circle at 50% 38%, rgba(255, 255, 255, 0.04) 0%, rgba(220, 20, 60, 0.05) 36%, rgba(5, 5, 5, 0) 68%),
-        linear-gradient(180deg, rgba(5, 5, 5, 0) 48%, rgba(5, 5, 5, 0.6) 74%, #050505 98%);
+      display: block;
+      background-color: #DC143C;
+      transform-origin: left center;
+      transform: scaleX(0);
     }
-    .kash-editorial-hero-copy {
-      position: relative;
-      z-index: 3;
-      max-width: 38rem;
-      padding-top: 8px;
-      padding-bottom: 18px;
+    .kash-hero-dot.is-complete .kash-hero-dot-fill {
+      transform: scaleX(1);
     }
+    .kash-hero-dot.is-active .kash-hero-dot-fill {
+      animation: kashHeroProgressFill 5.2s linear forwards;
+    }
+    .kash-hero-slider.is-paused .kash-hero-dot.is-active .kash-hero-dot-fill,
+    .kash-hero-slider.is-paused .kash-hero-slide.is-active .kash-hero-slide-img {
+      animation-play-state: paused;
+    }
+    .kash-hero-arrows {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .kash-hero-arrow {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(5, 5, 5, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+    .kash-hero-arrow:hover {
+      background-color: #DC143C;
+      border-color: #DC143C;
+    }
+    .kash-hero-arrow:focus-visible,
+    .kash-hero-dot:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    .kash-hero-counter {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    /* ================= FEATURED OEM SPARK PLUGS — NEAR-FULL-SCREEN SWIPE GALLERY ================= */
     #homeProductGrid.kash-home-carousel {
       position: relative;
       display: flex;
@@ -2059,13 +2197,13 @@
       overflow-y: hidden;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      gap: 16px;
+      gap: clamp(18px, 3vw, 32px);
       margin-left: -1rem;
       margin-right: -1rem;
       padding-left: 1rem;
       padding-right: 1rem;
       scroll-padding-left: 1rem;
-      padding-bottom: 6px;
+      padding-bottom: 12px;
       border: none;
       outline: none;
       box-shadow: none;
@@ -2081,16 +2219,21 @@
       height: 0;
     }
     #homeProductGrid.kash-home-carousel > .kash-product-card {
-      flex: 0 0 86%;
-      width: 86%;
-      min-width: 86%;
-      max-width: 86%;
-      scroll-snap-align: start;
+      flex: 0 0 92%;
+      width: 92%;
+      min-width: 92%;
+      max-width: 92%;
+      min-height: min(74svh, 580px);
+      scroll-snap-align: center;
       scroll-snap-stop: always;
       touch-action: pan-x pan-y;
+      background-color: #08090B;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 0px;
     }
-    #homeProductGrid.kash-home-carousel .kash-gallery {
+    #homeProductGrid.kash-home-carousel > .kash-product-card .kash-gallery {
       touch-action: pan-x pan-y;
+      background-color: #08090B;
     }
     #homeProductGrid.kash-home-carousel img {
       pointer-events: none;
@@ -2107,26 +2250,21 @@
         scroll-padding-left: 0;
       }
       #homeProductGrid.kash-home-carousel > .kash-product-card {
-        flex: 0 0 46%;
-        width: 46%;
-        min-width: 46%;
-        max-width: 46%;
-      }
-    }
-    @media (min-width: 768px) {
-      #homeProductGrid.kash-home-carousel > .kash-product-card {
-        flex: 0 0 32%;
-        width: 32%;
-        min-width: 32%;
-        max-width: 32%;
+        flex: 0 0 74%;
+        width: 74%;
+        min-width: 74%;
+        max-width: 74%;
+        min-height: min(72svh, 620px);
+        scroll-snap-align: start;
       }
     }
     @media (min-width: 1024px) {
       #homeProductGrid.kash-home-carousel > .kash-product-card {
-        flex: 0 0 288px;
-        width: 288px;
-        min-width: 288px;
-        max-width: 288px;
+        flex: 0 0 clamp(400px, 38vw, 490px);
+        width: clamp(400px, 38vw, 490px);
+        min-width: clamp(400px, 38vw, 490px);
+        max-width: clamp(400px, 38vw, 490px);
+        min-height: 600px;
       }
     }
     .kash-home-carousel-dots {
@@ -2135,20 +2273,15 @@
       align-items: center;
       justify-content: center;
       max-width: 100%;
-      gap: 4px 3px;
-      margin-top: 14px;
-    }
-    @media (min-width: 768px) {
-      .kash-home-carousel-dots {
-        display: none !important;
-      }
+      gap: 4px 4px;
+      margin-top: 22px;
     }
     .kash-home-carousel-dot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 12px;
-      height: 18px;
+      width: 18px;
+      height: 22px;
       padding: 0;
       border: none;
       background: transparent;
@@ -2158,121 +2291,23 @@
     }
     .kash-home-carousel-dot-pip {
       display: block;
-      width: 5px;
-      height: 5px;
-      border-radius: 9999px;
+      width: 6px;
+      height: 2px;
       background-color: rgba(255, 255, 255, 0.24);
       transition: width 240ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease;
     }
     .kash-home-carousel-dot.is-active .kash-home-carousel-dot-pip {
-      width: 12px;
+      width: 18px;
       background-color: #DC143C;
     }
-    /* Porsche-Style Staggered Zigzag 2-Column Manufacturer Grid */
-    #homeManufacturerGrid.kash-mfg-zigzag-grid {
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      align-items: start;
-      gap: 14px;
-      padding-bottom: 10px;
-      width: 100%;
-    }
-    .kash-mfg-card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      min-height: 235px;
-      overflow: hidden;
-      background-color: #0D0E11;
-      text-decoration: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-    #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
-      margin-top: 28px;
-    }
-    .kash-mfg-card-img {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-user-drag: none;
-      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    @media (hover: hover) and (pointer: fine) {
-      .kash-mfg-card:hover .kash-mfg-card-img {
-        transform: scale(1.04);
-      }
-    }
-    .kash-mfg-scrim {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0) 20%, rgba(5, 5, 5, 0.56) 58%, rgba(5, 5, 5, 0.96) 100%);
-    }
-    .kash-mfg-content {
-      position: relative;
-      z-index: 2;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 8px;
-      width: 100%;
-      min-width: 0;
-    }
-    @media (min-width: 640px) {
-      #homeManufacturerGrid.kash-mfg-zigzag-grid {
-        gap: 20px;
-        padding-bottom: 14px;
-      }
-      #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
-        margin-top: 40px;
-      }
-      .kash-mfg-card {
-        aspect-ratio: 4 / 5;
-        min-height: 320px;
-      }
-      .kash-mfg-content {
-        padding: 20px;
-        gap: 10px;
-      }
-    }
-    @media (min-width: 1024px) {
-      #homeManufacturerGrid.kash-mfg-zigzag-grid {
-        gap: 26px;
-        padding-bottom: 18px;
-      }
-      #homeManufacturerGrid.kash-mfg-zigzag-grid > .kash-mfg-card:nth-child(even) {
-        margin-top: 52px;
-      }
-      .kash-mfg-card {
-        aspect-ratio: 4 / 5;
-        min-height: 390px;
-      }
-      .kash-mfg-content {
-        padding: 24px;
-        gap: 12px;
-      }
-    }
-    /* Category & Brand Views: Alternating Side-by-Side Editorial Rows (No Text Over Images) */
+    /* Category & Brand Views: Ultra-Spacious Alternating Side-by-Side Editorial Rows */
     .kash-editorial-list {
       display: flex;
       flex-direction: column;
-      row-gap: clamp(44px, 7vw, 72px);
-      padding-bottom: 48px;
+      row-gap: clamp(64px, 10vh, 112px);
+      padding: 20px 0 88px;
       width: 100%;
-      max-width: 880px;
+      max-width: 920px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -2281,9 +2316,9 @@
       display: flex;
       flex-direction: row;
       align-items: center;
-      gap: 16px;
+      gap: clamp(18px, 4vw, 32px);
       width: 100%;
-      padding: 4px 0;
+      padding: 12px 0;
       background: transparent;
       border: none;
       border-radius: 0;
@@ -2298,8 +2333,8 @@
     }
     .kash-editorial-row-media {
       position: relative;
-      flex: 0 0 42%;
-      max-width: 220px;
+      flex: 0 0 44%;
+      max-width: 240px;
       aspect-ratio: 1 / 1;
       background-color: transparent;
       border: none;
@@ -2338,7 +2373,7 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 7px;
+      gap: 10px;
     }
     .kash-editorial-row-badge {
       display: inline-flex;
@@ -2376,7 +2411,7 @@
       word-break: break-word;
     }
     .kash-editorial-row-price {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 900;
       letter-spacing: -0.02em;
       color: #FFFFFF;
@@ -2384,9 +2419,9 @@
       white-space: nowrap;
     }
     .kash-editorial-row-cta {
-      min-height: 40px;
-      padding: 10px 15px;
-      margin-top: 2px;
+      min-height: 44px;
+      padding: 11px 17px;
+      margin-top: 4px;
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.12em;
@@ -2409,54 +2444,55 @@
     }
     @media (min-width: 640px) {
       .kash-editorial-list {
-        padding-bottom: 56px;
-      }
-      .kash-editorial-row {
-        gap: 26px;
-      }
-      .kash-editorial-row-media {
-        flex: 0 0 38%;
-        max-width: 260px;
-      }
-      .kash-editorial-row-copy {
-        gap: 10px;
-      }
-      .kash-editorial-row-badge {
-        font-size: 10px;
-      }
-      .kash-editorial-row-title {
-        font-size: 18px;
-      }
-      .kash-editorial-row-oem {
-        font-size: 11px;
-      }
-      .kash-editorial-row-price {
-        font-size: 20px;
-      }
-      .kash-editorial-row-cta {
-        min-height: 44px;
-        padding: 11px 19px;
-      }
-    }
-    @media (min-width: 1024px) {
-      .kash-editorial-list {
-        padding-bottom: 64px;
+        padding: 28px 0 96px;
       }
       .kash-editorial-row {
         gap: 36px;
+        padding: 16px 0;
       }
       .kash-editorial-row-media {
-        flex: 0 0 34%;
+        flex: 0 0 40%;
         max-width: 280px;
       }
       .kash-editorial-row-copy {
         gap: 12px;
       }
+      .kash-editorial-row-badge {
+        font-size: 10px;
+      }
       .kash-editorial-row-title {
-        font-size: 21px;
+        font-size: 19px;
+      }
+      .kash-editorial-row-oem {
+        font-size: 11px;
       }
       .kash-editorial-row-price {
+        font-size: 21px;
+      }
+      .kash-editorial-row-cta {
+        min-height: 44px;
+        padding: 12px 20px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .kash-editorial-list {
+        padding: 36px 0 112px;
+      }
+      .kash-editorial-row {
+        gap: 48px;
+      }
+      .kash-editorial-row-media {
+        flex: 0 0 38%;
+        max-width: 320px;
+      }
+      .kash-editorial-row-copy {
+        gap: 14px;
+      }
+      .kash-editorial-row-title {
         font-size: 22px;
+      }
+      .kash-editorial-row-price {
+        font-size: 23px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2465,34 +2501,33 @@
         transform: none !important;
       }
     }
-    /* Shop by Spark Plug Brand: borderless alternating left/right editorial rows */
+    /* Shop by Spark Plug Brand: near-full-screen borderless gallery showcases */
     #homeShopByPlugBrand {
-      padding: 56px 20px 96px;
+      padding: clamp(72px, 12vh, 128px) 20px clamp(96px, 16vh, 160px);
     }
     #homeShopByPlugBrand .kash-brand-header {
-      margin-bottom: 36px;
+      margin-bottom: clamp(56px, 9vh, 96px);
     }
     .kash-brand-rows {
       display: flex;
       flex-direction: column;
-      gap: 48px;
+      row-gap: clamp(80px, 14vh, 140px);
     }
     .kash-brand-row {
       display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 20px;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 28px;
       width: 100%;
-      padding-bottom: 10px;
+      min-height: min(68svh, 580px);
+      padding-bottom: 12px;
       text-decoration: none;
-    }
-    .kash-brand-row--reverse {
-      flex-direction: row-reverse;
     }
     .kash-brand-media {
       position: relative;
-      flex: 0 0 44%;
-      max-width: 460px;
+      width: 100%;
+      max-width: 100%;
       aspect-ratio: 4 / 3;
       background-color: transparent;
       border: none;
@@ -2517,12 +2552,12 @@
       transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
     }
     .kash-brand-copy {
-      flex: 1 1 0%;
+      width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 12px;
+      gap: 16px;
     }
     .kash-brand-cta-white {
       display: inline-flex;
@@ -2530,8 +2565,8 @@
       justify-content: center;
       width: fit-content;
       max-width: 100%;
-      min-height: 36px;
-      padding: 9px 14px;
+      min-height: 44px;
+      padding: 12px 20px;
       margin-top: 4px;
       border: none;
       border-radius: 0px;
@@ -2539,9 +2574,9 @@
       background: linear-gradient(115deg, #ffffff 0%, #f1f3f5 48%, #d8dde2 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
       color: #050505;
-      font-size: 10px;
+      font-size: 11px;
       font-weight: 800;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       line-height: 1;
       text-transform: uppercase;
       white-space: nowrap;
@@ -2549,11 +2584,11 @@
     }
     .kash-brand-row:focus-visible {
       outline: 2px solid rgba(255, 255, 255, 0.85);
-      outline-offset: 4px;
+      outline-offset: 6px;
     }
     @media (hover: hover) and (pointer: fine) {
       .kash-brand-row:hover .kash-brand-media-img {
-        transform: scale(1.04);
+        transform: scale(1.035);
       }
       .kash-brand-row:hover .kash-brand-cta-white {
         filter: brightness(1.04);
@@ -2562,46 +2597,40 @@
     }
     @media (min-width: 640px) {
       #homeShopByPlugBrand {
-        padding: 64px 24px 104px;
-      }
-      #homeShopByPlugBrand .kash-brand-header {
-        margin-bottom: 44px;
-      }
-      .kash-brand-rows {
-        gap: 60px;
+        padding: clamp(80px, 12vh, 132px) 28px clamp(104px, 16vh, 168px);
       }
       .kash-brand-row {
-        gap: 28px;
-        padding-bottom: 12px;
+        flex-direction: row;
+        align-items: center;
+        gap: 44px;
+        min-height: min(62svh, 540px);
+      }
+      .kash-brand-row--reverse {
+        flex-direction: row-reverse;
       }
       .kash-brand-media {
-        flex: 0 0 42%;
+        flex: 0 0 54%;
+        max-width: 620px;
       }
       .kash-brand-copy {
-        gap: 14px;
-      }
-      .kash-brand-cta-white {
-        font-size: 11px;
-        min-height: 40px;
-        padding: 10px 18px;
+        flex: 1 1 0%;
+        gap: 20px;
       }
     }
     @media (min-width: 1024px) {
       #homeShopByPlugBrand {
-        padding: 72px 32px 112px;
-      }
-      .kash-brand-rows {
-        gap: 72px;
+        padding: clamp(92px, 13vh, 144px) 32px clamp(120px, 16vh, 180px);
       }
       .kash-brand-row {
-        gap: 36px;
-        padding-bottom: 14px;
+        gap: 64px;
+        min-height: min(68svh, 620px);
       }
       .kash-brand-media {
-        flex: 0 0 40%;
+        flex: 0 0 56%;
+        max-width: 680px;
       }
       .kash-brand-copy {
-        gap: 16px;
+        gap: 22px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -2806,16 +2835,21 @@
       .sales-status-dot::after,
       .sales-avatar-online-dot::after,
       .sales-typing-dots span,
-      .kash-editorial-hero-img,
-      .kash-mfg-card-img,
+      .kash-hero-slide-img,
+      .kash-hero-dot-fill,
       .hero-crimson-ambient-glow {
         animation: none !important;
         animation-play-state: paused !important;
       }
-      .kash-editorial-hero-img,
-      .kash-mfg-card-img {
+      .kash-hero-track {
+        transition: none !important;
+      }
+      .kash-hero-slide-img {
         transition: none !important;
         transform: none !important;
+      }
+      .kash-hero-dot.is-active .kash-hero-dot-fill {
+        transform: scaleX(1) !important;
       }
       #homeProductGrid.kash-home-carousel {
         scroll-behavior: auto !important;
@@ -2869,7 +2903,7 @@
     #product-detail .kash-pd-overlay-inner {
       max-width: 72rem;
       margin: 0 auto;
-      padding: 0 16px calc(108px + env(safe-area-inset-bottom, 0px));
+      padding: 0 16px calc(136px + env(safe-area-inset-bottom, 0px));
       opacity: 0;
       transform: translate3d(0, 12px, 0);
       transition:
@@ -2889,8 +2923,9 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      padding: max(14px, env(safe-area-inset-top, 0px)) 0 12px;
-      margin-bottom: 16px;
+      padding-top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 24px);
+      padding-bottom: 14px;
+      margin-bottom: 24px;
     }
     @media (min-width: 640px) {
       #product-detail .kash-pd-overlay-inner {
@@ -2937,7 +2972,7 @@
     /* ================= PORSCHE-STYLE STICKY GALLERY & GLIDING PRODUCT SHEET ================= */
     #plugDetailGalleryWrap {
       position: sticky;
-      top: 58px;
+      top: calc(var(--header-height, 88px) + env(safe-area-inset-top, 0px) + 64px);
       z-index: 1;
       max-width: 100%;
     }
@@ -2945,7 +2980,7 @@
       position: relative;
       z-index: 2;
       background-color: #050505;
-      padding-top: 8px;
+      padding-top: 24px;
     }
     .kash-product-detail-sheet::before {
       content: "";
@@ -3077,7 +3112,7 @@
       "@id": "https://mrkash.net/#store",
       "name": "Kash Option",
       "alternateName": ["Mr Kash", "mrkash.net"],
-      "url": "https://mrkash.net",
+      "url": "https://mrkash.net/",
       "image": "https://iili.io/oHVNlFS.png",
       "logo": "https://mrkash.net/logo.png",
       "telephone": "+233240118846",
@@ -3138,8 +3173,8 @@
       "@id": "https://mrkash.net/#organization",
       "name": "Kash Option",
       "alternateName": ["Mr Kash", "mrkash.net"],
-      "url": "https://mrkash.net",
-      "logo": "https://iili.io/oHVNlFS.png",
+      "url": "https://mrkash.net/",
+      "logo": "https://mrkash.net/logo.png",
       "email": "info@mrkash.net",
       "sameAs": [
         "https://www.instagram.com/kashoption_/",
@@ -3164,7 +3199,7 @@
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": "https://mrkash.net/#website",
-      "url": "https://mrkash.net",
+      "url": "https://mrkash.net/",
       "name": "Kash Option",
       "alternateName": "MrKash"
     },
@@ -3209,6 +3244,75 @@
     }
   ]
   </script>
+
+  <!-- Technical JSON-LD Structured Data: Complete Model/Year Fitment OfferCatalog (Toyota, Honda, Hyundai & Kia) -->
+  <script id="kashFitmentCatalogJsonLd" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoPartsStore",
+    "@id": "https://mrkash.net/#fitment-catalog",
+    "name": "Kash Option",
+    "url": "https://mrkash.net/",
+    "areaServed": "GH",
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Genuine OEM Spark Plug Model & Year Fitment Catalog (Ghana)",
+      "itemListElement": [
+        {
+          "@type": "OfferCatalog",
+          "name": "Toyota Spark Plugs Ghana (DENSO OEM)",
+          "itemListElement": [
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-corolla-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Corolla Spark Plugs (2000-2008) — 16 Short", "sku": "90919-01210", "mpn": "SK20R11", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO SK20R11 (90919-01210) 16 Short spark plug for 2000-2008 Toyota Corolla 1ZZ-FE / 1NZ-FE in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-corolla-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Corolla Spark Plugs (2009-2021) — 14 Long", "sku": "90919-01253", "mpn": "SC20HR11 / SC16HR11", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO SC20HR11 (90919-01253) and SC16HR11 (90919-01275) 14 Long spark plugs for 2009-2021 Toyota Corolla 2ZR-FE / 1ZR-FE in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "600", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-corolla-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Corolla Spark Plugs (2020-2026) — 14 Long", "sku": "90919-01289", "mpn": "FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO FC16HR-Q8 (90919-01289) 14 Long spark plug for 2020-2026 Toyota Corolla Dynamic Force M20A-FKS in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-camry-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Camry Spark Plugs (2000-2017) — 16 Short / 16 Long", "sku": "90919-01233", "mpn": "SK20R11 / SK16R11 / SK16HR11 / SK20HR11", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO OEM spark plugs for Toyota Camry 2000-2011 (16 Short SK20R11/SK16R11) and 2007-2017 2AR-FE/2GR-FE (16 Long SK16HR11/SK20HR11) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "600", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-camry-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Camry Spark Plugs (2018-2026) — 14 Long", "sku": "90919-01289", "mpn": "FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO FC16HR-Q8 (90919-01289) 14 Long spark plug for 2018-2026 Toyota Camry A25A-FKS in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-highlander-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Highlander Spark Plugs (2001-2026)", "sku": "90919-01191", "mpn": "SK20R11 / SK20HR11 / FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Toyota Highlander 2001-2007 (16 Short SK20R11, GH₵400), 2008-2019 (16 Long SK20HR11, GH₵400), and 2020-2026 A25A-FXS (14 Long FC16HR-Q8, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-land-cruiser-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Land Cruiser & Prado Spark Plugs (2000-2023)", "sku": "90919-01191", "mpn": "SK20R11 / SK20HR11", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Petrol Toyota Land Cruiser & Prado 2000-2007 (16 Short SK20R11) and 2008-2023 1GR-FE/2TR-FE/3UR-FE (16 Long SK20HR11) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-avalon-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Avalon Spark Plugs (2000-2024)", "sku": "90919-01191", "mpn": "SK20R11 / SK20HR11 / SC20HR11 / FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Toyota Avalon 2000-2004 (16 Short SK20R11), 2005-2018 V6 (16 Long SK20HR11), 2013-2018 2AR-FXE (14 Long SC20HR11), and 2019-2024 (14 Long FC16HR-Q8, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-rav4-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota RAV4 Spark Plugs (2000-2026)", "sku": "90919-01233", "mpn": "SK20R11 / SK16HR11 / SC20HR11 / FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Toyota RAV4 2000-2008 (16 Short SK20R11), 2009-2018 (16 Long SK16HR11 / SK20HR11 & 14 Long SC20HR11), and 2019-2026 (14 Long FC16HR-Q8, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-vitz-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Vitz & Yaris Spark Plugs (1999-2026)", "sku": "90919-01240", "mpn": "SK16R11 / SC16HR11 / FC16HR-Q8", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Toyota Vitz / Yaris 1999-2015 (16 Short SK16R11, GH₵400), 2014-2020 1NR/2NR (14 Long SC16HR11, GH₵400), and 2020-2026 M15A-FKS (14 Long FC16HR-Q8, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/toyota-hilux-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Toyota Hilux Petrol Spark Plugs (2TR-FE / 1GR-FE) — 16 Long", "sku": "90919-01191", "mpn": "SK20HR11", "brand": { "@type": "Brand", "name": "DENSO" }, "description": "Genuine DENSO SK20HR11 (90919-01191) 16 Long spark plug for petrol Toyota Hilux 2TR-FE 2.7L & 1GR-FE 4.0L V6 in Ghana." } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Honda Spark Plugs Ghana (NGK OEM)",
+          "itemListElement": [
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/honda-civic-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Honda Civic Spark Plugs (2006-2026)", "sku": "IZFR6K-11S", "mpn": "IZFR6K-11S / 12290-5A2-A01 / 12290-5PA-A01", "brand": { "@type": "Brand", "name": "NGK" }, "description": "Honda Civic 1.8L 2006-2015 (16 Short IZFR6K-11S, GH₵400), 2012-2025 1.8L/2.0L (14 Long 12290-5A2-A01, GH₵600), and 1.5T/2.0T 2016-2026 (14 Long 12290-5PA-A01, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "600", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/honda-accord-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Honda Accord Spark Plugs (1.5T / 2.0 / 2.4L / V6, 2003-2026)", "sku": "12290-5A2-A01", "mpn": "IZFR6K-11S / 12290-5A2-A01 / 12290-6A0-A01 / 12290-R70-A01", "brand": { "@type": "Brand", "name": "NGK" }, "description": "Honda Accord 2003-2012 2.4L (16 Short IZFR6K-11S, GH₵400), 2013-2017 2.4L (14 Long 12290-5A2-A01, GH₵600), 2018-2026 1.5T/2.0T (14 Long 12290-6A0-A01 GH₵700 / 12290-5PA-A01 GH₵600), and 2008-2017 V6 (16 Long 12290-R70-A01, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "600", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/honda-cr-v-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Honda CR-V Spark Plugs (2002-2026)", "sku": "12290-5PA-A01", "mpn": "IZFR6K-11S / 12290-5A2-A01 / 12290-5PA-A01", "brand": { "@type": "Brand", "name": "NGK" }, "description": "Honda CR-V 2002-2014 2.4L (16 Short IZFR6K-11S, GH₵400), 2015-2019 2.4L (14 Long 12290-5A2-A01, GH₵600), and 2017-2026 1.5T (14 Long 12290-5PA-A01, GH₵600)." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "600", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/honda-fit-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Honda Fit / Jazz Spark Plugs (2007-2025)", "sku": "12290-5R0-003", "mpn": "IZFR6K-11S / 12290-5R0-003", "brand": { "@type": "Brand", "name": "NGK" }, "description": "Honda Fit / Jazz 2007-2013 L15A7 (16 Short IZFR6K-11S, GH₵400) and 2014-2025 L15B1 (14 Long 12290-5R0-003, GH₵600)." } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Hyundai Spark Plugs Ghana (MOBIS OEM)",
+          "itemListElement": [
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-elantra-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Elantra Spark Plugs (2000-2025)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060 / 18846-11070 / 18867-09095", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Elantra 2000-2010 (16 Short 27410-37100), 2011-2024 (14 Long 18846-10060 / 18846-11070), and 1.6T (14 Long 18867-09095) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-veloster-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Veloster Spark Plugs (2012-2024)", "sku": "18846-11070", "mpn": "18846-10060 / 18846-11070 / 18867-09095", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Veloster 14 Long MOBIS OEM spark plugs for 1.6L, 2.0L and 1.6T T-GDI in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-santa-fe-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Santa Fe Spark Plugs (2000-2023)", "sku": "18846-11070", "mpn": "27410-37100 / 18846-11070", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Santa Fe 2000-2010 (16 Short 27410-37100) and 2011-2023 (14 Long 18846-11070) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-sonata-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Sonata Spark Plugs (2000-2023)", "sku": "18846-11070", "mpn": "27410-37100 / 18846-11070", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Sonata 2000-2010 (16 Short 27410-37100) and 2011-2023 (14 Long 18846-11070) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-tucson-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Tucson Spark Plugs (2005-2024)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060 / 18846-11070 / 18867-09095", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Tucson 2005-2009 (16 Short 27410-37100) and 2010-2024 (14 Long 18846-10060 / 18846-11070 / 18867-09095) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-kona-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Kona Spark Plugs (2018-2025)", "sku": "18867-09095", "mpn": "18867-09095 / 18846-11070", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Kona 1.6T (14 Long 18867-09095) and 2.0L (14 Long 18846-11070) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/hyundai-accent-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Hyundai Accent Spark Plugs (2000-2024)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Hyundai Accent 2000-2011 (16 Short 27410-37100) and 2012-2024 (14 Long 18846-10060) in Ghana." } }
+          ]
+        },
+        {
+          "@type": "OfferCatalog",
+          "name": "Kia Spark Plugs Ghana (MOBIS OEM)",
+          "itemListElement": [
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/kia-morning-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Kia Morning & Picanto Spark Plugs (All Years)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Kia Morning & Picanto spark plugs (16 Short 27410-37100 / 14 Long 18846-10060) matched by chassis in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/kia-sportage-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Kia Sportage Spark Plugs (2005-2025)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060 / 18846-11070 / 18867-09095", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Kia Sportage 2005-2010 (16 Short 27410-37100) and 2011-2025 (14 Long 18846-10060 / 18846-11070 / 18867-09095) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/kia-optima-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Kia Optima / K5 Spark Plugs (2001-2024)", "sku": "18846-11070", "mpn": "27410-37100 / 18846-11070", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Kia Optima / K5 2001-2010 (16 Short 27410-37100) and 2011-2024 (14 Long 18846-11070) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/kia-rio-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Kia Rio Spark Plugs (2005-2024)", "sku": "18846-10060", "mpn": "27410-37100 / 18846-10060", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Kia Rio 2005-2011 (16 Short 27410-37100) and 2012-2024 (14 Long 18846-10060) in Ghana." } },
+            { "@type": "Offer", "priceCurrency": "GHS", "price": "400", "availability": "https://schema.org/InStock", "url": "https://mrkash.net/cars/kia-seltos-spark-plugs-ghana", "itemOffered": { "@type": "Product", "name": "Kia Seltos Spark Plugs (2020-2025)", "sku": "18867-09095", "mpn": "18867-09095 / 18846-10060 / 18846-11070", "brand": { "@type": "Brand", "name": "MOBIS" }, "description": "Kia Seltos 1.6T (14 Long 18867-09095) and non-turbo variants (14 Long 18846-10060 / 18846-11070) in Ghana." } }
+          ]
+        }
+      ]
+    }
+  }
+  </script>
 </head>
 
 <body class="selection:bg-porscheRed selection:text-white">
@@ -3225,7 +3329,7 @@
 
         <!-- Left Icon: Hero Spark Plug Emblem Framed by Persistent Crimson Ring -->
         <a href="#home" onclick="closeMenu()" class="island-icon-badge w-9 h-9 sm:w-10 sm:h-10 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none" aria-label="KASH OPTION Home">
-          <img src="https://iili.io/oHVNlFS.png" alt="KASH OPTION Genuine Spark Plugs" referrerpolicy="no-referrer" class="w-full h-full object-contain filter contrast-125 brightness-110 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+          <img src="https://iili.io/oHVNlFS.png" width="40" height="40" alt="KASH OPTION Genuine Spark Plugs" referrerpolicy="no-referrer" class="w-full h-full object-contain filter contrast-125 brightness-110 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
         </a>
 
         <!-- Center Brand Title & Tagline (Balanced Across All Screen Sizes) -->
@@ -3315,149 +3419,178 @@
     <!-- ================= ISOLATED LANDING PAGE ================= -->
     <div id="home" data-page="home" class="page-view relative z-[2]">
 
-      <!-- Porsche-Inspired Editorial Hero (Random OEM on Load) -->
-      <section id="homeHeroSection" class="relative z-[2] pt-[74px] sm:pt-[84px] pb-10 sm:pb-14 bg-[#050505] overflow-x-clip">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div id="homeHeroEditorial" class="kash-editorial-hero">
-            <div class="kash-editorial-hero-stage">
-              <a id="heroEditorialMediaLink" href="/products/honda-12290-r70-a01" class="kash-editorial-hero-media" aria-label="View Honda 12290-R70-A01 Genuine OEM Spark Plug">
-                <img id="heroEditorialImg" src="https://iili.io/oKBYfFj.jpg" alt="Honda 12290-R70-A01 Genuine OEM Spark Plug" loading="eager" fetchpriority="high" decoding="async" draggable="false" referrerpolicy="no-referrer" class="kash-editorial-hero-img">
-              </a>
-            </div>
-            <div class="kash-editorial-hero-vignette" aria-hidden="true"></div>
-            <div class="kash-editorial-hero-copy">
-              <p id="heroEditorialKicker" class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-300 mb-2">
-                HONDA OEM &bull; 16 LONG
-              </p>
-              <h1 id="heroEditorialHeadline" class="headline-editorial text-[28px] min-[400px]:text-[32px] sm:text-[42px] lg:text-[48px] font-black uppercase leading-[1.04] tracking-[-0.025em] text-white mb-3.5 sm:mb-4" style="text-wrap: balance;">
-                12290-R70-A01.
-              </h1>
-              <div class="mb-3 sm:mb-3.5">
-                <a id="heroViewSpecsBtn" href="/products/honda-12290-r70-a01" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.12em] px-5 py-3 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[44px]">VIEW SPECS</a>
+      <!-- 1. Hero: Animated 4-Car Manufacturer Showcase (Right-to-Left Motion) -->
+      <section id="homeHeroSection" class="relative z-[2] bg-[#050505] overflow-x-clip">
+        <div id="homeHeroCarSlider" class="kash-hero-slider" role="region" aria-roledescription="carousel" aria-label="Shop Genuine Spark Plugs by Vehicle Manufacturer">
+          <div id="homeHeroCarTrack" class="kash-hero-track">
+            <article class="kash-hero-slide is-active" data-hero-slide="0" aria-roledescription="slide" aria-label="1 of 4: Toyota">
+              <div class="kash-hero-slide-media">
+                <img src="./Toyotacorolla.png" width="1200" height="900" alt="Genuine DENSO OEM spark plugs for Toyota Corolla, Camry, RAV4, Vitz, Yaris and Hilux in Ghana" loading="eager" fetchpriority="high" decoding="async" draggable="false" class="kash-hero-slide-img">
               </div>
-              <p id="heroEditorialSubtitle" class="text-[12px] sm:text-[13px] text-metallicSilver font-normal leading-snug truncate max-w-md sm:max-w-lg">
-                Accord V6, Odyssey, Pilot &amp; Ridgeline &bull; GH&#8373;600
-              </p>
+              <div class="kash-hero-slide-scrim" aria-hidden="true"></div>
+              <div class="kash-hero-slide-content">
+                <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
+                  OEM IGNITION &bull; STARTING FROM GH&#8373;400
+                </p>
+                <h2 class="headline-editorial text-[40px] min-[400px]:text-[48px] sm:text-[64px] lg:text-[76px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
+                  TOYOTA
+                </h2>
+                <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
+                  Corolla, Camry, RAV4, Vitz &amp; Hilux.
+                </p>
+                <a href="/brands/toyota-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP TOYOTA</a>
+              </div>
+            </article>
+
+            <article class="kash-hero-slide" data-hero-slide="1" aria-roledescription="slide" aria-label="2 of 4: Honda">
+              <div class="kash-hero-slide-media">
+                <img src="./Hondaaccord.png" width="1200" height="900" alt="Genuine NGK Laser Iridium OEM spark plugs for Honda Civic, Accord, CR-V, HR-V and Fit in Ghana" loading="eager" decoding="async" draggable="false" class="kash-hero-slide-img">
+              </div>
+              <div class="kash-hero-slide-scrim" aria-hidden="true"></div>
+              <div class="kash-hero-slide-content">
+                <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
+                  OEM IGNITION &bull; STARTING FROM GH&#8373;400
+                </p>
+                <h2 class="headline-editorial text-[40px] min-[400px]:text-[48px] sm:text-[64px] lg:text-[76px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
+                  HONDA
+                </h2>
+                <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
+                  Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.
+                </p>
+                <a href="/brands/honda-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP HONDA</a>
+              </div>
+            </article>
+
+            <article class="kash-hero-slide" data-hero-slide="2" aria-roledescription="slide" aria-label="3 of 4: Hyundai">
+              <div class="kash-hero-slide-media">
+                <img src="./Hyundaielantra.png" width="1200" height="900" alt="Genuine Hyundai MOBIS OEM spark plugs for Elantra, Sonata, Tucson, Kona and Accent in Ghana" loading="eager" decoding="async" draggable="false" class="kash-hero-slide-img">
+              </div>
+              <div class="kash-hero-slide-scrim" aria-hidden="true"></div>
+              <div class="kash-hero-slide-content">
+                <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
+                  OEM IGNITION &bull; STARTING FROM GH&#8373;400
+                </p>
+                <h2 class="headline-editorial text-[40px] min-[400px]:text-[48px] sm:text-[64px] lg:text-[76px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
+                  HYUNDAI
+                </h2>
+                <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
+                  Elantra, Sonata, Tucson, Kona &amp; Accent.
+                </p>
+                <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP HYUNDAI</a>
+              </div>
+            </article>
+
+            <article class="kash-hero-slide" data-hero-slide="3" aria-roledescription="slide" aria-label="4 of 4: Kia">
+              <div class="kash-hero-slide-media">
+                <img src="./Kiasoul.png" width="1200" height="900" alt="Genuine Kia MOBIS OEM spark plugs for Sportage, Optima, Rio, Morning, Picanto and Seltos in Ghana" loading="eager" decoding="async" draggable="false" class="kash-hero-slide-img">
+              </div>
+              <div class="kash-hero-slide-scrim" aria-hidden="true"></div>
+              <div class="kash-hero-slide-content">
+                <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.18em] text-zinc-300">
+                  OEM IGNITION &bull; STARTING FROM GH&#8373;400
+                </p>
+                <h2 class="headline-editorial text-[40px] min-[400px]:text-[48px] sm:text-[64px] lg:text-[76px] font-black uppercase leading-[0.94] tracking-[-0.03em] text-white">
+                  KIA
+                </h2>
+                <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
+                  Sportage, Optima, Rio, Picanto &amp; Seltos.
+                </p>
+                <a href="/brands/kia-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP KIA</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="kash-hero-controls">
+            <div class="kash-hero-controls-inner">
+              <div class="flex items-center gap-4">
+                <div class="kash-hero-dots" role="tablist" aria-label="Vehicle manufacturer slides">
+                  <button type="button" class="kash-hero-dot is-active" role="tab" aria-selected="true" aria-label="Show Toyota slide" data-hero-dot="0">
+                    <span class="kash-hero-dot-track"><span class="kash-hero-dot-fill"></span></span>
+                  </button>
+                  <button type="button" class="kash-hero-dot" role="tab" aria-selected="false" aria-label="Show Honda slide" data-hero-dot="1">
+                    <span class="kash-hero-dot-track"><span class="kash-hero-dot-fill"></span></span>
+                  </button>
+                  <button type="button" class="kash-hero-dot" role="tab" aria-selected="false" aria-label="Show Hyundai slide" data-hero-dot="2">
+                    <span class="kash-hero-dot-track"><span class="kash-hero-dot-fill"></span></span>
+                  </button>
+                  <button type="button" class="kash-hero-dot" role="tab" aria-selected="false" aria-label="Show Kia slide" data-hero-dot="3">
+                    <span class="kash-hero-dot-track"><span class="kash-hero-dot-fill"></span></span>
+                  </button>
+                </div>
+                <span id="homeHeroCounter" class="kash-hero-counter hidden sm:inline">01 / 04</span>
+              </div>
+              <div class="kash-hero-arrows">
+                <button type="button" id="homeHeroPrevBtn" class="kash-hero-arrow" aria-label="Previous vehicle manufacturer">
+                  <span aria-hidden="true">&larr;</span>
+                </button>
+                <button type="button" id="homeHeroNextBtn" class="kash-hero-arrow" aria-label="Next vehicle manufacturer">
+                  <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Visible Indexable Editorial Intro + Direct Search + Random 8-Item OEM Swipe Track -->
-      <section id="homeCatalogueSection" class="relative z-[2] pt-4 sm:pt-6 pb-12 sm:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div class="pb-10 sm:pb-12 mb-10 sm:mb-12 border-b border-white/[0.06] space-y-2.5 scroll-reveal" data-reveal="fade-up">
-          <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.12em] text-porscheRed">
-            BUY GENUINE NGK &amp; DENSO SPARK PLUGS IN GHANA
+      <!-- 2. Featured OEM Spark Plugs (Large Near-Full-Screen Swipe Track) -->
+      <section id="homeCatalogueSection" class="relative z-[2] pt-16 sm:pt-24 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="pb-12 sm:pb-16 mb-12 sm:mb-16 border-b border-white/[0.06] space-y-3 scroll-reveal" data-reveal="fade-up">
+          <p class="font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed">
+            BUY GENUINE NGK, DENSO &amp; MOBIS SPARK PLUGS IN GHANA
           </p>
-          <h2 class="headline-editorial text-[15.5px] min-[375px]:text-[17px] min-[414px]:text-[18.5px] sm:text-[26px] font-extrabold uppercase leading-[1.15] tracking-[0.02em] text-white max-w-2xl">
+          <h1 class="headline-editorial text-[22px] min-[390px]:text-[25px] sm:text-[34px] lg:text-[40px] font-black uppercase leading-[1.08] tracking-[-0.02em] text-white max-w-3xl">
             GENUINE OEM SPARK PLUGS &amp; AUTO PARTS IN GHANA.
-          </h2>
-          <p class="text-[12px] sm:text-[13px] text-metallicSilver font-normal leading-snug max-w-2xl">
-            Shop genuine NGK, DENSO and MOBIS spark plugs at competitive wholesale prices. Fast nationwide delivery, with express service in Accra and Tema.
+          </h1>
+          <p class="text-[13px] sm:text-[14px] text-metallicSilver font-normal leading-relaxed max-w-2xl">
+            Shop genuine NGK, DENSO and MOBIS spark plugs starting from GH&#8373;400. Fast nationwide delivery, with express service in Accra and Tema.
           </p>
         </div>
 
-        <div class="mb-10 sm:mb-12 scroll-reveal" data-reveal="fade-up">
+        <div class="mb-14 sm:mb-20 scroll-reveal" data-reveal="fade-up">
           <label for="homeCatalogueSearch" class="sr-only">Search by car make, model, or OEM spark plug code</label>
           <div class="relative max-w-2xl">
             <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/70 text-xs pointer-events-none" aria-hidden="true"></i>
-            <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, SC20HR11, 18846-10060)..." class="w-full bg-[#141518] border border-white/[0.08] focus:border-porscheRed focus:ring-1 focus:ring-porscheRed text-white rounded-lg pl-10 pr-4 py-3 text-base outline-none transition-colors placeholder:text-silverMuted/60 placeholder:text-xs">
+            <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, SC20HR11, 18846-10060)..." class="w-full bg-[#141518] border border-white/[0.08] focus:border-porscheRed focus:ring-1 focus:ring-porscheRed text-white rounded-none pl-10 pr-4 py-3.5 text-base outline-none transition-colors placeholder:text-silverMuted/60 placeholder:text-xs">
           </div>
         </div>
 
-        <div class="flex items-baseline justify-between gap-4 mb-5 sm:mb-6 scroll-reveal" data-reveal="fade-up">
-          <h2 class="text-base sm:text-lg font-bold tracking-tight text-white">Featured OEM Spark Plugs</h2>
-          <a href="#catalogue" class="text-xs font-semibold uppercase tracking-[0.08em] text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
-            Browse all
+        <div class="flex items-baseline justify-between gap-4 mb-8 sm:mb-10 scroll-reveal" data-reveal="fade-up">
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-porscheRed mb-1.5">Curated OEM Stock</p>
+            <h2 class="text-xl sm:text-3xl font-extrabold uppercase tracking-tight text-white">Featured OEM Spark Plugs</h2>
+          </div>
+          <a href="#catalogue" class="text-[11px] font-semibold uppercase tracking-[0.1em] text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0">
+            Browse all &rarr;
           </a>
         </div>
 
-        <!-- Random 8-Item Porsche-Style Horizontal Swipe Track -->
+        <!-- Near-Full-Screen Horizontal Swipe Track -->
         <div id="homeProductGrid" class="kash-home-carousel"></div>
+        <div id="homeProductCarouselDots" class="kash-home-carousel-dots" role="tablist" aria-label="Featured spark plug slides"></div>
 
-        <div class="mt-7 sm:mt-9 flex justify-center scroll-reveal" data-reveal="fade-up">
-          <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.12em] px-7 py-3 min-h-[48px]">
+        <div class="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-4 scroll-reveal" data-reveal="fade-up">
+          <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.14em] px-8 py-3.5 min-h-[48px]">
             <span>View All OEM Spark Plugs</span>
           </a>
+          <a href="#fitment-finder" class="inline-flex items-center justify-center rounded-none border border-white/20 hover:border-white text-white text-xs font-bold uppercase tracking-[0.12em] px-7 py-3.5 min-h-[48px] transition-colors">
+            Chassis / VIN Finder
+          </a>
         </div>
 
-        <div id="homeNoResultsMsg" class="hidden py-8 px-4 text-center mt-6">
+        <div id="homeNoResultsMsg" class="hidden py-10 px-4 text-center mt-8">
           <p class="text-white font-bold text-sm mb-2">No Matching Spark Plug Found</p>
-          <p class="text-silverMuted text-xs mb-4">Send your 17-digit chassis number to confirm exact OEM stock and price.</p>
+          <p class="text-silverMuted text-xs mb-5">Send your 17-digit chassis number to confirm exact OEM stock and price.</p>
           <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20want%20to%20verify%20spark%20plug%20availability%20by%20Chassis%20VIN." target="_blank" rel="noopener noreferrer" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px]">
             Verify Chassis / VIN on WhatsApp
           </a>
         </div>
       </section>
 
-      <!-- Shop by Vehicle Manufacturer -->
-      <section id="homeShopByMake" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
-        <div class="mb-6 sm:mb-8 flex flex-col gap-1.5 scroll-reveal" data-reveal="fade-up">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed">Vehicle Fitment</p>
-          <div class="flex flex-nowrap items-baseline justify-between gap-2 min-w-0">
-            <h2 class="headline-editorial text-[clamp(0.60rem,2.68vw,1.5rem)] sm:text-2xl font-extrabold uppercase tracking-[0.02em] text-white whitespace-nowrap leading-tight min-w-0">Shop by Vehicle Manufacturer</h2>
-            <a href="#fitment-finder" class="text-[9.5px] min-[390px]:text-[10px] sm:text-xs font-semibold text-silverMuted hover:text-white transition-colors whitespace-nowrap shrink-0 leading-tight">
-              Chassis / VIN Finder &rarr;
-            </a>
-          </div>
-        </div>
-
-        <div id="homeManufacturerGrid" class="kash-mfg-zigzag-grid" aria-label="Shop genuine spark plugs by vehicle manufacturer">
-          <a href="/brands/toyota-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
-            <img src="./Toyotacorolla.png" width="640" height="800" alt="Genuine DENSO OEM spark plugs for Toyota Corolla, Camry, RAV4, Vitz, Yaris and Hilux in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
-            <div class="kash-mfg-scrim" aria-hidden="true"></div>
-            <div class="kash-mfg-content">
-              <div class="space-y-1 min-w-0">
-                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Toyota</h3>
-                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Corolla, Camry, RAV4, Vitz &amp; Hilux.</p>
-              </div>
-              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP TOYOTA</span>
-            </div>
-          </a>
-
-          <a href="/brands/honda-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
-            <img src="./Hondaaccord.png" width="640" height="800" alt="Genuine NGK Laser Iridium OEM spark plugs for Honda Civic, Accord, CR-V, HR-V and Fit in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
-            <div class="kash-mfg-scrim" aria-hidden="true"></div>
-            <div class="kash-mfg-content">
-              <div class="space-y-1 min-w-0">
-                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Honda</h3>
-                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.</p>
-              </div>
-              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HONDA</span>
-            </div>
-          </a>
-
-          <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
-            <img src="./Hyundaielantra.png" width="640" height="800" alt="Genuine Hyundai MOBIS OEM spark plugs for Elantra, Sonata, Tucson, Kona and Accent in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
-            <div class="kash-mfg-scrim" aria-hidden="true"></div>
-            <div class="kash-mfg-content">
-              <div class="space-y-1 min-w-0">
-                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Hyundai</h3>
-                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Elantra, Sonata, Tucson, Kona &amp; Accent.</p>
-              </div>
-              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP HYUNDAI</span>
-            </div>
-          </a>
-
-          <a href="/brands/kia-spark-plugs-ghana" class="kash-mfg-card group scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
-            <img src="./Kiasoul.png" width="640" height="800" alt="Genuine Kia MOBIS OEM spark plugs for Sportage, Optima, Rio, Morning, Picanto and Seltos in Ghana" loading="eager" decoding="async" draggable="false" class="kash-mfg-card-img object-cover w-full h-full">
-            <div class="kash-mfg-scrim" aria-hidden="true"></div>
-            <div class="kash-mfg-content">
-              <div class="space-y-1 min-w-0">
-                <h3 class="headline-editorial text-lg sm:text-2xl font-extrabold uppercase tracking-tight text-white">Kia</h3>
-                <p class="text-[11px] sm:text-xs text-zinc-200 leading-snug">Sportage, Optima, Rio, Picanto &amp; Seltos.</p>
-              </div>
-              <span class="liquid-cta-primary text-white text-[9.5px] sm:text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 sm:px-5 py-2.5 inline-flex items-center justify-center min-h-[44px]">SHOP KIA</span>
-            </div>
-          </a>
-        </div>
-      </section>
-
-      <!-- Shop by Spark Plug Brand -->
+      <!-- 3. Shop by Spark Plug Brand (Near-Full-Screen Gallery Showcase) -->
       <section id="homeShopByPlugBrand" class="relative z-[2] max-w-7xl mx-auto border-t border-white/[0.08]">
         <div class="kash-brand-header scroll-reveal" data-reveal="fade-up">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Tier-1 Manufacturers</p>
-          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Shop by Spark Plug Brand</h2>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-porscheRed mb-2">Tier-1 Manufacturers</p>
+          <h2 class="text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">Shop by Spark Plug Brand</h2>
         </div>
 
         <div class="kash-brand-rows">
@@ -3466,9 +3599,10 @@
               <img src="./ngk.png" width="640" height="480" alt="Genuine NGK Laser Iridium and Platinum spark plugs for Honda and Nissan engines in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
             <div class="kash-brand-copy">
-              <div class="space-y-1.5 sm:space-y-2 min-w-0">
-                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">NGK Spark Plugs</h3>
-                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
+              <div class="space-y-2.5 min-w-0">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Japan OEM Ignition</p>
+                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">NGK Spark Plugs</h3>
+                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE NGK</span>
             </div>
@@ -3479,9 +3613,10 @@
               <img src="./denso.png" width="640" height="480" alt="Genuine DENSO SC/SK/FC series and Iridium TT spark plugs for Toyota vehicles in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
             <div class="kash-brand-copy">
-              <div class="space-y-1.5 sm:space-y-2 min-w-0">
-                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">DENSO Spark Plugs</h3>
-                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
+              <div class="space-y-2.5 min-w-0">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Toyota Factory Spec</p>
+                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">DENSO Spark Plugs</h3>
+                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE DENSO</span>
             </div>
@@ -3492,9 +3627,10 @@
               <img src="./mobis.png" width="640" height="480" alt="Genuine Hyundai and Kia MOBIS OEM factory-sealed spark plugs verified by 14 Long and 16 Short spec in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
             <div class="kash-brand-copy">
-              <div class="space-y-1.5 sm:space-y-2 min-w-0">
-                <h3 class="headline-editorial text-sm sm:text-xl lg:text-2xl font-extrabold uppercase tracking-tight text-white leading-tight">MOBIS Genuine OEM</h3>
-                <p class="text-[11px] sm:text-sm text-silverMuted leading-relaxed max-w-md">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
+              <div class="space-y-2.5 min-w-0">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Korea Factory-Sealed</p>
+                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">MOBIS Genuine OEM</h3>
+                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE MOBIS</span>
             </div>
@@ -3594,42 +3730,42 @@
         </div>
 
         <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
+          <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>How do I confirm the exact spark plug for my Toyota, Honda, Hyundai or Kia?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-2.5 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
-              Search above by model or OEM code, use our <a href="#fitment-finder" class="text-white underline underline-offset-4">Chassis Fitment Finder</a>, or share your 17-character VIN in Kash Auto Bot.
+            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+              We stock matched OEM spark plugs for all years of Toyota Corolla, Vitz, Camry, RAV4 &amp; Hilux, Honda Civic, Accord, CR-V &amp; Fit, Hyundai Elantra, Sonata, Tucson, Kona &amp; Accent, and Kia Sportage, Optima, Rio, Picanto &amp; Seltos. Search above by model or OEM code, use our <a href="#fitment-finder" class="text-white underline underline-offset-4">Chassis Fitment Finder</a>, or share your 17-character VIN in Kash Auto Bot.
             </p>
           </details>
 
-          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
+          <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>How are your spark plugs protected against counterfeits?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-2.5 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
               We source exclusively from authorized Tier-1 export supply lines. Uninstalled factory defects reported within 48 hours qualify for immediate replacement.
             </p>
           </details>
 
-          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
+          <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>What are your delivery timelines across Ghana?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-2.5 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
               Accra &amp; Tema rider dispatch takes 30&ndash;45 minutes; regional parcel orders to Kumasi, Takoradi, Cape Coast, Tamale and beyond leave same-day via VIP or STC.
             </p>
           </details>
 
-          <details class="home-faq-item py-4 scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
+          <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
             <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
               <span>Do workshops and spare-parts shops get wholesale pricing?</span>
               <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-2.5 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
               Yes. Trade pricing starts at 10 sets (40 pieces) or 25 sets (100 pieces) through our <a href="/wholesale-spark-plugs-ghana" class="text-white underline underline-offset-4">Wholesale Trade Portal</a>.
             </p>
           </details>
@@ -3645,34 +3781,34 @@
           "mainEntity": [
             {
               "@type": "Question",
-              "name": "How do I confirm the exact spark plug for my Toyota, Honda, Hyundai or Kia in Ghana?",
+              "name": "How do I confirm the exact spark plug for my Toyota, Honda, Hyundai or Kia?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Use the search bar above by car model or OEM code, open our Chassis Fitment Finder, or share your 17-character VIN in Kash Auto Bot before dispatch."
+                "text": "We stock matched OEM spark plugs for all years of Toyota Corolla, Vitz, Camry, RAV4 & Hilux, Honda Civic, Accord, CR-V & Fit, Hyundai Elantra, Sonata, Tucson, Kona & Accent, and Kia Sportage, Optima, Rio, Picanto & Seltos. Search above by model or OEM code, use our Chassis Fitment Finder, or share your 17-character VIN in Kash Auto Bot."
               }
             },
             {
               "@type": "Question",
-              "name": "Are your NGK, DENSO and MOBIS spark plugs 100% factory original?",
+              "name": "How are your spark plugs protected against counterfeits?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Every pack is sourced directly from authorized Tier-1 export supply lines with verified resistor ratings and laser-welded tips. Uninstalled factory defects reported within 48 hours qualify for immediate replacement."
+                "text": "We source exclusively from authorized Tier-1 export supply lines. Uninstalled factory defects reported within 48 hours qualify for immediate replacement."
               }
             },
             {
               "@type": "Question",
-              "name": "How fast is delivery in Accra, Tema, Kumasi and other regions?",
+              "name": "What are your delivery timelines across Ghana?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Deliveries within Accra and Tema take 30-45 minutes by rider. Regional orders across Kumasi, Takoradi, Cape Coast, Tamale, and all 16 regions ship same-day via VIP or STC parcel services."
+                "text": "Accra & Tema rider dispatch takes 30–45 minutes; regional parcel orders to Kumasi, Takoradi, Cape Coast, Tamale and beyond leave same-day via VIP or STC."
               }
             },
             {
               "@type": "Question",
-              "name": "Do you offer wholesale carton pricing for mechanics and auto parts shops?",
+              "name": "Do workshops and spare-parts shops get wholesale pricing?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Yes. Workshops and parts dealers qualify for trade pricing starting at 10 sets (40 pieces) or 25 sets (100 pieces) via our Wholesale Trade Portal."
+                "text": "Yes. Trade pricing starts at 10 sets (40 pieces) or 25 sets (100 pieces) through our Wholesale Trade Portal."
               }
             }
           ]
@@ -3690,7 +3826,7 @@
           <span class="accent-indicator"></span>
           <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Shop Genuine Auto Parts in Ghana</span>
         </div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight">Genuine OEM Spark Plug Catalogue</h1>
+        <h2 class="text-2xl sm:text-3xl font-extrabold uppercase text-white tracking-tight">Genuine OEM Spark Plug Catalogue</h2>
         <p class="text-xs sm:text-sm text-silverMuted font-normal leading-relaxed max-w-2xl">
           Factory-verified NGK, DENSO and MOBIS spark plugs with nationwide delivery across Ghana.
         </p>
@@ -3785,9 +3921,9 @@
               <span class="accent-indicator"></span>
               <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Precision Engineering Protocol</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
+            <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
               Request Exact Fitment Verification
-            </h1>
+            </h2>
             <p class="text-xs font-bold uppercase tracking-wider text-zinc-200 mb-3">
               Don&apos;t Guess Your Spark Plug. Verify Before You Buy.
             </p>
@@ -3922,7 +4058,7 @@
 
               <div class="py-4 flex justify-center items-center overflow-hidden">
                 <div data-parallax="0.1" class="flex justify-center items-center">
-                  <img src="https://iili.io/oHVNlFS.png" alt="OEM Spark Plug Inspection KASH OPTION" class="h-60 w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.75)]">
+                  <img src="https://iili.io/oHVNlFS.png" width="240" height="240" loading="lazy" decoding="async" alt="OEM Spark Plug Inspection KASH OPTION" class="h-60 w-auto object-contain filter drop-shadow-[0_15px_30px_rgba(0,0,0,0.75)]">
                 </div>
               </div>
 
@@ -3948,9 +4084,9 @@
             <span class="accent-indicator"></span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Wholesale Trade &bull; Fleet, Workshop &amp; Dealer Supply</span>
           </div>
-          <h1 class="text-2xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-tight">
+          <h2 class="text-2xl sm:text-4xl font-extrabold uppercase text-white tracking-tight leading-tight">
             Built for the Trade. Priced for Volume.
-          </h1>
+          </h2>
           <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">
             Factory-sealed NGK, DENSO and MOBIS spark plug cartons supplied nationwide to workshops, fleets, and dealers.
           </p>
@@ -4102,9 +4238,9 @@
           <span class="accent-indicator"></span>
           <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Why Kash Option &bull; Authenticity &amp; Integrity</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
+        <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
           Genuine OEM Integrity. Direct Sourcing.
-        </h1>
+        </h2>
         <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
           The Ghanaian automotive replacement parts market faces an epidemic of counterfeit ignition components. KASH OPTION was built to offer professional drivers, commercial fleets, and workshops an uncompromised supply line.
         </p>
@@ -4206,7 +4342,7 @@
             <span class="accent-indicator"></span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">How to Order &bull; Frictionless Flow</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">How to Order</h1>
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">How to Order</h2>
           <p class="text-xs sm:text-sm text-silverMuted">
             Four fast steps from browsing transparent Ghana Cedi prices to doorstep delivery.
           </p>
@@ -4279,9 +4415,9 @@
           <span class="accent-indicator"></span>
           <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Knowledge Centre &bull; OEM Technical Guides</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
+        <h2 class="text-3xl sm:text-5xl font-extrabold uppercase text-white tracking-tight mb-4">
           Technical Knowledge Centre
-        </h1>
+        </h2>
         <p class="text-xs sm:text-sm text-silverMuted leading-relaxed">
           Clear, practical spark plug guides referencing NGK Japan, DENSO Global, and MOBIS factory engineering standards&mdash;with direct links to verified OEM stock in Ghana.
         </p>
@@ -4294,7 +4430,7 @@
           <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
-                <img src="https://iili.io/oHVNlFS.png" alt="How to Spot Fake DENSO &amp; NGK Spark Plugs in Ghana" class="h-12 w-auto object-contain shrink-0">
+                <img src="https://iili.io/oHVNlFS.png" width="48" height="48" loading="lazy" decoding="async" alt="How to Spot Fake DENSO &amp; NGK Spark Plugs in Ghana" class="h-12 w-auto object-contain shrink-0">
                 <div>
                   <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 01 &bull; Anti-Counterfeit</span>
                   <h2 class="text-base font-bold uppercase text-white leading-snug">How to Spot Fake DENSO, NGK &amp; MOBIS Spark Plugs in Ghana</h2>
@@ -4327,7 +4463,7 @@
           <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
-                <img src="https://iili.io/oHVNlFS.png" alt="US-Spec vs JDM Toyota Corolla Spark Plugs Thread Reach" class="h-12 w-auto object-contain shrink-0">
+                <img src="https://iili.io/oHVNlFS.png" width="48" height="48" loading="lazy" decoding="async" alt="US-Spec vs JDM Toyota Corolla Spark Plugs Thread Reach" class="h-12 w-auto object-contain shrink-0">
                 <div>
                   <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 02 &bull; Thread Reach</span>
                   <h2 class="text-base font-bold uppercase text-white leading-snug">US-Spec vs. JDM Toyota Corolla Spark Plugs: 19 mm vs. 26.5 mm Reach</h2>
@@ -4361,7 +4497,7 @@
           <article class="kash-interior-card p-6 sm:p-7 rounded-2xl flex flex-col justify-between h-full">
             <div>
               <div class="flex items-center gap-4 mb-4">
-                <img src="https://iili.io/oHVNlFS.png" alt="Wholesale OEM Spark Plug Supply Abossey Okai and Kumasi Magazine" class="h-12 w-auto object-contain shrink-0">
+                <img src="https://iili.io/oHVNlFS.png" width="48" height="48" loading="lazy" decoding="async" alt="Wholesale OEM Spark Plug Supply Abossey Okai and Kumasi Magazine" class="h-12 w-auto object-contain shrink-0">
                 <div>
                   <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-wider text-porscheRed block mb-1">Guide 03 &bull; Trade &amp; Fleet</span>
                   <h2 class="text-base font-bold uppercase text-white leading-snug">Wholesale OEM Spark Plug Supply in Abossey Okai &amp; Kumasi Magazine</h2>
@@ -4373,7 +4509,7 @@
               <div class="mb-5 pt-3 space-y-1.5 text-[11px]">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-white/80 block">Fast-Moving Trade SKUs:</span>
                 <div class="flex flex-wrap gap-x-3 gap-y-1">
-                  <a href="/spark-plugs/honda-ngk-12290-542-a01" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">Honda 12290-542-A01</a>
+                  <a href="/spark-plugs/honda-ngk-12290-5a2-a01" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">Honda 12290-5A2-A01</a>
                   <a href="/spark-plugs/hyundai-mobis-18846-11070" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">MOBIS 18846-11070</a>
                   <a href="/spark-plugs/denso-ikh20tt" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">DENSO IKH20TT</a>
                   <a href="/spark-plugs/ngk-lzkar6ap11" class="text-zinc-300 hover:text-porscheRed underline underline-offset-2 transition-colors">NGK LZKAR6AP11</a>
@@ -4402,9 +4538,9 @@
             <span class="accent-indicator"></span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Support FAQs &bull; Help &amp; Clarity</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
             Frequently Asked Questions
-          </h1>
+          </h2>
           <p class="text-xs sm:text-sm text-silverMuted">
             Clear answers on live storefront pricing, authenticity checks, chassis/VIN fitment checks, wholesale rates, and delivery across Ghana.
           </p>
@@ -4452,7 +4588,33 @@
             </p>
           </div>
 
+          <div class="scroll-reveal kash-interior-card p-6 rounded-2xl" data-reveal="fade-up" data-reveal-delay="275">
+            <span class="oem-eyebrow text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-1.5">FAQ 06 &bull; Model &amp; Year Fitment</span>
+            <h2 class="font-bold uppercase text-white text-sm mb-2">How do I match spark plugs for any-year Toyota Corolla, Toyota Vitz, Honda Civic, Hyundai Elantra or Kia Sportage in Ghana?</h2>
+            <p class="text-silverMuted leading-relaxed">
+              Match by thread size and year: Toyota Corolla uses 16 Short SK20R11 (2000&ndash;2008, GH&#8373;400), 14 Long SC20HR11 / SC16HR11 (2009&ndash;2021, GH&#8373;400), or FC16HR-Q8 (2020&ndash;2026, GH&#8373;600); Toyota Vitz uses 16 Short SK16R11 (1999&ndash;2015, GH&#8373;400) or 14 Long SC16HR11 / FC16HR-Q8; Honda Civic uses 16 Short IZFR6K-11S (2006&ndash;2015, GH&#8373;400), 14 Long 12290-5A2-A01 (2012&ndash;2025, GH&#8373;600), or 12290-5PA-A01 (1.5T/2.0T, GH&#8373;600); Hyundai Elantra and Kia Sportage use 16 Short MOBIS 27410-37100 (pre-2011, GH&#8373;400) and 14 Long 18846-10060, 18846-11070, or turbo 18867-09095 (2011&ndash;2025, GH&#8373;400).
+            </p>
+          </div>
+
         </div>
+
+        <script id="faqsPageJsonLd" type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "@id": "https://mrkash.net/#faqs-page",
+          "url": "https://mrkash.net/#faqs",
+          "name": "KASH OPTION Ghana Spark Plug & Fitment FAQs",
+          "mainEntity": [
+            { "@type": "Question", "name": "Are retail prices shown directly on the store, and how do I get wholesale rates?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Transparent Ghana Cedi (GHS) retail prices are clearly displayed on every spark plug in our storefront so retail buyers can check out immediately. For multi-carton workshop or dealer wholesale rates, message our WhatsApp desk (024 011 8846)." } },
+            { "@type": "Question", "name": "What is your defect replacement and authenticity guarantee?", "acceptedAnswer": { "@type": "Answer", "text": "Every genuine Denso, NGK, and Mobis spark plug set supplied by KASH OPTION is 100% factory-sealed OEM stock with immediate replacement support for any uninstalled manufacturing defect reported within 48 hours of delivery." } },
+            { "@type": "Question", "name": "How can I be 100% certain I am getting the right spark plug?", "acceptedAnswer": { "@type": "Answer", "text": "Choose your car Make, Model, Year, and Engine Capacity at checkout, and optionally include your 17-character Chassis / VIN. Our technicians double-check your engine specification against factory OEM parts catalogues before dispatch so you always receive the exact plug reach and heat range." } },
+            { "@type": "Question", "name": "How fast is delivery in Accra and across other regions in Ghana?", "acceptedAnswer": { "@type": "Answer", "text": "Greater Accra and Tema orders qualify for same-day express rider delivery (typically 30–45 minutes after confirmation). Regional orders to Kumasi, Takoradi, Sunyani, Tamale, Cape Coast, and all 16 regions are dispatched same-day via trusted parcel services for next-morning pickup or doorstep delivery." } },
+            { "@type": "Question", "name": "Are your Denso, NGK, and Mobis spark plugs 100% genuine?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every spark plug we stock is sourced directly from authorized Tier-1 supply lines in Japan, Korea, and the USA. We never sell counterfeit, re-boxed, or generic copper-core imitations." } },
+            { "@type": "Question", "name": "How do I match spark plugs for any-year Toyota Corolla, Toyota Vitz, Honda Civic, Hyundai Elantra or Kia Sportage in Ghana?", "acceptedAnswer": { "@type": "Answer", "text": "Match by thread size and year: Toyota Corolla uses 16 Short SK20R11 (2000–2008, GH₵400), 14 Long SC20HR11 / SC16HR11 (2009–2021, GH₵400), or FC16HR-Q8 (2020–2026, GH₵600); Toyota Vitz uses 16 Short SK16R11 (1999–2015, GH₵400) or 14 Long SC16HR11 / FC16HR-Q8; Honda Civic uses 16 Short IZFR6K-11S (2006–2015, GH₵400), 14 Long 12290-5A2-A01 (2012–2025, GH₵600), or 12290-5PA-A01 (1.5T/2.0T, GH₵600); Hyundai Elantra and Kia Sportage use 16 Short MOBIS 27410-37100 (pre-2011, GH₵400) and 14 Long 18846-10060, 18846-11070, or turbo 18867-09095 (2011–2025, GH₵400)." } }
+          ]
+        }
+        </script>
 
       </div>
     </section>
@@ -4465,9 +4627,9 @@
             <span class="accent-indicator"></span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Contact &amp; Orders &bull; Direct Communication</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-2">
             Contact &amp; Customer Orders Desk
-          </h1>
+          </h2>
           <p class="text-xs sm:text-sm text-silverMuted">
             Reach out directly for parts availability, vehicle fitment checks, trade quotations, and nationwide express shipping.
           </p>
@@ -4525,9 +4687,9 @@
             <span class="accent-indicator"></span>
             <span class="text-[11px] font-bold uppercase tracking-widest text-porscheRed">Privacy Policy &bull; Customer Trust</span>
           </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-3">
+          <h2 class="text-3xl sm:text-4xl font-extrabold uppercase text-white tracking-tight mb-3">
             Privacy &amp; Data Protection Policy
-          </h1>
+          </h2>
           <p class="text-xs sm:text-sm text-silverMuted leading-relaxed max-w-2xl">
             At <strong class="text-white">MrKash.net (Kash Option)</strong>, we treat your personal contact information, delivery location, and vehicle identification records with strict confidentiality.
           </p>
@@ -4762,7 +4924,7 @@
 
     <div id="kashLightboxStage" class="relative flex-1 flex items-center justify-center max-w-6xl w-full mx-auto my-3 sm:my-4 min-h-0">
       <button type="button" id="kashLightboxPrevBtn" aria-label="Previous image" class="kash-lightbox-nav absolute left-1 sm:left-3 z-10">&#8249;</button>
-      <img id="kashLightboxImg" src="" alt="" referrerpolicy="no-referrer" class="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-xl select-none">
+      <img id="kashLightboxImg" src="" width="900" height="900" alt="" referrerpolicy="no-referrer" class="max-w-full max-h-[78vh] w-auto h-auto object-contain rounded-xl select-none">
       <button type="button" id="kashLightboxNextBtn" aria-label="Next image" class="kash-lightbox-nav absolute right-1 sm:right-3 z-10">&#8250;</button>
     </div>
 
@@ -4822,76 +4984,193 @@
       return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     }
 
-    let activeHeroEditorialPlugId = null;
-    let heroEditorialListenersBound = false;
+    const HERO_CAR_SLIDE_INTERVAL_MS = 5200;
+    const HERO_CAR_TOTAL_SLIDES = 4;
+    let heroCarActiveIndex = 0;
+    let heroCarTimerId = null;
+    let heroCarListenersBound = false;
+    let heroCarPaused = false;
+    let heroCarPointerStartX = null;
+    let heroCarPointerStartY = null;
+    let heroCarPointerId = null;
+    let heroCarDragging = false;
+    let heroCarDragDeltaX = 0;
 
     function clearHeroSlideshowTimers() {
-      // Single-plug editorial hero uses no auto-advance timers
+      if (heroCarTimerId) {
+        window.clearInterval(heroCarTimerId);
+        heroCarTimerId = null;
+      }
+    }
+
+    function applyHeroCarSlide(index, options) {
+      const opts = options || {};
+      const sliderEl = document.getElementById('homeHeroCarSlider');
+      const trackEl = document.getElementById('homeHeroCarTrack');
+      if (!sliderEl || !trackEl) return;
+
+      const total = trackEl.querySelectorAll('.kash-hero-slide').length || HERO_CAR_TOTAL_SLIDES;
+      const nextIdx = ((index % total) + total) % total;
+      heroCarActiveIndex = nextIdx;
+
+      trackEl.style.transform = `translate3d(-${nextIdx * 100}%, 0, 0)`;
+
+      trackEl.querySelectorAll('.kash-hero-slide').forEach((slide, idx) => {
+        const isActive = idx === nextIdx;
+        if (isActive && opts.restartMotion) {
+          slide.classList.remove('is-active');
+          void slide.offsetWidth;
+        }
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+      });
+
+      sliderEl.querySelectorAll('.kash-hero-dot').forEach((dot, idx) => {
+        const isActive = idx === nextIdx;
+        const isComplete = idx < nextIdx;
+        if (isActive && opts.restartMotion) {
+          dot.classList.remove('is-active');
+          void dot.offsetWidth;
+        }
+        dot.classList.toggle('is-active', isActive);
+        dot.classList.toggle('is-complete', isComplete);
+        dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const counterEl = document.getElementById('homeHeroCounter');
+      if (counterEl) {
+        counterEl.textContent = `${String(nextIdx + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+      }
     }
 
     function scheduleNextHeroSlideStep() {
-      // Single-plug editorial hero remains calm without timer transitions
+      clearHeroSlideshowTimers();
+      if (heroCarPaused || document.hidden || (typeof isPrefersReducedMotion === 'function' && isPrefersReducedMotion())) {
+        return;
+      }
+      heroCarTimerId = window.setInterval(() => {
+        if (heroCarPaused || document.hidden || (typeof currentActivePage === 'string' && currentActivePage !== 'home')) {
+          return;
+        }
+        applyHeroCarSlide(heroCarActiveIndex + 1, { restartMotion: true });
+      }, HERO_CAR_SLIDE_INTERVAL_MS);
+    }
+
+    function setHeroCarPaused(paused) {
+      heroCarPaused = Boolean(paused);
+      const sliderEl = document.getElementById('homeHeroCarSlider');
+      if (sliderEl) sliderEl.classList.toggle('is-paused', heroCarPaused);
+      if (heroCarPaused) {
+        clearHeroSlideshowTimers();
+      } else {
+        scheduleNextHeroSlideStep();
+      }
     }
 
     function initHeroSlideshow() {
-      const heroWrap = document.getElementById('homeHeroEditorial');
-      const mediaLink = document.getElementById('heroEditorialMediaLink');
-      const heroImg = document.getElementById('heroEditorialImg');
-      const kickerEl = document.getElementById('heroEditorialKicker');
-      const headlineEl = document.getElementById('heroEditorialHeadline');
-      const ctaBtn = document.getElementById('heroViewSpecsBtn');
-      const subtitleEl = document.getElementById('heroEditorialSubtitle');
-      if (!heroWrap || typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog)) return;
+      const sliderEl = document.getElementById('homeHeroCarSlider');
+      const trackEl = document.getElementById('homeHeroCarTrack');
+      if (!sliderEl || !trackEl) return;
 
-      const eligible = plugDetailCatalog.filter(p => p && Array.isArray(p.images) && p.images.length > 0);
-      if (!eligible.length) return;
+      applyHeroCarSlide(heroCarActiveIndex, { restartMotion: true });
 
-      const chosen = fisherYatesShuffle(eligible)[0];
-      activeHeroEditorialPlugId = chosen.id;
+      if (!heroCarListenersBound) {
+        heroCarListenersBound = true;
 
-      const isHonda = String(chosen.brand || '').toLowerCase() === 'honda';
-      const heroSrc = isHonda ? (chosen.images[2] || chosen.images[0]) : chosen.images[0];
-      const href = typeof getPlugHref === 'function' ? getPlugHref(chosen) : `#product-${chosen.id}`;
-      const mechLabel = typeof getMechanicThreadLabel === 'function' ? getMechanicThreadLabel(chosen) : '';
-      const brandLabel = String(chosen.brand || 'GENUINE').toUpperCase();
-      const kickerText = mechLabel ? `${brandLabel} OEM \u2022 ${mechLabel.toUpperCase()}` : `${brandLabel} OEM`;
-      const primaryOem = chosen.partCode && chosen.sku && chosen.partCode !== chosen.sku
-        ? `${chosen.partCode} / ${chosen.sku}`
-        : (chosen.sku || chosen.partCode || chosen.cardTitle || 'OEM SPARK PLUG');
-      const headlineText = `${primaryOem}.`;
-      const compatLine = chosen.cardCompatCars || (Array.isArray(chosen.models) ? chosen.models.slice(0, 4).join(', ') : chosen.shortTitle || 'Genuine OEM Fitment');
-      const subtitleText = `${compatLine} \u2022 ${chosen.priceLabel || ''}`.replace(/\s+\u2022\s+$/, '');
-      const altText = typeof buildPlugSeoImageAlt === 'function'
-        ? buildPlugSeoImageAlt(chosen)
-        : `${chosen.brand} ${chosen.partCode || chosen.sku} Genuine OEM Spark Plug`;
+        const prevBtn = document.getElementById('homeHeroPrevBtn');
+        const nextBtn = document.getElementById('homeHeroNextBtn');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            applyHeroCarSlide(heroCarActiveIndex - 1, { restartMotion: true });
+            scheduleNextHeroSlideStep();
+          });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            applyHeroCarSlide(heroCarActiveIndex + 1, { restartMotion: true });
+            scheduleNextHeroSlideStep();
+          });
+        }
 
-      if (heroImg) {
-        heroImg.src = heroSrc;
-        heroImg.alt = altText;
-      }
-      if (kickerEl) kickerEl.textContent = kickerText;
-      if (headlineEl) headlineEl.textContent = headlineText;
-      if (subtitleEl) subtitleEl.textContent = subtitleText;
-      if (mediaLink) {
-        mediaLink.href = href;
-        mediaLink.setAttribute('aria-label', `View ${chosen.brand} ${primaryOem} specs and fitment`);
-      }
-      if (ctaBtn) {
-        ctaBtn.href = href;
-        ctaBtn.setAttribute('aria-label', `View specs for ${chosen.brand} ${primaryOem}`);
-      }
+        sliderEl.querySelectorAll('.kash-hero-dot').forEach(dot => {
+          dot.addEventListener('click', () => {
+            const targetIdx = Number(dot.getAttribute('data-hero-dot'));
+            if (Number.isFinite(targetIdx)) {
+              applyHeroCarSlide(targetIdx, { restartMotion: true });
+              scheduleNextHeroSlideStep();
+            }
+          });
+        });
 
-      if (!heroEditorialListenersBound) {
-        heroEditorialListenersBound = true;
-        const handleOpenHeroPlug = e => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          if (!activeHeroEditorialPlugId || typeof openPlugDetailModal !== 'function') return;
-          e.preventDefault();
-          openPlugDetailModal(activeHeroEditorialPlugId, 'home');
+        sliderEl.addEventListener('mouseenter', () => setHeroCarPaused(true));
+        sliderEl.addEventListener('mouseleave', () => setHeroCarPaused(false));
+        sliderEl.addEventListener('focusin', () => setHeroCarPaused(true));
+        sliderEl.addEventListener('focusout', e => {
+          if (!sliderEl.contains(e.relatedTarget)) setHeroCarPaused(false);
+        });
+
+        sliderEl.addEventListener('pointerdown', e => {
+          if (e.target.closest && e.target.closest('button, a')) return;
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          heroCarPointerId = e.pointerId;
+          heroCarPointerStartX = e.clientX;
+          heroCarPointerStartY = e.clientY;
+          heroCarDragDeltaX = 0;
+          heroCarDragging = false;
+        }, { passive: true });
+
+        sliderEl.addEventListener('pointermove', e => {
+          if (heroCarPointerId !== e.pointerId || heroCarPointerStartX === null) return;
+          const dx = e.clientX - heroCarPointerStartX;
+          const dy = e.clientY - heroCarPointerStartY;
+          if (!heroCarDragging) {
+            if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
+            heroCarDragging = true;
+            trackEl.classList.add('is-dragging');
+            setHeroCarPaused(true);
+          }
+          heroCarDragDeltaX = dx;
+          const width = sliderEl.offsetWidth || 1;
+          const dragPct = (dx / width) * 100;
+          trackEl.style.transform = `translate3d(${-(heroCarActiveIndex * 100) + dragPct}%, 0, 0)`;
+        }, { passive: true });
+
+        const finishHeroDrag = e => {
+          if (heroCarPointerId !== e.pointerId) return;
+          trackEl.classList.remove('is-dragging');
+          const wasDragging = heroCarDragging;
+          const dx = heroCarDragDeltaX;
+          heroCarPointerId = null;
+          heroCarPointerStartX = null;
+          heroCarPointerStartY = null;
+          heroCarDragging = false;
+          heroCarDragDeltaX = 0;
+          if (wasDragging) {
+            const threshold = Math.min(72, (sliderEl.offsetWidth || 320) * 0.16);
+            if (dx <= -threshold) {
+              applyHeroCarSlide(heroCarActiveIndex + 1, { restartMotion: true });
+            } else if (dx >= threshold) {
+              applyHeroCarSlide(heroCarActiveIndex - 1, { restartMotion: true });
+            } else {
+              applyHeroCarSlide(heroCarActiveIndex, { restartMotion: false });
+            }
+            setHeroCarPaused(false);
+          }
         };
-        if (mediaLink) mediaLink.addEventListener('click', handleOpenHeroPlug);
-        if (ctaBtn) ctaBtn.addEventListener('click', handleOpenHeroPlug);
+
+        sliderEl.addEventListener('pointerup', finishHeroDrag, { passive: true });
+        sliderEl.addEventListener('pointercancel', finishHeroDrag, { passive: true });
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) {
+            clearHeroSlideshowTimers();
+          } else {
+            scheduleNextHeroSlideStep();
+          }
+        });
       }
+
+      scheduleNextHeroSlideStep();
     }
 
     function refreshScrollDomCache() {
@@ -11204,6 +11483,269 @@
           'Modern Kappa/Gamma Kia Morning, Picanto & Rio engines commonly specify 14 Long 18846-10060 (SILZKR6B10E); earlier G4E/G4H engines specify 16 Short 27410-37100 or NGK LZKAR6AP11 depending on cylinder head thread size (14 Long vs 16 Short). Confirm by chassis in Kash Auto Bot.'
         ],
         plugIds: ['kia-18846-10060-a', 'kia-27410-37100', 'ngk-lzkar6ap11']
+      },
+      {
+        slug: 'toyota-camry-spark-plugs-ghana',
+        make: 'Toyota',
+        model: 'Camry',
+        modelAliases: ['camry'],
+        title: 'Genuine Toyota Camry Spark Plugs in Ghana | SK20R11, SK16HR11, SK20HR11 & FC16HR-Q8',
+        h1: 'Genuine Toyota Camry Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Toyota Camry DENSO OEM spark plugs for 2000–2026 engines in Ghana (SK20R11, SK16R11, SK16HR11, SK20HR11, FC16HR-Q8). GH₵400–600 with fast Accra & nationwide delivery.',
+        summary: 'Verified DENSO Japan OEM spark plugs for 2.0L, 2.4L, 2.5L, 3.0L and 3.5L V6 Toyota Camry models (never SC20HR11).',
+        notes: [
+          'Camry 2.0L / 2.4L / 3.0L (2000–2011) uses 16 Short SK20R11 (90919-01210) or SK16R11 (90919-01240) — GH₵400.',
+          'Camry 2.5L 2AR-FE (2007–2017) uses 16 Long SK16HR11 (90919-01233); 3.5L 2GR-FE uses 16 Long SK20HR11 (90919-01191) — GH₵400.',
+          'Camry A25A-FKS Dynamic Force (2018–2026) uses 14 Long FC16HR-Q8 (90919-01289) — GH₵600.'
+        ],
+        plugIds: ['toyota-sk20r11', 'toyota-sk16r11', 'toyota-sk16hr11', 'toyota-sk20hr11', 'toyota-fc16hr-q8']
+      },
+      {
+        slug: 'toyota-highlander-spark-plugs-ghana',
+        make: 'Toyota',
+        model: 'Highlander',
+        modelAliases: ['highlander'],
+        title: 'Genuine Toyota Highlander Spark Plugs in Ghana | SK20R11, SK20HR11 & FC16HR-Q8',
+        h1: 'Genuine Toyota Highlander Spark Plugs in Ghana',
+        metaDescription: 'Shop genuine Toyota Highlander DENSO OEM spark plugs (2001–2026) in Ghana: SK20R11, SK20HR11 & FC16HR-Q8 (GH₵400–600).',
+        summary: 'Matched DENSO OEM spark plugs for 2.4L, 2.7L, 3.3L, 3.5L V6 and 2.5L Hybrid Toyota Highlander.',
+        notes: [
+          'Highlander 2AZ-FE / 3MZ-FE (2001–2007) uses 16 Short SK20R11 (90919-01210) — GH₵400.',
+          'Highlander 2.7L / 3.5L 2GR-FE (2008–2019) uses 16 Long SK20HR11 (90919-01191) — GH₵400.',
+          'Highlander 2.5L A25A-FXS (2020–2026) uses 14 Long FC16HR-Q8 (90919-01289) — GH₵600.'
+        ],
+        plugIds: ['toyota-sk20r11', 'toyota-sk20hr11', 'toyota-fc16hr-q8']
+      },
+      {
+        slug: 'toyota-land-cruiser-spark-plugs-ghana',
+        make: 'Toyota',
+        model: 'Land Cruiser',
+        modelAliases: ['land cruiser', 'prado'],
+        title: 'Genuine Toyota Land Cruiser & Prado Spark Plugs in Ghana | SK20R11 & SK20HR11',
+        h1: 'Genuine Toyota Land Cruiser Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine petrol Toyota Land Cruiser & Prado DENSO spark plugs in Ghana: SK20R11 (2000–2007) and SK20HR11 (2008–2023), GH₵400.',
+        summary: 'Heavy-duty DENSO Japan iridium spark plugs for petrol 2UZ-FE, 1GR-FE, 2TR-FE and 3UR-FE Land Cruiser engines.',
+        notes: [
+          'Land Cruiser 2UZ-FE 4.7L / 4.0L (2000–2007) uses 16 Short SK20R11 (90919-01210) — GH₵400.',
+          'Land Cruiser & Prado 1GR-FE / 2TR-FE / 3UR-FE (2008–2023) uses 16 Long SK20HR11 (90919-01191) — GH₵400.'
+        ],
+        plugIds: ['toyota-sk20r11', 'toyota-sk20hr11']
+      },
+      {
+        slug: 'toyota-avalon-spark-plugs-ghana',
+        make: 'Toyota',
+        model: 'Avalon',
+        modelAliases: ['avalon'],
+        title: 'Genuine Toyota Avalon Spark Plugs in Ghana | SK20R11, SK20HR11, SC20HR11 & FC16HR-Q8',
+        h1: 'Genuine Toyota Avalon Spark Plugs in Ghana',
+        metaDescription: 'Order genuine Toyota Avalon DENSO OEM spark plugs (2000–2024) in Ghana: SK20R11, SK20HR11, SC20HR11 & FC16HR-Q8 (GH₵400–600).',
+        summary: 'Exact DENSO OEM spark plugs for 3.0L, 3.5L V6 and 2.5L Hybrid Toyota Avalon generations.',
+        notes: [
+          'Avalon 1MZ-FE 3.0L (2000–2004) uses 16 Short SK20R11 (90919-01210) — GH₵400.',
+          'Avalon 2GR-FE 3.5L (2005–2018) uses 16 Long SK20HR11 (90919-01191) — GH₵400.',
+          'Avalon 2AR-FXE 2.5L (2013–2018) uses 14 Long SC20HR11 (90919-01253) — GH₵400; 2019–2024 A25A-FXS uses 14 Long FC16HR-Q8 — GH₵600.'
+        ],
+        plugIds: ['toyota-sk20r11', 'toyota-sk20hr11', 'toyota-sc20hr11', 'toyota-fc16hr-q8']
+      },
+      {
+        slug: 'toyota-rav4-spark-plugs-ghana',
+        make: 'Toyota',
+        model: 'RAV4',
+        modelAliases: ['rav4'],
+        title: 'Genuine Toyota RAV4 Spark Plugs in Ghana | SK20R11, SK16HR11, SC20HR11 & FC16HR-Q8',
+        h1: 'Genuine Toyota RAV4 Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Toyota RAV4 DENSO OEM spark plugs for 2000–2026 models in Ghana: SK20R11, SK16HR11, SC20HR11, SK20HR11 & FC16HR-Q8 (GH₵400–600).',
+        summary: 'Verified DENSO Japan OEM spark plugs for 2.0L, 2.4L, 2.5L, 3.5L V6 and Dynamic Force Toyota RAV4.',
+        notes: [
+          'RAV4 1AZ-FE / 2AZ-FE (2000–2008) uses 16 Short SK20R11 (90919-01210) — GH₵400.',
+          'RAV4 2AR-FE 2.5L (2009–2018) uses 16 Long SK16HR11 (90919-01233); 2GR-FE V6 uses 16 Long SK20HR11 — GH₵400.',
+          'RAV4 3ZR-FAE 2.0L (2012–2018) uses 14 Long SC20HR11 (90919-01253) — GH₵400; A25A-FKS (2019–2026) uses 14 Long FC16HR-Q8 — GH₵600.'
+        ],
+        plugIds: ['toyota-sk20r11', 'toyota-sk16hr11', 'toyota-sc20hr11', 'toyota-sk20hr11', 'toyota-fc16hr-q8']
+      },
+      {
+        slug: 'honda-accord-spark-plugs-ghana',
+        make: 'Honda',
+        model: 'Accord',
+        modelAliases: ['accord'],
+        title: 'Genuine Honda Accord Spark Plugs in Ghana | 1.5T, 2.0T, 2.4L & V6 NGK OEM',
+        h1: 'Genuine Honda Accord Spark Plugs in Ghana',
+        metaDescription: 'Shop genuine Honda Accord NGK OEM spark plugs in Ghana for 1.5T, 2.0T, 2.4L and 3.5L V6 (2003–2026): IZFR6K-11S, 12290-5A2-A01, 12290-6A0-A01, 12290-R70-A01.',
+        summary: 'Engine-specific NGK Laser Iridium spark plugs for Honda Accord 2.0L, 2.4L, 1.5T/2.0T Turbo and 3.5L V6.',
+        notes: [
+          'Accord 2.0L / 2.4L (2003–2012) uses 16 Short IZFR6K-11S — GH₵400.',
+          'Accord 2.0L / 2.4L Earth Dreams (2013–2017) uses 14 Long 12290-5A2-A01 (DILKAR7G11GS) — GH₵600.',
+          'Accord 1.5T / 2.0T (2018–2026) uses 14 Long 12290-6A0-A01 (GH₵700) or 12290-5PA-A01 (GH₵600).',
+          'Accord 3.0L / 3.5L V6 (2008–2017) uses 16 Long 12290-R70-A01 (ILZKR7B11S) — GH₵600.'
+        ],
+        plugIds: ['ngk-izfr6k-11s', 'honda-12290-542-a01', 'honda-12290-6a0-a01', 'honda-12290-5pa-a01', 'honda-12290-r70-a01']
+      },
+      {
+        slug: 'honda-fit-spark-plugs-ghana',
+        aliases: ['honda-jazz-spark-plugs-ghana'],
+        make: 'Honda',
+        model: 'Fit / Jazz',
+        modelAliases: ['fit', 'jazz'],
+        title: 'Genuine Honda Fit & Jazz Spark Plugs in Ghana | IZFR6K-11S & 12290-5R0-003',
+        h1: 'Genuine Honda Fit & Jazz Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Honda Fit / Jazz NGK OEM spark plugs in Ghana for 2007–2025 engines: IZFR6K-11S (GH₵400) and 12290-5R0-003 (GH₵600).',
+        summary: 'Factory NGK Japan spark plugs for 1.3L and 1.5L Honda Fit and Jazz generations.',
+        notes: [
+          'Fit / Jazz L15A7 (2007–2013) uses 16 Short IZFR6K-11S — GH₵400.',
+          'Fit / Jazz L15B1 (2014–2025) uses 14 Long 12290-5R0-003 (DILZKAR7C11S) — GH₵600.'
+        ],
+        plugIds: ['ngk-izfr6k-11s', 'honda-12290-5r0-003']
+      },
+      {
+        slug: 'hyundai-veloster-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Veloster',
+        modelAliases: ['veloster'],
+        title: 'Genuine Hyundai Veloster Spark Plugs in Ghana | MOBIS 18846-10060, 11070 & 18867-09095',
+        h1: 'Genuine Hyundai Veloster Spark Plugs in Ghana',
+        metaDescription: 'Shop genuine Hyundai Veloster MOBIS OEM spark plugs in Ghana (14 Long 18846-10060, 18846-11070 & 1.6T 18867-09095), GH₵400.',
+        summary: 'Factory-sealed Hyundai MOBIS spark plugs for naturally aspirated and 1.6L T-GDI Hyundai Veloster.',
+        notes: [
+          'Veloster 1.6L / 2.0L (2012–2024) uses 14 Long 18846-10060 or 18846-11070 — GH₵400.',
+          'Veloster 1.6L T-GDI Turbo (2017–2024) uses 14 Long 18867-09095 — GH₵400.'
+        ],
+        plugIds: ['hyundai-18846-10060-a', 'hyundai-18846-11070', 'hyundai-18867-09095']
+      },
+      {
+        slug: 'hyundai-santa-fe-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Santa Fe',
+        modelAliases: ['santa fe'],
+        title: 'Genuine Hyundai Santa Fe Spark Plugs in Ghana | MOBIS 27410-37100 & 18846-11070',
+        h1: 'Genuine Hyundai Santa Fe Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Hyundai Santa Fe MOBIS OEM spark plugs (2000–2023) in Ghana: 27410-37100 (16 Short) and 18846-11070 (14 Long), GH₵400.',
+        summary: 'Verified Hyundai MOBIS spark plugs matched by year and cylinder head for Santa Fe.',
+        notes: [
+          'Santa Fe (2000–2010) uses 16 Short MOBIS 27410-37100 (PFR5N-11) — GH₵400.',
+          'Santa Fe 2.0L / 2.4L (2011–2023) uses 14 Long MOBIS 18846-11070 (SILZKR7B11) — GH₵400.'
+        ],
+        plugIds: ['hyundai-27410-37100', 'hyundai-18846-11070']
+      },
+      {
+        slug: 'hyundai-sonata-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Sonata',
+        modelAliases: ['sonata'],
+        title: 'Genuine Hyundai Sonata Spark Plugs in Ghana | MOBIS 27410-37100 & 18846-11070',
+        h1: 'Genuine Hyundai Sonata Spark Plugs in Ghana',
+        metaDescription: 'Order genuine Hyundai Sonata MOBIS OEM spark plugs (2000–2023) in Ghana: 27410-37100 (16 Short) & 18846-11070 (14 Long), GH₵400.',
+        summary: 'Authentic Hyundai MOBIS spark plugs for 2.0L, 2.4L, 2.5L and V6 Hyundai Sonata engines.',
+        notes: [
+          'Sonata (2000–2010) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Sonata 2.0L / 2.4L / 2.5L (2011–2023) uses 14 Long MOBIS 18846-11070 — GH₵400.'
+        ],
+        plugIds: ['hyundai-27410-37100', 'hyundai-18846-11070']
+      },
+      {
+        slug: 'hyundai-tucson-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Tucson',
+        modelAliases: ['tucson', 'ix35'],
+        title: 'Genuine Hyundai Tucson Spark Plugs in Ghana | MOBIS 18846-10060, 11070, 27410-37100',
+        h1: 'Genuine Hyundai Tucson Spark Plugs in Ghana',
+        metaDescription: 'Shop genuine Hyundai Tucson & ix35 MOBIS OEM spark plugs (2005–2024) in Ghana: 27410-37100, 18846-10060, 18846-11070 & 18867-09095, GH₵400.',
+        summary: 'Factory-sealed Hyundai MOBIS spark plugs for 1.6L, 2.0L, 2.4L and 1.6T Tucson / ix35.',
+        notes: [
+          'Tucson (2005–2009) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Tucson / ix35 (2010–2024) uses 14 Long 18846-10060, 18846-11070, or turbo 18867-09095 — GH₵400.'
+        ],
+        plugIds: ['hyundai-27410-37100', 'hyundai-18846-10060-a', 'hyundai-18846-11070', 'hyundai-18867-09095']
+      },
+      {
+        slug: 'hyundai-kona-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Kona',
+        modelAliases: ['kona'],
+        title: 'Genuine Hyundai Kona Spark Plugs in Ghana | MOBIS 18867-09095 & 18846-11070',
+        h1: 'Genuine Hyundai Kona Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Hyundai Kona MOBIS OEM spark plugs (2018–2025) in Ghana: 1.6T 18867-09095 & 2.0L 18846-11070, GH₵400.',
+        summary: 'Verified 14 Long Hyundai MOBIS spark plugs for petrol and turbo Hyundai Kona models.',
+        notes: [
+          'Kona 1.6L Turbo (2018–2025) uses 14 Long MOBIS 18867-09095 — GH₵400.',
+          'Kona 2.0L G4NH (2018–2025) uses 14 Long MOBIS 18846-11070 — GH₵400.'
+        ],
+        plugIds: ['hyundai-18867-09095', 'hyundai-18846-11070']
+      },
+      {
+        slug: 'hyundai-accent-spark-plugs-ghana',
+        make: 'Hyundai',
+        model: 'Accent',
+        modelAliases: ['accent', 'verna'],
+        title: 'Genuine Hyundai Accent Spark Plugs in Ghana | MOBIS 27410-37100 & 18846-10060',
+        h1: 'Genuine Hyundai Accent Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Hyundai Accent MOBIS OEM spark plugs (2000–2024) in Ghana: 27410-37100 (16 Short) and 18846-10060 (14 Long), GH₵400.',
+        summary: 'Authentic Hyundai MOBIS spark plugs matched to 1.4L, 1.5L and 1.6L Accent / Verna engines.',
+        notes: [
+          'Accent (2000–2011) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Accent 1.4L / 1.6L (2012–2024) uses 14 Long MOBIS 18846-10060 (SILZKR6B10E) — GH₵400.'
+        ],
+        plugIds: ['hyundai-27410-37100', 'hyundai-18846-10060-a']
+      },
+      {
+        slug: 'kia-sportage-spark-plugs-ghana',
+        make: 'Kia',
+        model: 'Sportage',
+        modelAliases: ['sportage'],
+        title: 'Genuine Kia Sportage Spark Plugs in Ghana | MOBIS 18846-10060, 11070, 27410-37100',
+        h1: 'Genuine Kia Sportage Spark Plugs in Ghana',
+        metaDescription: 'Shop genuine Kia Sportage MOBIS OEM spark plugs (2005–2025) in Ghana: 27410-37100, 18846-10060, 18846-11070 & 18867-09095, GH₵400.',
+        summary: 'Factory-sealed Kia MOBIS spark plugs matched by year for 1.6L, 2.0L, 2.4L and 1.6T Sportage.',
+        notes: [
+          'Sportage (2005–2010) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Sportage (2011–2025) uses 14 Long 18846-10060, 18846-11070, or turbo 18867-09095 — GH₵400.'
+        ],
+        plugIds: ['kia-27410-37100', 'kia-18846-10060-a', 'kia-18846-11070', 'kia-18867-09095']
+      },
+      {
+        slug: 'kia-optima-spark-plugs-ghana',
+        aliases: ['kia-k5-spark-plugs-ghana'],
+        make: 'Kia',
+        model: 'Optima / K5',
+        modelAliases: ['optima', 'k5'],
+        title: 'Genuine Kia Optima & K5 Spark Plugs in Ghana | MOBIS 27410-37100 & 18846-11070',
+        h1: 'Genuine Kia Optima & K5 Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Kia Optima / K5 MOBIS OEM spark plugs (2001–2024) in Ghana: 27410-37100 (16 Short) and 18846-11070 (14 Long), GH₵400.',
+        summary: 'Authentic Kia MOBIS spark plugs for 2.0L, 2.4L, 2.5L and 2.7L Kia Optima / K5.',
+        notes: [
+          'Optima (2001–2010) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Optima / K5 (2011–2024) uses 14 Long MOBIS 18846-11070 (SILZKR7B11) — GH₵400.'
+        ],
+        plugIds: ['kia-27410-37100', 'kia-18846-11070']
+      },
+      {
+        slug: 'kia-rio-spark-plugs-ghana',
+        make: 'Kia',
+        model: 'Rio',
+        modelAliases: ['rio', 'pride'],
+        title: 'Genuine Kia Rio Spark Plugs in Ghana | MOBIS 27410-37100 & 18846-10060',
+        h1: 'Genuine Kia Rio Spark Plugs in Ghana',
+        metaDescription: 'Order genuine Kia Rio MOBIS OEM spark plugs (2005–2024) in Ghana: 27410-37100 (16 Short) and 18846-10060 (14 Long), GH₵400.',
+        summary: 'Factory-sealed Kia MOBIS spark plugs matched by year for 1.2L, 1.4L and 1.6L Kia Rio.',
+        notes: [
+          'Rio (2005–2011) uses 16 Short MOBIS 27410-37100 — GH₵400.',
+          'Rio (2012–2024) uses 14 Long MOBIS 18846-10060 (SILZKR6B10E) — GH₵400.'
+        ],
+        plugIds: ['kia-27410-37100', 'kia-18846-10060-a']
+      },
+      {
+        slug: 'kia-seltos-spark-plugs-ghana',
+        make: 'Kia',
+        model: 'Seltos',
+        modelAliases: ['seltos'],
+        title: 'Genuine Kia Seltos Spark Plugs in Ghana | MOBIS 18867-09095 & 18846-10060',
+        h1: 'Genuine Kia Seltos Spark Plugs in Ghana',
+        metaDescription: 'Buy genuine Kia Seltos MOBIS OEM spark plugs (2020–2025) in Ghana: 1.6T 18867-09095 & 18846-10060, GH₵400.',
+        summary: 'Verified 14 Long Kia MOBIS spark plugs for turbo and naturally aspirated Kia Seltos.',
+        notes: [
+          'Seltos 1.6L T-GDI Turbo (2020–2025) uses 14 Long MOBIS 18867-09095 — GH₵400.',
+          'Seltos non-turbo 1.6L / 2.0L variants commonly use 14 Long MOBIS 18846-10060 / 18846-11070 — confirm by VIN.'
+        ],
+        plugIds: ['kia-18867-09095', 'kia-18846-10060-a', 'kia-18846-11070']
       }
     ];
 
@@ -11553,11 +12095,12 @@
             priceCurrency: 'GHS',
             price: String(Number(plug.priceGhs) || 0),
             availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
             url: canonicalUrl,
             seller: {
               '@type': 'AutoPartsStore',
               name: 'Kash Option',
-              url: KASH_SITE_ORIGIN
+              url: `${KASH_SITE_ORIGIN}/`
             }
           }
         };
@@ -11565,13 +12108,23 @@
           '@type': ['AutoPartsStore', 'LocalBusiness'],
           '@id': `${KASH_SITE_ORIGIN}/#organization`,
           name: 'KASH OPTION',
-          url: KASH_SITE_ORIGIN,
+          url: `${KASH_SITE_ORIGIN}/`,
           telephone: '+233240118846',
           areaServed: ghanaAreaServed
         };
+        const brandSlugMap = {
+          toyota: '/brands/toyota-spark-plugs-ghana',
+          honda: '/brands/honda-spark-plugs-ghana',
+          hyundai: '/brands/hyundai-mobis-spark-plugs-ghana',
+          kia: '/brands/kia-spark-plugs-ghana',
+          ngk: '/brands/ngk-spark-plugs-ghana',
+          denso: '/brands/denso-spark-plugs-ghana',
+          mobis: '/brands/hyundai-mobis-spark-plugs-ghana'
+        };
+        const brandBreadcrumbPath = brandSlugMap[String(plug.brand || '').toLowerCase()] || '/';
         const breadcrumbEntity = buildClientBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
-          { name: `${plug.brand} Spark Plugs`, path: '/#catalogue' },
+          { name: `${plug.brand} Spark Plugs`, path: brandBreadcrumbPath },
           { name: plug.partCode, path: skuPath }
         ]);
         delete breadcrumbEntity['@context'];
@@ -11657,7 +12210,9 @@
                       '@type': 'Offer',
                       priceCurrency: 'GHS',
                       price: String(Number(plug.priceGhs) || 0),
-                      availability: 'https://schema.org/InStock'
+                      availability: 'https://schema.org/InStock',
+                      itemCondition: 'https://schema.org/NewCondition',
+                      url: `${KASH_SITE_ORIGIN}${getPlugCanonicalPath(plug)}`
                     }
                   }
                 }))
@@ -11707,7 +12262,9 @@
                       '@type': 'Offer',
                       priceCurrency: 'GHS',
                       price: String(Number(plug.priceGhs) || 0),
-                      availability: 'https://schema.org/InStock'
+                      availability: 'https://schema.org/InStock',
+                      itemCondition: 'https://schema.org/NewCondition',
+                      url: `${KASH_SITE_ORIGIN}${getPlugCanonicalPath(plug)}`
                     }
                   }
                 }))
@@ -11770,7 +12327,7 @@
         canonicalUrl = `${KASH_SITE_ORIGIN}${getPlugCanonicalPath(plug)}`;
         description = getPlugGhanaSeoDescription(plug);
       } else if (validPage !== 'home') {
-        canonicalUrl = `${KASH_SITE_ORIGIN}/#${validPage}`;
+        canonicalUrl = `${KASH_SITE_ORIGIN}/`;
       }
 
       document.title = title;
@@ -11904,6 +12461,75 @@
           <h2 class="text-sm sm:text-base font-bold uppercase tracking-wider text-zinc-200 break-words">${escSeo(sectionHeading)}</h2>
           <div class="kash-editorial-list min-w-0">${cardsHtml}</div>
         </section>
+        ${(() => {
+          const notesList = (brand && Array.isArray(brand.notes) ? brand.notes : (car && Array.isArray(car.notes) ? car.notes : []));
+          const fitmentMatrixBySlug = {
+            'toyota-spark-plugs-ghana': [
+              ['Corolla', '2000–2008 / 2009–2021 / 2020–2026', '16 Short / 14 Long', 'SK20R11 / SC20HR11 / SC16HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-corolla-spark-plugs-ghana'],
+              ['Camry', '2000–2011 / 2007–2017 / 2018–2026', '16 Short / 16 Long / 14 Long', 'SK20R11 / SK16HR11 / SK20HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-camry-spark-plugs-ghana'],
+              ['Highlander', '2001–2007 / 2008–2019 / 2020–2026', '16 Short / 16 Long / 14 Long', 'SK20R11 / SK20HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-highlander-spark-plugs-ghana'],
+              ['Land Cruiser', '2000–2007 / 2008–2023', '16 Short / 16 Long', 'SK20R11 / SK20HR11 (90919-01191)', 'GH₵400', '/cars/toyota-land-cruiser-spark-plugs-ghana'],
+              ['Avalon', '2000–2004 / 2005–2018 / 2019–2024', '16 Short / 16 Long / 14 Long', 'SK20R11 / SK20HR11 / SC20HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-avalon-spark-plugs-ghana'],
+              ['RAV4', '2000–2008 / 2009–2018 / 2019–2026', '16 Short / 16 Long / 14 Long', 'SK20R11 / SK16HR11 / SC20HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-rav4-spark-plugs-ghana'],
+              ['Vitz / Yaris', '1999–2015 / 2014–2020 / 2020–2026', '16 Short / 14 Long', 'SK16R11 / SC16HR11 / FC16HR-Q8', 'GH₵400–600', '/cars/toyota-vitz-spark-plugs-ghana'],
+              ['Hilux', '2TR-FE 2.7L / 1GR-FE 4.0L V6', '16 Long', 'SK20HR11 (90919-01191)', 'GH₵400', '/cars/toyota-hilux-spark-plugs-ghana']
+            ],
+            'honda-spark-plugs-ghana': [
+              ['Civic', '2006–2015 / 2012–2025 / 1.5T–2.0T', '16 Short / 14 Long', 'IZFR6K-11S / 12290-5A2-A01 / 12290-5PA-A01', 'GH₵400–600', '/cars/honda-civic-spark-plugs-ghana'],
+              ['Accord (1.5T/2.0/2.4L/V6)', '2003–2012 / 2013–2017 / 2018–2026', '16 Short / 14 Long / 16 Long', 'IZFR6K-11S / 5A2-A01 / 6A0-A01 (GH₵700) / R70-A01', 'GH₵400–700', '/cars/honda-accord-spark-plugs-ghana'],
+              ['CR-V', '2002–2014 / 2015–2019 / 1.5T 2017–2026', '16 Short / 14 Long', 'IZFR6K-11S / 12290-5A2-A01 / 12290-5PA-A01', 'GH₵400–600', '/cars/honda-cr-v-spark-plugs-ghana'],
+              ['Fit / Jazz', '2007–2013 / 2014–2025', '16 Short / 14 Long', 'IZFR6K-11S / 12290-5R0-003', 'GH₵400–600', '/cars/honda-fit-spark-plugs-ghana']
+            ],
+            'hyundai-mobis-spark-plugs-ghana': [
+              ['Elantra', '2000–2010 / 2011–2024 / 1.6T 2017–2025', '16 Short / 14 Long', '27410-37100 / 18846-10060 / 11070 / 18867-09095', 'GH₵400', '/cars/hyundai-elantra-spark-plugs-ghana'],
+              ['Veloster', '2012–2024 / 1.6T', '14 Long', '18846-10060 / 18846-11070 / 18867-09095', 'GH₵400', '/cars/hyundai-veloster-spark-plugs-ghana'],
+              ['Santa Fe', '2000–2010 / 2011–2023', '16 Short / 14 Long', '27410-37100 / 18846-11070', 'GH₵400', '/cars/hyundai-santa-fe-spark-plugs-ghana'],
+              ['Sonata', '2000–2010 / 2011–2023', '16 Short / 14 Long', '27410-37100 / 18846-11070', 'GH₵400', '/cars/hyundai-sonata-spark-plugs-ghana'],
+              ['Tucson', '2005–2009 / 2010–2024', '16 Short / 14 Long', '27410-37100 / 18846-10060 / 11070 / 18867-09095', 'GH₵400', '/cars/hyundai-tucson-spark-plugs-ghana'],
+              ['Kona', '2018–2025 (2.0L / 1.6T)', '14 Long', '18846-11070 / 18867-09095', 'GH₵400', '/cars/hyundai-kona-spark-plugs-ghana'],
+              ['Accent', '2000–2011 / 2012–2024', '16 Short / 14 Long', '27410-37100 / 18846-10060', 'GH₵400', '/cars/hyundai-accent-spark-plugs-ghana']
+            ],
+            'kia-spark-plugs-ghana': [
+              ['Morning / Picanto', 'All Years', '16 Short / 14 Long', '27410-37100 / 18846-10060', 'GH₵400', '/cars/kia-morning-spark-plugs-ghana'],
+              ['Sportage', '2005–2010 / 2011–2025', '16 Short / 14 Long', '27410-37100 / 18846-10060 / 11070 / 18867-09095', 'GH₵400', '/cars/kia-sportage-spark-plugs-ghana'],
+              ['Optima / K5', '2001–2010 / 2011–2024', '16 Short / 14 Long', '27410-37100 / 18846-11070', 'GH₵400', '/cars/kia-optima-spark-plugs-ghana'],
+              ['Rio', '2005–2011 / 2012–2024', '16 Short / 14 Long', '27410-37100 / 18846-10060', 'GH₵400', '/cars/kia-rio-spark-plugs-ghana'],
+              ['Seltos', '2020–2025 (1.6T / NA)', '14 Long', '18867-09095 / 18846-10060 / 18846-11070', 'GH₵400', '/cars/kia-seltos-spark-plugs-ghana']
+            ],
+            'denso-spark-plugs-ghana': [
+              ['Toyota Corolla / RAV4 / Vitz / Hilux', '1999–2026', '16 Short / 16 Long / 14 Long', 'SK20R11 / SK16R11 / SK20HR11 / SC20HR11 / FC16HR-Q8', 'GH₵400–600', '/brands/toyota-spark-plugs-ghana']
+            ],
+            'ngk-spark-plugs-ghana': [
+              ['Honda Civic / Accord / CR-V / Fit', '2002–2026', '16 Short / 14 Long / 16 Long', 'IZFR6K-11S / 12290-5A2-A01 / 5PA-A01 / R70-A01 / 5R0-003', 'GH₵400–700', '/brands/honda-spark-plugs-ghana']
+            ],
+            'toyota-engines-ghana': [
+              ['1ZZ-FE / 2AZ-FE / 1NZ-FE / 2UZ-FE', '2000–2011', '16 Short', 'SK20R11 / SK16R11', 'GH₵400', '/cars/toyota-corolla-spark-plugs-ghana'],
+              ['2ZR-FE / 1ZR-FE / 3ZR-FAE', '2009–2021', '14 Long', 'SC20HR11 / SC16HR11', 'GH₵400', '/cars/toyota-corolla-spark-plugs-ghana'],
+              ['2AR-FE / 2GR-FE / 2TR-FE / 1GR-FE', '2005–2023', '16 Long', 'SK16HR11 / SK20HR11', 'GH₵400', '/cars/toyota-hilux-spark-plugs-ghana'],
+              ['M20A-FKS / A25A-FKS / A25A-FXS', '2018–2026', '14 Long', 'FC16HR-Q8 (90919-01289)', 'GH₵600', '/cars/toyota-camry-spark-plugs-ghana']
+            ]
+          };
+          const matrixRows = brand ? (fitmentMatrixBySlug[brand.slug] || []) : [];
+          if (!notesList.length && !matrixRows.length) return '';
+          const notesHtml = notesList.length
+            ? `<ul class="space-y-1.5 text-xs text-zinc-300 leading-relaxed list-disc pl-4">${notesList.map(n => `<li>${escSeo(n)}</li>`).join('')}</ul>`
+            : '';
+          const tableHtml = matrixRows.length
+            ? `<div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] leading-snug"><thead><tr class="border-b border-white/[0.08] text-[10px] font-mono uppercase tracking-wider text-silverMuted"><th class="py-1.5 pr-3">Model / Engine</th><th class="py-1.5 pr-3">Years</th><th class="py-1.5 pr-3">Thread Spec</th><th class="py-1.5 pr-3">OEM / SKU</th><th class="py-1.5 text-right">Price</th></tr></thead><tbody class="divide-y divide-white/[0.06] text-zinc-200">${matrixRows.map(r => `<tr><td class="py-1.5 pr-3"><a href="${escSeo(r[5])}" class="text-white hover:text-porscheRed underline underline-offset-2">${escSeo(r[0])}</a></td><td class="py-1.5 pr-3 text-silverMuted">${escSeo(r[1])}</td><td class="py-1.5 pr-3 font-mono text-[10px] text-silverMuted">${escSeo(r[2])}</td><td class="py-1.5 pr-3 font-mono text-[10px]">${escSeo(r[3])}</td><td class="py-1.5 text-right font-mono whitespace-nowrap">${escSeo(r[4])}</td></tr>`).join('')}</tbody></table></div>`
+            : '';
+          return `
+            <details class="home-faq-item border border-white/[0.1] bg-[#050505] px-4 py-3.5 sm:px-5 sm:py-4 min-w-0">
+              <summary class="flex items-center justify-between gap-3 cursor-pointer text-xs sm:text-sm font-bold uppercase tracking-wider text-white">
+                <span>Vehicle Model &amp; Year Fitment Guide</span>
+                <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
+              </summary>
+              <div class="pt-3.5 mt-3.5 border-t border-white/[0.08] space-y-3.5 min-w-0">
+                ${notesHtml}
+                ${tableHtml}
+              </div>
+            </details>
+          `;
+        })()}
         <section class="pt-8 border-t border-white/[0.08] space-y-5">
           <h2 class="sr-only">Browse OEM Brands, Vehicles &amp; Ghana Regions</h2>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -13935,7 +14561,7 @@
         oemMaker: 'NGK Japan OEM',
         partCode: '12290-R70-A01',
         sku: '12290-R70-A01',
-        mechanicThreadLabel: '14 Long',
+        mechanicThreadLabel: '16 Long',
         ngkStamping: 'ILZKR7B11S',
         bodyStamping: 'ILZKR7B11S',
         oemNumber: '12290-R70-A01 / ILZKR7B11S',
@@ -14950,15 +15576,15 @@
       topBlock.appendChild(galleryEl);
 
       const content = document.createElement('div');
-      content.className = 'pt-3.5 px-4 pb-2 sm:pt-4 sm:px-5 sm:pb-2.5 space-y-1.5 min-w-0';
+      content.className = 'pt-5 px-5 pb-3 sm:pt-6 sm:px-7 sm:pb-4 space-y-2 min-w-0';
 
       const kickerText = `${String(plug.brand || 'OEM').toUpperCase()} OEM${mechanicLabel ? ` \u2022 ${mechanicLabel.toUpperCase()}` : ''}`;
       const eyebrow = document.createElement('div');
-      eyebrow.className = 'font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400 leading-tight break-words';
+      eyebrow.className = 'font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 leading-tight break-words';
       eyebrow.textContent = kickerText;
 
       const partTitle = document.createElement('h3');
-      partTitle.className = 'text-sm sm:text-[15px] font-extrabold uppercase text-white leading-snug tracking-tight break-words';
+      partTitle.className = 'text-lg sm:text-xl font-black uppercase text-white leading-tight tracking-tight break-words';
       const partTitleLink = document.createElement('a');
       partTitleLink.href = skuPath;
       partTitleLink.className = 'hover:text-white focus:outline-none';
@@ -14972,7 +15598,7 @@
       partTitle.appendChild(partTitleLink);
 
       const oemLine = document.createElement('div');
-      oemLine.className = 'font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.06em] text-silverMuted leading-tight break-words';
+      oemLine.className = 'font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-silverMuted leading-tight break-words';
       oemLine.textContent = plug.cardPartLabel || String(plug.oemNumber || plug.partCode || '').replace(/\s*\/\s*/g, ' \u2022 ');
 
       content.appendChild(eyebrow);
@@ -14981,7 +15607,7 @@
       topBlock.appendChild(content);
 
       const footer = document.createElement('div');
-      footer.className = 'px-4 pb-4 sm:px-5 sm:pb-5 pt-2.5 flex items-center justify-between gap-3 min-w-0';
+      footer.className = 'px-5 pb-6 sm:px-7 sm:pb-7 pt-4 flex items-center justify-between gap-4 min-w-0';
 
       const priceSpan = document.createElement('span');
       priceSpan.className = 'text-base sm:text-lg font-black text-white tracking-tight tabular-nums';
@@ -15402,11 +16028,11 @@
       // Gliding Lower Editorial Content Sheet with Top-Edge Fade Over Sticky Hero Photo
       const sheetWrap = document.createElement('div');
       sheetWrap.id = 'plugDetailSheet';
-      sheetWrap.className = 'kash-product-detail-sheet space-y-6 mt-2';
+      sheetWrap.className = 'kash-product-detail-sheet space-y-10 sm:space-y-12 mt-6';
 
       const summaryBlock = document.createElement('div');
       summaryBlock.id = 'plugDetailSummaryBlock';
-      summaryBlock.className = 'pt-3 pb-4 sm:pt-4 sm:pb-5 space-y-3.5 scroll-reveal';
+      summaryBlock.className = 'pt-5 pb-7 sm:pt-6 sm:pb-8 space-y-5 scroll-reveal';
       summaryBlock.setAttribute('data-reveal', 'fade-up');
       summaryBlock.setAttribute('data-reveal-delay', '0');
 
