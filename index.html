@@ -1983,7 +1983,7 @@
     .kash-hero-slider {
       position: relative;
       width: 100%;
-      min-height: clamp(430px, 58svh, 520px);
+      min-height: clamp(450px, 60svh, 540px);
       background-color: #050505;
       overflow: hidden;
       isolation: isolate;
@@ -1993,12 +1993,12 @@
     }
     @media (min-width: 640px) {
       .kash-hero-slider {
-        min-height: clamp(460px, 60svh, 560px);
+        min-height: clamp(480px, 62svh, 580px);
       }
     }
     @media (min-width: 1024px) {
       .kash-hero-slider {
-        min-height: clamp(500px, 64svh, 640px);
+        min-height: clamp(520px, 65svh, 660px);
       }
     }
     .kash-hero-track {
@@ -2036,7 +2036,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 45%;
+      object-position: center 39%;
       display: block;
       pointer-events: none;
       user-select: none;
@@ -2048,29 +2048,29 @@
       backface-visibility: hidden;
     }
     .kash-hero-slide[data-hero-slide="0"] .kash-hero-slide-img {
-      object-position: 68% 46%;
+      object-position: 64% 38%;
     }
     .kash-hero-slide[data-hero-slide="1"] .kash-hero-slide-img {
-      object-position: 72% 45%;
+      object-position: 68% 36%;
     }
     .kash-hero-slide[data-hero-slide="2"] .kash-hero-slide-img {
-      object-position: 64% 45%;
+      object-position: 60% 40%;
     }
     .kash-hero-slide[data-hero-slide="3"] .kash-hero-slide-img {
-      object-position: 68% 45%;
+      object-position: 64% 40%;
     }
     @media (min-width: 640px) {
       .kash-hero-slide[data-hero-slide="0"] .kash-hero-slide-img {
-        object-position: 64% 46%;
+        object-position: 60% 38%;
       }
       .kash-hero-slide[data-hero-slide="1"] .kash-hero-slide-img {
-        object-position: 66% 45%;
+        object-position: 64% 36%;
       }
       .kash-hero-slide[data-hero-slide="2"] .kash-hero-slide-img {
-        object-position: 58% 45%;
+        object-position: 56% 40%;
       }
       .kash-hero-slide[data-hero-slide="3"] .kash-hero-slide-img {
-        object-position: 60% 45%;
+        object-position: 58% 40%;
       }
     }
     .kash-hero-slide.is-active .kash-hero-slide-img {
@@ -2082,18 +2082,18 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.56) 11%, rgba(5, 5, 5, 0) 27%),
-        linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0.9) 18%, rgba(5, 5, 5, 0.24) 38%, rgba(5, 5, 5, 0) 56%),
-        linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.48) 9%, rgba(5, 5, 5, 0) 24%),
-        linear-gradient(270deg, #050505 0%, rgba(5, 5, 5, 0.42) 8%, rgba(5, 5, 5, 0) 22%);
+        linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 44%, rgba(5, 5, 5, 0.52) 58%, rgba(5, 5, 5, 0.85) 74%, rgba(5, 5, 5, 0.96) 90%, #050505 100%),
+        linear-gradient(90deg, rgba(5, 5, 5, 0.46) 0%, rgba(5, 5, 5, 0.24) 38%, rgba(5, 5, 5, 0) 64%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 40%, #000 58%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 40%, #000 58%, #000 100%);
     }
     @media (min-width: 640px) {
       .kash-hero-slide-scrim {
         background:
-          linear-gradient(180deg, #050505 0%, rgba(5, 5, 5, 0.5) 11%, rgba(5, 5, 5, 0) 26%),
-          linear-gradient(0deg, #050505 0%, rgba(5, 5, 5, 0.88) 19%, rgba(5, 5, 5, 0.22) 39%, rgba(5, 5, 5, 0) 56%),
-          linear-gradient(90deg, #050505 0%, rgba(5, 5, 5, 0.45) 8%, rgba(5, 5, 5, 0) 22%),
-          linear-gradient(270deg, #050505 0%, rgba(5, 5, 5, 0.36) 7%, rgba(5, 5, 5, 0) 19%);
+          linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 48%, rgba(5, 5, 5, 0.46) 62%, rgba(5, 5, 5, 0.82) 76%, rgba(5, 5, 5, 0.95) 90%, #050505 100%),
+          linear-gradient(90deg, rgba(5, 5, 5, 0.44) 0%, rgba(5, 5, 5, 0.22) 32%, rgba(5, 5, 5, 0) 56%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 44%, #000 62%, #000 100%);
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 44%, #000 62%, #000 100%);
       }
     }
     .kash-hero-slide-content {
@@ -2107,6 +2107,14 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
+    }
+    .kash-hero-slide-content > p:first-child {
+      color: #f4f4f5;
+      text-shadow: 0 1px 10px rgba(5, 5, 5, 0.9), 0 0 2px rgba(5, 5, 5, 0.95);
+    }
+    .kash-hero-slide-content > h2,
+    .kash-hero-slide-content > p:not(:first-child) {
+      text-shadow: 0 2px 14px rgba(5, 5, 5, 0.72);
     }
     @media (min-width: 640px) {
       .kash-hero-slide-content {
@@ -2559,7 +2567,10 @@
       width: 100%;
       max-width: 100%;
       aspect-ratio: 4 / 3;
-      background-color: transparent;
+      box-sizing: border-box;
+      isolation: isolate;
+      background-color: #0b0b0d;
+      background-image: radial-gradient(ellipse 78% 72% at 50% 48%, #16161b 0%, #0b0b0d 62%, #050505 100%);
       border: none;
       border-radius: 0;
       box-shadow: none;
@@ -2567,18 +2578,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      padding: clamp(12px, 2.6vw, 24px);
       overflow: hidden;
+    }
+    .kash-brand-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 84% 80% at 50% 50%, rgba(5, 5, 5, 0) 56%, rgba(5, 5, 5, 0.42) 82%, #050505 100%),
+        linear-gradient(180deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 14%, rgba(5, 5, 5, 0) 86%, rgba(5, 5, 5, 0.72) 100%),
+        linear-gradient(90deg, rgba(5, 5, 5, 0.55) 0%, rgba(5, 5, 5, 0) 14%, rgba(5, 5, 5, 0) 86%, rgba(5, 5, 5, 0.55) 100%);
     }
     .kash-brand-media-img {
       position: relative;
+      z-index: 1;
       display: block;
       width: 100%;
       height: 100%;
       object-fit: contain;
+      background: transparent;
       border: none;
       outline: none;
       box-shadow: none;
+      filter: brightness(0.96) contrast(1.04);
       transform: scale(1) translate3d(0, 0, 0);
       transform-origin: center center;
       will-change: transform;
@@ -2624,7 +2649,7 @@
     }
     @media (hover: hover) and (pointer: fine) {
       .kash-brand-row:hover .kash-brand-media-img {
-        filter: brightness(1.03);
+        filter: brightness(1.01) contrast(1.05);
       }
       .kash-brand-row:hover .kash-brand-cta-white {
         filter: brightness(1.04);
