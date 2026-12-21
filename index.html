@@ -2549,7 +2549,7 @@
         transform: none !important;
       }
     }
-    /* Shop by Spark Plug Brand: near-full-screen borderless gallery showcases */
+    /* Shop by Spark Plug Brand: Porsche-style full editorial cards */
     @keyframes kashBrandMediaZoom {
       0% {
         transform: scale(1) translate3d(0, 0, 0);
@@ -2559,51 +2559,52 @@
       }
     }
     #homeShopByPlugBrand {
-      padding: 72px 20px max(112px, calc(env(safe-area-inset-bottom, 0px) + 96px));
+      padding: 64px 20px max(112px, calc(env(safe-area-inset-bottom, 0px) + 96px));
     }
     #homeShopByPlugBrand .kash-brand-header {
-      margin-bottom: 44px;
+      margin-bottom: 36px;
     }
     .kash-brand-rows {
-      display: flex;
-      flex-direction: column;
-      row-gap: 72px;
-    }
-    .kash-brand-row {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 24px;
+      align-items: stretch;
+    }
+    .kash-brand-row,
+    .kash-brand-row--reverse {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      gap: 0;
       width: 100%;
+      height: 100%;
       min-height: 0;
-      padding-top: 12px;
-      padding-bottom: 20px;
-      background: transparent;
-      border: none;
-      border-radius: 0;
-      box-shadow: none;
+      padding: 0;
+      background-color: #111215;
+      border: 1px solid #1a1b1f;
+      border-radius: 0px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.42);
+      overflow: hidden;
       text-decoration: none;
+      transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
     }
     .kash-brand-media {
       position: relative;
       width: 100%;
-      max-width: 100%;
       aspect-ratio: 4 / 3;
       box-sizing: border-box;
       isolation: isolate;
-      background: transparent;
+      background-color: #111215;
       border: none;
-      border-radius: 0;
+      border-radius: 0px;
       box-shadow: none;
       outline: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 0;
+      padding: 28px 24px 18px;
       overflow: hidden;
-      -webkit-mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 64%, rgba(0, 0, 0, 0.86) 79%, rgba(0, 0, 0, 0) 100%);
-      mask-image: radial-gradient(ellipse 92% 90% at 50% 50%, #000 64%, rgba(0, 0, 0, 0.86) 79%, rgba(0, 0, 0, 0) 100%);
     }
     .kash-brand-media::after {
       content: "";
@@ -2612,7 +2613,7 @@
       z-index: 2;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 90% 88% at 50% 50%, rgba(5, 5, 5, 0) 66%, rgba(5, 5, 5, 0.36) 86%, #050505 100%);
+        radial-gradient(ellipse 84% 80% at 50% 48%, rgba(17, 18, 21, 0) 54%, rgba(17, 18, 21, 0.45) 78%, #111215 100%);
     }
     .kash-brand-media-img {
       position: relative;
@@ -2621,44 +2622,49 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center center;
       background: transparent;
       border: none;
       outline: none;
       box-shadow: none;
       filter: brightness(0.98) contrast(1.04);
       -webkit-mask-image:
-        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
       -webkit-mask-composite: source-in;
       mask-image:
-        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%),
-        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 9%, #000 91%, rgba(0, 0, 0, 0) 100%);
+        linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 10%, #000 90%, rgba(0, 0, 0, 0) 100%);
       mask-composite: intersect;
       transform: scale(1) translate3d(0, 0, 0);
       transform-origin: center center;
       will-change: transform;
       backface-visibility: hidden;
+      transition: filter 220ms ease;
     }
     .kash-brand-row.is-revealed .kash-brand-media-img {
       animation: kashBrandMediaZoom 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     .kash-brand-copy {
+      flex: 1 1 auto;
       width: 100%;
       min-width: 0;
       display: flex;
       flex-direction: column;
-      align-items: flex-start;
-      gap: 18px;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 6px 24px 28px;
+      box-sizing: border-box;
     }
     .kash-brand-cta-white {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: fit-content;
-      max-width: 100%;
-      min-height: 44px;
-      padding: 12px 20px;
-      margin-top: 6px;
+      width: 100%;
+      min-height: 46px;
+      padding: 13px 20px;
+      margin-top: auto;
       border: none;
       border-radius: 0px;
       outline: none;
@@ -2675,11 +2681,20 @@
     }
     .kash-brand-row:focus-visible {
       outline: 2px solid rgba(255, 255, 255, 0.85);
-      outline-offset: 6px;
+      outline-offset: 4px;
     }
     @media (hover: hover) and (pointer: fine) {
+      .kash-brand-row:hover {
+        background-color: #141519;
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55);
+      }
+      .kash-brand-row:hover .kash-brand-media::after {
+        background:
+          radial-gradient(ellipse 84% 80% at 50% 48%, rgba(20, 21, 25, 0) 54%, rgba(20, 21, 25, 0.45) 78%, #141519 100%);
+      }
       .kash-brand-row:hover .kash-brand-media-img {
-        filter: brightness(1.02) contrast(1.05);
+        filter: brightness(1.03) contrast(1.05);
       }
       .kash-brand-row:hover .kash-brand-cta-white {
         filter: brightness(1.04);
@@ -2688,53 +2703,58 @@
     }
     @media (min-width: 640px) {
       #homeShopByPlugBrand {
-        padding: clamp(96px, 14vh, 148px) 28px clamp(124px, 18vh, 188px);
+        padding: clamp(76px, 10vh, 112px) 28px clamp(116px, 14vh, 160px);
       }
       #homeShopByPlugBrand .kash-brand-header {
-        margin-bottom: clamp(56px, 8vh, 84px);
+        margin-bottom: 44px;
       }
       .kash-brand-rows {
-        row-gap: clamp(80px, 12vh, 124px);
-      }
-      .kash-brand-row {
-        flex-direction: row;
-        align-items: center;
-        gap: 52px;
-        min-height: min(62svh, 540px);
-        padding-top: 20px;
-        padding-bottom: 24px;
-      }
-      .kash-brand-row--reverse {
-        flex-direction: row-reverse;
+        gap: 28px;
+        max-width: 600px;
       }
       .kash-brand-media {
-        flex: 0 0 54%;
-        max-width: 620px;
-      }
-      .kash-brand-copy {
-        flex: 1 1 0%;
-        gap: 24px;
-      }
-    }
-    @media (min-width: 1024px) {
-      #homeShopByPlugBrand {
-        padding: clamp(112px, 15vh, 168px) 32px clamp(140px, 18vh, 204px);
-      }
-      .kash-brand-row {
-        gap: 72px;
-        min-height: min(68svh, 620px);
-        padding-top: 24px;
-        padding-bottom: 28px;
-      }
-      .kash-brand-media {
-        flex: 0 0 56%;
-        max-width: 680px;
+        padding: 32px 28px 20px;
       }
       .kash-brand-copy {
         gap: 26px;
+        padding: 8px 28px 32px;
+      }
+    }
+    @media (min-width: 960px) {
+      #homeShopByPlugBrand {
+        padding: clamp(88px, 11vh, 128px) 32px clamp(124px, 15vh, 168px);
+      }
+      #homeShopByPlugBrand .kash-brand-header {
+        margin-bottom: 48px;
+      }
+      .kash-brand-rows {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        max-width: none;
+      }
+      .kash-brand-media {
+        padding: 28px 24px 16px;
+      }
+      .kash-brand-copy {
+        gap: 24px;
+        padding: 6px 24px 28px;
+      }
+    }
+    @media (min-width: 1200px) {
+      .kash-brand-rows {
+        gap: 28px;
+      }
+      .kash-brand-media {
+        padding: 34px 28px 20px;
+      }
+      .kash-brand-copy {
+        gap: 28px;
+        padding: 8px 28px 32px;
       }
     }
     @media (prefers-reduced-motion: reduce) {
+      .kash-brand-row,
+      .kash-brand-row--reverse,
       .kash-brand-media-img,
       .kash-brand-cta-white {
         animation: none !important;
@@ -3727,7 +3747,7 @@
         </div>
       </section>
 
-      <!-- 3. Shop by Spark Plug Brand (Near-Full-Screen Gallery Showcase) -->
+      <!-- 3. Shop by Spark Plug Brand (Porsche-Style Full Editorial Cards) -->
       <section id="homeShopByPlugBrand" class="relative z-[2] max-w-7xl mx-auto border-t border-white/[0.08]">
         <div class="kash-brand-header scroll-reveal" data-reveal="fade-up">
           <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-porscheRed mb-2">Tier-1 Manufacturers</p>
@@ -3742,22 +3762,22 @@
             <div class="kash-brand-copy">
               <div class="space-y-2.5 min-w-0">
                 <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Japan OEM Ignition</p>
-                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">NGK Spark Plugs</h3>
-                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
+                <h3 class="headline-editorial text-2xl sm:text-[26px] lg:text-[28px] font-black uppercase tracking-tight text-white leading-[1.08]">NGK Spark Plugs</h3>
+                <p class="text-sm text-silverMuted leading-relaxed">Japan Laser Iridium &amp; Platinum lines for Honda and Nissan engines.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE NGK</span>
             </div>
           </a>
 
-          <a href="/brands/denso-spark-plugs-ghana" class="kash-brand-row kash-brand-row--reverse group scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
+          <a href="/brands/denso-spark-plugs-ghana" class="kash-brand-row group scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <div class="kash-brand-media">
               <img src="./denso.png" width="640" height="480" alt="Genuine DENSO SC/SK/FC series and Iridium TT spark plugs for Toyota vehicles in Ghana" loading="eager" decoding="async" draggable="false" class="kash-brand-media-img object-contain w-full h-full">
             </div>
             <div class="kash-brand-copy">
               <div class="space-y-2.5 min-w-0">
                 <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Toyota Factory Spec</p>
-                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">DENSO Spark Plugs</h3>
-                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
+                <h3 class="headline-editorial text-2xl sm:text-[26px] lg:text-[28px] font-black uppercase tracking-tight text-white leading-[1.08]">DENSO Spark Plugs</h3>
+                <p class="text-sm text-silverMuted leading-relaxed">Toyota factory SC/SK/FC series and Iridium TT twin-tip plugs.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE DENSO</span>
             </div>
@@ -3770,8 +3790,8 @@
             <div class="kash-brand-copy">
               <div class="space-y-2.5 min-w-0">
                 <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-zinc-400">Korea Factory-Sealed</p>
-                <h3 class="headline-editorial text-2xl sm:text-4xl lg:text-5xl font-black uppercase tracking-tight text-white leading-[1.04]">MOBIS Genuine OEM</h3>
-                <p class="text-sm sm:text-base text-silverMuted leading-relaxed max-w-md">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
+                <h3 class="headline-editorial text-2xl sm:text-[26px] lg:text-[28px] font-black uppercase tracking-tight text-white leading-[1.08]">MOBIS Genuine OEM</h3>
+                <p class="text-sm text-silverMuted leading-relaxed">Korea factory-sealed ignition plugs verified by 14 Long &amp; 16 Short spec.</p>
               </div>
               <span class="kash-brand-cta-white">EXPLORE MOBIS</span>
             </div>
