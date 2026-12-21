@@ -199,6 +199,19 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    main h2.kash-fitment-single-line-heading,
+    main h2.kash-fitment-single-line-heading[class] {
+      font-size: clamp(13px, 3.65vw, 24px);
+      line-height: 1.18;
+      letter-spacing: 0.015em;
+      white-space: nowrap;
+    }
+    @media (min-width: 640px) {
+      main h2.kash-fitment-single-line-heading,
+      main h2.kash-fitment-single-line-heading[class] {
+        letter-spacing: 0.04em;
+      }
+    }
     .font-mono,
     .kash-tech-badge {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -1963,13 +1976,13 @@
       flex-wrap: wrap;
       gap: 6px;
     }
-    /* ================= 4-CAR ANIMATED HERO SLIDER (RIGHT-TO-LEFT MOTION) ================= */
+    /* ================= 4-CAR ANIMATED HERO SLIDER (SMOOTH CROSS-FADE REEL) ================= */
     @keyframes kashCarKenBurns {
       0% {
         transform: scale(1) translate3d(0, 0, 0);
       }
       100% {
-        transform: scale(1.04) translate3d(0, 0, 0);
+        transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
       }
     }
     @keyframes kashHeroProgressFill {
@@ -1983,7 +1996,7 @@
     .kash-hero-slider {
       position: relative;
       width: 100%;
-      min-height: clamp(450px, 60svh, 540px);
+      min-height: clamp(460px, 61svh, 550px);
       background-color: #050505;
       overflow: hidden;
       isolation: isolate;
@@ -1993,37 +2006,42 @@
     }
     @media (min-width: 640px) {
       .kash-hero-slider {
-        min-height: clamp(480px, 62svh, 580px);
+        min-height: clamp(490px, 63svh, 590px);
       }
     }
     @media (min-width: 1024px) {
       .kash-hero-slider {
-        min-height: clamp(520px, 65svh, 660px);
+        min-height: clamp(530px, 66svh, 670px);
       }
     }
     .kash-hero-track {
-      display: flex;
-      flex-direction: row;
+      position: relative;
+      display: block;
       width: 100%;
       height: 100%;
       min-height: inherit;
-      transform: translate3d(0%, 0, 0);
-      transition: transform 820ms cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform;
-    }
-    .kash-hero-track.is-dragging {
-      transition: none !important;
     }
     .kash-hero-slide {
-      position: relative;
-      flex: 0 0 100%;
+      position: absolute;
+      inset: 0;
       width: 100%;
+      height: 100%;
       min-height: inherit;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
       overflow: hidden;
       background-color: #050505;
+      opacity: 0;
+      z-index: 1;
+      pointer-events: none;
+      transition: opacity 1050ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity;
+    }
+    .kash-hero-slide.is-active {
+      opacity: 1;
+      z-index: 2;
+      pointer-events: auto;
     }
     .kash-hero-slide-media {
       position: absolute;
@@ -2036,7 +2054,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 39%;
+      object-position: center 28%;
       display: block;
       pointer-events: none;
       user-select: none;
@@ -2048,29 +2066,29 @@
       backface-visibility: hidden;
     }
     .kash-hero-slide[data-hero-slide="0"] .kash-hero-slide-img {
-      object-position: 64% 38%;
+      object-position: 62% 28%;
     }
     .kash-hero-slide[data-hero-slide="1"] .kash-hero-slide-img {
-      object-position: 68% 36%;
+      object-position: 66% 26%;
     }
     .kash-hero-slide[data-hero-slide="2"] .kash-hero-slide-img {
-      object-position: 60% 40%;
+      object-position: 58% 30%;
     }
     .kash-hero-slide[data-hero-slide="3"] .kash-hero-slide-img {
-      object-position: 64% 40%;
+      object-position: 62% 28%;
     }
     @media (min-width: 640px) {
       .kash-hero-slide[data-hero-slide="0"] .kash-hero-slide-img {
-        object-position: 60% 38%;
+        object-position: 58% 26%;
       }
       .kash-hero-slide[data-hero-slide="1"] .kash-hero-slide-img {
-        object-position: 64% 36%;
+        object-position: 62% 24%;
       }
       .kash-hero-slide[data-hero-slide="2"] .kash-hero-slide-img {
-        object-position: 56% 40%;
+        object-position: 56% 28%;
       }
       .kash-hero-slide[data-hero-slide="3"] .kash-hero-slide-img {
-        object-position: 58% 40%;
+        object-position: 58% 26%;
       }
     }
     .kash-hero-slide.is-active .kash-hero-slide-img {
@@ -2082,18 +2100,18 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 44%, rgba(5, 5, 5, 0.52) 58%, rgba(5, 5, 5, 0.85) 74%, rgba(5, 5, 5, 0.96) 90%, #050505 100%),
-        linear-gradient(90deg, rgba(5, 5, 5, 0.46) 0%, rgba(5, 5, 5, 0.24) 38%, rgba(5, 5, 5, 0) 64%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 40%, #000 58%, #000 100%);
-      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 40%, #000 58%, #000 100%);
+        linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 50%, rgba(5, 5, 5, 0.44) 64%, rgba(5, 5, 5, 0.80) 78%, rgba(5, 5, 5, 0.94) 91%, #050505 100%),
+        linear-gradient(90deg, rgba(5, 5, 5, 0.44) 0%, rgba(5, 5, 5, 0.20) 36%, rgba(5, 5, 5, 0) 62%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 46%, #000 64%, #000 100%);
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 46%, #000 64%, #000 100%);
     }
     @media (min-width: 640px) {
       .kash-hero-slide-scrim {
         background:
-          linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 48%, rgba(5, 5, 5, 0.46) 62%, rgba(5, 5, 5, 0.82) 76%, rgba(5, 5, 5, 0.95) 90%, #050505 100%),
-          linear-gradient(90deg, rgba(5, 5, 5, 0.44) 0%, rgba(5, 5, 5, 0.22) 32%, rgba(5, 5, 5, 0) 56%);
-        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 44%, #000 62%, #000 100%);
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 44%, #000 62%, #000 100%);
+          linear-gradient(180deg, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0) 54%, rgba(5, 5, 5, 0.40) 67%, rgba(5, 5, 5, 0.78) 80%, rgba(5, 5, 5, 0.94) 92%, #050505 100%),
+          linear-gradient(90deg, rgba(5, 5, 5, 0.42) 0%, rgba(5, 5, 5, 0.18) 32%, rgba(5, 5, 5, 0) 56%);
+        -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 50%, #000 67%, #000 100%);
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 50%, #000 67%, #000 100%);
       }
     }
     .kash-hero-slide-content {
@@ -2927,7 +2945,8 @@
         animation: none !important;
         animation-play-state: paused !important;
       }
-      .kash-hero-track {
+      .kash-hero-track,
+      .kash-hero-slide {
         transition: none !important;
       }
       .kash-hero-slide-img {
@@ -3117,6 +3136,17 @@
     }
     .kash-suggested-carousel > .kash-product-card {
       touch-action: pan-x pan-y pinch-zoom;
+      background-color: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      outline: none !important;
+    }
+    .kash-suggested-carousel > .kash-product-card:focus,
+    .kash-suggested-carousel > .kash-product-card:focus-visible {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
     }
     .kash-suggested-carousel img {
       pointer-events: none;
@@ -3126,6 +3156,31 @@
     }
     .kash-suggested-carousel::-webkit-scrollbar {
       display: none;
+    }
+
+    /* ================= BORDERLESS FITMENT RESULT & SUGGESTED SPARK PLUG CARDS ================= */
+    #fitmentResultContainer,
+    #fitmentResultContainer:focus,
+    #fitmentResultContainer:focus-visible {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
+    .fitment-suggested-card,
+    .fitment-suggested-card:focus,
+    .fitment-suggested-card:focus-visible {
+      background-color: transparent;
+      border: none !important;
+      border-radius: 0;
+      outline: none !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .fitment-suggested-card:hover {
+        background-color: rgba(255, 255, 255, 0.025);
+      }
     }
 
     /* ================= KASH AUTO BOT FRAMELESS VISUAL RECOMMENDATION ITEMS ================= */
@@ -3151,9 +3206,10 @@
       min-width: 146px;
       scroll-snap-align: start;
       background: transparent;
-      border: none;
+      border: none !important;
       border-radius: 0;
-      box-shadow: none;
+      box-shadow: none !important;
+      outline: none !important;
       overflow: visible;
       display: flex;
       flex-direction: column;
@@ -3163,6 +3219,12 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
       transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease;
+    }
+    .sales-recommend-card:focus,
+    .sales-recommend-card:focus-visible {
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
     }
     @media (hover: hover) and (pointer: fine) {
       .sales-recommend-card:hover {
@@ -3523,7 +3585,7 @@
                   TOYOTA
                 </h2>
                 <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
-                  Corolla, Camry, RAV4, Vitz &amp; Hilux.
+                  Corolla, Camry, Highlander, RAV4, Vitz &amp; Hilux.
                 </p>
                 <a href="/brands/toyota-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP TOYOTA</a>
               </div>
@@ -3542,7 +3604,7 @@
                   HONDA
                 </h2>
                 <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
-                  Civic, Accord 1.5T/2.4L/V6, CR-V &amp; Fit.
+                  Civic, Accord 1.5 / 2.0, CR-V &amp; Fit.
                 </p>
                 <a href="/brands/honda-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP HONDA</a>
               </div>
@@ -3561,7 +3623,7 @@
                   HYUNDAI
                 </h2>
                 <p class="text-[13px] sm:text-[15px] text-zinc-200 font-normal leading-snug max-w-md">
-                  Elantra, Sonata, Tucson, Kona &amp; Accent.
+                  Elantra, Sonata, Tucson, Kona, Accent, i10 &amp; i20.
                 </p>
                 <a href="/brands/hyundai-mobis-spark-plugs-ghana" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[11px] font-extrabold uppercase tracking-[0.14em] px-6 py-3.5 mt-1 w-fit rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap min-h-[46px]">SHOP HYUNDAI</a>
               </div>
@@ -3620,7 +3682,7 @@
           <h1 class="headline-editorial text-[22px] min-[390px]:text-[25px] sm:text-[34px] lg:text-[40px] font-black uppercase leading-[1.08] tracking-[-0.02em] text-white max-w-3xl">
             GENUINE OEM SPARK PLUGS &amp; AUTO PARTS IN GHANA.
           </h1>
-          <p class="text-[13px] sm:text-[14px] text-metallicSilver font-normal leading-relaxed max-w-2xl">
+          <p class="text-[14px] sm:text-[15px] text-zinc-300 font-normal leading-[1.55] max-w-2xl">
             Shop genuine NGK, DENSO and MOBIS spark plugs starting from GH&#8373;400. Fast nationwide delivery, with express service in Accra and Tema.
           </p>
         </div>
@@ -3657,8 +3719,8 @@
         </div>
 
         <div id="homeNoResultsMsg" class="hidden py-10 px-4 text-center mt-8">
-          <p class="text-white font-bold text-sm mb-2">No Matching Spark Plug Found</p>
-          <p class="text-silverMuted text-xs mb-5">Send your 17-digit chassis number to confirm exact OEM stock and price.</p>
+          <p class="text-white font-bold text-[15px] mb-2">No Matching Spark Plug Found</p>
+          <p class="text-zinc-300 text-[14px] leading-[1.55] mb-5">Send your 17-digit chassis number to confirm exact OEM stock and price.</p>
           <a href="https://wa.me/233240118846?text=Hello%20Kash%20Option%2C%20I%20want%20to%20verify%20spark%20plug%20availability%20by%20Chassis%20VIN." target="_blank" rel="noopener noreferrer" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center text-white text-xs font-extrabold uppercase tracking-[0.12em] px-6 py-3 rounded-none border-0 outline-none shadow-none min-h-[48px]">
             Verify Chassis / VIN on WhatsApp
           </a>
@@ -3764,31 +3826,31 @@
       <!-- Verification, Spec Precision & Dispatch -->
       <section id="homeTrustDelivery" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
         <div class="mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3 scroll-reveal" data-reveal="fade-up">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Why Kash Option</p>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Verified Fitment. Zero Counterfeits.</h2>
+          <div class="min-w-0">
+            <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Why Kash Option</p>
+            <h2 class="kash-fitment-single-line-heading text-xl sm:text-2xl font-bold tracking-tight text-white">Verified Fitment. Zero Counterfeits.</h2>
           </div>
-          <button type="button" onclick="openSalesChat({ openVin: true })" class="text-left sm:text-right text-xs font-bold uppercase tracking-wider text-white hover:text-porscheRed transition-colors whitespace-nowrap">
+          <button type="button" onclick="openSalesChat({ openVin: true })" class="text-left sm:text-right text-[13px] font-bold uppercase tracking-wider text-white hover:text-porscheRed transition-colors whitespace-nowrap shrink-0">
             Verify Your VIN / Chassis &rarr;
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-xs sm:text-sm">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-[14px] sm:text-[15px] leading-[1.55]">
           <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
             <h3 class="font-bold text-white">Factory-Vetted Supply</h3>
-            <p class="text-silverMuted leading-relaxed">
+            <p class="text-zinc-300 leading-[1.55]">
               Every plug meets laser-welded tip and 3.5&ndash;7.5 k&Omega; internal resistor standards to protect coils and ECUs.
             </p>
           </div>
           <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
             <h3 class="font-bold text-white">Chassis &amp; Thread Accuracy</h3>
-            <p class="text-silverMuted leading-relaxed">
+            <p class="text-zinc-300 leading-[1.55]">
               Pre-dispatch VIN checks confirm exact heat range and reach (14 Long, 16 Short, or 16 Long).
             </p>
           </div>
           <div class="space-y-1.5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
             <h3 class="font-bold text-white">Same-Day Ghana Fulfillment</h3>
-            <p class="text-silverMuted leading-relaxed">
+            <p class="text-zinc-300 leading-[1.55]">
               Direct rider drops in Accra &amp; Tema plus same-day VIP and STC parcel shipping across all 16 regions.
             </p>
           </div>
@@ -3799,10 +3861,10 @@
       <section id="homeFaqs" class="relative z-[2] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-white/[0.08]">
         <div class="mb-6 sm:mb-7 flex flex-col sm:flex-row sm:items-end justify-between gap-2 scroll-reveal" data-reveal="fade-up">
           <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Support</p>
+            <p class="text-[12px] font-semibold uppercase tracking-[0.14em] text-porscheRed mb-1.5">Support</p>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-white">Frequently Asked Questions</h2>
           </div>
-          <div class="flex items-center gap-4 text-xs font-semibold text-silverMuted">
+          <div class="flex items-center gap-4 text-[13.5px] font-semibold text-zinc-300">
             <a href="/authenticity-guide" class="hover:text-white transition-colors">Anti-Counterfeit Guide &rarr;</a>
             <a href="#faqs" class="hover:text-white transition-colors">All FAQs &rarr;</a>
           </div>
@@ -3810,41 +3872,41 @@
 
         <div class="divide-y divide-white/[0.08] border-y border-white/[0.08]">
           <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="0">
-            <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
+            <summary class="flex items-center justify-between gap-4 text-[15px] font-semibold text-white">
               <span>How do I confirm the exact spark plug for my Toyota, Honda, Hyundai or Kia?</span>
-              <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
+              <span class="home-faq-plus text-lg text-zinc-300 shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] max-w-3xl">
               We stock matched OEM spark plugs for all years of Toyota Corolla, Vitz, Camry, RAV4 &amp; Hilux, Honda Civic, Accord, CR-V &amp; Fit, Hyundai Elantra, Sonata, Tucson, Kona &amp; Accent, and Kia Sportage, Optima, Rio, Picanto &amp; Seltos. Search above by model or OEM code, use our <a href="#fitment-finder" class="text-white underline underline-offset-4">Chassis Fitment Finder</a>, or share your 17-character VIN in Kash Auto Bot.
             </p>
           </details>
 
           <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="90">
-            <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
+            <summary class="flex items-center justify-between gap-4 text-[15px] font-semibold text-white">
               <span>How are your spark plugs protected against counterfeits?</span>
-              <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
+              <span class="home-faq-plus text-lg text-zinc-300 shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] max-w-3xl">
               We source exclusively from authorized Tier-1 export supply lines. Uninstalled factory defects reported within 48 hours qualify for immediate replacement.
             </p>
           </details>
 
           <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="180">
-            <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
+            <summary class="flex items-center justify-between gap-4 text-[15px] font-semibold text-white">
               <span>What are your delivery timelines across Ghana?</span>
-              <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
+              <span class="home-faq-plus text-lg text-zinc-300 shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] max-w-3xl">
               Accra &amp; Tema rider dispatch takes 30&ndash;45 minutes; regional parcel orders to Kumasi, Takoradi, Cape Coast, Tamale and beyond leave same-day via VIP or STC.
             </p>
           </details>
 
           <details class="home-faq-item py-5 scroll-reveal" data-reveal="fade-up" data-reveal-delay="270">
-            <summary class="flex items-center justify-between gap-4 text-sm font-semibold text-white">
+            <summary class="flex items-center justify-between gap-4 text-[15px] font-semibold text-white">
               <span>Do workshops and spare-parts shops get wholesale pricing?</span>
-              <span class="home-faq-plus text-lg text-silverMuted shrink-0" aria-hidden="true">+</span>
+              <span class="home-faq-plus text-lg text-zinc-300 shrink-0" aria-hidden="true">+</span>
             </summary>
-            <p class="mt-3 text-xs sm:text-sm text-silverMuted leading-relaxed max-w-3xl">
+            <p class="mt-3 text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] max-w-3xl">
               Yes. Trade pricing starts at 10 sets (40 pieces) or 25 sets (100 pieces) through our <a href="/wholesale-spark-plugs-ghana" class="text-white underline underline-offset-4">Wholesale Trade Portal</a>.
             </p>
           </details>
@@ -4006,18 +4068,18 @@
             <p class="text-xs font-bold uppercase tracking-wider text-zinc-200 mb-3">
               Don&apos;t Guess Your Spark Plug. Verify Before You Buy.
             </p>
-            <p class="text-xs sm:text-sm text-silverMuted leading-relaxed mb-8">
+            <p class="text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] mb-8">
               Enter your 17-digit chassis number or select your car details below.
             </p>
 
             <div class="space-y-8">
               <!-- Form A: Verify by 17-Digit Chassis Number -->
               <form id="fitmentVinForm" onsubmit="handleVinFitmentVerification(event)" class="space-y-3.5">
-                <span class="block text-[10px] font-bold uppercase tracking-widest text-porscheRed">Option 1 &bull; Verify by 17-Digit Chassis Number</span>
+                <span class="block text-[12px] font-bold uppercase tracking-widest text-porscheRed">Option 1 &bull; Verify by 17-Digit Chassis Number</span>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                   <div class="sm:col-span-2">
-                    <label for="fitChassis" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">17-Digit Chassis / Frame Number</label>
-                    <input type="text" id="fitChassis" placeholder="e.g. 2T1BURHE8JC123456 or NZE141-6012345" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-silverMuted/40 placeholder:text-xs">
+                    <label for="fitChassis" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">17-Digit Chassis / Frame Number</label>
+                    <input type="text" id="fitChassis" placeholder="e.g. 2T1BURHE8JC123456 or NZE141-6012345" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none uppercase font-mono placeholder:normal-case placeholder:font-sans placeholder:text-zinc-400/70 placeholder:text-[13px]">
                   </div>
                   <div>
                     <button type="submit" id="fitmentVinSubmitBtn" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white py-3 px-4 rounded-none border-0 outline-none shadow-none min-h-[48px] text-[11px] font-extrabold uppercase tracking-widest flex items-center justify-center whitespace-nowrap">
@@ -4027,12 +4089,12 @@
                 </div>
               </form>
 
-              <!-- Form B: Verify by Car Make, Year, Model & Engine -->
+              <!-- Form B: Verify by Car Make, Model, Year & Engine -->
               <form id="fitmentVehicleForm" onsubmit="handleVehicleFitmentVerification(event)" class="space-y-3.5">
-                <span class="block text-[10px] font-bold uppercase tracking-widest text-porscheRed">Option 2 &bull; Verify by Make, Year, Model &amp; Engine</span>
+                <span class="block text-[12px] font-bold uppercase tracking-widest text-porscheRed">Option 2 &bull; Verify by Make, Model, Year &amp; Engine</span>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label for="fitMake" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Make</label>
+                    <label for="fitMake" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Car Make</label>
                     <div class="relative">
                       <select id="fitMake" onchange="syncModelOptions()" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
                         <option value="">Select Make</option>
@@ -4046,7 +4108,17 @@
                   </div>
 
                   <div>
-                    <label for="fitYear" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Model Year</label>
+                    <label for="fitModel" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Car Model</label>
+                    <div class="relative">
+                      <select id="fitModel" onchange="syncFitmentEngineOptions()" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Select Manufacturer First</option>
+                      </select>
+                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="fitYear" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Model Year</label>
                     <div class="relative">
                       <select id="fitYear" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
                         <option value="">Any Year</option>
@@ -4083,20 +4155,10 @@
                   </div>
 
                   <div>
-                    <label for="fitModel" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Car Model</label>
+                    <label for="fitEngine" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Engine Size / Code <span class="text-[#FF1F1F]" aria-hidden="true">*</span></label>
                     <div class="relative">
-                      <select id="fitModel" onchange="syncFitmentEngineOptions()" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
-                        <option value="">Select Manufacturer First</option>
-                      </select>
-                      <span aria-hidden="true" class="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 text-xs">&#9662;</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="fitEngine" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Engine Size / Code (Optional)</label>
-                    <div class="relative">
-                      <select id="fitEngine" class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
-                        <option value="">Any Engine</option>
+                      <select id="fitEngine" required class="kash-fitment-field w-full appearance-none text-white rounded-xl px-3.5 pr-9 py-2.5 text-sm sm:text-base outline-none cursor-pointer">
+                        <option value="">Select engine capacity</option>
                         <option value="1.0L">1.0L</option>
                         <option value="1.3L">1.3L</option>
                         <option value="1.5L">1.5L</option>
@@ -4113,8 +4175,8 @@
                   </div>
 
                   <div class="sm:col-span-2">
-                    <label for="fitNotes" class="block text-[11px] font-bold uppercase tracking-wider text-silverMuted mb-1.5">Delivery Location / Notes (Optional)</label>
-                    <input type="text" id="fitNotes" placeholder="e.g. Tema Comm 18, East Legon, Kumasi" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none placeholder:text-silverMuted/40 placeholder:text-xs">
+                    <label for="fitNotes" class="block text-[12px] font-bold uppercase tracking-wider text-zinc-300 mb-1.5">Delivery Location / Notes (Optional)</label>
+                    <input type="text" id="fitNotes" placeholder="e.g. Tema Comm 18, East Legon, Kumasi" class="kash-fitment-field w-full text-white rounded-xl px-3.5 py-2.5 text-sm sm:text-base outline-none placeholder:text-zinc-400/70 placeholder:text-[13px]">
                   </div>
 
                   <div class="sm:col-span-2 pt-1">
@@ -4838,24 +4900,24 @@
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pb-10">
 
         <!-- Group 1: KASH OPTION Brand Description -->
-        <div class="col-span-2 sm:col-span-3 lg:col-span-1 space-y-2.5">
+        <div class="col-span-2 sm:col-span-3 lg:col-span-1 space-y-3">
           <div>
             <span class="block text-lg font-extrabold tracking-tight text-white uppercase leading-none">
               KASH <span class="text-[#E31818]">OPTION</span>
             </span>
-            <span class="block text-[10px] font-semibold uppercase tracking-[0.18em] text-silverMuted mt-1">
+            <span class="block text-[12px] font-semibold uppercase tracking-[0.16em] text-zinc-300 mt-1.5">
               Automotive Parts &bull; Ghana
             </span>
           </div>
-          <p class="text-xs text-silverMuted leading-relaxed max-w-xs">
+          <p class="text-[14px] text-zinc-300 leading-[1.55] max-w-xs">
             Genuine OEM spark plugs &amp; automotive parts with direct nationwide delivery across Ghana.
           </p>
         </div>
 
         <!-- Group 2: Shop by Vehicle -->
-        <div class="space-y-3">
-          <h2 class="text-[11px] font-bold uppercase tracking-widest text-silverMuted">Shop by Vehicle</h2>
-          <ul class="space-y-2 text-xs font-semibold">
+        <div class="space-y-3.5">
+          <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-zinc-300">Shop by Vehicle</h2>
+          <ul class="space-y-2.5 text-[14.5px] leading-[1.55] font-medium">
             <li><a href="/brands/toyota-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">Toyota</a></li>
             <li><a href="/brands/honda-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">Honda</a></li>
             <li><a href="/brands/hyundai-mobis-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">Hyundai</a></li>
@@ -4864,9 +4926,9 @@
         </div>
 
         <!-- Group 3: Genuine OEM Brands -->
-        <div class="space-y-3">
-          <h2 class="text-[11px] font-bold uppercase tracking-widest text-silverMuted">Genuine OEM Brands</h2>
-          <ul class="space-y-2 text-xs font-semibold">
+        <div class="space-y-3.5">
+          <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-zinc-300">Genuine OEM Brands</h2>
+          <ul class="space-y-2.5 text-[14.5px] leading-[1.55] font-medium">
             <li><a href="/brands/ngk-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">NGK</a></li>
             <li><a href="/brands/denso-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">DENSO</a></li>
             <li><a href="/brands/hyundai-mobis-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">MOBIS</a></li>
@@ -4874,9 +4936,9 @@
         </div>
 
         <!-- Group 4: Business & Wholesale -->
-        <div class="space-y-3">
-          <h2 class="text-[11px] font-bold uppercase tracking-widest text-silverMuted">Business &amp; Wholesale</h2>
-          <ul class="space-y-2 text-xs font-semibold">
+        <div class="space-y-3.5">
+          <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-zinc-300">Business &amp; Wholesale</h2>
+          <ul class="space-y-2.5 text-[14.5px] leading-[1.55] font-medium">
             <li><a href="/brands/toyota-engines-ghana" class="text-white hover:text-[#E31818] transition-colors">Toyota Engines</a></li>
             <li><a href="/wholesale-spark-plugs-ghana" class="text-white hover:text-[#E31818] transition-colors">Wholesale Supply</a></li>
             <li><a href="#fitment-finder" class="text-white hover:text-[#E31818] transition-colors">VIN Verification</a></li>
@@ -4884,23 +4946,23 @@
         </div>
 
         <!-- Group 5: Customer Support -->
-        <div class="col-span-2 sm:col-span-1 space-y-3">
-          <h2 class="text-[11px] font-bold uppercase tracking-widest text-silverMuted">Customer Support</h2>
-          <ul class="space-y-2 text-xs text-silverMuted">
+        <div class="col-span-2 sm:col-span-1 space-y-3.5">
+          <h2 class="text-[12.5px] font-bold uppercase tracking-[0.12em] text-zinc-300">Customer Support</h2>
+          <ul class="space-y-2.5 text-[14.5px] leading-[1.55] text-zinc-300">
             <li>
               <a href="https://wa.me/233240118846" target="_blank" rel="noopener noreferrer" class="text-white font-semibold hover:text-[#E31818] transition-colors">024 011 8846</a>
             </li>
             <li>
               <a href="mailto:info@mrkash.net" class="text-white font-semibold hover:text-[#E31818] transition-colors">info@mrkash.net</a>
             </li>
-            <li class="text-silverMuted">7:00 AM &ndash; 5:00 PM Mon&ndash;Sat</li>
+            <li class="text-zinc-300">7:00 AM &ndash; 5:00 PM Mon&ndash;Sat</li>
           </ul>
         </div>
 
       </div>
 
       <!-- Compact Bottom Bar: Legal & Social -->
-      <div class="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-xs text-silverMuted/80">
+      <div class="pt-6 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-4 text-[13.5px] leading-[1.55] text-zinc-300">
         <div class="flex flex-wrap items-center gap-4">
           <p>&copy; 2026 Kash Option. All rights reserved.</p>
           <a href="#privacy-policy" class="hover:text-white transition-colors underline underline-offset-4 decoration-white/20">Privacy Policy</a>
@@ -5092,8 +5154,6 @@
       const nextIdx = ((index % total) + total) % total;
       heroCarActiveIndex = nextIdx;
 
-      trackEl.style.transform = `translate3d(-${nextIdx * 100}%, 0, 0)`;
-
       trackEl.querySelectorAll('.kash-hero-slide').forEach((slide, idx) => {
         const isActive = idx === nextIdx;
         slide.classList.toggle('is-active', isActive);
@@ -5182,18 +5242,13 @@
           if (!heroCarDragging) {
             if (Math.abs(dx) < 10 || Math.abs(dx) <= Math.abs(dy)) return;
             heroCarDragging = true;
-            trackEl.classList.add('is-dragging');
             setHeroCarPaused(true);
           }
           heroCarDragDeltaX = dx;
-          const width = sliderEl.offsetWidth || 1;
-          const dragPct = (dx / width) * 100;
-          trackEl.style.transform = `translate3d(${-(heroCarActiveIndex * 100) + dragPct}%, 0, 0)`;
         }, { passive: true });
 
         const finishHeroDrag = e => {
           if (heroCarPointerId !== e.pointerId) return;
-          trackEl.classList.remove('is-dragging');
           const wasDragging = heroCarDragging;
           const dx = heroCarDragDeltaX;
           heroCarPointerId = null;
@@ -6607,7 +6662,7 @@
       const linkHref = `#checkout-${plugItem.id}`;
       const card = document.createElement('a');
       card.href = linkHref;
-      card.className = 'sales-recommend-card group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]';
+      card.className = 'sales-recommend-card group border-0 outline-none shadow-none';
       card.setAttribute('data-plug-id', plugItem.id);
       card.setAttribute('aria-label', `${plugItem.brand} ${cleanCode}${plugItem.priceLabel ? ` (${plugItem.priceLabel})` : ''} — Proceed to Order`);
 
@@ -6836,7 +6891,7 @@
 
         if (includeReferenceNote) {
           const refNote = document.createElement('p');
-          refNote.className = 'text-[11px] text-zinc-300 leading-relaxed mb-2.5';
+          refNote.className = 'text-[13.5px] text-zinc-300 leading-[1.55] mb-2.5';
           refNote.textContent = 'Note: Recommended spark plugs and prices serve as a reference and are not a 100% guarantee of fitment. Whenever you are unsure or need final confirmation, our WhatsApp sales team verifies the exact OEM part number before dispatch.';
           actionShell.bubble.appendChild(refNote);
         }
@@ -13208,7 +13263,7 @@
       const engineSelect = document.getElementById('fitEngine');
       if (!engineSelect) return;
 
-      engineSelect.innerHTML = '<option value="">Auto from VIN or Select</option>';
+      engineSelect.innerHTML = '<option value="">Select engine capacity</option>';
       const engines = (make && model && typeof getFlowEngineOptions === 'function')
         ? getFlowEngineOptions(make, model).filter(e => !/not sure/i.test(e))
         : ['1.0L', '1.3L', '1.5L', '1.5L Turbo', '1.6L', '1.8L', '2.0L', '2.4L', '2.5L', '3.5L V6'];
@@ -13228,6 +13283,9 @@
       container.classList.remove('hidden');
       container.tabIndex = -1;
       container.style.scrollMarginTop = '104px';
+      container.style.outline = 'none';
+      container.style.boxShadow = 'none';
+      container.style.border = 'none';
 
       const summaryCard = document.createElement('div');
       summaryCard.className = 'pt-3 space-y-4 sales-msg-enter outline-none';
@@ -13288,7 +13346,7 @@
           const skuHref = `#checkout-${plug.id}`;
           const card = document.createElement('a');
           card.href = skuHref;
-          card.className = 'group bg-white/[0.03] hover:bg-white/[0.06] rounded-xl p-3 flex gap-3.5 items-center cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]';
+          card.className = 'fitment-suggested-card group bg-transparent hover:bg-white/[0.025] rounded-none p-2 flex gap-3.5 items-center cursor-pointer transition-colors border-0 outline-none shadow-none';
           card.setAttribute('aria-label', `${plug.brand || ''} ${cleanCode}${plug.priceLabel ? ` ${plug.priceLabel}` : ''} — Proceed to Order`);
           card.addEventListener('click', ev => {
             if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) return;
@@ -13362,7 +13420,7 @@
 
       if (hasMatchedPlugs) {
         const refNote = document.createElement('p');
-        refNote.className = 'text-[11px] text-zinc-400 leading-relaxed pt-1';
+        refNote.className = 'text-[13.5px] text-zinc-300 leading-[1.55] pt-1';
         refNote.textContent = 'Note: Recommended spark plugs and displayed prices are for reference and are not a 100% guarantee of fitment. Whenever you are unsure or need final confirmation, our WhatsApp sales team verifies the exact OEM part number before dispatch.';
         summaryCard.appendChild(refNote);
       }
@@ -13514,7 +13572,7 @@
         renderFitmentFinderResult({
           badgeText: 'Missing Chassis Number',
           title: 'Enter Your 17-Digit Chassis Number',
-          noticeText: 'Please provide your 17-digit chassis or frame number above, or use Option 2 right below to check by Make, Year, Model & Engine.',
+          noticeText: 'Please provide your 17-digit chassis or frame number above, or use Option 2 right below to check by Make, Model, Year & Engine.',
           whatsappText: 'Hello Kash Option, please help me verify exact OEM spark plug fitment for my car.'
         });
         return;
@@ -13538,11 +13596,11 @@
       const engine = (engineEl && engineEl.value) || '';
       const notes = ((notesEl && notesEl.value) || '').trim();
 
-      if (!make || !model) {
+      if (!make || !model || !engine) {
         renderFitmentFinderResult({
           badgeText: 'Missing Vehicle Info',
-          title: 'Select Your Car Make & Model',
-          noticeText: 'Please choose your car Manufacturer and Model below, or verify instantly using your 17-digit chassis number above.',
+          title: 'Select Your Car Make, Model & Engine Capacity',
+          noticeText: 'Please choose your car Manufacturer, Model, and Engine Capacity below, or verify instantly using your 17-digit chassis number above.',
           whatsappText: 'Hello Kash Option, please help me verify exact OEM spark plug fitment for my car.'
         });
         return;
@@ -15896,7 +15954,7 @@
       const skuPath = getPlugHref(item);
       const seoImgAlt = buildPlugSeoImageAlt(item);
       const card = document.createElement('article');
-      card.className = 'kash-product-card rounded-2xl overflow-hidden flex flex-col justify-between group cursor-pointer shrink-0 w-[46%] min-w-[46%] sm:w-[210px] sm:min-w-[210px] snap-start';
+      card.className = 'kash-product-card rounded-none overflow-hidden flex flex-col justify-between group cursor-pointer shrink-0 w-[46%] min-w-[46%] sm:w-[210px] sm:min-w-[210px] snap-start border-0 outline-none shadow-none bg-transparent';
       card.tabIndex = 0;
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `${item.brand} ${item.oemNumber} \u2014 ${item.priceLabel}`);
@@ -15917,7 +15975,7 @@
       topBlock.className = 'flex flex-col min-w-0';
 
       const thumbWrap = document.createElement('div');
-      thumbWrap.className = 'relative w-full aspect-square bg-[#0D0E11] overflow-hidden flex items-center justify-center';
+      thumbWrap.className = 'relative w-full aspect-square bg-transparent overflow-hidden flex items-center justify-center';
       const rawImgs = Array.isArray(item.images) && item.images.length > 0 ? item.images : ['https://iili.io/oHVNlFS.png'];
       const isHondaItem = String(item.brand || '').toLowerCase() === 'honda';
       const thumbSrc = isHondaItem && rawImgs[2] ? rawImgs[2] : rawImgs[0];
