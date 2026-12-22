@@ -740,12 +740,28 @@
     .kash-gallery.kash-gallery-detail {
       touch-action: pan-y pinch-zoom;
     }
+    .kash-gallery-detail-viewport {
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+    }
+    .kash-gallery-detail-viewport::-webkit-scrollbar {
+      display: none;
+    }
     .kash-gallery-track {
       display: flex;
       align-items: center;
       width: 100%;
       transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
+    }
+    .kash-gallery-detail .kash-gallery-track {
+      transition: none;
+      will-change: auto;
     }
     .kash-gallery-slide {
       flex: 0 0 100%;
@@ -758,6 +774,15 @@
       margin: 0;
       border: none;
       background-color: transparent;
+    }
+    .kash-gallery-detail .kash-gallery-slide {
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+      min-width: 100%;
+      cursor: grab;
+    }
+    .kash-gallery-detail .kash-gallery-slide:active {
+      cursor: grabbing;
     }
     .kash-gallery img,
     .kash-gallery-slide img {
@@ -779,11 +804,11 @@
       -webkit-user-drag: none;
     }
     .kash-gallery.kash-gallery-detail img {
-      max-height: min(44vh, 340px);
+      max-height: min(46vh, 380px);
     }
     @media (min-width: 640px) {
       .kash-gallery.kash-gallery-detail img {
-        max-height: 420px;
+        max-height: 440px;
       }
     }
     .kash-product-card .kash-gallery-slide {
@@ -831,6 +856,11 @@
     }
     .kash-gallery-arrow.prev { left: 8px; }
     .kash-gallery-arrow.next { right: 8px; }
+    .kash-gallery-detail .kash-gallery-arrow,
+    .kash-gallery-detail .kash-gallery-expand-btn,
+    .kash-gallery-detail .kash-gallery-counter {
+      display: none !important;
+    }
     .kash-product-card,
     .product-item.hover-lift {
       position: relative;
@@ -893,21 +923,33 @@
       background: rgba(10, 10, 14, 0.74);
       border: 1px solid rgba(255, 255, 255, 0.14);
     }
+    .kash-gallery-dots.kash-gallery-dots--inline {
+      position: static;
+      left: auto;
+      bottom: auto;
+      transform: none;
+      justify-content: center;
+      padding: 6px 0 2px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      gap: 6px;
+    }
     .kash-gallery-dot {
       width: 5px;
       height: 5px;
       border-radius: 9999px;
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.34);
       border: none;
       padding: 0;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      transition: width 180ms ease, background-color 180ms ease;
+      transition: width 200ms ease, background-color 200ms ease;
     }
     .kash-gallery-dot.is-active {
-      width: 14px;
-      background: #E31818;
+      width: 16px;
+      background: #DC143C;
     }
     .kash-gallery-counter {
       position: absolute;
@@ -924,16 +966,6 @@
       letter-spacing: 0.04em;
       pointer-events: none;
     }
-    .kash-gallery-detail .kash-gallery-slide {
-      cursor: zoom-in;
-    }
-    .kash-gallery-detail .kash-gallery-arrow {
-      width: 32px;
-      height: 32px;
-      font-size: 14px;
-    }
-    .kash-gallery-detail .kash-gallery-arrow.prev { left: 8px; }
-    .kash-gallery-detail .kash-gallery-arrow.next { right: 8px; }
     .kash-gallery-expand-btn {
       position: absolute;
       right: 8px;
@@ -966,27 +998,28 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 6px;
     }
     .kash-gallery-thumb {
       position: relative;
-      align-self: center;
-      border-radius: 10px;
+      align-self: stretch;
+      border-radius: 0px;
       overflow: hidden;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
       outline: none;
       box-shadow: none;
-      background-color: transparent;
-      padding: 0;
+      background-color: #0D0E11;
+      padding: 4px;
       margin: 0;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
-      opacity: 0.62;
-      transition: opacity 180ms ease, transform 180ms ease;
+      opacity: 0.56;
+      transition: opacity 180ms ease, border-color 180ms ease;
     }
     .kash-gallery-thumb.is-active {
       opacity: 1;
+      border-color: #DC143C;
     }
     @media (hover: hover) and (pointer: fine) {
       .kash-gallery-thumb:hover {
@@ -1338,12 +1371,94 @@
     #menuOverlay .menu-nav-link.is-active {
       color: #E31818;
     }
-    #menuShopSubmenu[hidden] {
-      display: none !important;
+    /* Vertical Collapsing Accordion for SHOP ALL SPARK PLUGS */
+    .menu-shop-accordion {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition:
+        grid-template-rows 340ms cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .menu-shop-accordion.is-expanded {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .menu-shop-accordion-inner {
+      overflow: hidden;
+    }
+    .menu-shop-accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 6px 0 12px 14px;
+      margin-left: 2px;
+      border-left: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .menu-shop-accordion-list button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #BFC3C7;
+      text-align: left;
+      transition: color 160ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .menu-shop-accordion-list button:hover {
+      color: #DC143C;
+      transform: translateX(3px);
+    }
+    .menu-shop-chevron {
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), color 180ms ease;
     }
     #menuShopToggleBtn[aria-expanded="true"] .menu-shop-chevron {
       transform: rotate(90deg);
       color: #E31818;
+    }
+
+    /* Porsche-Style Global Header Search Drawer */
+    #headerSearchDrawer {
+      position: relative;
+      margin-top: 8px;
+      background: rgba(5, 5, 5, 0.96);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate3d(0, -10px, 0);
+      transition:
+        opacity 240ms cubic-bezier(0.16, 1, 0.3, 1),
+        transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        visibility 240ms ease;
+    }
+    #headerSearchDrawer.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
+    }
+    #headerSearchBtn {
+      background: rgba(14, 14, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #F4F4F5;
+      transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease, transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #headerSearchBtn:hover,
+    #headerSearchBtn.is-open {
+      border-color: #DC143C;
+      color: #FFFFFF;
+      background: rgba(20, 20, 24, 0.95);
+    }
+    #headerSearchBtn:active {
+      transform: scale(0.94);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1351,7 +1466,10 @@
       #menuOverlay,
       #menuOverlay .menu-cascade-item,
       #menuTriggerBtn .menu-icon-bars,
-      #menuTriggerBtn .menu-icon-close {
+      #menuTriggerBtn .menu-icon-close,
+      .menu-shop-accordion,
+      .menu-shop-chevron,
+      #headerSearchDrawer {
         transition: none !important;
         transform: none !important;
       }
@@ -3487,22 +3605,24 @@
 <body class="selection:bg-porscheRed selection:text-white">
 
   <!-- ================= CLICK-OUTSIDE DISMISS BACKDROP FOR DYNAMIC ISLAND DROPDOWN ================= -->
-  <div id="menuBackdrop" onclick="closeMenu()" aria-hidden="true"></div>
+  <div id="menuBackdrop" onclick="closeMenu(); closeHeaderSearch();" aria-hidden="true"></div>
 
   <!-- ================= DYNAMIC ISLAND FIXED TOP HEADER & ANCHORED LIQUID GLASS DROPDOWN ================= -->
   <header class="fixed top-0 left-0 right-0 z-40 dynamic-island-header pt-3 px-3 sm:px-6 pointer-events-none">
     <div class="max-w-5xl mx-auto w-full relative pointer-events-auto">
 
       <!-- Dynamic Island Pill Bar -->
-      <div class="nav-glass rounded-full h-14 sm:h-[60px] px-2.5 sm:px-4 grid grid-cols-[auto_1fr_auto] items-center gap-2 sm:gap-4">
+      <div class="nav-glass rounded-full h-14 sm:h-[60px] px-2.5 sm:px-4 grid grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-4">
 
         <!-- Left Icon: Hero Spark Plug Emblem Framed by Persistent Crimson Ring -->
-        <a href="#home" onclick="closeMenu()" class="island-icon-badge w-9 h-9 sm:w-10 sm:h-10 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none" aria-label="KASH OPTION Home">
-          <img src="https://iili.io/oHVNlFS.png" width="40" height="40" alt="KASH OPTION Genuine Spark Plugs" referrerpolicy="no-referrer" class="w-full h-full object-contain filter contrast-125 brightness-110 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
-        </a>
+        <div class="flex items-center justify-start min-w-0">
+          <a href="#home" onclick="closeMenu(); closeHeaderSearch();" class="island-icon-badge w-9 h-9 sm:w-10 sm:h-10 rounded-full p-1 flex items-center justify-center overflow-hidden shrink-0 focus:outline-none" aria-label="KASH OPTION Home">
+            <img src="https://iili.io/oHVNlFS.png" width="40" height="40" alt="KASH OPTION Genuine Spark Plugs" referrerpolicy="no-referrer" class="w-full h-full object-contain filter contrast-125 brightness-110 drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)]">
+          </a>
+        </div>
 
         <!-- Center Brand Title & Tagline (Balanced Across All Screen Sizes) -->
-        <a href="#home" onclick="closeMenu()" class="flex flex-col items-center justify-center text-center min-w-0 px-1 group focus:outline-none" aria-label="KASH OPTION Ghana">
+        <a href="#home" onclick="closeMenu(); closeHeaderSearch();" class="flex flex-col items-center justify-center text-center min-w-0 px-1 group focus:outline-none" aria-label="KASH OPTION Ghana">
           <span class="text-xs sm:text-sm font-extrabold tracking-tight text-white uppercase leading-none truncate max-w-full">
             KASH <span class="text-porscheRed">OPTION</span>
           </span>
@@ -3511,8 +3631,14 @@
           </span>
         </a>
 
-        <!-- Right Action: Dynamic Island Menu Toggle -->
-        <div class="flex items-center justify-end shrink-0">
+        <!-- Right Actions: Compact Porsche-Style Search Icon + Dynamic Island Menu Toggle -->
+        <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+          <button id="headerSearchBtn" onclick="toggleHeaderSearch()" type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-porscheRed" aria-label="Search part number, car model, or VIN" aria-haspopup="dialog" aria-expanded="false" aria-controls="headerSearchDrawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+          </button>
           <button id="menuTriggerBtn" onclick="toggleMenu()" type="button" class="island-icon-badge relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay">
             <i class="fas fa-bars text-sm menu-icon-bars" aria-hidden="true"></i>
             <i class="fas fa-times text-sm menu-icon-close" aria-hidden="true"></i>
@@ -3524,6 +3650,22 @@
           <div id="headerScrollProgress" class="header-scroll-progress"></div>
         </div>
 
+      </div>
+
+      <!-- Porsche-Style Top-Bar Quick Search Drawer (Available Across All Views) -->
+      <div id="headerSearchDrawer" role="dialog" aria-modal="false" aria-label="Quick Search and VIN Fitment Lookup" class="px-4 py-4 sm:px-6 sm:py-5">
+        <form onsubmit="handleQuickSearchSubmit(event, 'header')" class="relative flex items-center border-b border-white/25 focus-within:border-porscheRed transition-colors pb-2.5">
+          <svg class="text-silverMuted shrink-0 mr-3" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+          <label for="headerQuickSearchInput" class="sr-only">Search by part number, car model, or VIN / frame number</label>
+          <input type="search" id="headerQuickSearchInput" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleQuickSearchInput('header')" placeholder="Part number, car model, or VIN / frame number..." class="w-full bg-transparent text-white text-sm sm:text-base font-medium outline-none placeholder:text-zinc-500 placeholder:font-normal min-w-0">
+          <button type="button" onclick="clearQuickSearch('header')" id="headerQuickSearchClear" hidden class="text-silverMuted hover:text-white text-xs font-mono uppercase tracking-wider px-2 shrink-0 focus:outline-none">Clear</button>
+          <button type="submit" class="bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.14em] px-3.5 py-2 ml-2 shrink-0 transition-colors focus:outline-none">Go</button>
+        </form>
+        <p class="mt-2 text-[11px] text-zinc-400 tracking-wide">Enter a <span class="text-zinc-200">Part Number</span>, <span class="text-zinc-200">Car Model</span>, or <span class="text-zinc-200">17-Digit VIN / Frame Number</span> for exact OEM fitment.</p>
+        <div id="headerQuickSearchResults" class="mt-3 max-h-[55vh] overflow-y-auto space-y-2" hidden></div>
       </div>
 
       <!-- Borderless Obsidian Translucent Glass Dropdown Panel -->
@@ -3538,41 +3680,38 @@
                 <button type="button" id="menuShopToggleBtn" onclick="toggleMenuShopSubmenu()" aria-expanded="false" aria-controls="menuShopSubmenu" class="menu-nav-link w-full text-left block group py-2.5 sm:py-3 transition-colors focus:outline-none" data-menu-page="catalogue">
                   <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
                     <span>SHOP ALL SPARK PLUGS</span>
-                    <i class="fas fa-chevron-right menu-shop-chevron text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transition-all shrink-0" aria-hidden="true"></i>
+                    <i class="fas fa-chevron-right menu-shop-chevron text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed shrink-0" aria-hidden="true"></i>
                   </span>
                 </button>
-                <div id="menuShopSubmenu" hidden class="pl-1 pt-1 pb-2 flex flex-wrap gap-x-5 gap-y-2 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-silverMuted">
-                  <button type="button" onclick="triggerBrandFilter('all')" data-menu-brand="all" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">All OEM Spark Plugs</button>
-                  <button type="button" onclick="triggerBrandFilter('toyota')" data-menu-brand="toyota" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Toyota</button>
-                  <button type="button" onclick="triggerBrandFilter('honda')" data-menu-brand="honda" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Honda</button>
-                  <button type="button" onclick="triggerBrandFilter('hyundai')" data-menu-brand="hyundai" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Hyundai</button>
-                  <button type="button" onclick="triggerBrandFilter('kia')" data-menu-brand="kia" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Kia</button>
-                  <button type="button" onclick="triggerBrandFilter('denso')" data-menu-brand="denso" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Denso</button>
-                  <button type="button" onclick="triggerBrandFilter('ngk')" data-menu-brand="ngk" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">NGK</button>
-                  <button type="button" onclick="triggerBrandFilter('mobis')" data-menu-brand="mobis" class="menu-nav-link hover:text-porscheRed transition-colors py-1 text-left focus:outline-none">Mobis</button>
+                <div id="menuShopSubmenu" class="menu-shop-accordion" aria-hidden="true">
+                  <div class="menu-shop-accordion-inner">
+                    <div class="menu-shop-accordion-list">
+                      <button type="button" onclick="triggerBrandFilter('all')" data-menu-brand="all" class="menu-nav-link focus:outline-none" tabindex="-1">All OEM Spark Plugs</button>
+                      <button type="button" onclick="triggerBrandFilter('toyota')" data-menu-brand="toyota" class="menu-nav-link focus:outline-none" tabindex="-1">Toyota</button>
+                      <button type="button" onclick="triggerBrandFilter('honda')" data-menu-brand="honda" class="menu-nav-link focus:outline-none" tabindex="-1">Honda</button>
+                      <button type="button" onclick="triggerBrandFilter('hyundai')" data-menu-brand="hyundai" class="menu-nav-link focus:outline-none" tabindex="-1">Hyundai</button>
+                      <button type="button" onclick="triggerBrandFilter('kia')" data-menu-brand="kia" class="menu-nav-link focus:outline-none" tabindex="-1">Kia</button>
+                      <button type="button" onclick="triggerBrandFilter('denso')" data-menu-brand="denso" class="menu-nav-link focus:outline-none" tabindex="-1">Denso</button>
+                      <button type="button" onclick="triggerBrandFilter('ngk')" data-menu-brand="ngk" class="menu-nav-link focus:outline-none" tabindex="-1">NGK</button>
+                      <button type="button" onclick="triggerBrandFilter('mobis')" data-menu-brand="mobis" class="menu-nav-link focus:outline-none" tabindex="-1">Mobis</button>
+                    </div>
+                  </div>
                 </div>
               </div>
-
-              <a href="#fitment-finder" onclick="closeMenu()" style="--menu-step: 1;" data-menu-page="fitment" class="menu-nav-link menu-cascade-item block group py-2.5 sm:py-3 transition-colors">
-                <span class="text-base sm:text-2xl font-extrabold uppercase tracking-tight text-white group-hover:text-porscheRed transition-colors flex items-center justify-between gap-3">
-                  <span>CHASSIS FITMENT FINDER</span>
-                  <i class="fas fa-arrow-right text-xs sm:text-sm text-silverMuted group-hover:text-porscheRed transform group-hover:translate-x-1.5 transition-all shrink-0" aria-hidden="true"></i>
-                </span>
-              </a>
             </div>
 
             <!-- Complete Directory Grid (8 Links) -->
-            <div class="pt-3">
-              <span style="--menu-step: 2;" class="menu-cascade-item text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-3">Complete Directory</span>
+            <div class="pt-3 border-t border-white/[0.08]">
+              <span style="--menu-step: 1;" class="menu-cascade-item text-[10px] font-bold uppercase tracking-widest text-porscheRed block mb-3">Complete Directory</span>
               <nav class="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-2.5 sm:gap-y-3 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-silverMuted" aria-label="Complete Directory">
-                <a href="#home" onclick="closeMenu()" style="--menu-step: 3;" data-menu-page="home" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Home Overview</a>
-                <a href="#wholesale" onclick="closeMenu()" style="--menu-step: 4;" data-menu-page="wholesale" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Wholesale Trade</a>
-                <a href="#trust" onclick="closeMenu()" style="--menu-step: 5;" data-menu-page="trust" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Why KASH OPTION</a>
-                <a href="#how-to-order" onclick="closeMenu()" style="--menu-step: 6;" data-menu-page="how-to-order" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">How to Order</a>
-                <a href="#knowledge" onclick="closeMenu()" style="--menu-step: 7;" data-menu-page="knowledge" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Knowledge Centre</a>
-                <a href="#faqs" onclick="closeMenu()" style="--menu-step: 8;" data-menu-page="faqs" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Support FAQs</a>
-                <a href="#contact-view" onclick="closeMenu()" style="--menu-step: 9;" data-menu-page="contact" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Contact &amp; Orders</a>
-                <a href="#privacy-policy" onclick="closeMenu()" style="--menu-step: 10;" data-menu-page="privacy-policy" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Privacy Policy</a>
+                <a href="#home" onclick="closeMenu()" style="--menu-step: 2;" data-menu-page="home" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Home Overview</a>
+                <a href="#wholesale" onclick="closeMenu()" style="--menu-step: 3;" data-menu-page="wholesale" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Wholesale Trade</a>
+                <a href="#trust" onclick="closeMenu()" style="--menu-step: 4;" data-menu-page="trust" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Why KASH OPTION</a>
+                <a href="#how-to-order" onclick="closeMenu()" style="--menu-step: 5;" data-menu-page="how-to-order" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">How to Order</a>
+                <a href="#knowledge" onclick="closeMenu()" style="--menu-step: 6;" data-menu-page="knowledge" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Knowledge Centre</a>
+                <a href="#faqs" onclick="closeMenu()" style="--menu-step: 7;" data-menu-page="faqs" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Support FAQs</a>
+                <a href="#contact-view" onclick="closeMenu()" style="--menu-step: 8;" data-menu-page="contact" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Contact &amp; Orders</a>
+                <a href="#privacy-policy" onclick="closeMenu()" style="--menu-step: 9;" data-menu-page="privacy-policy" class="menu-nav-link menu-cascade-item py-1 hover:text-porscheRed transition-colors">Privacy Policy</a>
               </nav>
             </div>
 
@@ -3707,12 +3846,23 @@
           </p>
         </div>
 
-        <div class="mb-14 sm:mb-20 scroll-reveal" data-reveal="fade-up">
-          <label for="homeCatalogueSearch" class="sr-only">Search by car make, model, or OEM spark plug code</label>
-          <div class="relative max-w-2xl">
-            <i class="fas fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-silverMuted/70 text-xs pointer-events-none" aria-hidden="true"></i>
-            <input type="search" id="homeCatalogueSearch" oninput="filterCatalogueCards(false, 'home')" placeholder="Search car model or OEM code (e.g. Corolla, Civic, Tucson, SC20HR11, 18846-10060)..." class="w-full bg-[#141518] border border-white/[0.08] focus:border-porscheRed focus:ring-1 focus:ring-porscheRed text-white rounded-none pl-10 pr-4 py-3.5 text-base outline-none transition-colors placeholder:text-silverMuted/60 placeholder:text-xs">
-          </div>
+        <div class="mb-12 sm:mb-16 scroll-reveal" data-reveal="fade-up">
+          <form onsubmit="handleQuickSearchSubmit(event, 'home')" class="max-w-2xl">
+            <label for="homeCatalogueSearch" class="sr-only">Search by Part Number, Car Model, or VIN / Frame Number</label>
+            <div class="relative flex items-center border-b border-white/25 focus-within:border-porscheRed transition-colors pb-2.5">
+              <svg class="text-silverMuted/80 shrink-0 mr-3" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+              </svg>
+              <input type="search" id="homeCatalogueSearch" autocomplete="off" autocorrect="off" spellcheck="false" oninput="handleQuickSearchInput('home')" placeholder="Part number, car model, or VIN / frame number..." class="w-full bg-transparent text-white text-sm sm:text-base font-medium outline-none placeholder:text-zinc-500 placeholder:font-normal min-w-0">
+              <button type="button" id="homeQuickSearchClear" onclick="clearQuickSearch('home')" hidden class="text-silverMuted hover:text-white text-[10px] font-mono uppercase tracking-wider px-2 shrink-0 focus:outline-none">Clear</button>
+              <button type="submit" class="bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.14em] px-4 py-2 ml-2 shrink-0 rounded-none transition-colors focus:outline-none">Lookup</button>
+            </div>
+            <p class="mt-2 text-[11px] sm:text-xs text-zinc-400 tracking-wide">
+              Search by <span class="text-zinc-200">Part Number</span>, <span class="text-zinc-200">Car Model</span>, or <span class="text-zinc-200">VIN / Frame Number</span> for exact OEM fitment accuracy.
+            </p>
+          </form>
+          <div id="homeVinFitmentResult" class="mt-5 max-w-2xl" hidden aria-live="polite"></div>
         </div>
 
         <div class="flex items-baseline justify-between gap-4 mb-8 sm:mb-10 scroll-reveal" data-reveal="fade-up">
@@ -3732,9 +3882,6 @@
         <div class="mt-12 sm:mt-16 flex flex-wrap items-center justify-center gap-4 scroll-reveal" data-reveal="fade-up">
           <a href="#catalogue" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] inline-flex items-center justify-center rounded-none border-0 outline-none shadow-none text-white text-xs font-extrabold uppercase tracking-[0.14em] px-8 py-3.5 min-h-[48px]">
             <span>View All OEM Spark Plugs</span>
-          </a>
-          <a href="#fitment-finder" class="inline-flex items-center justify-center rounded-none border border-white/20 hover:border-white text-white text-xs font-bold uppercase tracking-[0.12em] px-7 py-3.5 min-h-[48px] transition-colors">
-            Chassis / VIN Finder
           </a>
         </div>
 
@@ -3897,7 +4044,7 @@
               <span class="home-faq-plus text-lg text-zinc-300 shrink-0" aria-hidden="true">+</span>
             </summary>
             <p class="mt-3 text-[14px] sm:text-[15px] text-zinc-300 leading-[1.55] max-w-3xl">
-              We stock matched OEM spark plugs for all years of Toyota Corolla, Vitz, Camry, RAV4 &amp; Hilux, Honda Civic, Accord, CR-V &amp; Fit, Hyundai Elantra, Sonata, Tucson, Kona &amp; Accent, and Kia Sportage, Optima, Rio, Picanto &amp; Seltos. Search above by model or OEM code, use our <a href="#fitment-finder" class="text-white underline underline-offset-4">Chassis Fitment Finder</a>, or share your 17-character VIN in Kash Auto Bot.
+              We stock matched OEM spark plugs for all years of Toyota Corolla, Vitz, Camry, RAV4 &amp; Hilux, Honda Civic, Accord, CR-V &amp; Fit, Hyundai Elantra, Sonata, Tucson, Kona &amp; Accent, and Kia Sportage, Optima, Rio, Picanto &amp; Seltos. Search above by part number, car model, or VIN / frame number, or message Kash Auto Bot.
             </p>
           </details>
 
@@ -5025,9 +5172,19 @@
     </div>
 
     <button type="button" onclick="openSalesChat()" aria-haspopup="dialog" aria-controls="salesRepChat" aria-expanded="false" aria-label="Open Kash Auto Bot fitment chat" id="salesRepTriggerBtn" class="sales-avatar-launcher group focus:outline-none focus-visible:ring-2 focus-visible:ring-porscheRed">
-      <span class="sales-rep-avatar-box">
-        <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="46" height="46" class="sales-rep-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
-        <span class="sales-ko-fallback" aria-hidden="true">K<span class="text-[#FF1F1F]">O</span></span>
+      <span class="sales-rep-avatar-box" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg" class="block">
+          <rect x="0" y="0" width="40" height="40" rx="20" fill="#050505"/>
+          <path d="M20 7V11" stroke="#DC143C" stroke-width="2" stroke-linecap="square"/>
+          <circle cx="20" cy="6.2" r="1.8" fill="#DC143C"/>
+          <rect x="9" y="12.5" width="22" height="16.5" rx="3" stroke="#E5E7EB" stroke-width="1.8" fill="#0D0E11"/>
+          <rect x="13" y="17" width="14" height="6.2" rx="1.2" fill="#050505" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+          <circle cx="16.5" cy="20.1" r="1.5" fill="#DC143C"/>
+          <circle cx="23.5" cy="20.1" r="1.5" fill="#DC143C"/>
+          <path d="M14.5 26H25.5" stroke="#BFC3C7" stroke-width="1.3" stroke-linecap="square"/>
+          <path d="M6.5 18.5V23.5M33.5 18.5V23.5" stroke="#BFC3C7" stroke-width="1.8" stroke-linecap="square"/>
+          <path d="M14.5 32.5H25.5" stroke="#DC143C" stroke-width="1.6" stroke-linecap="square"/>
+        </svg>
       </span>
       <span class="sales-avatar-online-dot" aria-hidden="true"></span>
     </button>
@@ -5041,9 +5198,19 @@
       <!-- Chat Header -->
       <div id="salesChatHeader" class="sales-chat-header px-4 sm:px-6 py-3.5 bg-[#050505] border-b border-white/[0.08] flex items-center justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3 min-w-0">
-          <div class="sales-chat-avatar-box bg-[#18181C]">
-            <img src="/salesrep.png" alt="KASH OPTION Sales Representative" width="38" height="38" class="sales-chat-avatar-img" onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';">
-            <span class="sales-ko-fallback" aria-hidden="true">K<span class="text-[#FF1F1F]">O</span></span>
+          <div class="sales-chat-avatar-box bg-[#050505]" aria-hidden="true">
+            <svg viewBox="0 0 40 40" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg" class="block">
+              <rect x="0" y="0" width="40" height="40" rx="20" fill="#050505"/>
+              <path d="M20 7V11" stroke="#DC143C" stroke-width="2" stroke-linecap="square"/>
+              <circle cx="20" cy="6.2" r="1.8" fill="#DC143C"/>
+              <rect x="9" y="12.5" width="22" height="16.5" rx="3" stroke="#E5E7EB" stroke-width="1.8" fill="#0D0E11"/>
+              <rect x="13" y="17" width="14" height="6.2" rx="1.2" fill="#050505" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>
+              <circle cx="16.5" cy="20.1" r="1.5" fill="#DC143C"/>
+              <circle cx="23.5" cy="20.1" r="1.5" fill="#DC143C"/>
+              <path d="M14.5 26H25.5" stroke="#BFC3C7" stroke-width="1.3" stroke-linecap="square"/>
+              <path d="M6.5 18.5V23.5M33.5 18.5V23.5" stroke="#BFC3C7" stroke-width="1.8" stroke-linecap="square"/>
+              <path d="M14.5 32.5H25.5" stroke="#DC143C" stroke-width="1.6" stroke-linecap="square"/>
+            </svg>
           </div>
           <div class="min-w-0">
             <h2 id="salesChatTitle" class="text-sm font-extrabold text-white tracking-tight truncate">Kash Auto Bot</h2>
@@ -5218,11 +5385,96 @@
       }
     }
 
+    const ROOT_SHOWCASE_ASSET_FILES = [
+      'Toyotacorolla.png',
+      'Hondaaccord.png',
+      'Hyundaielantra.png',
+      'Kiasoul.png',
+      'ngk.png',
+      'denso.png',
+      'mobis.png'
+    ];
+
+    function getCanonicalRootAssetUrl(filename) {
+      if (!filename) return '';
+      if (window.location && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
+        return `${window.location.origin}/${filename}`;
+      }
+      return `./${filename}`;
+    }
+
+    function extractRootShowcaseFilename(imgEl) {
+      if (!imgEl) return '';
+      const cached = imgEl.getAttribute('data-root-asset-file');
+      if (cached && ROOT_SHOWCASE_ASSET_FILES.includes(cached)) return cached;
+      const rawSrc = imgEl.getAttribute('src') || imgEl.currentSrc || '';
+      const cleanSrc = rawSrc.split('?')[0].split('#')[0];
+      for (let i = 0; i < ROOT_SHOWCASE_ASSET_FILES.length; i++) {
+        const fname = ROOT_SHOWCASE_ASSET_FILES[i];
+        if (cleanSrc.endsWith(`/${fname}`) || cleanSrc === fname || cleanSrc === `./${fname}`) {
+          imgEl.setAttribute('data-root-asset-file', fname);
+          return fname;
+        }
+      }
+      return '';
+    }
+
+    function ensureRootShowcaseImagesLoaded(options) {
+      const opts = options || {};
+      const imgs = document.querySelectorAll('.kash-hero-slide-img, .kash-brand-media-img');
+      imgs.forEach(img => {
+        const fname = extractRootShowcaseFilename(img);
+        if (!fname) return;
+        const canonicalUrl = getCanonicalRootAssetUrl(fname);
+        const currentAbs = img.currentSrc || img.src || '';
+        const isHttp = window.location.protocol === 'http:' || window.location.protocol === 'https:';
+        let isNestedSubpath = false;
+        if (isHttp && currentAbs) {
+          try {
+            const parsedUrl = new URL(currentAbs, window.location.href);
+            isNestedSubpath = parsedUrl.pathname !== `/${fname}`;
+          } catch (_urlErr) {
+            isNestedSubpath = !currentAbs.split('?')[0].endsWith(`/${fname}`);
+          }
+        }
+        const isBrokenOrStale = !img.complete || img.naturalWidth === 0;
+
+        if (isNestedSubpath) {
+          img.removeAttribute('data-root-retry');
+          img.src = canonicalUrl;
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {});
+          }
+          return;
+        }
+
+        if (isBrokenOrStale || opts.forceDecode) {
+          const retryCount = Number(img.getAttribute('data-root-retry') || '0');
+          if (isBrokenOrStale && retryCount < 2) {
+            img.setAttribute('data-root-retry', String(retryCount + 1));
+            const sep = canonicalUrl.includes('?') ? '&' : '?';
+            const nextSrc = retryCount === 0 ? canonicalUrl : `${canonicalUrl}${sep}kash_rebind=${Date.now()}`;
+            img.src = '';
+            img.src = nextSrc;
+            img.addEventListener('load', () => {
+              img.removeAttribute('data-root-retry');
+              if (typeof img.decode === 'function') {
+                img.decode().catch(() => {});
+              }
+            }, { once: true });
+          } else if (img.complete && img.naturalWidth > 0 && typeof img.decode === 'function') {
+            img.decode().catch(() => {});
+          }
+        }
+      });
+    }
+
     function initHeroSlideshow() {
       const sliderEl = document.getElementById('homeHeroCarSlider');
       const trackEl = document.getElementById('homeHeroCarTrack');
       if (!sliderEl || !trackEl) return;
 
+      ensureRootShowcaseImagesLoaded();
       applyHeroCarSlide(heroCarActiveIndex, { restartMotion: true });
 
       if (!heroCarListenersBound) {
@@ -5296,6 +5548,7 @@
           if (document.hidden) {
             clearHeroSlideshowTimers();
           } else {
+            ensureRootShowcaseImagesLoaded();
             scheduleNextHeroSlideStep();
           }
         });
@@ -6308,24 +6561,7 @@
       const avatarBox = document.createElement('div');
       avatarBox.className = 'sales-msg-bot-avatar';
       avatarBox.setAttribute('aria-hidden', 'true');
-
-      const img = document.createElement('img');
-      img.src = '/salesrep.png';
-      img.alt = 'Kash Auto Bot';
-      img.width = 28;
-      img.height = 28;
-      img.className = 'sales-chat-avatar-img';
-      img.onerror = function () {
-        this.style.display = 'none';
-        if (this.nextElementSibling) this.nextElementSibling.style.display = 'flex';
-      };
-
-      const fallback = document.createElement('span');
-      fallback.className = 'sales-ko-fallback';
-      fallback.innerHTML = 'K<span class="text-[#FF1F1F]">O</span>';
-
-      avatarBox.appendChild(img);
-      avatarBox.appendChild(fallback);
+      avatarBox.innerHTML = '<svg viewBox="0 0 40 40" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg" class="block"><rect x="0" y="0" width="40" height="40" rx="20" fill="#050505"/><path d="M20 7V11" stroke="#DC143C" stroke-width="2" stroke-linecap="square"/><circle cx="20" cy="6.2" r="1.8" fill="#DC143C"/><rect x="9" y="12.5" width="22" height="16.5" rx="3" stroke="#E5E7EB" stroke-width="1.8" fill="#0D0E11"/><rect x="13" y="17" width="14" height="6.2" rx="1.2" fill="#050505" stroke="rgba(255,255,255,0.16)" stroke-width="1"/><circle cx="16.5" cy="20.1" r="1.5" fill="#DC143C"/><circle cx="23.5" cy="20.1" r="1.5" fill="#DC143C"/><path d="M14.5 26H25.5" stroke="#BFC3C7" stroke-width="1.3" stroke-linecap="square"/><path d="M6.5 18.5V23.5M33.5 18.5V23.5" stroke="#BFC3C7" stroke-width="1.8" stroke-linecap="square"/><path d="M14.5 32.5H25.5" stroke="#DC143C" stroke-width="1.6" stroke-linecap="square"/></svg>';
       return avatarBox;
     }
 
@@ -13136,8 +13372,13 @@
         } catch (_histErr) {}
       }
 
-      // Ensure menu overlay is closed cleanly
+      // Ensure menu overlay & search drawer are closed cleanly
       closeMenu();
+      if (typeof closeHeaderSearch === 'function') closeHeaderSearch();
+
+      if (validPage === 'home' && typeof ensureRootShowcaseImagesLoaded === 'function') {
+        ensureRootShowcaseImagesLoaded({ forceDecode: returningToHomeFromOtherPage });
+      }
 
       // Refresh cached parallax/reveal nodes without stalling active view
       initScrollReveals({ resetPage: !isSamePage || Boolean(matchedProduct) });
@@ -13245,11 +13486,14 @@
       const pathRoute = resolvePathnameRoute(location.pathname, location.search);
       if (pathRoute) {
         showPage(pathRoute.key, pathRoute.brand, false);
-        return;
+      } else {
+        const key = (location.hash || '#home').slice(1).toLowerCase();
+        const brand = ['toyota', 'honda', 'hyundai', 'kia', 'denso', 'ngk', 'mobis'].includes(key) ? key : null;
+        showPage(key, brand, false);
       }
-      const key = (location.hash || '#home').slice(1).toLowerCase();
-      const brand = ['toyota', 'honda', 'hyundai', 'kia', 'denso', 'ngk', 'mobis'].includes(key) ? key : null;
-      showPage(key, brand, false);
+      if (typeof ensureRootShowcaseImagesLoaded === 'function') {
+        ensureRootShowcaseImagesLoaded({ forceDecode: true });
+      }
     });
 
     /* ================= VEHICLE REGISTRY & FITMENT ================= */
@@ -13881,6 +14125,9 @@
       catalogTimersBound = true;
       // Keep catalogue grid order steady while browsing (no 15s background reshuffling or card auto-swiping).
       window.addEventListener('pageshow', e => {
+        if (typeof ensureRootShowcaseImagesLoaded === 'function') {
+          ensureRootShowcaseImagesLoaded({ forceDecode: true });
+        }
         if (e && e.persisted && typeof evaluateScrollReveals === 'function') {
           evaluateScrollReveals();
         }
@@ -15380,13 +15627,13 @@
       const slideRefs = [];
 
       const wrapper = document.createElement('div');
-      wrapper.className = 'space-y-2';
+      wrapper.className = 'space-y-2.5';
 
       const gallery = document.createElement('div');
-      gallery.className = 'kash-gallery kash-gallery-detail rounded-2xl overflow-hidden';
+      gallery.className = 'kash-gallery kash-gallery-detail rounded-none overflow-hidden';
 
       const viewport = document.createElement('div');
-      viewport.className = 'w-full overflow-hidden';
+      viewport.className = 'kash-gallery-detail-viewport';
 
       const track = document.createElement('div');
       track.className = 'kash-gallery-track';
@@ -15424,71 +15671,67 @@
       viewport.appendChild(track);
       gallery.appendChild(viewport);
 
-      const counter = document.createElement('span');
-      counter.className = 'kash-gallery-counter';
-      counter.textContent = `1/${imgs.length}`;
-      gallery.appendChild(counter);
-
       const dotButtons = [];
       const thumbButtons = [];
 
+      function syncActiveUi(targetIdx) {
+        const safeIdx = Math.max(0, Math.min(imgs.length - 1, targetIdx));
+        activeIndex = safeIdx;
+        dotButtons.forEach((dot, i) => {
+          const isAct = i === safeIdx;
+          dot.classList.toggle('is-active', isAct);
+          dot.setAttribute('aria-current', isAct ? 'true' : 'false');
+        });
+        thumbButtons.forEach((thumb, i) => {
+          const isAct = i === safeIdx;
+          thumb.classList.toggle('is-active', isAct);
+          thumb.setAttribute('aria-current', isAct ? 'true' : 'false');
+        });
+      }
+
       function goToSlide(targetIdx) {
-        activeIndex = (targetIdx + imgs.length) % imgs.length;
-        hydrateSlide(activeIndex);
+        const safeIdx = ((targetIdx % imgs.length) + imgs.length) % imgs.length;
+        hydrateSlide(safeIdx);
         if (imgs.length > 1) {
-          hydrateSlide((activeIndex + 1) % imgs.length);
+          hydrateSlide((safeIdx + 1) % imgs.length);
         }
-        track.style.transform = `translate3d(-${activeIndex * 100}%, 0, 0)`;
-        counter.textContent = `${activeIndex + 1}/${imgs.length}`;
-        dotButtons.forEach((dot, i) => dot.classList.toggle('is-active', i === activeIndex));
-        thumbButtons.forEach((thumb, i) => thumb.classList.toggle('is-active', i === activeIndex));
+        syncActiveUi(safeIdx);
+        const targetLeft = safeIdx * (viewport.clientWidth || 1);
+        if (viewport.clientWidth > 0) {
+          viewport.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        }
       }
       gallery._kashHydrateFirstSlide = () => hydrateSlide(0);
 
-      const expandBtn = document.createElement('button');
-      expandBtn.type = 'button';
-      expandBtn.className = 'kash-gallery-expand-btn';
-      expandBtn.setAttribute('aria-label', 'View full-screen photo');
-      expandBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>';
-      expandBtn.addEventListener('click', e => {
-        e.preventDefault();
-        e.stopPropagation();
-        openImageLightbox(imgs, activeIndex, opts.lightboxTitle || altText);
-      });
-      gallery.appendChild(expandBtn);
+      if (imgs.length > 1) {
+        let scrollRaf = null;
+        viewport.addEventListener('scroll', () => {
+          gallery.dataset.swipedAt = String(Date.now());
+          if (scrollRaf) return;
+          scrollRaf = window.requestAnimationFrame(() => {
+            scrollRaf = null;
+            const w = viewport.clientWidth || 1;
+            const idx = Math.round(viewport.scrollLeft / w);
+            if (idx !== activeIndex) {
+              syncActiveUi(idx);
+            }
+          });
+        }, { passive: true });
+      }
+
+      wrapper.appendChild(gallery);
 
       if (imgs.length > 1) {
-        const prevBtn = document.createElement('button');
-        prevBtn.type = 'button';
-        prevBtn.className = 'kash-gallery-arrow prev';
-        prevBtn.setAttribute('aria-label', 'Previous image');
-        prevBtn.innerHTML = '&#8249;';
-        prevBtn.addEventListener('click', e => {
-          e.preventDefault();
-          e.stopPropagation();
-          gallery.dataset.swipedAt = String(Date.now());
-          goToSlide(activeIndex - 1);
-        });
-
-        const nextBtn = document.createElement('button');
-        nextBtn.type = 'button';
-        nextBtn.className = 'kash-gallery-arrow next';
-        nextBtn.setAttribute('aria-label', 'Next image');
-        nextBtn.innerHTML = '&#8250;';
-        nextBtn.addEventListener('click', e => {
-          e.preventDefault();
-          e.stopPropagation();
-          gallery.dataset.swipedAt = String(Date.now());
-          goToSlide(activeIndex + 1);
-        });
-
         const dotsWrap = document.createElement('div');
-        dotsWrap.className = 'kash-gallery-dots';
+        dotsWrap.className = 'kash-gallery-dots kash-gallery-dots--inline';
+        dotsWrap.setAttribute('role', 'tablist');
+        dotsWrap.setAttribute('aria-label', 'Product image indicators');
         imgs.forEach((_, i) => {
           const dot = document.createElement('button');
           dot.type = 'button';
           dot.className = `kash-gallery-dot${i === 0 ? ' is-active' : ''}`;
           dot.setAttribute('aria-label', `View photo ${i + 1}`);
+          dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
           dot.addEventListener('click', e => {
             e.preventDefault();
             e.stopPropagation();
@@ -15498,60 +15741,17 @@
           dotButtons.push(dot);
           dotsWrap.appendChild(dot);
         });
+        wrapper.appendChild(dotsWrap);
 
-        gallery.appendChild(prevBtn);
-        gallery.appendChild(nextBtn);
-        gallery.appendChild(dotsWrap);
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-        let didSwipe = false;
-        gallery.addEventListener('touchstart', e => {
-          if (!e.touches || !e.touches[0]) return;
-          touchStartX = e.touches[0].clientX;
-          touchStartY = e.touches[0].clientY;
-          didSwipe = false;
-        }, { passive: true });
-        gallery.addEventListener('touchend', e => {
-          if (!e.changedTouches || !e.changedTouches[0]) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
-            didSwipe = true;
-            gallery.dataset.swipedAt = String(Date.now());
-            gallery.classList.add('is-controls-visible');
-            goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
-          }
-        }, { passive: true });
-        gallery.addEventListener('click', e => {
-          if (didSwipe) {
-            e.preventDefault();
-            e.stopPropagation();
-            didSwipe = false;
-            return;
-          }
-          if (!e.target.closest('button, a')) {
-            openImageLightbox(imgs, activeIndex, opts.lightboxTitle || altText);
-          }
-        });
-      } else {
-        gallery.addEventListener('click', e => {
-          if (!e.target.closest('button, a')) {
-            openImageLightbox(imgs, activeIndex, opts.lightboxTitle || altText);
-          }
-        });
-      }
-
-      wrapper.appendChild(gallery);
-
-      if (imgs.length > 1) {
         const thumbsWrap = document.createElement('div');
         thumbsWrap.className = 'kash-gallery-thumbs';
+        thumbsWrap.style.gridTemplateColumns = `repeat(${Math.min(4, imgs.length)}, minmax(0, 1fr))`;
         imgs.forEach((src, i) => {
           const thumbBtn = document.createElement('button');
           thumbBtn.type = 'button';
           thumbBtn.className = `kash-gallery-thumb${i === 0 ? ' is-active' : ''}`;
           thumbBtn.setAttribute('aria-label', `Select thumbnail ${i + 1}`);
+          thumbBtn.setAttribute('aria-current', i === 0 ? 'true' : 'false');
           const tImg = document.createElement('img');
           tImg.src = src;
           tImg.alt = `${altText} thumbnail ${i + 1}`;
@@ -17578,9 +17778,281 @@
         const maxS = Math.max(0, (document.documentElement.scrollHeight || 0) - vh);
         syncViewportBottomEdge(window.scrollY || 0, maxS);
       }
+      if (returnPage === 'home' && typeof ensureRootShowcaseImagesLoaded === 'function') {
+        ensureRootShowcaseImagesLoaded({ forceDecode: true });
+      }
     }
 
-    /* ================= DYNAMIC ISLAND DROPDOWN CONTROLLERS ================= */
+    /* ================= DYNAMIC ISLAND DROPDOWN & QUICK SEARCH CONTROLLERS ================= */
+    let quickSearchVinTimer = null;
+
+    function openHeaderSearch() {
+      closeMenu();
+      closeSalesChat();
+      const drawer = document.getElementById('headerSearchDrawer');
+      const btn = document.getElementById('headerSearchBtn');
+      const backdrop = document.getElementById('menuBackdrop');
+      if (drawer) drawer.classList.add('is-open');
+      if (btn) {
+        btn.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+      if (backdrop) backdrop.classList.add('is-open');
+      const input = document.getElementById('headerQuickSearchInput');
+      if (input) {
+        window.setTimeout(() => {
+          try { input.focus(); } catch (_err) {}
+        }, 60);
+      }
+    }
+
+    function closeHeaderSearch() {
+      const drawer = document.getElementById('headerSearchDrawer');
+      const btn = document.getElementById('headerSearchBtn');
+      const overlay = document.getElementById('menuOverlay');
+      const backdrop = document.getElementById('menuBackdrop');
+      if (drawer) drawer.classList.remove('is-open');
+      if (btn) {
+        btn.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+      if (backdrop && (!overlay || !overlay.classList.contains('active-overlay'))) {
+        backdrop.classList.remove('is-open');
+      }
+    }
+
+    function toggleHeaderSearch() {
+      const drawer = document.getElementById('headerSearchDrawer');
+      if (drawer && drawer.classList.contains('is-open')) {
+        closeHeaderSearch();
+      } else {
+        openHeaderSearch();
+      }
+    }
+
+    function clearQuickSearch(scope) {
+      const input = document.getElementById(scope === 'header' ? 'headerQuickSearchInput' : 'homeCatalogueSearch');
+      const clearBtn = document.getElementById(scope === 'header' ? 'headerQuickSearchClear' : 'homeQuickSearchClear');
+      const container = document.getElementById(scope === 'header' ? 'headerQuickSearchResults' : 'homeVinFitmentResult');
+      if (input) input.value = '';
+      if (clearBtn) clearBtn.hidden = true;
+      if (container) {
+        container.innerHTML = '';
+        container.hidden = true;
+      }
+      if (scope === 'home' && typeof filterCatalogueCards === 'function') {
+        filterCatalogueCards(false, 'home');
+      }
+    }
+
+    function buildQuickPlugRow(plug, scope) {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'w-full flex items-center gap-3 p-2.5 bg-[#0D0E11] hover:bg-[#14161B] border border-white/[0.08] hover:border-porscheRed text-left transition-colors focus:outline-none';
+      const thumbSrc = (Array.isArray(plug.images) && plug.images[0]) || 'https://iili.io/oHVNlFS.png';
+      const primaryOem = String(plug.oemNumber || plug.partCode || '').split('/')[0].trim();
+      const mechLabel = typeof getMechanicThreadLabel === 'function' ? getMechanicThreadLabel(plug) : '';
+
+      const img = document.createElement('img');
+      img.src = thumbSrc;
+      img.alt = `${plug.brand || ''} ${primaryOem}`;
+      img.width = 44;
+      img.height = 44;
+      img.referrerPolicy = 'no-referrer';
+      img.className = 'w-11 h-11 object-contain bg-[#050505] shrink-0 p-1';
+
+      const info = document.createElement('div');
+      info.className = 'min-w-0 flex-1';
+      info.innerHTML = `<div class="text-xs font-extrabold text-white uppercase truncate">${escapeHtml(plug.brand || '')} ${escapeHtml(primaryOem)}</div>` +
+        `<div class="text-[11px] text-zinc-400 truncate">${escapeHtml(mechLabel || plug.series || plug.partCode || '')}</div>`;
+
+      const price = document.createElement('div');
+      price.className = 'text-xs font-bold text-white whitespace-nowrap shrink-0';
+      price.textContent = plug.priceLabel || '';
+
+      row.appendChild(img);
+      row.appendChild(info);
+      row.appendChild(price);
+      row.addEventListener('click', () => {
+        if (scope === 'header') closeHeaderSearch();
+        openPlugDetailModal(plug.id, currentActivePage === 'home' ? 'home' : 'catalogue');
+      });
+      return row;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function findMatchingCatalogPlugsQuick(rawQuery) {
+      if (typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog)) return [];
+      const q = String(rawQuery || '').toLowerCase().trim();
+      if (!q) return [];
+      const compactQ = q.replace(/[^a-z0-9]/g, '');
+      const tokens = q.split(/[\s,+/•|&-]+/).filter(Boolean);
+      return plugDetailCatalog.filter(plug => {
+        const hay = [
+          plug.brand, plug.oemNumber, plug.partCode, plug.sku, plug.series, plug.oemMaker,
+          Array.isArray(plug.models) ? plug.models.join(' ') : '',
+          typeof getPlugSearchAliases === 'function' ? getPlugSearchAliases(plug) : '',
+          typeof getMechanicThreadLabel === 'function' ? getMechanicThreadLabel(plug) : ''
+        ].join(' ').toLowerCase();
+        const compactHay = hay.replace(/[^a-z0-9]/g, '');
+        if (hay.includes(q)) return true;
+        if (compactQ.length >= 3 && compactHay.includes(compactQ)) return true;
+        return tokens.length > 0 && tokens.every(tok => hay.includes(tok) || (tok.replace(/[^a-z0-9]/g, '').length >= 2 && compactHay.includes(tok.replace(/[^a-z0-9]/g, ''))));
+      }).slice(0, 6);
+    }
+
+    async function runQuickSearchVinLookup(rawVal, scope) {
+      const container = document.getElementById(scope === 'header' ? 'headerQuickSearchResults' : 'homeVinFitmentResult');
+      if (!container) return;
+      const cleanUpper = String(rawVal || '').trim().toUpperCase().replace(/\s+/g, '');
+      const isVin = typeof is17CharVin === 'function' && is17CharVin(cleanUpper);
+      const isJdm = typeof looksLikeJdmChassis === 'function' && looksLikeJdmChassis(cleanUpper);
+      if (!isVin && !isJdm) return;
+
+      container.hidden = false;
+      container.innerHTML = `<div class="p-3 bg-[#0D0E11] border border-white/[0.1] text-xs text-zinc-300 font-mono uppercase tracking-wider">${isVin ? 'Decoding VIN' : 'Checking Frame Code'} ${escapeHtml(cleanUpper)}...</div>`;
+
+      try {
+        const mapRows = typeof loadKashFitmentMap === 'function' ? await loadKashFitmentMap() : [];
+        let decoded = null;
+        if (isVin && typeof decodeVinViaNhtsa === 'function') {
+          decoded = await decodeVinViaNhtsa(cleanUpper);
+        }
+        const criteria = {
+          make: decoded ? decoded.make : '',
+          model: decoded ? decoded.model : '',
+          year: decoded ? decoded.year : '',
+          displacementL: decoded ? decoded.displacementL : '',
+          engineModel: decoded ? decoded.engineModel : '',
+          engine: ''
+        };
+        const matchRes = (isVin && typeof matchVehicleCriteriaSync === 'function' && (criteria.make || criteria.model))
+          ? matchVehicleCriteriaSync(mapRows, criteria)
+          : { matched: false, plugs: [] };
+
+        const vehicleTitle = [criteria.year, criteria.make, criteria.model].filter(Boolean).join(' ')
+          || `${isVin ? 'VIN' : 'Frame Code'} ${cleanUpper}`;
+
+        container.innerHTML = '';
+        const box = document.createElement('div');
+        box.className = 'p-3.5 sm:p-4 bg-[#111215] border border-white/[0.14] space-y-3';
+
+        const header = document.createElement('div');
+        header.className = 'space-y-1';
+        header.innerHTML = `<div class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-porscheRed">${matchRes.matched ? 'Exact VIN Match Verified' : (isVin ? 'VIN Decoded • Sales Check' : 'Frame Code Detected')}</div>` +
+          `<div class="text-sm font-extrabold text-white">${escapeHtml(vehicleTitle)}</div>` +
+          (decoded && (decoded.displacementL || decoded.engineModel)
+            ? `<div class="text-[11px] text-zinc-400 font-mono">${escapeHtml([decoded.displacementL ? `${decoded.displacementL}L` : '', decoded.engineModel || ''].filter(Boolean).join(' • '))}</div>`
+            : '');
+        box.appendChild(header);
+
+        if (matchRes.matched && matchRes.plugs.length > 0) {
+          const list = document.createElement('div');
+          list.className = 'space-y-2';
+          matchRes.plugs.slice(0, 3).forEach(p => list.appendChild(buildQuickPlugRow(p, scope)));
+          box.appendChild(list);
+        } else {
+          const note = document.createElement('p');
+          note.className = 'text-xs text-zinc-300 leading-relaxed';
+          note.textContent = isVin
+            ? 'Send this decoded VIN to our desk to confirm the exact factory OEM part number before dispatch.'
+            : 'Japanese frame codes vary by engine trim — share it directly with our desk for immediate OEM part confirmation.';
+          box.appendChild(note);
+        }
+
+        const waBtn = document.createElement('a');
+        waBtn.href = `https://wa.me/233240118846?text=${encodeURIComponent(`Hello Kash Option, please verify OEM spark plug fitment for ${isVin ? 'VIN' : 'Frame'} ${cleanUpper}${criteria.make ? ` (${vehicleTitle})` : ''}.`)}`;
+        waBtn.target = '_blank';
+        waBtn.rel = 'noopener noreferrer';
+        waBtn.className = 'inline-flex items-center justify-center bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.14em] px-4 py-2.5 transition-colors';
+        waBtn.textContent = 'Confirm Exact Fitment on WhatsApp';
+        box.appendChild(waBtn);
+
+        container.appendChild(box);
+      } catch (_err) {
+        container.innerHTML = `<div class="p-3 bg-[#111215] border border-white/[0.12] text-xs text-zinc-300">Could not decode automatically right now. Tap <a href="https://wa.me/233240118846?text=${encodeURIComponent(`Hello Kash Option, please verify spark plug fitment for ${cleanUpper}.`)}" target="_blank" rel="noopener noreferrer" class="text-white underline">WhatsApp</a> to confirm immediately.</div>`;
+      }
+    }
+
+    function handleQuickSearchInput(scope) {
+      const input = document.getElementById(scope === 'header' ? 'headerQuickSearchInput' : 'homeCatalogueSearch');
+      const clearBtn = document.getElementById(scope === 'header' ? 'headerQuickSearchClear' : 'homeQuickSearchClear');
+      const container = document.getElementById(scope === 'header' ? 'headerQuickSearchResults' : 'homeVinFitmentResult');
+      const rawVal = input ? input.value : '';
+      const trimmed = rawVal.trim();
+      const compactUpper = trimmed.toUpperCase().replace(/\s+/g, '');
+      const looksVin = typeof is17CharVin === 'function' && is17CharVin(compactUpper);
+      const looksJdm = typeof looksLikeJdmChassis === 'function' && looksLikeJdmChassis(compactUpper);
+
+      if (clearBtn) clearBtn.hidden = !trimmed;
+      if (quickSearchVinTimer) {
+        window.clearTimeout(quickSearchVinTimer);
+        quickSearchVinTimer = null;
+      }
+
+      if (!trimmed) {
+        if (container) {
+          container.innerHTML = '';
+          container.hidden = true;
+        }
+        if (scope === 'home' && typeof filterCatalogueCards === 'function') {
+          filterCatalogueCards(false, 'home');
+        }
+        return;
+      }
+
+      if (looksVin || looksJdm) {
+        if (scope === 'home' && typeof filterCatalogueCards === 'function') {
+          const homeGrid = document.getElementById('homeProductGrid');
+          if (homeGrid) {
+            homeGrid.querySelectorAll('.product-item').forEach(c => { c.style.display = ''; });
+          }
+          const noRes = document.getElementById('homeNoResultsMsg');
+          if (noRes) noRes.style.display = 'none';
+        }
+        quickSearchVinTimer = window.setTimeout(() => {
+          runQuickSearchVinLookup(compactUpper, scope);
+        }, 280);
+        return;
+      }
+
+      if (scope === 'home') {
+        if (container) {
+          container.innerHTML = '';
+          container.hidden = true;
+        }
+        if (typeof filterCatalogueCards === 'function') {
+          filterCatalogueCards(false, 'home');
+        }
+      } else if (container) {
+        const matches = findMatchingCatalogPlugsQuick(trimmed);
+        container.hidden = false;
+        container.innerHTML = '';
+        if (matches.length > 0) {
+          matches.forEach(p => container.appendChild(buildQuickPlugRow(p, 'header')));
+        } else {
+          container.innerHTML = `<div class="p-3 bg-[#0D0E11] border border-white/[0.08] text-xs text-zinc-400">No direct plug match for <span class="text-white">${escapeHtml(trimmed)}</span>. Try a 17-digit VIN / frame code, OEM number, or car model.</div>`;
+        }
+      }
+    }
+
+    function handleQuickSearchSubmit(event, scope) {
+      if (event && typeof event.preventDefault === 'function') event.preventDefault();
+      const input = document.getElementById(scope === 'header' ? 'headerQuickSearchInput' : 'homeCatalogueSearch');
+      const rawVal = input ? input.value.trim() : '';
+      if (!rawVal) return;
+      const compactUpper = rawVal.toUpperCase().replace(/\s+/g, '');
+      if ((typeof is17CharVin === 'function' && is17CharVin(compactUpper)) || (typeof looksLikeJdmChassis === 'function' && looksLikeJdmChassis(compactUpper))) {
+        if (quickSearchVinTimer) window.clearTimeout(quickSearchVinTimer);
+        runQuickSearchVinLookup(compactUpper, scope);
+      } else {
+        handleQuickSearchInput(scope);
+      }
+    }
+
     function toggleMenuShopSubmenu() {
       const toggleBtn = document.getElementById('menuShopToggleBtn');
       const submenu = document.getElementById('menuShopSubmenu');
@@ -17588,11 +18060,11 @@
       const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
       const nextExpanded = !isExpanded;
       toggleBtn.setAttribute('aria-expanded', nextExpanded ? 'true' : 'false');
-      submenu.hidden = !nextExpanded;
-      const chevron = toggleBtn.querySelector('.menu-shop-chevron');
-      if (chevron) {
-        chevron.style.transform = nextExpanded ? 'rotate(90deg)' : '';
-      }
+      submenu.classList.toggle('is-expanded', nextExpanded);
+      submenu.setAttribute('aria-hidden', nextExpanded ? 'false' : 'true');
+      submenu.querySelectorAll('button').forEach(btn => {
+        btn.setAttribute('tabindex', nextExpanded ? '0' : '-1');
+      });
     }
 
     function syncActiveMenuHighlight(page, brand) {
@@ -17615,6 +18087,7 @@
 
     function openMenu() {
       closeSalesChat();
+      closeHeaderSearch();
       const overlay = document.getElementById('menuOverlay');
       const backdrop = document.getElementById('menuBackdrop');
       const triggerBtn = document.getElementById('menuTriggerBtn');
@@ -17637,11 +18110,12 @@
       const triggerBtn = document.getElementById('menuTriggerBtn');
       const shopToggleBtn = document.getElementById('menuShopToggleBtn');
       const shopSubmenu = document.getElementById('menuShopSubmenu');
+      const searchDrawer = document.getElementById('headerSearchDrawer');
       if (overlay) {
         overlay.classList.remove('active-overlay');
         overlay.classList.add('hidden-overlay');
       }
-      if (backdrop) {
+      if (backdrop && (!searchDrawer || !searchDrawer.classList.contains('is-open'))) {
         backdrop.classList.remove('is-open');
       }
       if (triggerBtn) {
@@ -17650,11 +18124,11 @@
       }
       if (shopToggleBtn) {
         shopToggleBtn.setAttribute('aria-expanded', 'false');
-        const chevron = shopToggleBtn.querySelector('.menu-shop-chevron');
-        if (chevron) chevron.style.transform = '';
       }
       if (shopSubmenu) {
-        shopSubmenu.hidden = true;
+        shopSubmenu.classList.remove('is-expanded');
+        shopSubmenu.setAttribute('aria-hidden', 'true');
+        shopSubmenu.querySelectorAll('button').forEach(btn => btn.setAttribute('tabindex', '-1'));
       }
     }
 
@@ -17667,7 +18141,7 @@
       }
     }
 
-    // Close lightbox, cart drawer, menu, and sales chat with Escape / Arrow keys
+    // Close lightbox, cart drawer, menu, quick search, and sales chat with Escape / Arrow keys
     document.addEventListener('keydown', function(e) {
       const lb = document.getElementById('kashLightboxModal');
       if (lb && !lb.hidden) {
@@ -17691,6 +18165,7 @@
       if (e.key === 'Escape') {
         const wasChatOpen = typeof salesChatState !== 'undefined' && Boolean(salesChatState.isOpen);
         closeMenu();
+        closeHeaderSearch();
         closeSalesChat();
         if (!wasChatOpen && typeof isProductOverlayOpen === 'function' && isProductOverlayOpen()) {
           closePlugDetailModal();
@@ -17700,6 +18175,9 @@
 
     // Hydrate #homeProductGrid with 8 randomized OEM spark plugs on load and defer full #productGrid catalogue hydration until idle or search
     (function initRouter() {
+      if (typeof ensureRootShowcaseImagesLoaded === 'function') {
+        ensureRootShowcaseImagesLoaded();
+      }
       const pathRoute = typeof resolvePathnameRoute === 'function' ? resolvePathnameRoute(location.pathname, location.search) : null;
       const initialKey = pathRoute ? pathRoute.key : (location.hash || '#home').slice(1).toLowerCase();
       const brand = pathRoute
