@@ -5328,6 +5328,11 @@
   <style id="kashCartStyles">
     body.kash-cart-open {
       overflow: hidden;
+      overscroll-behavior: none;
+    }
+    #kashCheckoutOverlay [hidden],
+    #kashCartDrawer [hidden] {
+      display: none !important;
     }
     .kash-header-cart-btn {
       color: rgba(255, 255, 255, 0.9);
@@ -5428,7 +5433,9 @@
       width: min(100vw, 460px);
       height: 100vh;
       height: 100dvh;
+      max-height: 100vh;
       max-height: 100dvh;
+      overflow: hidden;
       background: #0A0B0D;
       border-left: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: -24px 0 64px rgba(0, 0, 0, 0.72);
@@ -5471,7 +5478,9 @@
       width: min(100vw, 560px);
       height: 100vh;
       height: 100dvh;
+      max-height: 100vh;
       max-height: 100dvh;
+      overflow: hidden;
       background: #0A0B0D;
       border-left: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: -28px 0 72px rgba(0, 0, 0, 0.78);
@@ -5490,15 +5499,19 @@
     }
     .kash-cart-scroll {
       flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
+      overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
+      touch-action: pan-y;
     }
     .kash-cart-footer {
       flex: 0 0 auto;
+      flex-shrink: 0;
       background: #0A0B0D;
       border-top: 1px solid rgba(255, 255, 255, 0.09);
-      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
     }
     .kash-cart-input {
       width: 100%;
@@ -5508,7 +5521,8 @@
       color: #FFFFFF;
       font-size: 14px;
       line-height: 1.35;
-      padding: 11px 12px;
+      padding: 10px 12px;
+      scroll-margin: 18px 0;
       outline: none;
       transition: border-color 180ms ease, background-color 180ms ease;
     }
@@ -5580,6 +5594,148 @@
       visibility: visible;
       transform: translate3d(-50%, 0, 0);
     }
+    .kash-picker {
+      position: relative;
+      width: 100%;
+    }
+    .kash-picker-trigger {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      background: #111317;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0px;
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1.3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .kash-picker-trigger:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: #14161B;
+    }
+    .kash-picker-trigger[aria-expanded="true"] {
+      border-color: #DC143C;
+      background: #14161B;
+    }
+    .kash-picker-trigger:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .kash-picker-trigger-text {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .kash-picker-trigger-text.is-placeholder {
+      color: #6B7280;
+    }
+    .kash-picker-chevron {
+      flex-shrink: 0;
+      color: #9CA3AF;
+      transition: transform 180ms ease, color 180ms ease;
+    }
+    .kash-picker-trigger[aria-expanded="true"] .kash-picker-chevron {
+      transform: rotate(180deg);
+      color: #DC143C;
+    }
+    .kash-picker-panel {
+      background: #0D0F12;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .kash-picker-search-wrap {
+      padding: 8px;
+      background: #0D0F12;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+    .kash-picker-search {
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 10px;
+      background: #15181E;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0px;
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1.3;
+      outline: none;
+    }
+    .kash-picker-search::placeholder {
+      color: #6B7280;
+    }
+    .kash-picker-search:focus {
+      border-color: #DC143C;
+    }
+    .kash-picker-list {
+      max-height: 210px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
+    }
+    .kash-picker-option {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-left: 2px solid transparent;
+      color: #D4D4D8;
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.3;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+    .kash-picker-option:last-child {
+      border-bottom: 0;
+    }
+    .kash-picker-option:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FFFFFF;
+    }
+    .kash-picker-option.is-selected {
+      background: rgba(220, 20, 60, 0.12);
+      border-left-color: #DC143C;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .kash-picker-option-other {
+      color: #F87171;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .kash-picker-empty {
+      padding: 14px 12px;
+      font-size: 12px;
+      color: #71717A;
+      text-align: center;
+    }
   </style>
 
   <!-- ================= SIMPLIFIED SLIDE-OVER CART DRAWER ================= -->
@@ -5619,16 +5775,16 @@
 
   <!-- ================= DEDICATED CHECKOUT & VERIFIED THANK YOU OVERLAY ================= -->
   <div id="kashCheckoutBackdrop" onclick="closeCheckoutOverlay()" aria-hidden="true"></div>
-  <aside id="kashCheckoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true" tabindex="-1">
+  <aside id="kashCheckoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true" tabindex="-1" class="flex flex-col overflow-hidden">
     <!-- Header -->
-    <div class="px-5 sm:px-6 py-4 border-b border-white/[0.09] flex items-center justify-between gap-3 shrink-0">
+    <div class="px-5 sm:px-6 py-3.5 border-b border-white/[0.09] flex items-center justify-between gap-3 shrink-0">
       <div class="flex items-center gap-3 min-w-0">
-        <button id="checkoutBackToCartBtn" type="button" onclick="backToCartFromCheckout()" aria-label="Back to cart" class="w-8 h-8 flex items-center justify-center border border-white/[0.14] text-white hover:border-white/50 transition-colors shrink-0">
+        <button id="checkoutBackToCartBtn" type="button" onclick="handleCheckoutBackBtn()" aria-label="Back to cart" class="w-8 h-8 flex items-center justify-center border border-white/[0.14] text-white hover:border-white/50 transition-colors shrink-0">
           <span aria-hidden="true" class="text-sm leading-none">&larr;</span>
         </button>
         <div class="min-w-0">
           <div class="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#DC143C] leading-none">KASH OPTION</div>
-          <h2 id="checkoutOverlayTitle" class="text-sm sm:text-base font-extrabold uppercase tracking-[0.06em] text-white leading-tight mt-1 truncate">Checkout</h2>
+          <h2 id="checkoutOverlayTitle" class="text-sm sm:text-base font-extrabold uppercase tracking-[0.06em] text-white leading-tight mt-1 truncate">Vehicle Details</h2>
         </div>
       </div>
       <button type="button" onclick="closeCheckoutOverlay()" aria-label="Close checkout" class="w-9 h-9 flex items-center justify-center border border-white/[0.12] hover:border-white/45 text-zinc-300 hover:text-white transition-colors shrink-0">
@@ -5640,114 +5796,207 @@
     </div>
 
     <!-- Step Rail -->
-    <div class="px-5 sm:px-6 py-2.5 border-b border-white/[0.06] flex items-center gap-4 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] shrink-0">
-      <span id="checkoutStepForm" class="text-white">01 Vehicle &amp; Delivery</span>
-      <span class="text-zinc-700">/</span>
-      <span id="checkoutStepDone" class="text-zinc-500">02 Confirmed</span>
+    <div class="px-5 sm:px-6 py-2 border-b border-white/[0.06] flex items-center gap-2.5 sm:gap-3 text-[9px] sm:text-[10px] font-mono font-semibold uppercase tracking-[0.12em] shrink-0 overflow-x-auto">
+      <span id="checkoutStepVehicle" class="text-white whitespace-nowrap">01 Vehicle</span>
+      <span class="text-zinc-700 shrink-0">/</span>
+      <span id="checkoutStepDelivery" class="text-zinc-500 whitespace-nowrap">02 Delivery &amp; Pay</span>
+      <span class="text-zinc-700 shrink-0">/</span>
+      <span id="checkoutStepDone" class="text-zinc-500 whitespace-nowrap">03 Confirmed</span>
     </div>
 
-    <!-- VIEW A: CHECKOUT FORM (Vehicle + Delivery First, Then Dual Actions) -->
-    <div id="checkoutViewForm" class="flex flex-col flex-1 min-h-0">
-      <div class="kash-cart-scroll px-5 sm:px-6 py-5 space-y-6">
-        <!-- Mini Order Summary -->
-        <div class="bg-[#111317] border border-white/[0.08] p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">Order Summary</span>
-            <button type="button" onclick="backToCartFromCheckout()" class="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#DC143C] hover:text-white transition-colors">Edit Cart</button>
+    <!-- VIEW A: STRICT 2-STEP CHECKOUT FORM -->
+    <div id="checkoutViewForm" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+
+      <!-- STEP 1: VEHICLE DETAILS -->
+      <div id="checkoutStep1Vehicle" class="flex flex-col flex-1 min-h-0 overflow-hidden">
+        <div id="checkoutStep1Scroll" class="kash-cart-scroll px-5 sm:px-6 py-4 space-y-5">
+          <!-- Order Summary -->
+          <div class="bg-[#111317] border border-white/[0.08] p-3.5 sm:p-4 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">Order Summary</span>
+                <span id="cartCheckoutOemLineBadge" hidden class="text-[9px] font-mono font-bold uppercase tracking-[0.1em] text-white border border-white/[0.16] px-1.5 py-0.5 whitespace-nowrap">OEM</span>
+              </div>
+              <button type="button" onclick="backToCartFromCheckout()" class="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#DC143C] hover:text-white transition-colors shrink-0">Edit Cart</button>
+            </div>
+            <div id="cartCheckoutSummaryItems" class="space-y-1.5 text-xs text-zinc-300"></div>
+            <div class="pt-2 mt-1 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-300">Subtotal (GHS)</span>
+              <span id="cartCheckoutSubtotal" class="text-base font-black text-white tabular-nums">GH&#xA2;0</span>
+            </div>
           </div>
-          <div id="cartCheckoutSummaryItems" class="space-y-1.5 text-xs text-zinc-300"></div>
-          <div class="pt-2.5 mt-1 border-t border-white/[0.08] flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-300">Total (GHS)</span>
-            <span id="cartCheckoutSubtotal" class="text-base font-black text-white tabular-nums">GH&#xA2;0</span>
+
+          <!-- Vertical Scrollable Vehicle Fitment Selectors -->
+          <div class="space-y-3.5">
+            <div class="space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Vehicle Details</span>
+                <span class="text-[9px] font-mono uppercase tracking-[0.14em] text-zinc-500">Make &rarr; Model &rarr; Year &rarr; Engine</span>
+              </div>
+              <p id="cartFitmentScopeNote" class="text-[11px] text-zinc-400 leading-snug"></p>
+            </div>
+
+            <input id="cartVehicleMake" type="hidden" value="">
+            <input id="cartVehicleModel" type="hidden" value="">
+            <input id="cartVehicleYear" type="hidden" value="">
+            <input id="cartVehicleEngine" type="hidden" value="">
+
+            <!-- 1. Make Picker (Strictly locked to active cart make(s)) -->
+            <div class="kash-picker">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <label for="cartMakePickerBtn" class="kash-cart-label !mb-0">Make</label>
+                <button id="cartShowAllCartMakesBtn" type="button" onclick="toggleShowAllCartMakes()" aria-pressed="true" hidden class="text-[9px] font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#DC143C]/60 bg-[#DC143C]/10 text-white hover:bg-[#DC143C]/20 transition-colors">
+                  Show all cart makes
+                </button>
+              </div>
+              <button id="cartMakePickerBtn" type="button" onclick="toggleCheckoutPicker('make')" aria-expanded="false" aria-controls="cartMakePickerPanel" class="kash-picker-trigger">
+                <span id="cartMakePickerLabel" class="kash-picker-trigger-text is-placeholder">Select make</span>
+                <span id="cartMakeLockedBadge" hidden class="text-[9px] font-mono font-bold uppercase tracking-[0.12em] text-[#DC143C] border border-[#DC143C]/45 bg-[#DC143C]/10 px-1.5 py-0.5 shrink-0">Locked</span>
+                <svg id="cartMakePickerChevron" class="kash-picker-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="cartMakePickerPanel" class="kash-picker-panel" hidden>
+                <div class="kash-picker-search-wrap">
+                  <input id="cartMakeSearchInput" type="search" autocomplete="off" autocorrect="off" spellcheck="false" oninput="renderCheckoutMakeList(this.value)" placeholder="Filter cart makes..." class="kash-picker-search">
+                </div>
+                <div id="cartMakePickerList" class="kash-picker-list" role="listbox" aria-label="Vehicle Make"></div>
+              </div>
+              <div id="cartVehicleMakeCustomWrap" class="mt-2" hidden>
+                <input id="cartVehicleMakeCustom" type="text" maxlength="40" oninput="handleCheckoutCustomVehicleInput('make', this.value)" placeholder="Type your vehicle make" class="kash-cart-input">
+              </div>
+            </div>
+
+            <!-- 2. Model Picker (with search filter for 20–50+ models) -->
+            <div class="kash-picker">
+              <label for="cartModelPickerBtn" class="kash-cart-label">Model</label>
+              <button id="cartModelPickerBtn" type="button" onclick="toggleCheckoutPicker('model')" aria-expanded="false" aria-controls="cartModelPickerPanel" disabled class="kash-picker-trigger">
+                <span id="cartModelPickerLabel" class="kash-picker-trigger-text is-placeholder">Select make first</span>
+                <svg class="kash-picker-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="cartModelPickerPanel" class="kash-picker-panel" hidden>
+                <div class="kash-picker-search-wrap">
+                  <input id="cartModelSearchInput" type="search" autocomplete="off" autocorrect="off" spellcheck="false" oninput="renderCheckoutModelList(this.value)" placeholder="Search model (e.g. Corolla, RAV4, Vitz, Elantra)..." class="kash-picker-search">
+                </div>
+                <div id="cartModelPickerList" class="kash-picker-list" role="listbox" aria-label="Vehicle Model"></div>
+              </div>
+              <div id="cartVehicleModelCustomWrap" class="mt-2" hidden>
+                <input id="cartVehicleModelCustom" type="text" maxlength="60" oninput="handleCheckoutCustomVehicleInput('model', this.value)" placeholder="Type your exact model" class="kash-cart-input">
+              </div>
+            </div>
+
+            <!-- 3. Year Picker -->
+            <div class="kash-picker">
+              <label for="cartYearPickerBtn" class="kash-cart-label">Year</label>
+              <button id="cartYearPickerBtn" type="button" onclick="toggleCheckoutPicker('year')" aria-expanded="false" aria-controls="cartYearPickerPanel" class="kash-picker-trigger">
+                <span id="cartYearPickerLabel" class="kash-picker-trigger-text is-placeholder">Select model year</span>
+                <svg class="kash-picker-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="cartYearPickerPanel" class="kash-picker-panel" hidden>
+                <div id="cartYearPickerList" class="kash-picker-list" role="listbox" aria-label="Model Year"></div>
+              </div>
+            </div>
+
+            <!-- 4. Engine Capacity Picker (Exact Make + Model factory displacements only + Other / Not Listed) -->
+            <div class="kash-picker">
+              <label for="cartEnginePickerBtn" class="kash-cart-label">Engine Capacity</label>
+              <button id="cartEnginePickerBtn" type="button" onclick="toggleCheckoutPicker('engine')" aria-expanded="false" aria-controls="cartEnginePickerPanel" disabled class="kash-picker-trigger">
+                <span id="cartEnginePickerLabel" class="kash-picker-trigger-text is-placeholder">Select make &amp; model first</span>
+                <svg class="kash-picker-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <div id="cartEnginePickerPanel" class="kash-picker-panel" hidden>
+                <div id="cartEnginePickerList" class="kash-picker-list" role="listbox" aria-label="Engine Capacity"></div>
+              </div>
+              <div id="cartVehicleEngineCustomWrap" class="mt-2" hidden>
+                <input id="cartVehicleEngineCustom" type="text" maxlength="60" oninput="handleCheckoutCustomVehicleInput('engine', this.value)" placeholder="Type exact engine spec (e.g. 1.8L 2ZR-FE)" class="kash-cart-input">
+              </div>
+            </div>
+
+            <!-- Optional Internal VIN / Chassis Number (No external API lookup) -->
+            <div class="pt-3 border-t border-white/[0.08]">
+              <label for="cartCheckoutVin" class="kash-cart-label">VIN / Chassis Number <span class="text-zinc-500 font-normal">(Optional &bull; 17 Characters)</span></label>
+              <input id="cartCheckoutVin" type="text" maxlength="17" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="handleCheckoutVinInput(this.value)" placeholder="e.g. 4T1BF1FK5EU123456" class="kash-cart-input font-mono uppercase tracking-[0.06em]">
+              <p id="cartVinStatus" class="mt-1.5 text-[11px] text-zinc-500 leading-snug">Optional — recorded for internal Kash Option fitment &amp; dispatch verification only.</p>
+            </div>
           </div>
         </div>
 
-        <!-- Optional VIN Auto-Prefill -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Vehicle Fitment</span>
-            <span class="text-[9px] font-mono uppercase tracking-[0.14em] text-zinc-500">Optional</span>
-          </div>
-          <div>
-            <label for="cartCheckoutVin" class="kash-cart-label">VIN / Chassis Number (17 Characters)</label>
-            <div class="flex items-stretch gap-2">
-              <input id="cartCheckoutVin" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="handleCheckoutVinInput(this.value)" placeholder="e.g. 4T1BF1FK5EU123456" class="kash-cart-input font-mono uppercase tracking-[0.06em] flex-1 min-w-0">
-              <button id="cartVinLookupBtn" type="button" onclick="lookupCheckoutVin()" class="kash-btn-outline-sharp px-3.5 text-[10px] font-extrabold uppercase tracking-[0.12em] whitespace-nowrap shrink-0">Lookup VIN</button>
-            </div>
-            <p id="cartVinStatus" class="mt-1.5 text-[11px] text-zinc-500 leading-snug">Optional — enter a 17-character VIN to auto-fill Year, Make, Model, and Engine/Trim.</p>
-          </div>
-
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="cartVehicleYear" class="kash-cart-label">Year</label>
-              <input id="cartVehicleYear" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2018" class="kash-cart-input">
-            </div>
-            <div>
-              <label for="cartVehicleMake" class="kash-cart-label">Make</label>
-              <input id="cartVehicleMake" type="text" maxlength="40" placeholder="e.g. Toyota" class="kash-cart-input">
-            </div>
-            <div>
-              <label for="cartVehicleModel" class="kash-cart-label">Model</label>
-              <input id="cartVehicleModel" type="text" maxlength="60" placeholder="e.g. Corolla" class="kash-cart-input">
-            </div>
-            <div>
-              <label for="cartVehicleEngine" class="kash-cart-label">Engine / Trim</label>
-              <input id="cartVehicleEngine" type="text" maxlength="60" placeholder="e.g. 1.8L LE" class="kash-cart-input">
-            </div>
-          </div>
+        <!-- Step 1 Sticky Footer -->
+        <div id="checkoutFooterStep1" class="kash-cart-footer px-5 sm:px-6 pt-3">
+          <button id="checkoutContinueToDeliveryBtn" type="button" onclick="setCheckoutStep('delivery')" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white min-h-[48px] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] rounded-none border-0 transition-colors">
+            Continue to Delivery
+          </button>
         </div>
-
-        <!-- Customer & Delivery Details -->
-        <div class="space-y-3 pt-1 border-t border-white/[0.08]">
-          <div class="pt-3 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Customer &amp; Delivery</div>
-          <div>
-            <label for="cartCustomerName" class="kash-cart-label">Full Name</label>
-            <input id="cartCustomerName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" class="kash-cart-input">
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="cartCustomerPhone" class="kash-cart-label">Phone / WhatsApp</label>
-              <input id="cartCustomerPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="024 XXX XXXX" class="kash-cart-input">
-            </div>
-            <div>
-              <label for="cartCustomerEmail" class="kash-cart-label">Email <span class="text-zinc-500 font-normal">(Paystack)</span></label>
-              <input id="cartCustomerEmail" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" class="kash-cart-input">
-            </div>
-          </div>
-          <div>
-            <label for="cartCustomerNote" class="kash-cart-label">Accra / Delivery Zone &amp; Notes <span class="text-zinc-500 font-normal">(Optional)</span></label>
-            <textarea id="cartCustomerNote" rows="2" maxlength="280" placeholder="e.g. East Legon, Airport, Spintex, pickup, or landmark..." class="kash-cart-input resize-none"></textarea>
-          </div>
-        </div>
-
-        <!-- Inline Error / Verification Retry Banner -->
-        <div id="cartCheckoutFeedback" hidden class="p-3.5 border text-xs leading-relaxed space-y-2.5"></div>
       </div>
 
-      <!-- Bottom Dual Actions -->
-      <div class="kash-cart-footer px-5 sm:px-6 pt-4 space-y-2.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button id="cartPaystackBtn" type="button" onclick="startPaystackCheckout()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] disabled:opacity-50 disabled:cursor-not-allowed text-white min-h-[48px] px-3 py-3 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.09em] leading-tight text-center rounded-none border-0 flex items-center justify-center gap-1.5 transition-colors">
-            <span id="cartPaystackBtnLabel">Pay Online (Paystack)</span>
-          </button>
-          <button id="cartWhatsAppBtn" type="button" onclick="submitWhatsAppCartOrder()" class="w-full kash-btn-outline-sharp min-h-[48px] px-3 py-3 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] leading-tight text-center flex items-center justify-center gap-1.5">
-            <i class="fab fa-whatsapp text-sm text-[#25D366] shrink-0" aria-hidden="true"></i>
-            <span>Confirm Order on WhatsApp</span>
-          </button>
+      <!-- STEP 2: DELIVERY & PAYMENT -->
+      <div id="checkoutStep2Delivery" class="flex flex-col flex-1 min-h-0 overflow-hidden" hidden>
+        <div id="checkoutStep2Scroll" class="kash-cart-scroll px-5 sm:px-6 py-4 space-y-4">
+          <!-- Compact Vehicle + Order Recap -->
+          <div class="bg-[#111317] border border-white/[0.08] p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[9px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">Vehicle Fitment</div>
+                <div id="checkoutVehicleRecapText" class="text-xs font-semibold text-white leading-snug mt-0.5 break-words">No vehicle entered (optional)</div>
+              </div>
+              <button type="button" onclick="setCheckoutStep('vehicle')" class="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#DC143C] hover:text-white transition-colors whitespace-nowrap shrink-0">Back to Step 1</button>
+            </div>
+            <div class="pt-2 border-t border-white/[0.08] flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.12em] text-zinc-400">Order Total (GHS)</span>
+              <span id="cartCheckoutStep2Total" class="text-sm font-black text-white tabular-nums">GH&#xA2;0</span>
+            </div>
+          </div>
+
+          <!-- Delivery Fields -->
+          <div class="space-y-3">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Delivery Details</div>
+            <div>
+              <label for="cartCustomerName" class="kash-cart-label">Full Name</label>
+              <input id="cartCustomerName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" class="kash-cart-input">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="cartCustomerPhone" class="kash-cart-label">Phone / WhatsApp</label>
+                <input id="cartCustomerPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="024 XXX XXXX" class="kash-cart-input">
+              </div>
+              <div>
+                <label for="cartCustomerEmail" class="kash-cart-label">Email <span class="text-[#DC143C] font-bold">*</span> <span class="text-zinc-500 font-normal">(Paystack)</span></label>
+                <input id="cartCustomerEmail" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" class="kash-cart-input">
+              </div>
+            </div>
+            <div>
+              <label for="cartCustomerNote" class="kash-cart-label">Accra / Delivery Zone &amp; Notes <span class="text-zinc-500 font-normal">(Optional)</span></label>
+              <textarea id="cartCustomerNote" rows="2" maxlength="280" placeholder="e.g. East Legon, Airport, Spintex, pickup, or landmark..." class="kash-cart-input resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Inline Error / Verification Retry Banner -->
+          <div id="cartCheckoutFeedback" hidden class="p-3.5 border text-xs leading-relaxed space-y-2.5"></div>
         </div>
-        <p class="text-[10px] text-center text-zinc-500 tracking-wide">Card, Mobile Money &amp; Apple Pay (where supported) &bull; Verified in GHS</p>
+
+        <!-- Step 2 Sticky Footer -->
+        <div id="checkoutFooterStep2" class="kash-cart-footer px-5 sm:px-6 pt-3 space-y-2">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button id="cartPaystackBtn" type="button" onclick="startPaystackCheckout()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] disabled:opacity-50 disabled:cursor-not-allowed text-white min-h-[46px] px-3 py-2.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.09em] leading-tight text-center rounded-none border-0 flex items-center justify-center gap-1.5 transition-colors">
+              <span id="cartPaystackBtnLabel">Pay Online (Paystack)</span>
+            </button>
+            <button id="cartWhatsAppBtn" type="button" onclick="submitWhatsAppCartOrder()" class="w-full kash-btn-outline-sharp min-h-[46px] px-3 py-2.5 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] leading-tight text-center flex items-center justify-center gap-1.5">
+              <i class="fab fa-whatsapp text-sm text-[#25D366] shrink-0" aria-hidden="true"></i>
+              <span>Confirm Order on WhatsApp</span>
+            </button>
+          </div>
+          <p class="text-[10px] text-center text-zinc-500 tracking-wide">Card, Mobile Money &amp; Apple Pay (where supported) &bull; Verified in GHS</p>
+        </div>
       </div>
     </div>
 
-    <!-- VIEW B: POST-PAYMENT THANK YOU (VERIFIED ONLY) -->
-    <div id="checkoutViewThankYou" class="flex flex-col flex-1 min-h-0" hidden>
-      <div id="cartThankYouContent" class="kash-cart-scroll px-5 sm:px-6 py-6 space-y-5"></div>
-      <div class="kash-cart-footer px-5 sm:px-6 pt-4 space-y-2.5">
+    <!-- VIEW B: STEP 3 — POST-PAYMENT THANK YOU (VERIFIED ONLY) -->
+    <div id="checkoutViewThankYou" class="flex flex-col flex-1 min-h-0 overflow-hidden" hidden>
+      <div id="cartThankYouContent" class="kash-cart-scroll px-5 sm:px-6 py-5 space-y-5"></div>
+      <div class="kash-cart-footer px-5 sm:px-6 pt-3 space-y-2">
         <button id="cartThankYouWhatsAppBtn" type="button" onclick="sendVerifiedReceiptToWhatsApp()" class="w-full kash-btn-outline-sharp min-h-[46px] px-5 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.12em] flex items-center justify-center gap-2">
           <i class="fab fa-whatsapp text-sm text-[#25D366]" aria-hidden="true"></i>
           <span>Send Receipt to WhatsApp</span>
         </button>
-        <button type="button" onclick="closeCheckoutOverlay()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white min-h-[48px] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] rounded-none border-0 transition-colors">
+        <button type="button" onclick="closeCheckoutOverlay()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white min-h-[46px] px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] rounded-none border-0 transition-colors">
           Continue Shopping
         </button>
       </div>
@@ -18839,8 +19088,6 @@
     let kashCheckoutBusy = false;
     let kashPendingVerification = null;
     let kashVerifiedReceipt = null;
-    let kashLastDecodedVin = '';
-    let kashVinLookupSeq = 0;
     let kashCartToastTimer = 0;
 
     function getCartCatalogPlug(plugId) {
@@ -18899,6 +19146,9 @@
             plugId: plug.id,
             title: plug.cardTitle || plug.title || `${plug.brand} OEM Spark Plugs`,
             brand: plug.brand || 'OEM',
+            oemMaker: plug.oemMaker || '',
+            oemLine: resolveCartItemOemLine(plug),
+            models: Array.isArray(plug.models) ? plug.models : [],
             oemNumber: plug.oemNumber || plug.partCode || '',
             sku: plug.sku || plug.partCode || '',
             packLabel: plug.packLabel || '4 PIECES',
@@ -19007,6 +19257,54 @@
 
     let kashCheckoutOverlayOpen = false;
     let kashCheckoutView = 'checkout';
+    let kashCheckoutStep = 'vehicle';
+    let kashCheckoutViewportBound = false;
+
+    function syncCheckoutViewportBounds() {
+      const overlay = document.getElementById('kashCheckoutOverlay');
+      if (!overlay) return;
+      if (!kashCheckoutOverlayOpen || !window.visualViewport) {
+        overlay.style.height = '';
+        overlay.style.maxHeight = '';
+        overlay.style.top = '';
+        overlay.style.bottom = '';
+        return;
+      }
+      const vv = window.visualViewport;
+      const vpHeight = Math.max(320, Math.round(vv.height));
+      const vpTop = Math.max(0, Math.round(vv.offsetTop));
+      overlay.style.top = `${vpTop}px`;
+      overlay.style.bottom = 'auto';
+      overlay.style.height = `${vpHeight}px`;
+      overlay.style.maxHeight = `${vpHeight}px`;
+    }
+
+    function bindCheckoutViewportListeners() {
+      if (kashCheckoutViewportBound) return;
+      kashCheckoutViewportBound = true;
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', () => {
+          if (kashCheckoutOverlayOpen) syncCheckoutViewportBounds();
+        });
+        window.visualViewport.addEventListener('scroll', () => {
+          if (kashCheckoutOverlayOpen) syncCheckoutViewportBounds();
+        });
+      }
+      const overlay = document.getElementById('kashCheckoutOverlay');
+      if (overlay) {
+        overlay.addEventListener('focusin', e => {
+          const target = e.target;
+          if (!target || !/^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName)) return;
+          window.setTimeout(() => {
+            if (!kashCheckoutOverlayOpen) return;
+            syncCheckoutViewportBounds();
+            if (typeof target.scrollIntoView === 'function') {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }, 260);
+        });
+      }
+    }
 
     function syncBodyOverlayScrollLock() {
       document.body.classList.toggle('kash-cart-open', kashCartDrawerOpen || kashCheckoutOverlayOpen);
@@ -19058,11 +19356,16 @@
       const overlay = document.getElementById('kashCheckoutOverlay');
       const backdrop = document.getElementById('kashCheckoutBackdrop');
       if (!overlay || !backdrop) return;
+      bindCheckoutViewportListeners();
       kashCheckoutOverlayOpen = true;
+      if (target === 'checkout') {
+        kashCheckoutStep = kashPendingVerification ? 'delivery' : 'vehicle';
+      }
       syncBodyOverlayScrollLock();
       backdrop.classList.add('is-open');
       overlay.classList.add('is-open');
       overlay.setAttribute('aria-hidden', 'false');
+      syncCheckoutViewportBounds();
       setCheckoutOverlayView(target);
       window.setTimeout(() => overlay.focus({ preventScroll: true }), 40);
     }
@@ -19071,7 +19374,9 @@
       const overlay = document.getElementById('kashCheckoutOverlay');
       const backdrop = document.getElementById('kashCheckoutBackdrop');
       kashCheckoutOverlayOpen = false;
+      if (typeof closeAllCheckoutPickers === 'function') closeAllCheckoutPickers();
       syncBodyOverlayScrollLock();
+      syncCheckoutViewportBounds();
       if (backdrop) backdrop.classList.remove('is-open');
       if (overlay) {
         overlay.classList.remove('is-open');
@@ -19082,6 +19387,65 @@
     function backToCartFromCheckout() {
       closeCheckoutOverlay();
       openCartDrawer();
+    }
+
+    function handleCheckoutBackBtn() {
+      if (kashCheckoutView === 'checkout' && kashCheckoutStep === 'delivery') {
+        setCheckoutStep('vehicle');
+        return;
+      }
+      backToCartFromCheckout();
+    }
+
+    function syncCheckoutVehicleRecap() {
+      const recapEl = document.getElementById('checkoutVehicleRecapText');
+      if (!recapEl) return;
+      const form = readCartCheckoutForm();
+      const summary = formatVehicleSummaryLine(form);
+      const parts = [];
+      if (summary) parts.push(summary);
+      if (form.vin) parts.push(`VIN ${form.vin}`);
+      if (form.oemLine) parts.push(`OEM: ${form.oemLine}`);
+      recapEl.textContent = parts.length > 0 ? parts.join(' • ') : 'No vehicle entered (optional)';
+    }
+
+    function setCheckoutStep(step) {
+      kashCheckoutStep = step === 'delivery' ? 'delivery' : 'vehicle';
+      if (kashCheckoutView !== 'checkout') return;
+
+      const s1 = document.getElementById('checkoutStep1Vehicle');
+      const s2 = document.getElementById('checkoutStep2Delivery');
+      const s1Scroll = document.getElementById('checkoutStep1Scroll');
+      const s2Scroll = document.getElementById('checkoutStep2Scroll');
+      const backBtn = document.getElementById('checkoutBackToCartBtn');
+      const titleEl = document.getElementById('checkoutOverlayTitle');
+      const railV = document.getElementById('checkoutStepVehicle');
+      const railD = document.getElementById('checkoutStepDelivery');
+      const railDone = document.getElementById('checkoutStepDone');
+
+      const isDelivery = kashCheckoutStep === 'delivery';
+      if (s1) s1.hidden = isDelivery;
+      if (s2) s2.hidden = !isDelivery;
+      if (backBtn) {
+        backBtn.hidden = false;
+        backBtn.setAttribute('aria-label', isDelivery ? 'Back to vehicle details' : 'Back to cart');
+      }
+      if (titleEl) titleEl.textContent = isDelivery ? 'Delivery & Payment' : 'Vehicle Details';
+      if (railV) railV.className = isDelivery ? 'text-zinc-300 whitespace-nowrap' : 'text-white whitespace-nowrap';
+      if (railD) railD.className = isDelivery ? 'text-white whitespace-nowrap' : 'text-zinc-500 whitespace-nowrap';
+      if (railDone) railDone.className = 'text-zinc-500 whitespace-nowrap';
+
+      if (isDelivery) {
+        if (typeof closeAllCheckoutPickers === 'function') closeAllCheckoutPickers();
+        syncCheckoutVehicleRecap();
+        renderCartCheckoutSummary();
+        if (s2Scroll) s2Scroll.scrollTop = 0;
+      } else {
+        if (typeof syncCheckoutFitmentLock === 'function') syncCheckoutFitmentLock();
+        renderCartCheckoutSummary();
+        if (s1Scroll) s1Scroll.scrollTop = 0;
+      }
+      syncCheckoutViewportBounds();
     }
 
     function orderPlugNow(plugId) {
@@ -19106,20 +19470,24 @@
       const vDone = document.getElementById('checkoutViewThankYou');
       const backBtn = document.getElementById('checkoutBackToCartBtn');
       const titleEl = document.getElementById('checkoutOverlayTitle');
-      const stepForm = document.getElementById('checkoutStepForm');
-      const stepDone = document.getElementById('checkoutStepDone');
+      const railV = document.getElementById('checkoutStepVehicle');
+      const railD = document.getElementById('checkoutStepDelivery');
+      const railDone = document.getElementById('checkoutStepDone');
+      const doneScroll = document.getElementById('cartThankYouContent');
 
       if (vForm) vForm.hidden = kashCheckoutView !== 'checkout';
       if (vDone) vDone.hidden = kashCheckoutView !== 'thankyou';
-      if (backBtn) backBtn.hidden = kashCheckoutView !== 'checkout';
-      if (titleEl) titleEl.textContent = kashCheckoutView === 'thankyou' ? 'Order Confirmed' : 'Checkout';
-      if (stepForm) stepForm.className = kashCheckoutView === 'checkout' ? 'text-white' : 'text-zinc-500';
-      if (stepDone) stepDone.className = kashCheckoutView === 'thankyou' ? 'text-[#DC143C]' : 'text-zinc-500';
 
       if (kashCheckoutView === 'thankyou' && kashVerifiedReceipt) {
+        if (backBtn) backBtn.hidden = true;
+        if (titleEl) titleEl.textContent = 'Order Confirmed';
+        if (railV) railV.className = 'text-zinc-500 whitespace-nowrap';
+        if (railD) railD.className = 'text-zinc-500 whitespace-nowrap';
+        if (railDone) railDone.className = 'text-[#DC143C] whitespace-nowrap';
         renderCartThankYouView(kashVerifiedReceipt);
+        if (doneScroll) doneScroll.scrollTop = 0;
       } else {
-        renderCartCheckoutSummary();
+        setCheckoutStep(kashCheckoutStep);
       }
     }
 
@@ -19294,7 +19662,23 @@
         line.appendChild(right);
         wrap.appendChild(line);
       });
-      if (totalEl) totalEl.textContent = formatCartGhs(subtotal);
+      const formattedTotal = formatCartGhs(subtotal);
+      if (totalEl) totalEl.textContent = formattedTotal;
+      const step2TotalEl = document.getElementById('cartCheckoutStep2Total');
+      if (step2TotalEl) step2TotalEl.textContent = formattedTotal;
+      const oemBadge = document.getElementById('cartCheckoutOemLineBadge');
+      const oemLine = getCartOemLineSummary(items);
+      if (oemBadge) {
+        if (oemLine) {
+          oemBadge.textContent = `OEM: ${oemLine}`;
+          oemBadge.hidden = false;
+        } else {
+          oemBadge.hidden = true;
+        }
+      }
+      if (typeof syncCheckoutFitmentLock === 'function') {
+        syncCheckoutFitmentLock();
+      }
     }
 
     function normalizeCheckoutVin(raw) {
@@ -19317,116 +19701,586 @@
       );
     }
 
+    const CHECKOUT_FITMENT_OTHER_LABEL = 'Other / Not Listed';
+    const CHECKOUT_VEHICLE_FITMENT_MAP = {"Toyota":{"4Runner":["2.7L","3.4L V6","4.0L V6","4.7L V8"],"Allion":["1.5L","1.8L","2.0L"],"Alphard":["2.4L","2.5L","3.0L V6","3.5L V6"],"Aqua":["1.5L Hybrid"],"Auris":["1.2L Turbo","1.3L","1.5L","1.6L","1.8L"],"Avalon":["2.5L","3.0L V6","3.5L V6"],"Avensis":["1.6L","1.8L","2.0L","2.4L"],"Aygo":["1.0L","1.2L"],"Belta":["1.0L","1.3L","1.5L"],"C-HR":["1.2L Turbo","1.8L","2.0L"],"Camry":["2.0L","2.4L","2.5L","3.0L V6","3.5L V6"],"Corolla":["1.3L","1.5L","1.6L","1.8L","2.0L"],"Corolla Cross":["1.8L","2.0L"],"Corolla Hatchback":["1.2L Turbo","1.8L","2.0L"],"Crown":["2.0L Turbo","2.4L Turbo","2.5L","3.0L V6","3.5L V6"],"Echo / Platz":["1.0L","1.3L","1.5L"],"FJ Cruiser":["4.0L V6"],"Fortuner":["2.7L","4.0L V6"],"GR Corolla":["1.6L Turbo"],"GR Supra":["2.0L Turbo","3.0L Turbo"],"GR Yaris":["1.5L","1.6L Turbo"],"GR86 / 86":["2.0L","2.4L"],"Grand Highlander":["2.4L Turbo","2.5L"],"Harrier":["2.0L","2.4L","2.5L","3.0L V6","3.5L V6"],"HiAce":["2.0L","2.7L","3.5L V6"],"Highlander":["2.4L Turbo","2.7L","3.0L V6","3.3L V6","3.5L V6"],"Hilux":["2.0L","2.7L","4.0L V6"],"Innova":["2.0L","2.7L"],"Ist":["1.3L","1.5L","1.8L"],"Land Cruiser":["3.4L Turbo V6","4.0L V6","4.5L V6","4.6L V8","4.7L V8","5.7L V8"],"Land Cruiser Prado":["2.4L Turbo","2.7L","3.4L V6","4.0L V6"],"Matrix":["1.8L","2.4L"],"Noah":["1.8L Hybrid","2.0L"],"Passo":["1.0L","1.3L"],"Prado":["2.4L Turbo","2.7L","3.4L V6","4.0L V6"],"Prius":["1.5L Hybrid","1.8L Hybrid","2.0L Hybrid"],"Ractis":["1.3L","1.5L"],"RAV4":["2.0L","2.4L","2.5L","3.5L V6"],"Rush":["1.5L"],"Sequoia":["3.4L Turbo V6","4.6L V8","4.7L V8","5.7L V8"],"Sienna":["2.5L Hybrid","2.7L","3.3L V6","3.5L V6"],"Sienta":["1.5L"],"Starlet":["1.3L","1.4L","1.5L"],"Tacoma":["2.4L Turbo","2.7L","3.4L V6","3.5L V6","4.0L V6"],"Tercel":["1.3L","1.5L"],"Tundra":["3.4L Turbo V6","4.0L V6","4.6L V8","4.7L V8","5.7L V8"],"Urban Cruiser":["1.3L","1.5L"],"Vellfire":["2.4L","2.5L","3.5L V6"],"Venza":["2.5L Hybrid","2.7L","3.5L V6"],"Verso":["1.6L","1.8L"],"Verso-S":["1.3L"],"Vios":["1.3L","1.5L"],"Vitz":["1.0L","1.3L","1.5L"],"Voxy":["1.8L Hybrid","2.0L"],"Wish":["1.8L","2.0L"],"Yaris":["1.0L","1.3L","1.5L"],"Yaris Cross":["1.5L","1.5L Hybrid"]},"Honda":{"Accord":["1.5L Turbo","2.0L","2.0L Turbo","2.4L","3.0L V6","3.5L V6"],"Amaze":["1.2L"],"BR-V":["1.5L"],"Breeze":["1.5L Turbo","2.0L"],"Brio":["1.2L","1.3L"],"City":["1.0L Turbo","1.2L","1.5L"],"Civic":["1.5L","1.5L Turbo","1.6L","1.8L","2.0L","2.0L Turbo"],"Civic Si":["1.5L Turbo","2.0L","2.4L"],"Civic Type R":["2.0L Turbo"],"CR-V":["1.5L Turbo","1.8L","2.0L","2.4L"],"CR-Z":["1.5L Hybrid"],"Crosstour":["2.4L","3.5L V6"],"Element":["2.4L"],"Fit":["1.3L","1.5L"],"Freed":["1.5L","1.5L Hybrid"],"HR-V":["1.5L","1.5L Turbo","1.8L","2.0L"],"Insight":["1.3L Hybrid","1.5L Hybrid"],"Jazz":["1.2L","1.3L","1.5L"],"Odyssey":["2.4L","3.5L V6"],"Passport":["3.5L V6"],"Pilot":["3.5L V6"],"Prelude":["2.0L","2.2L"],"Ridgeline":["3.5L V6"],"S2000":["2.0L","2.2L"],"Stepwgn":["1.5L Turbo","2.0L"],"Stream":["1.7L","1.8L","2.0L"],"Vezel":["1.5L","1.5L Hybrid"],"WR-V":["1.2L","1.5L"]},"Hyundai":{"Accent":["1.2L","1.4L","1.6L"],"Atos / Santro":["1.0L","1.1L"],"Avante":["1.6L","1.8L","2.0L"],"Azera / Grandeur":["2.4L","2.5L","3.0L V6","3.3L V6","3.5L V6","3.8L V6"],"Bayon":["1.0L Turbo","1.2L","1.4L"],"Casper":["1.0L","1.0L Turbo"],"Creta":["1.4L Turbo","1.5L","1.6L","2.0L"],"Elantra":["1.6L","1.6L Turbo","1.8L","2.0L"],"Eon":["0.8L","1.0L"],"Exter":["1.2L"],"Getz":["1.1L","1.3L","1.4L","1.6L"],"H-1":["2.4L"],"i10":["1.0L","1.1L","1.2L"],"i20":["1.0L Turbo","1.2L","1.4L","1.6L"],"i30":["1.4L","1.4L Turbo","1.6L","1.6L Turbo","2.0L"],"i40":["1.6L","2.0L"],"Ioniq":["1.6L Hybrid"],"ix35":["1.6L","2.0L","2.4L"],"Kona":["1.6L","1.6L Turbo","2.0L"],"Matrix":["1.6L","1.8L"],"Palisade":["3.5L V6","3.8L V6"],"Santa Cruz":["2.5L","2.5L Turbo"],"Santa Fe":["2.0L Turbo","2.2L","2.4L","2.5L","3.3L V6","3.5L V6"],"Sonata":["1.6L Turbo","2.0L","2.0L Turbo","2.4L","2.5L","3.3L V6"],"Stargazer":["1.5L"],"Staria":["3.5L V6"],"Tucson":["1.6L","1.6L Turbo","2.0L","2.4L"],"Veloster":["1.6L","1.6L Turbo","2.0L","2.0L Turbo"],"Venue":["1.0L Turbo","1.2L","1.6L"]},"Kia":{"Carens":["1.5L","1.6L","2.0L","2.4L"],"Carnival":["1.6L Turbo Hybrid","3.3L V6","3.5L V6","3.8L V6"],"Ceed":["1.0L Turbo","1.4L","1.5L Turbo","1.6L","1.6L Turbo"],"Cerato":["1.6L","1.8L","2.0L"],"Forte":["1.6L","1.6L Turbo","1.8L","2.0L"],"Forte / Cerato":["1.6L","1.6L Turbo","1.8L","2.0L"],"K4":["1.6L Turbo","2.0L"],"K5":["1.6L Turbo","2.0L","2.5L","2.5L Turbo"],"K8 / Cadenza":["2.5L","3.3L V6","3.5L V6"],"K9 / K900":["3.3L Turbo V6","3.8L V6","5.0L V8"],"Mohave":["3.8L V6","4.6L V8"],"Niro":["1.6L Hybrid"],"Optima":["1.6L Turbo","2.0L","2.0L Turbo","2.4L"],"Optima / K5":["1.6L Turbo","2.0L","2.0L Turbo","2.4L","2.5L"],"Pegas / Soluto":["1.4L"],"Picanto":["1.0L","1.1L","1.2L"],"Rio":["1.2L","1.4L","1.6L"],"Seltos":["1.4L Turbo","1.5L","1.6L","1.6L Turbo","2.0L"],"Sonet":["1.0L Turbo","1.2L","1.5L"],"Sorento":["1.6L Turbo Hybrid","2.4L","2.5L","3.3L V6","3.5L V6","3.8L V6"],"Soul":["1.6L","1.6L Turbo","2.0L"],"Sportage":["1.6L","1.6L Turbo","2.0L","2.4L","2.5L"],"Stinger":["2.0L Turbo","2.5L Turbo","3.3L Turbo V6"],"Stonic":["1.0L Turbo","1.2L","1.4L"],"Telluride":["3.8L V6"]},"Nissan":{"Almera":["1.0L Turbo","1.2L","1.5L","1.6L"],"Altima":["2.0L Turbo","2.5L","3.5L V6"],"Cube":["1.4L","1.5L","1.6L","1.8L"],"Frontier":["2.5L","3.8L V6","4.0L V6"],"Juke":["1.0L Turbo","1.2L Turbo","1.6L","1.6L Turbo"],"Kicks":["1.2L","1.5L","1.6L","2.0L"],"March":["1.0L","1.2L","1.5L"],"Maxima":["3.5L V6"],"Micra":["0.9L Turbo","1.0L","1.2L","1.4L","1.6L"],"Murano":["2.5L","3.5L V6"],"Navara":["2.5L"],"Note":["1.2L","1.4L","1.5L","1.6L"],"Pathfinder":["3.5L V6","4.0L V6","5.6L V8"],"Patrol":["4.0L V6","4.8L","5.6L V8"],"Qashqai":["1.2L Turbo","1.3L Turbo","1.6L","2.0L"],"Rogue":["1.5L Turbo","2.5L"],"Sentra":["1.6L","1.8L","2.0L"],"Sunny":["1.5L","1.6L"],"Sylphy":["1.5L","1.6L","1.8L","2.0L"],"Teana":["2.0L","2.5L","3.5L V6"],"Tiida":["1.5L","1.6L","1.8L"],"Versa":["1.6L","1.8L"],"X-Trail":["1.6L Turbo","2.0L","2.5L"]},"Renault":{"Captur":["0.9L Turbo","1.2L Turbo","1.3L Turbo","1.6L"],"Clio":["0.9L Turbo","1.2L","1.4L","1.6L","2.0L"],"Duster":["1.2L Turbo","1.3L Turbo","1.6L","2.0L"],"Fluence":["1.6L","2.0L"],"Kadjar":["1.2L Turbo","1.3L Turbo"],"Kangoo":["1.2L Turbo","1.4L","1.6L"],"Koleos":["2.0L","2.5L"],"Logan":["0.9L Turbo","1.2L","1.4L","1.6L"],"Megane":["1.2L Turbo","1.3L Turbo","1.4L","1.6L","2.0L"],"Sandero":["0.9L Turbo","1.2L","1.4L","1.6L"],"Scenic":["1.2L Turbo","1.4L","1.6L","2.0L"],"Symbol":["1.2L","1.4L","1.6L"]},"Mazda":{"CX-3":["1.5L","2.0L"],"CX-30":["2.0L","2.5L","2.5L Turbo"],"CX-5":["2.0L","2.5L","2.5L Turbo"],"CX-9":["2.5L Turbo","3.5L V6","3.7L V6"],"Demio":["1.3L","1.5L"],"Mazda 2":["1.3L","1.5L"],"Mazda 3":["1.5L","1.6L","2.0L","2.3L","2.5L"],"Mazda 6":["2.0L","2.3L","2.5L","2.5L Turbo","3.7L V6"]},"Mercedes-Benz":{"A-Class":["1.3L Turbo","1.6L Turbo","2.0L Turbo"],"B-Class":["1.5L","1.6L Turbo","1.7L","2.0L"],"C-Class":["1.5L Turbo","1.6L Turbo","1.8L Turbo","2.0L Turbo","2.5L V6","3.0L V6","3.5L V6"],"E-Class":["2.0L Turbo","3.0L V6","3.5L V6"],"GLA":["1.3L Turbo","1.6L Turbo","2.0L Turbo"],"GLC":["2.0L Turbo","3.0L V6"],"GLE / ML":["2.0L Turbo","3.0L Turbo","3.5L V6"]},"BMW":{"1 Series":["1.5L Turbo","1.6L Turbo","2.0L","3.0L"],"3 Series":["1.5L Turbo","2.0L","2.0L Turbo","3.0L","3.0L Turbo"],"5 Series":["2.0L Turbo","3.0L","3.0L Turbo"],"X1":["1.5L Turbo","2.0L Turbo"],"X3":["2.0L Turbo","3.0L","3.0L Turbo"],"X5":["3.0L Turbo","4.4L Turbo V8"]},"Volkswagen":{"Golf":["1.2L Turbo","1.4L Turbo","1.6L","2.0L","2.0L Turbo"],"Golf IV":["1.4L","1.6L","1.8L","1.8L Turbo","2.0L"],"Jetta":["1.4L Turbo","1.6L","1.8L Turbo","2.0L","2.5L"],"Passat":["1.4L Turbo","1.8L Turbo","2.0L Turbo","2.5L","3.6L V6"],"Polo":["1.0L","1.0L Turbo","1.2L","1.4L","1.6L"],"Tiguan":["1.4L Turbo","2.0L Turbo"],"Touareg":["2.0L Turbo","3.0L Turbo V6","3.6L V6"]},"Audi":{"A3":["1.2L Turbo","1.4L Turbo","1.8L Turbo","2.0L Turbo"],"A4":["1.4L Turbo","1.8L Turbo","2.0L Turbo","3.0L Turbo V6"],"A6":["2.0L Turbo","3.0L Turbo V6"],"Q3":["1.4L Turbo","2.0L Turbo"],"Q5":["2.0L Turbo","3.0L Turbo V6"],"Q7":["2.0L Turbo","3.0L Turbo V6"]},"Lexus":{"ES":["2.5L","3.5L V6"],"GS":["2.0L Turbo","3.5L V6"],"GX":["4.6L V8","4.7L V8"],"IS":["2.0L Turbo","2.5L V6","3.5L V6"],"LX":["3.4L Turbo V6","5.7L V8"],"NX":["2.0L Turbo","2.4L Turbo","2.5L Hybrid"],"RX":["2.0L Turbo","3.3L V6","3.5L V6"]},"Infiniti":{"FX / QX70":["3.5L V6","3.7L V6"],"G35 / G37":["3.5L V6","3.7L V6"],"Q50":["2.0L Turbo","3.0L Turbo V6","3.7L V6"],"QX50":["2.0L Turbo","3.7L V6"],"QX60":["2.5L","3.5L V6"],"QX80":["5.6L V8"]},"Mitsubishi":{"ASX / Outlander Sport":["1.6L","2.0L","2.4L"],"Eclipse Cross":["1.5L Turbo","2.0L"],"Lancer":["1.5L","1.6L","1.8L","2.0L"],"Mirage":["1.0L","1.2L"],"Outlander":["2.0L","2.4L","2.5L","3.0L V6"],"Pajero":["3.0L V6","3.5L V6","3.8L V6"]},"Subaru":{"Crosstrek / XV":["2.0L","2.5L"],"Forester":["2.0L","2.0L Turbo","2.5L"],"Impreza":["1.6L","2.0L","2.5L"],"Legacy":["2.0L","2.5L","3.6L"],"Outback":["2.4L Turbo","2.5L","3.6L"]},"Suzuki":{"Alto":["0.8L","1.0L"],"Baleno":["1.0L Turbo","1.2L","1.4L"],"Dzire":["1.2L"],"Ertiga":["1.4L","1.5L"],"Grand Vitara":["1.5L","1.6L","2.0L","2.4L"],"Jimny":["1.3L","1.5L"],"Swift":["1.2L","1.3L","1.4L Turbo","1.5L","1.6L"],"SX4 / S-Cross":["1.4L Turbo","1.6L","2.0L"],"Vitara":["1.4L Turbo","1.6L"]},"Peugeot":{"2008":["1.2L Turbo","1.6L"],"3008":["1.2L Turbo","1.6L Turbo"],"206 / 207 / 208":["1.2L","1.2L Turbo","1.4L","1.6L"],"307 / 308":["1.2L Turbo","1.6L","1.6L Turbo","2.0L"],"407 / 508":["1.6L Turbo","2.0L","2.2L"]},"Ford":{"EcoSport":["1.0L Turbo","1.5L","2.0L"],"Edge":["2.0L Turbo","2.7L Turbo V6","3.5L V6"],"Escape":["1.5L Turbo","1.6L Turbo","2.0L Turbo","2.5L"],"Explorer":["2.3L Turbo","3.0L Turbo V6","3.5L V6"],"F-150":["2.7L Turbo V6","3.5L Turbo V6","5.0L V8"],"Focus":["1.0L Turbo","1.6L","2.0L"],"Fusion":["1.5L Turbo","2.0L Turbo","2.5L"],"Ranger":["2.3L Turbo","2.5L"]},"Chevrolet":{"Cruze":["1.4L Turbo","1.6L","1.8L"],"Equinox":["1.5L Turbo","2.0L Turbo","2.4L"],"Malibu":["1.5L Turbo","2.0L Turbo","2.4L","2.5L"],"Sonic / Aveo":["1.2L","1.4L","1.4L Turbo","1.6L","1.8L"],"Spark":["1.0L","1.2L","1.4L"],"Traverse":["3.6L V6"],"Trax":["1.2L Turbo","1.4L Turbo","1.8L"]},"Dodge":{"Charger":["3.6L V6","5.7L V8"],"Durango":["3.6L V6","5.7L V8"],"Journey":["2.4L","3.5L V6","3.6L V6"]},"Land Rover":{"Discovery / Discovery Sport":["2.0L Turbo","3.0L V6"],"Range Rover Evoque":["2.0L Turbo"],"Range Rover Sport":["2.0L Turbo","3.0L","5.0L V8"],"Range Rover Velar":["2.0L Turbo","3.0L"]},"Volvo":{"S60":["2.0L Turbo","2.5L"],"XC40":["1.5L Turbo","2.0L Turbo"],"XC60":["2.0L Turbo","3.2L"],"XC90":["2.0L Turbo","3.2L"]},"Daihatsu":{"Boon / Sirion":["1.0L","1.3L","1.5L"],"Terios":["1.3L","1.5L"]},"Citroën":{"C3":["1.0L","1.2L","1.2L Turbo","1.4L","1.6L"],"C4":["1.2L Turbo","1.6L","2.0L"]},"Dacia":{"Duster":["1.2L Turbo","1.3L Turbo","1.6L","2.0L"],"Logan / Sandero":["0.9L Turbo","1.2L","1.4L","1.6L"]},"Opel":{"Astra":["1.2L Turbo","1.4L","1.4L Turbo","1.6L","1.8L"],"Corsa":["1.0L","1.2L","1.4L"],"Insignia":["1.5L Turbo","1.6L Turbo","2.0L Turbo"]},"Fiat":{"500":["0.9L Turbo","1.2L","1.4L"],"Panda":["0.9L Turbo","1.2L"],"Punto":["1.2L","1.4L"]},"Jaguar":{"F-PACE":["2.0L Turbo","3.0L"],"XE / XF":["2.0L Turbo","3.0L"]},"Aston Martin":{"DB11 / Vantage":["4.0L Turbo V8","5.2L V12"]},"Lotus":{"Elise / Exige":["1.6L","1.8L","3.5L V6"]},"Smart":{"ForTwo / ForFour":["0.9L Turbo","1.0L"]}};
+    const CHECKOUT_FITMENT_YEARS = (() => {
+      const maxYear = new Date().getFullYear() + 1;
+      const out = [];
+      for (let y = maxYear; y >= 1995; y--) out.push(String(y));
+      return out;
+    })();
+
+    const kashCheckoutVehicleState = {
+      makeChoice: '',
+      makeCustom: '',
+      modelChoice: '',
+      modelCustom: '',
+      year: '',
+      engineChoice: '',
+      engineCustom: '',
+      showAllCartMakes: true,
+      openPicker: null
+    };
+
+    const KNOWN_CHECKOUT_MAKES_SORTED = Object.keys(CHECKOUT_VEHICLE_FITMENT_MAP).sort((a, b) => b.length - a.length);
+
+    function matchCanonicalCheckoutMake(raw) {
+      const lower = String(raw || '').trim().toLowerCase();
+      if (!lower) return null;
+      for (let i = 0; i < KNOWN_CHECKOUT_MAKES_SORTED.length; i++) {
+        if (KNOWN_CHECKOUT_MAKES_SORTED[i].toLowerCase() === lower) {
+          return KNOWN_CHECKOUT_MAKES_SORTED[i];
+        }
+      }
+      return null;
+    }
+
+    function matchCheckoutModelInMake(make, rawModel) {
+      const modelsMap = CHECKOUT_VEHICLE_FITMENT_MAP[make];
+      if (!modelsMap) return null;
+      const cleaned = String(rawModel || '').replace(/\s*\([^)]*\).*$/g, '').trim();
+      const target = cleaned.toLowerCase();
+      if (!target) return null;
+      const keys = Object.keys(modelsMap);
+      const exact = keys.find(k => k.toLowerCase() === target);
+      if (exact) return exact;
+      const alias = keys.find(k => k.toLowerCase().split('/').some(p => p.trim() === target));
+      return alias || null;
+    }
+
+    function getActiveCartFitmentLock() {
+      const items = typeof getCartLineItems === 'function' ? getCartLineItems() : [];
+      const allowedMakes = [];
+      const modelsByMake = {};
+      const addMake = mk => {
+        if (!allowedMakes.includes(mk)) allowedMakes.push(mk);
+        if (!(mk in modelsByMake)) modelsByMake[mk] = [];
+      };
+      const addUnrestricted = mk => {
+        addMake(mk);
+        modelsByMake[mk] = null;
+      };
+      const addModel = (mk, md) => {
+        addMake(mk);
+        if (modelsByMake[mk] === null) return;
+        if (!modelsByMake[mk].includes(md)) modelsByMake[mk].push(md);
+      };
+
+      items.forEach(item => {
+        const brandMake = matchCanonicalCheckoutMake(item.brand || '');
+        const rawModels = Array.isArray(item.models) ? item.models : [];
+
+        if (brandMake) {
+          if (rawModels.length === 0) {
+            addUnrestricted(brandMake);
+          } else {
+            let matchedAny = false;
+            rawModels.forEach(raw => {
+              const hit = matchCheckoutModelInMake(brandMake, raw);
+              if (hit) {
+                addModel(brandMake, hit);
+                matchedAny = true;
+              }
+            });
+            if (!matchedAny) addUnrestricted(brandMake);
+          }
+          return;
+        }
+
+        rawModels.forEach(raw => {
+          const s = String(raw || '').trim();
+          if (!s) return;
+          const exactMake = matchCanonicalCheckoutMake(s);
+          if (exactMake) {
+            addUnrestricted(exactMake);
+            return;
+          }
+          const lower = s.toLowerCase();
+          const prefixMake = KNOWN_CHECKOUT_MAKES_SORTED.find(mk => lower.startsWith(`${mk.toLowerCase()} `));
+          if (prefixMake) {
+            const rest = s.slice(prefixMake.length).trim();
+            const hit = matchCheckoutModelInMake(prefixMake, rest);
+            if (hit) addModel(prefixMake, hit);
+            else addUnrestricted(prefixMake);
+          }
+        });
+      });
+
+      allowedMakes.forEach(mk => {
+        if (Array.isArray(modelsByMake[mk])) {
+          modelsByMake[mk].sort((a, b) => a.localeCompare(b));
+        }
+      });
+
+      return {
+        allowedMakes,
+        primaryMake: allowedMakes[0] || '',
+        modelsByMake,
+        isSingleMake: allowedMakes.length === 1,
+        hasMultipleCartMakes: allowedMakes.length > 1
+      };
+    }
+
+    function getVisibleCheckoutMakes(lock) {
+      if (!lock || lock.allowedMakes.length === 0) return [];
+      if (lock.hasMultipleCartMakes && !kashCheckoutVehicleState.showAllCartMakes) {
+        return [lock.primaryMake];
+      }
+      return lock.allowedMakes.slice();
+    }
+
+    function getAllowedCheckoutModels(lock, make) {
+      if (!lock || !make || !lock.allowedMakes.includes(make)) return { models: [], isScoped: false };
+      const scoped = lock.modelsByMake[make];
+      if (Array.isArray(scoped) && scoped.length > 0) {
+        return { models: scoped.slice(), isScoped: true };
+      }
+      const modelsMap = CHECKOUT_VEHICLE_FITMENT_MAP[make] || {};
+      return { models: Object.keys(modelsMap), isScoped: false };
+    }
+
+    function syncCheckoutFitmentLock() {
+      const s = kashCheckoutVehicleState;
+      const lock = getActiveCartFitmentLock();
+      const visibleMakes = getVisibleCheckoutMakes(lock);
+
+      if (lock.isSingleMake) {
+        s.showAllCartMakes = true;
+        if (s.makeChoice !== lock.primaryMake) {
+          s.makeChoice = lock.primaryMake;
+          s.makeCustom = '';
+          s.modelChoice = '';
+          s.modelCustom = '';
+          s.engineChoice = '';
+          s.engineCustom = '';
+        }
+      } else if (visibleMakes.length > 0) {
+        if (!visibleMakes.includes(s.makeChoice)) {
+          s.makeChoice = lock.primaryMake;
+          s.makeCustom = '';
+          s.modelChoice = '';
+          s.modelCustom = '';
+          s.engineChoice = '';
+          s.engineCustom = '';
+        }
+      } else {
+        s.makeChoice = '';
+        s.makeCustom = '';
+        s.modelChoice = '';
+        s.modelCustom = '';
+        s.engineChoice = '';
+        s.engineCustom = '';
+      }
+
+      if (s.makeChoice && s.modelChoice) {
+        const { models } = getAllowedCheckoutModels(lock, s.makeChoice);
+        if (!models.includes(s.modelChoice)) {
+          s.modelChoice = '';
+          s.modelCustom = '';
+          s.engineChoice = '';
+          s.engineCustom = '';
+        }
+      }
+
+      if (s.makeChoice && s.modelChoice && s.engineChoice && s.engineChoice !== CHECKOUT_FITMENT_OTHER_LABEL) {
+        const modelsMap = CHECKOUT_VEHICLE_FITMENT_MAP[s.makeChoice] || {};
+        const validEngines = Array.isArray(modelsMap[s.modelChoice]) ? modelsMap[s.modelChoice] : [];
+        if (!validEngines.includes(s.engineChoice)) {
+          s.engineChoice = '';
+          s.engineCustom = '';
+        }
+      }
+
+      syncCheckoutHiddenVehicleInputs();
+      syncCheckoutPickerTriggers();
+      return lock;
+    }
+
+    function toggleShowAllCartMakes() {
+      kashCheckoutVehicleState.showAllCartMakes = !kashCheckoutVehicleState.showAllCartMakes;
+      kashCheckoutVehicleState.openPicker = null;
+      syncCheckoutFitmentLock();
+      const search = document.getElementById('cartMakeSearchInput');
+      if (search) search.value = '';
+      renderCheckoutMakeList('');
+    }
+
+    function resolveCartItemOemLine(plug) {
+      if (!plug) return '';
+      const hay = `${plug.oemMaker || ''} ${plug.brand || ''}`.toUpperCase();
+      if (hay.includes('MOBIS')) return 'MOBIS';
+      if (hay.includes('DENSO')) return 'DENSO';
+      if (hay.includes('NGK')) return 'NGK';
+      const b = String(plug.brand || '').toUpperCase();
+      if (b === 'HYUNDAI' || b === 'KIA') return 'MOBIS';
+      if (b === 'TOYOTA') return 'DENSO';
+      if (b === 'HONDA') return 'NGK';
+      return b || '';
+    }
+
+    function getCartOemLineSummary(items) {
+      const seen = [];
+      (items || []).forEach(it => {
+        const line = it && it.oemLine ? String(it.oemLine).trim() : '';
+        if (line && !seen.includes(line)) seen.push(line);
+      });
+      return seen.join(' / ');
+    }
+
+    function getResolvedCheckoutVehicle() {
+      const s = kashCheckoutVehicleState;
+      const make = s.makeChoice === CHECKOUT_FITMENT_OTHER_LABEL ? s.makeCustom.trim() : s.makeChoice;
+      const model = s.modelChoice === CHECKOUT_FITMENT_OTHER_LABEL ? s.modelCustom.trim() : s.modelChoice;
+      const engine = s.engineChoice === CHECKOUT_FITMENT_OTHER_LABEL ? s.engineCustom.trim() : s.engineChoice;
+      return { make, model, year: s.year, engine };
+    }
+
+    function syncCheckoutHiddenVehicleInputs() {
+      const v = getResolvedCheckoutVehicle();
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = val || '';
+      };
+      setVal('cartVehicleMake', v.make);
+      setVal('cartVehicleModel', v.model);
+      setVal('cartVehicleYear', v.year);
+      setVal('cartVehicleEngine', v.engine);
+    }
+
+    function syncCheckoutPickerTriggers() {
+      const s = kashCheckoutVehicleState;
+      const lock = getActiveCartFitmentLock();
+      const visibleMakes = getVisibleCheckoutMakes(lock);
+      const isMakeLocked = visibleMakes.length <= 1;
+      const hasMake = Boolean(s.makeChoice);
+      const modelMeta = hasMake ? getAllowedCheckoutModels(lock, s.makeChoice) : { models: [], isScoped: false };
+      const isCustomEngine = s.engineChoice === CHECKOUT_FITMENT_OTHER_LABEL;
+
+      const setTrigger = (btnId, lblId, text, isPlaceholder, isOpen, isDisabled) => {
+        const btn = document.getElementById(btnId);
+        const lbl = document.getElementById(lblId);
+        if (btn) {
+          btn.disabled = Boolean(isDisabled);
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        if (lbl) {
+          lbl.textContent = text;
+          lbl.classList.toggle('is-placeholder', Boolean(isPlaceholder));
+        }
+      };
+
+      const makeLabel = s.makeChoice || (lock.allowedMakes.length > 0 ? 'Select cart make' : 'Add a spark plug first');
+      setTrigger('cartMakePickerBtn', 'cartMakePickerLabel', makeLabel, !s.makeChoice, !isMakeLocked && s.openPicker === 'make', isMakeLocked);
+
+      const lockBadge = document.getElementById('cartMakeLockedBadge');
+      const makeChevron = document.getElementById('cartMakePickerChevron');
+      if (lockBadge) lockBadge.hidden = !(isMakeLocked && hasMake);
+      if (makeChevron) makeChevron.hidden = isMakeLocked;
+
+      const toggleBtn = document.getElementById('cartShowAllCartMakesBtn');
+      if (toggleBtn) {
+        toggleBtn.hidden = !lock.hasMultipleCartMakes;
+        toggleBtn.setAttribute('aria-pressed', s.showAllCartMakes ? 'true' : 'false');
+        toggleBtn.textContent = s.showAllCartMakes
+          ? `Show all cart makes (${lock.allowedMakes.length})`
+          : 'Show all cart makes';
+        toggleBtn.className = s.showAllCartMakes
+          ? 'text-[9px] font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-[#DC143C]/60 bg-[#DC143C]/10 text-white hover:bg-[#DC143C]/20 transition-colors'
+          : 'text-[9px] font-mono font-bold uppercase tracking-[0.12em] px-2 py-0.5 border border-white/[0.16] bg-transparent text-zinc-300 hover:border-white/40 transition-colors';
+      }
+
+      const scopeNote = document.getElementById('cartFitmentScopeNote');
+      if (scopeNote) {
+        if (lock.isSingleMake) {
+          scopeNote.textContent = modelMeta.isScoped
+            ? `Locked to ${lock.primaryMake} — showing only compatible ${lock.primaryMake} models for this spark plug.`
+            : `Locked to ${lock.primaryMake} — showing all Ghana ${lock.primaryMake} models.`;
+        } else if (lock.hasMultipleCartMakes) {
+          scopeNote.textContent = s.showAllCartMakes
+            ? `Scoped to ${lock.allowedMakes.length} cart make${lock.allowedMakes.length === 1 ? '' : 's'} — no unrelated brands shown.`
+            : `Focused on ${lock.primaryMake}. Toggle "Show all cart makes" to switch between cart makes.`;
+        } else {
+          scopeNote.textContent = 'Add a spark plug to load compatible vehicle fitment.';
+        }
+      }
+
+      const modelLabel = !hasMake
+        ? 'Select make first'
+        : (s.modelChoice || `Select ${s.makeChoice} model`);
+      setTrigger('cartModelPickerBtn', 'cartModelPickerLabel', modelLabel, !s.modelChoice, s.openPicker === 'model', !hasMake);
+
+      const modelSearch = document.getElementById('cartModelSearchInput');
+      if (modelSearch && hasMake) {
+        modelSearch.placeholder = `Search ${s.makeChoice} models (${modelMeta.models.length})...`;
+      }
+
+      setTrigger('cartYearPickerBtn', 'cartYearPickerLabel', s.year || 'Select model year', !s.year, s.openPicker === 'year', false);
+
+      const hasModel = Boolean(s.modelChoice);
+      const engineLabel = !hasModel
+        ? 'Select model first'
+        : isCustomEngine
+          ? (s.engineCustom.trim() ? `${s.engineCustom.trim()} (Custom)` : CHECKOUT_FITMENT_OTHER_LABEL)
+          : (s.engineChoice || 'Select engine capacity');
+      setTrigger('cartEnginePickerBtn', 'cartEnginePickerLabel', engineLabel, !s.engineChoice, s.openPicker === 'engine', !hasModel);
+
+      const makeWrap = document.getElementById('cartVehicleMakeCustomWrap');
+      const modelWrap = document.getElementById('cartVehicleModelCustomWrap');
+      const engWrap = document.getElementById('cartVehicleEngineCustomWrap');
+      if (makeWrap) makeWrap.hidden = true;
+      if (modelWrap) modelWrap.hidden = true;
+      if (engWrap) engWrap.hidden = !isCustomEngine;
+
+      const panels = {
+        make: 'cartMakePickerPanel',
+        model: 'cartModelPickerPanel',
+        year: 'cartYearPickerPanel',
+        engine: 'cartEnginePickerPanel'
+      };
+      Object.keys(panels).forEach(k => {
+        const el = document.getElementById(panels[k]);
+        if (el) el.hidden = s.openPicker !== k || (k === 'make' && isMakeLocked);
+      });
+    }
+
+    function closeAllCheckoutPickers() {
+      kashCheckoutVehicleState.openPicker = null;
+      syncCheckoutPickerTriggers();
+    }
+
+    function toggleCheckoutPicker(kind) {
+      const s = kashCheckoutVehicleState;
+      const lock = getActiveCartFitmentLock();
+      const visibleMakes = getVisibleCheckoutMakes(lock);
+      if (kind === 'make' && visibleMakes.length <= 1) return;
+      if (kind === 'model' && !s.makeChoice) return;
+      if (kind === 'engine' && !s.modelChoice) return;
+      s.openPicker = s.openPicker === kind ? null : kind;
+      if (s.openPicker === 'make') {
+        const search = document.getElementById('cartMakeSearchInput');
+        if (search) search.value = '';
+        renderCheckoutMakeList('');
+      } else if (s.openPicker === 'model') {
+        const search = document.getElementById('cartModelSearchInput');
+        if (search) search.value = '';
+        renderCheckoutModelList('');
+      } else if (s.openPicker === 'year') {
+        renderCheckoutYearList();
+      } else if (s.openPicker === 'engine') {
+        renderCheckoutEngineList();
+      }
+      syncCheckoutPickerTriggers();
+      if (s.openPicker) {
+        const panelMap = {
+          make: 'cartMakePickerPanel',
+          model: 'cartModelPickerPanel',
+          year: 'cartYearPickerPanel',
+          engine: 'cartEnginePickerPanel'
+        };
+        const panel = document.getElementById(panelMap[s.openPicker]);
+        if (panel && typeof panel.scrollIntoView === 'function') {
+          window.setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 40);
+        }
+      }
+    }
+
+    function renderCheckoutOptionButton(label, isSelected, isOther, onClick) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      btn.className = 'kash-picker-option' + (isSelected ? ' is-selected' : '') + (isOther ? ' kash-picker-option-other' : '');
+      const span = document.createElement('span');
+      span.textContent = label;
+      btn.appendChild(span);
+      if (isSelected) {
+        const check = document.createElement('span');
+        check.className = 'text-[#DC143C] text-xs font-mono shrink-0';
+        check.textContent = '\u2713';
+        btn.appendChild(check);
+      }
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function renderCheckoutMakeList(query) {
+      const list = document.getElementById('cartMakePickerList');
+      if (!list) return;
+      const lock = getActiveCartFitmentLock();
+      const q = String(query || '').trim().toLowerCase();
+      const makes = getVisibleCheckoutMakes(lock).filter(mk => !q || mk.toLowerCase().includes(q));
+      list.innerHTML = '';
+      makes.forEach(mk => {
+        list.appendChild(renderCheckoutOptionButton(mk, kashCheckoutVehicleState.makeChoice === mk, false, () => selectCheckoutMake(mk)));
+      });
+      if (makes.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'kash-picker-empty';
+        empty.textContent = 'No matching make in your active cart.';
+        list.appendChild(empty);
+      }
+    }
+
+    function renderCheckoutModelList(query) {
+      const list = document.getElementById('cartModelPickerList');
+      if (!list) return;
+      const lock = getActiveCartFitmentLock();
+      const q = String(query || '').trim().toLowerCase();
+      const { models } = getAllowedCheckoutModels(lock, kashCheckoutVehicleState.makeChoice);
+      const filtered = models.filter(md => !q || md.toLowerCase().includes(q));
+      list.innerHTML = '';
+      filtered.forEach(md => {
+        list.appendChild(renderCheckoutOptionButton(md, kashCheckoutVehicleState.modelChoice === md, false, () => selectCheckoutModel(md)));
+      });
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'kash-picker-empty';
+        empty.textContent = kashCheckoutVehicleState.makeChoice
+          ? `No matching compatible ${kashCheckoutVehicleState.makeChoice} model.`
+          : 'Select a cart make first.';
+        list.appendChild(empty);
+      }
+    }
+
+    function renderCheckoutYearList() {
+      const list = document.getElementById('cartYearPickerList');
+      if (!list) return;
+      list.innerHTML = '';
+      CHECKOUT_FITMENT_YEARS.forEach(yr => {
+        list.appendChild(renderCheckoutOptionButton(yr, kashCheckoutVehicleState.year === yr, false, () => selectCheckoutYear(yr)));
+      });
+    }
+
+    function renderCheckoutEngineList() {
+      const list = document.getElementById('cartEnginePickerList');
+      if (!list) return;
+      const s = kashCheckoutVehicleState;
+      const modelsMap = CHECKOUT_VEHICLE_FITMENT_MAP[s.makeChoice] || {};
+      const engines = Array.isArray(modelsMap[s.modelChoice]) ? modelsMap[s.modelChoice] : [];
+      list.innerHTML = '';
+      engines.forEach(eng => {
+        list.appendChild(renderCheckoutOptionButton(eng, s.engineChoice === eng, false, () => selectCheckoutEngine(eng)));
+      });
+      list.appendChild(renderCheckoutOptionButton(
+        CHECKOUT_FITMENT_OTHER_LABEL,
+        s.engineChoice === CHECKOUT_FITMENT_OTHER_LABEL,
+        true,
+        () => selectCheckoutEngine(CHECKOUT_FITMENT_OTHER_LABEL)
+      ));
+    }
+
+    function selectCheckoutMake(make) {
+      const lock = getActiveCartFitmentLock();
+      const visibleMakes = getVisibleCheckoutMakes(lock);
+      if (!visibleMakes.includes(make)) return;
+      const s = kashCheckoutVehicleState;
+      const changed = s.makeChoice !== make;
+      s.makeChoice = make;
+      s.makeCustom = '';
+      if (changed) {
+        s.modelChoice = '';
+        s.modelCustom = '';
+        s.engineChoice = '';
+        s.engineCustom = '';
+      }
+      s.openPicker = 'model';
+      syncCheckoutHiddenVehicleInputs();
+      const search = document.getElementById('cartModelSearchInput');
+      if (search) search.value = '';
+      renderCheckoutModelList('');
+      syncCheckoutPickerTriggers();
+    }
+
+    function selectCheckoutModel(model) {
+      const s = kashCheckoutVehicleState;
+      const lock = getActiveCartFitmentLock();
+      const { models } = getAllowedCheckoutModels(lock, s.makeChoice);
+      if (!models.includes(model)) return;
+      const changed = s.modelChoice !== model;
+      s.modelChoice = model;
+      s.modelCustom = '';
+      if (changed) {
+        s.engineChoice = '';
+        s.engineCustom = '';
+      }
+      s.openPicker = 'year';
+      syncCheckoutHiddenVehicleInputs();
+      renderCheckoutYearList();
+      syncCheckoutPickerTriggers();
+    }
+
+    function selectCheckoutYear(year) {
+      const s = kashCheckoutVehicleState;
+      s.year = year;
+      s.openPicker = 'engine';
+      syncCheckoutHiddenVehicleInputs();
+      renderCheckoutEngineList();
+      syncCheckoutPickerTriggers();
+    }
+
+    function selectCheckoutEngine(engine) {
+      const s = kashCheckoutVehicleState;
+      s.engineChoice = engine;
+      if (engine !== CHECKOUT_FITMENT_OTHER_LABEL) s.engineCustom = '';
+      s.openPicker = null;
+      syncCheckoutHiddenVehicleInputs();
+      syncCheckoutPickerTriggers();
+      if (engine === CHECKOUT_FITMENT_OTHER_LABEL) {
+        const el = document.getElementById('cartVehicleEngineCustom');
+        if (el) window.setTimeout(() => el.focus(), 40);
+      }
+    }
+
+    function handleCheckoutCustomVehicleInput(kind, value) {
+      const v = String(value || '');
+      if (kind === 'make') kashCheckoutVehicleState.makeCustom = v;
+      else if (kind === 'model') kashCheckoutVehicleState.modelCustom = v;
+      else if (kind === 'engine') kashCheckoutVehicleState.engineCustom = v;
+      syncCheckoutHiddenVehicleInputs();
+      syncCheckoutPickerTriggers();
+    }
+
+    function initCheckoutVehiclePickers() {
+      syncCheckoutFitmentLock();
+      renderCheckoutMakeList('');
+      renderCheckoutYearList();
+    }
+
     function handleCheckoutVinInput(rawVal) {
-      const clean = normalizeCheckoutVin(rawVal);
+      const clean = normalizeCheckoutVin(rawVal).slice(0, 17);
       const input = document.getElementById('cartCheckoutVin');
       if (input && input.value !== clean) {
         input.value = clean;
       }
       if (!clean) {
-        kashLastDecodedVin = '';
-        setCartVinStatus('Optional — enter a 17-character VIN to auto-fill Year, Make, Model, and Engine/Trim.', 'muted');
+        setCartVinStatus('Optional — recorded for internal Kash Option fitment & dispatch verification only.', 'muted');
         return;
       }
-      if (clean.length === 17 && /[IOQ]/.test(clean)) {
+      if (/[IOQ]/.test(clean)) {
         setCartVinStatus('VIN cannot contain letters I, O, or Q. Double-check your chassis number.', 'error');
         return;
       }
       if (clean.length < 17) {
-        setCartVinStatus(`${clean.length}/17 characters entered — keep typing or skip VIN.`, 'muted');
+        setCartVinStatus(`${clean.length}/17 characters entered — saved for internal Kash Option verification.`, 'muted');
         return;
       }
-      if (clean.length === 17 && clean !== kashLastDecodedVin && isValidCheckoutVin(clean)) {
-        lookupCheckoutVin();
-      }
-    }
-
-    async function lookupCheckoutVin() {
-      const input = document.getElementById('cartCheckoutVin');
-      const btn = document.getElementById('cartVinLookupBtn');
-      const vin = normalizeCheckoutVin(input ? input.value : '');
-      if (input) input.value = vin;
-
-      if (!vin) {
-        setCartVinStatus('Enter a 17-character VIN or leave blank to fill vehicle details manually.', 'warn');
-        return;
-      }
-      if (vin.length !== 17 || !isValidCheckoutVin(vin)) {
-        setCartVinStatus('Please enter a valid 17-character VIN (letters I, O, and Q are not used).', 'error');
-        return;
-      }
-
-      const seq = ++kashVinLookupSeq;
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = 'Looking up...';
-      }
-      setCartVinStatus('Decoding VIN via NHTSA vPIC...', 'muted');
-
-      try {
-        const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvaluesextended/${encodeURIComponent(vin)}?format=json`);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (seq !== kashVinLookupSeq) return;
-
-        const row = data && Array.isArray(data.Results) ? data.Results[0] : null;
-        if (!row) throw new Error('No VIN record returned.');
-
-        const year = String(row.ModelYear || '').trim();
-        const make = String(row.Make || '').trim();
-        const model = String(row.Model || '').trim();
-        const disp = String(row.DisplacementL || '').trim();
-        const dispFmt = disp && !isNaN(Number(disp)) ? `${Number(disp).toFixed(1)}L` : disp;
-        const cyl = String(row.EngineCylinders || '').trim();
-        const trim = String(row.Trim || '').trim();
-        const engineCode = String(row.EngineModel || '').trim();
-        const engineTrimParts = [dispFmt, cyl ? `${cyl}cyl` : '', engineCode, trim].filter(Boolean);
-        const engineTrim = engineTrimParts.join(' ');
-
-        const yearEl = document.getElementById('cartVehicleYear');
-        const makeEl = document.getElementById('cartVehicleMake');
-        const modelEl = document.getElementById('cartVehicleModel');
-        const engEl = document.getElementById('cartVehicleEngine');
-
-        if (yearEl && year) yearEl.value = year;
-        if (makeEl && make) makeEl.value = make;
-        if (modelEl && model) modelEl.value = model;
-        if (engEl && engineTrim) engEl.value = engineTrim;
-
-        const filledCount = [year, make, model, engineTrim].filter(Boolean).length;
-        if (filledCount === 0) {
-          kashLastDecodedVin = '';
-          setCartVinStatus('VIN not found in NHTSA database. Please enter vehicle details manually below.', 'warn');
-        } else if (filledCount < 3) {
-          kashLastDecodedVin = vin;
-          setCartVinStatus('Partial vehicle details decoded — please review or complete missing fields manually.', 'warn');
-        } else {
-          kashLastDecodedVin = vin;
-          setCartVinStatus('Vehicle details auto-filled. All fields remain editable before checkout.', 'success');
-        }
-      } catch (_err) {
-        if (seq !== kashVinLookupSeq) return;
-        kashLastDecodedVin = '';
-        setCartVinStatus('Unable to reach VIN lookup right now. You can enter vehicle details manually and continue.', 'error');
-      } finally {
-        if (seq === kashVinLookupSeq && btn) {
-          btn.disabled = false;
-          btn.textContent = 'Lookup VIN';
-        }
-      }
+      setCartVinStatus('17/17 VIN recorded for internal Kash Option fitment & dispatch verification.', 'success');
     }
 
     function readCartCheckoutForm() {
+      syncCheckoutHiddenVehicleInputs();
       const val = id => {
         const el = document.getElementById(id);
         return el ? String(el.value || '').trim() : '';
       };
+      const items = typeof getCartLineItems === 'function' ? getCartLineItems() : [];
       return {
-        vin: normalizeCheckoutVin(val('cartCheckoutVin')),
+        vin: normalizeCheckoutVin(val('cartCheckoutVin')).slice(0, 17),
         year: val('cartVehicleYear'),
         make: val('cartVehicleMake'),
         model: val('cartVehicleModel'),
         engine: val('cartVehicleEngine'),
+        oemLine: getCartOemLineSummary(items),
         name: val('cartCustomerName'),
         phone: val('cartCustomerPhone'),
         email: val('cartCustomerEmail'),
@@ -19618,6 +20472,11 @@
           items: snapshot.items,
           customer: snapshot.customer,
           vehicle: snapshot.vehicle,
+          make: snapshot.make,
+          model: snapshot.model,
+          year: snapshot.year,
+          engine: snapshot.engine,
+          oemLine: snapshot.oemLine,
           vin: snapshot.vin
         };
         setCheckoutFeedback(null);
@@ -19646,13 +20505,19 @@
 
       const form = readCartCheckoutForm();
       if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+        if (kashCheckoutStep !== 'delivery') setCheckoutStep('delivery');
         setCheckoutFeedback({
           tone: 'error',
           title: 'Email Required for Paystack',
           message: 'Please enter a valid email address so Paystack can send your receipt.'
         });
         const emailEl = document.getElementById('cartCustomerEmail');
-        if (emailEl) emailEl.focus();
+        if (emailEl) {
+          emailEl.focus();
+          if (typeof emailEl.scrollIntoView === 'function') {
+            emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
         return;
       }
 
@@ -19674,6 +20539,11 @@
         expectedPesewas,
         customer: { name: form.name, phone: form.phone, email: form.email, note: form.note },
         vin: form.vin,
+        make: form.make,
+        model: form.model,
+        year: form.year,
+        engine: form.engine,
+        oemLine: form.oemLine,
         vehicle: vehicleSummary
       };
 
@@ -19686,10 +20556,15 @@
         const customFields = [
           { display_name: 'Items', variable_name: 'items', value: items.map(i => `${i.qty}x ${i.sku || i.title}`).join(', ').slice(0, 200) }
         ];
+        if (form.oemLine) customFields.push({ display_name: 'OEM Line', variable_name: 'oem_line', value: form.oemLine });
+        if (form.make) customFields.push({ display_name: 'Make', variable_name: 'vehicle_make', value: form.make });
+        if (form.model) customFields.push({ display_name: 'Model', variable_name: 'vehicle_model', value: form.model });
+        if (form.year) customFields.push({ display_name: 'Year', variable_name: 'vehicle_year', value: form.year });
+        if (form.engine) customFields.push({ display_name: 'Engine Capacity', variable_name: 'engine_capacity', value: form.engine });
+        if (vehicleSummary) customFields.push({ display_name: 'Vehicle', variable_name: 'vehicle', value: vehicleSummary });
+        if (form.vin) customFields.push({ display_name: 'VIN', variable_name: 'vin', value: form.vin });
         if (form.name) customFields.push({ display_name: 'Customer', variable_name: 'customer_name', value: form.name });
         if (form.phone) customFields.push({ display_name: 'Phone', variable_name: 'customer_phone', value: form.phone });
-        if (form.vin) customFields.push({ display_name: 'VIN', variable_name: 'vin', value: form.vin });
-        if (vehicleSummary) customFields.push({ display_name: 'Vehicle', variable_name: 'vehicle', value: vehicleSummary });
         if (form.note) customFields.push({ display_name: 'Delivery Note', variable_name: 'delivery_note', value: form.note.slice(0, 180) });
 
         let triedFallbackChannels = false;
@@ -19771,9 +20646,14 @@
       });
       lines.push('');
       lines.push(`Subtotal: ${formatCartGhs(subtotal)}`);
+      if (form.oemLine) lines.push(`OEM Line: ${form.oemLine}`);
       if (form.name) lines.push(`Name: ${form.name}`);
       if (form.phone) lines.push(`Phone: ${form.phone}`);
       if (form.email) lines.push(`Email: ${form.email}`);
+      if (form.make) lines.push(`Make: ${form.make}`);
+      if (form.model) lines.push(`Model: ${form.model}`);
+      if (form.year) lines.push(`Year: ${form.year}`);
+      if (form.engine) lines.push(`Engine Capacity: ${form.engine}`);
       if (vehicleSummary) lines.push(`Vehicle: ${vehicleSummary}`);
       if (form.vin) lines.push(`VIN: ${form.vin}`);
       if (form.note) lines.push(`Delivery / Note: ${form.note}`);
@@ -19825,6 +20705,7 @@
       };
       addMetaRow('Reference', receipt.reference, true);
       addMetaRow('Amount Paid', formatCartGhs(receipt.verifiedAmountGhs), false);
+      if (receipt.oemLine) addMetaRow('OEM Line', receipt.oemLine, false);
       if (receipt.vehicle) addMetaRow('Vehicle', receipt.vehicle, false);
       if (receipt.vin) addMetaRow('VIN', receipt.vin, true);
       if (receipt.customer && receipt.customer.name) addMetaRow('Customer', receipt.customer.name, false);
@@ -19873,7 +20754,12 @@
       (r.items || []).forEach(item => {
         lines.push(`• ${item.qty}x ${item.title} (${item.oemNumber}) — ${formatCartGhs(item.lineGhs)}`);
       });
-      if (r.vehicle) lines.push('', `Vehicle: ${r.vehicle}`);
+      if (r.oemLine) lines.push(`OEM Line: ${r.oemLine}`);
+      if (r.make) lines.push(`Make: ${r.make}`);
+      if (r.model) lines.push(`Model: ${r.model}`);
+      if (r.year) lines.push(`Year: ${r.year}`);
+      if (r.engine) lines.push(`Engine Capacity: ${r.engine}`);
+      if (r.vehicle) lines.push(`Vehicle: ${r.vehicle}`);
       if (r.vin) lines.push(`VIN: ${r.vin}`);
       if (r.customer && r.customer.name) lines.push(`Name: ${r.customer.name}`);
       if (r.customer && r.customer.phone) lines.push(`Phone: ${r.customer.phone}`);
@@ -19885,6 +20771,9 @@
     function initCartSystem() {
       kashCartItems = loadCartFromStorage();
       syncCartBadge();
+      if (typeof initCheckoutVehiclePickers === 'function') {
+        initCheckoutVehiclePickers();
+      }
     }
 
     // Close lightbox, cart drawer, menu, quick search, and sales chat with Escape / Arrow keys
@@ -19910,6 +20799,10 @@
       }
       if (e.key === 'Escape') {
         if (kashCheckoutOverlayOpen) {
+          if (typeof kashCheckoutVehicleState !== 'undefined' && kashCheckoutVehicleState.openPicker) {
+            closeAllCheckoutPickers();
+            return;
+          }
           closeCheckoutOverlay();
           return;
         }
