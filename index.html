@@ -3718,13 +3718,21 @@
           </span>
         </a>
 
-        <!-- Right Actions: Compact Porsche-Style Search Icon + Dynamic Island Menu Toggle -->
-        <div class="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0">
+        <!-- Right Actions: Compact Porsche-Style Search Icon, Cart Trigger + Dynamic Island Menu Toggle -->
+        <div class="flex items-center justify-end gap-1 sm:gap-2 shrink-0">
           <button id="headerSearchBtn" onclick="toggleHeaderSearch()" type="button" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center focus:outline-none focus-visible:ring-1 focus-visible:ring-porscheRed" aria-label="Search part number, car model, or VIN" aria-haspopup="dialog" aria-expanded="false" aria-controls="headerSearchDrawer">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
               <circle cx="11" cy="11" r="7"></circle>
               <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
             </svg>
+          </button>
+          <button id="headerCartBtn" onclick="openCartDrawer('cart')" type="button" class="kash-header-cart-btn relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white focus:outline-none focus-visible:ring-1 focus-visible:ring-porscheRed" aria-label="Open shopping cart" aria-haspopup="dialog" aria-expanded="false" aria-controls="kashCartDrawer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            <span id="headerCartBadge" class="kash-cart-badge" hidden>0</span>
           </button>
           <button id="menuTriggerBtn" onclick="toggleMenu()" type="button" class="island-icon-badge relative w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-white hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="menuOverlay">
             <i class="fas fa-bars text-sm menu-icon-bars" aria-hidden="true"></i>
@@ -5296,15 +5304,458 @@
 
   <!-- ================= DOCKED BOTTOM PRODUCT DETAIL ORDER BAR ================= -->
   <div id="kashProductOrderBar" role="region" aria-label="Product Quick Order Bar" hidden>
-    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3 min-w-0">
       <button type="button" id="fixedBarBackBtn" onclick="backToCatalogueFromProduct()" aria-label="Back to Catalogue" class="w-11 h-11 rounded-full bg-[#111315] hover:bg-[#191B20] border border-[#2A2D32] hover:border-[#454A52] text-white flex items-center justify-center shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E31818]">
         <span aria-hidden="true" class="text-base leading-none">&larr;</span>
       </button>
-      <button type="button" id="fixedProceedToOrderBtn" onclick="openPlugCheckoutPage(activeProductPlugId)" class="ml-auto liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-5 sm:px-8 py-3 rounded-none border-0 outline-none shadow-none min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] inline-flex items-center justify-center flex-1 sm:flex-initial min-w-0 max-w-full">
-        <span id="fixedProceedToOrderLabel" class="truncate">ORDER</span>
-      </button>
+      <div class="ml-auto flex items-center gap-2 min-w-0 flex-1 sm:flex-initial justify-end">
+        <button type="button" id="fixedAddToCartBtn" onclick="addToCart(activeProductPlugId, 1, true)" aria-label="Add product to cart" class="kash-btn-outline-sharp px-3 sm:px-5 py-3 min-h-[44px] sm:min-h-[48px] text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span>Add</span>
+        </button>
+        <button type="button" id="fixedProceedToOrderBtn" onclick="orderPlugNow(activeProductPlugId)" class="liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white px-4 sm:px-8 py-3 rounded-none border-0 outline-none shadow-none min-h-[44px] sm:min-h-[48px] text-[11px] sm:text-sm font-extrabold uppercase tracking-[0.08em] sm:tracking-[0.12em] inline-flex items-center justify-center flex-1 sm:flex-initial min-w-0 max-w-full">
+          <span id="fixedProceedToOrderLabel" class="truncate">ORDER</span>
+        </button>
+      </div>
     </div>
   </div>
+
+  <!-- ================= KASH CART & CHECKOUT DRAWER STYLES (kept in body so <head> stays verbatim) ================= -->
+  <style id="kashCartStyles">
+    body.kash-cart-open {
+      overflow: hidden;
+    }
+    .kash-header-cart-btn {
+      color: rgba(255, 255, 255, 0.9);
+      background: transparent;
+      transition: background-color 180ms ease, color 180ms ease;
+      touch-action: manipulation;
+    }
+    .kash-header-cart-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+    .kash-cart-badge {
+      position: absolute;
+      top: 1px;
+      right: 1px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: #DC143C;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 17px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      pointer-events: none;
+      box-shadow: 0 0 0 2px #0A0B0D;
+    }
+    .kash-cart-badge[hidden] {
+      display: none !important;
+    }
+    .kash-btn-outline-sharp {
+      border-radius: 0px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.02);
+      color: #FFFFFF;
+      transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .kash-btn-outline-sharp:hover {
+      border-color: rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .kash-btn-outline-sharp:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+    .kash-editorial-row-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .kash-editorial-row-actions .kash-editorial-row-cta {
+      margin-top: 0;
+    }
+    .kash-editorial-row-add {
+      min-height: 44px;
+      padding: 11px 14px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    #kashCartBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10050;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+    #kashCartBackdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #kashCartDrawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10051;
+      width: min(100vw, 460px);
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: #0A0B0D;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: -24px 0 64px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(100%, 0, 0);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms ease;
+      padding-top: env(safe-area-inset-top);
+    }
+    #kashCartDrawer.is-open {
+      transform: translate3d(0, 0, 0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #kashCheckoutBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 10052;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 240ms ease, visibility 240ms ease;
+    }
+    #kashCheckoutBackdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    #kashCheckoutOverlay {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 10053;
+      width: min(100vw, 560px);
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: #0A0B0D;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: -28px 0 72px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(100%, 0, 0);
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms ease;
+      padding-top: env(safe-area-inset-top);
+    }
+    #kashCheckoutOverlay.is-open {
+      transform: translate3d(0, 0, 0);
+      visibility: visible;
+      pointer-events: auto;
+    }
+    .kash-cart-scroll {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+    .kash-cart-footer {
+      flex: 0 0 auto;
+      background: #0A0B0D;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    }
+    .kash-cart-input {
+      width: 100%;
+      background: #111317;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 0px;
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1.35;
+      padding: 11px 12px;
+      outline: none;
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    .kash-cart-input::placeholder {
+      color: #6B7280;
+    }
+    .kash-cart-input:focus {
+      border-color: #DC143C;
+      background: #14161B;
+    }
+    .kash-cart-label {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      margin-bottom: 6px;
+    }
+    .kash-cart-qty-btn {
+      width: 30px;
+      height: 30px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 14px;
+      line-height: 1;
+      transition: border-color 150ms ease, background-color 150ms ease;
+      touch-action: manipulation;
+      cursor: pointer;
+    }
+    .kash-cart-qty-btn:hover:not(:disabled) {
+      border-color: rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .kash-cart-qty-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    #kashCartToast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translate3d(-50%, 16px, 0);
+      z-index: 10060;
+      background: #121418;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #FFFFFF;
+      padding: 11px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), visibility 220ms ease;
+      max-width: calc(100vw - 32px);
+    }
+    #kashCartToast.is-open {
+      opacity: 1;
+      visibility: visible;
+      transform: translate3d(-50%, 0, 0);
+    }
+  </style>
+
+  <!-- ================= SIMPLIFIED SLIDE-OVER CART DRAWER ================= -->
+  <div id="kashCartBackdrop" onclick="closeCartDrawer()" aria-hidden="true"></div>
+  <aside id="kashCartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Cart" aria-hidden="true" tabindex="-1">
+    <!-- Header -->
+    <div class="px-5 sm:px-6 py-4 border-b border-white/[0.09] flex items-center justify-between gap-3 shrink-0">
+      <div class="min-w-0">
+        <div class="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#DC143C] leading-none">KASH OPTION</div>
+        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-[0.06em] text-white leading-tight mt-1 truncate">Your Cart</h2>
+      </div>
+      <button type="button" onclick="closeCartDrawer()" aria-label="Close cart drawer" class="w-9 h-9 flex items-center justify-center border border-white/[0.12] hover:border-white/45 text-zinc-300 hover:text-white transition-colors shrink-0">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Cart Items Only (No payment/WhatsApp actions inside cart drawer) -->
+    <div class="flex flex-col flex-1 min-h-0">
+      <div id="cartItemsContainer" class="kash-cart-scroll px-5 sm:px-6 py-5 space-y-4"></div>
+      <div id="cartViewCartFooter" class="kash-cart-footer px-5 sm:px-6 pt-4 space-y-3" hidden>
+        <div class="flex items-center justify-between text-xs uppercase tracking-[0.12em] text-zinc-400">
+          <span>Subtotal (<span id="cartFooterItemCount" class="tabular-nums">0</span>)</span>
+          <span id="cartFooterSubtotal" class="text-lg font-black text-white tracking-tight tabular-nums">GH&#xA2;0</span>
+        </div>
+        <button type="button" onclick="openCheckoutOverlay('checkout')" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white min-h-[48px] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] rounded-none border-0 transition-colors">
+          Proceed to Checkout
+        </button>
+        <button type="button" onclick="closeCartDrawer()" class="w-full kash-btn-outline-sharp min-h-[42px] px-4 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-zinc-300">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= DEDICATED CHECKOUT & VERIFIED THANK YOU OVERLAY ================= -->
+  <div id="kashCheckoutBackdrop" onclick="closeCheckoutOverlay()" aria-hidden="true"></div>
+  <aside id="kashCheckoutOverlay" role="dialog" aria-modal="true" aria-label="Checkout" aria-hidden="true" tabindex="-1">
+    <!-- Header -->
+    <div class="px-5 sm:px-6 py-4 border-b border-white/[0.09] flex items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button id="checkoutBackToCartBtn" type="button" onclick="backToCartFromCheckout()" aria-label="Back to cart" class="w-8 h-8 flex items-center justify-center border border-white/[0.14] text-white hover:border-white/50 transition-colors shrink-0">
+          <span aria-hidden="true" class="text-sm leading-none">&larr;</span>
+        </button>
+        <div class="min-w-0">
+          <div class="text-[9px] font-mono font-bold uppercase tracking-[0.2em] text-[#DC143C] leading-none">KASH OPTION</div>
+          <h2 id="checkoutOverlayTitle" class="text-sm sm:text-base font-extrabold uppercase tracking-[0.06em] text-white leading-tight mt-1 truncate">Checkout</h2>
+        </div>
+      </div>
+      <button type="button" onclick="closeCheckoutOverlay()" aria-label="Close checkout" class="w-9 h-9 flex items-center justify-center border border-white/[0.12] hover:border-white/45 text-zinc-300 hover:text-white transition-colors shrink-0">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Step Rail -->
+    <div class="px-5 sm:px-6 py-2.5 border-b border-white/[0.06] flex items-center gap-4 text-[10px] font-mono font-semibold uppercase tracking-[0.14em] shrink-0">
+      <span id="checkoutStepForm" class="text-white">01 Vehicle &amp; Delivery</span>
+      <span class="text-zinc-700">/</span>
+      <span id="checkoutStepDone" class="text-zinc-500">02 Confirmed</span>
+    </div>
+
+    <!-- VIEW A: CHECKOUT FORM (Vehicle + Delivery First, Then Dual Actions) -->
+    <div id="checkoutViewForm" class="flex flex-col flex-1 min-h-0">
+      <div class="kash-cart-scroll px-5 sm:px-6 py-5 space-y-6">
+        <!-- Mini Order Summary -->
+        <div class="bg-[#111317] border border-white/[0.08] p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">Order Summary</span>
+            <button type="button" onclick="backToCartFromCheckout()" class="text-[10px] font-mono font-semibold uppercase tracking-[0.12em] text-[#DC143C] hover:text-white transition-colors">Edit Cart</button>
+          </div>
+          <div id="cartCheckoutSummaryItems" class="space-y-1.5 text-xs text-zinc-300"></div>
+          <div class="pt-2.5 mt-1 border-t border-white/[0.08] flex items-center justify-between">
+            <span class="text-[11px] font-bold uppercase tracking-[0.12em] text-zinc-300">Total (GHS)</span>
+            <span id="cartCheckoutSubtotal" class="text-base font-black text-white tabular-nums">GH&#xA2;0</span>
+          </div>
+        </div>
+
+        <!-- Optional VIN Auto-Prefill -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Vehicle Fitment</span>
+            <span class="text-[9px] font-mono uppercase tracking-[0.14em] text-zinc-500">Optional</span>
+          </div>
+          <div>
+            <label for="cartCheckoutVin" class="kash-cart-label">VIN / Chassis Number (17 Characters)</label>
+            <div class="flex items-stretch gap-2">
+              <input id="cartCheckoutVin" type="text" maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" oninput="handleCheckoutVinInput(this.value)" placeholder="e.g. 4T1BF1FK5EU123456" class="kash-cart-input font-mono uppercase tracking-[0.06em] flex-1 min-w-0">
+              <button id="cartVinLookupBtn" type="button" onclick="lookupCheckoutVin()" class="kash-btn-outline-sharp px-3.5 text-[10px] font-extrabold uppercase tracking-[0.12em] whitespace-nowrap shrink-0">Lookup VIN</button>
+            </div>
+            <p id="cartVinStatus" class="mt-1.5 text-[11px] text-zinc-500 leading-snug">Optional — enter a 17-character VIN to auto-fill Year, Make, Model, and Engine/Trim.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="cartVehicleYear" class="kash-cart-label">Year</label>
+              <input id="cartVehicleYear" type="text" inputmode="numeric" maxlength="4" placeholder="e.g. 2018" class="kash-cart-input">
+            </div>
+            <div>
+              <label for="cartVehicleMake" class="kash-cart-label">Make</label>
+              <input id="cartVehicleMake" type="text" maxlength="40" placeholder="e.g. Toyota" class="kash-cart-input">
+            </div>
+            <div>
+              <label for="cartVehicleModel" class="kash-cart-label">Model</label>
+              <input id="cartVehicleModel" type="text" maxlength="60" placeholder="e.g. Corolla" class="kash-cart-input">
+            </div>
+            <div>
+              <label for="cartVehicleEngine" class="kash-cart-label">Engine / Trim</label>
+              <input id="cartVehicleEngine" type="text" maxlength="60" placeholder="e.g. 1.8L LE" class="kash-cart-input">
+            </div>
+          </div>
+        </div>
+
+        <!-- Customer & Delivery Details -->
+        <div class="space-y-3 pt-1 border-t border-white/[0.08]">
+          <div class="pt-3 text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-white">Customer &amp; Delivery</div>
+          <div>
+            <label for="cartCustomerName" class="kash-cart-label">Full Name</label>
+            <input id="cartCustomerName" type="text" autocomplete="name" maxlength="80" placeholder="Your full name" class="kash-cart-input">
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cartCustomerPhone" class="kash-cart-label">Phone / WhatsApp</label>
+              <input id="cartCustomerPhone" type="tel" autocomplete="tel" maxlength="24" placeholder="024 XXX XXXX" class="kash-cart-input">
+            </div>
+            <div>
+              <label for="cartCustomerEmail" class="kash-cart-label">Email <span class="text-zinc-500 font-normal">(Paystack)</span></label>
+              <input id="cartCustomerEmail" type="email" autocomplete="email" maxlength="100" placeholder="you@example.com" class="kash-cart-input">
+            </div>
+          </div>
+          <div>
+            <label for="cartCustomerNote" class="kash-cart-label">Accra / Delivery Zone &amp; Notes <span class="text-zinc-500 font-normal">(Optional)</span></label>
+            <textarea id="cartCustomerNote" rows="2" maxlength="280" placeholder="e.g. East Legon, Airport, Spintex, pickup, or landmark..." class="kash-cart-input resize-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Inline Error / Verification Retry Banner -->
+        <div id="cartCheckoutFeedback" hidden class="p-3.5 border text-xs leading-relaxed space-y-2.5"></div>
+      </div>
+
+      <!-- Bottom Dual Actions -->
+      <div class="kash-cart-footer px-5 sm:px-6 pt-4 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="cartPaystackBtn" type="button" onclick="startPaystackCheckout()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] disabled:opacity-50 disabled:cursor-not-allowed text-white min-h-[48px] px-3 py-3 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.09em] leading-tight text-center rounded-none border-0 flex items-center justify-center gap-1.5 transition-colors">
+            <span id="cartPaystackBtnLabel">Pay Online (Paystack)</span>
+          </button>
+          <button id="cartWhatsAppBtn" type="button" onclick="submitWhatsAppCartOrder()" class="w-full kash-btn-outline-sharp min-h-[48px] px-3 py-3 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-[0.08em] leading-tight text-center flex items-center justify-center gap-1.5">
+            <i class="fab fa-whatsapp text-sm text-[#25D366] shrink-0" aria-hidden="true"></i>
+            <span>Confirm Order on WhatsApp</span>
+          </button>
+        </div>
+        <p class="text-[10px] text-center text-zinc-500 tracking-wide">Card, Mobile Money &amp; Apple Pay (where supported) &bull; Verified in GHS</p>
+      </div>
+    </div>
+
+    <!-- VIEW B: POST-PAYMENT THANK YOU (VERIFIED ONLY) -->
+    <div id="checkoutViewThankYou" class="flex flex-col flex-1 min-h-0" hidden>
+      <div id="cartThankYouContent" class="kash-cart-scroll px-5 sm:px-6 py-6 space-y-5"></div>
+      <div class="kash-cart-footer px-5 sm:px-6 pt-4 space-y-2.5">
+        <button id="cartThankYouWhatsAppBtn" type="button" onclick="sendVerifiedReceiptToWhatsApp()" class="w-full kash-btn-outline-sharp min-h-[46px] px-5 py-2.5 text-[11px] font-extrabold uppercase tracking-[0.12em] flex items-center justify-center gap-2">
+          <i class="fab fa-whatsapp text-sm text-[#25D366]" aria-hidden="true"></i>
+          <span>Send Receipt to WhatsApp</span>
+        </button>
+        <button type="button" onclick="closeCheckoutOverlay()" class="w-full liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white min-h-[48px] px-5 py-3 text-xs font-extrabold uppercase tracking-[0.14em] rounded-none border-0 transition-colors">
+          Continue Shopping
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Subtle Cart Toast -->
+  <div id="kashCartToast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <!-- ================= JAVASCRIPT: ROUTING, LIVE SEARCH, FITMENT, OVERLAY & SCROLL REVEAL ================= -->
   <script>
@@ -16044,6 +16495,9 @@
         priceSpan.textContent = plug.priceLabel;
         copyWrap.appendChild(priceSpan);
 
+        const actionsWrap = document.createElement('div');
+        actionsWrap.className = 'kash-editorial-row-actions';
+
         const viewCta = document.createElement('a');
         viewCta.href = skuPath;
         viewCta.className = 'kash-editorial-row-cta liquid-cta-primary';
@@ -16054,7 +16508,21 @@
           e.stopPropagation();
           openPlugDetailModal(plug.id, origin);
         });
-        copyWrap.appendChild(viewCta);
+
+        const addCartBtn = document.createElement('button');
+        addCartBtn.type = 'button';
+        addCartBtn.className = 'kash-btn-outline-sharp kash-editorial-row-add';
+        addCartBtn.textContent = '+ CART';
+        addCartBtn.setAttribute('aria-label', `Add ${plug.brand} ${plug.oemNumber} to cart`);
+        addCartBtn.addEventListener('click', e => {
+          e.preventDefault();
+          e.stopPropagation();
+          addToCart(plug.id, 1, false);
+        });
+
+        actionsWrap.appendChild(viewCta);
+        actionsWrap.appendChild(addCartBtn);
+        copyWrap.appendChild(actionsWrap);
 
         card.appendChild(copyWrap);
         return card;
@@ -16106,15 +16574,29 @@
       topBlock.appendChild(content);
 
       const footer = document.createElement('div');
-      footer.className = 'px-5 pb-6 sm:px-7 sm:pb-7 pt-4 flex items-center justify-between gap-4 min-w-0';
+      footer.className = 'px-5 pb-6 sm:px-7 sm:pb-7 pt-4 flex items-center justify-between gap-2.5 min-w-0';
 
       const priceSpan = document.createElement('span');
-      priceSpan.className = 'text-base sm:text-lg font-black text-white tracking-tight tabular-nums';
+      priceSpan.className = 'text-base sm:text-lg font-black text-white tracking-tight tabular-nums shrink-0';
       priceSpan.textContent = plug.priceLabel;
+
+      const footerActions = document.createElement('div');
+      footerActions.className = 'flex items-center gap-1.5 shrink-0';
+
+      const addCartBtn = document.createElement('button');
+      addCartBtn.type = 'button';
+      addCartBtn.className = 'kash-btn-outline-sharp text-[10px] font-extrabold uppercase tracking-[0.1em] px-2.5 sm:px-3 py-2.5 inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
+      addCartBtn.textContent = '+ CART';
+      addCartBtn.setAttribute('aria-label', `Add ${plug.brand} ${plug.oemNumber} to cart`);
+      addCartBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        addToCart(plug.id, 1, false);
+      });
 
       const viewCta = document.createElement('a');
       viewCta.href = skuPath;
-      viewCta.className = 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.12em] px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
+      viewCta.className = 'liquid-cta-primary bg-[#DC143C] hover:bg-[#B81032] text-white text-[10px] font-extrabold uppercase tracking-[0.11em] px-3 sm:px-3.5 py-2.5 rounded-none border-0 outline-none shadow-none inline-flex items-center justify-center whitespace-nowrap shrink-0 min-h-[44px]';
       viewCta.textContent = 'VIEW SPECS';
       viewCta.addEventListener('click', e => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -16123,8 +16605,11 @@
         openPlugDetailModal(plug.id, origin);
       });
 
+      footerActions.appendChild(addCartBtn);
+      footerActions.appendChild(viewCta);
+
       footer.appendChild(priceSpan);
-      footer.appendChild(viewCta);
+      footer.appendChild(footerActions);
 
       card.appendChild(topBlock);
       card.appendChild(footer);
@@ -16557,7 +17042,7 @@
       priceStrip.innerHTML = `<span class="text-2xl sm:text-3xl font-black text-white tracking-tight tabular-nums">${plug.priceLabel}</span><span class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">${plug.packLabel}</span>${mechanicLabel ? `<span class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">&bull; ${mechanicLabel}</span>` : ''}`;
 
       const inPageOrderWrap = document.createElement('div');
-      inPageOrderWrap.className = 'pt-2';
+      inPageOrderWrap.className = 'pt-2 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5';
       const inPageOrderBtn = document.createElement('button');
       inPageOrderBtn.type = 'button';
       inPageOrderBtn.id = 'inPageOrderBtn';
@@ -16565,9 +17050,19 @@
       inPageOrderBtn.textContent = `ORDER \u2022 ${plug.priceLabel}`;
       inPageOrderBtn.setAttribute('aria-label', `Order ${plug.brand} ${plug.oemNumber} (${plug.priceLabel})`);
       inPageOrderBtn.addEventListener('click', () => {
-        openPlugCheckoutPage(activeProductPlugId);
+        orderPlugNow(activeProductPlugId);
+      });
+      const inPageAddToCartBtn = document.createElement('button');
+      inPageAddToCartBtn.type = 'button';
+      inPageAddToCartBtn.id = 'inPageAddToCartBtn';
+      inPageAddToCartBtn.className = 'w-full sm:w-auto kash-btn-outline-sharp px-6 py-3 min-h-[48px] text-xs sm:text-sm font-extrabold uppercase tracking-[0.12em] inline-flex items-center justify-center gap-2';
+      inPageAddToCartBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span>ADD TO CART</span>';
+      inPageAddToCartBtn.setAttribute('aria-label', `Add ${plug.brand} ${plug.oemNumber} to cart`);
+      inPageAddToCartBtn.addEventListener('click', () => {
+        addToCart(plug.id, 1, true);
       });
       inPageOrderWrap.appendChild(inPageOrderBtn);
+      inPageOrderWrap.appendChild(inPageAddToCartBtn);
 
       summaryBlock.appendChild(eyebrowEl);
       summaryBlock.appendChild(titleEl);
@@ -18330,6 +18825,1068 @@
       }
     }
 
+    /* ================= PERSISTENT CART, VIN PREFILL & DUAL CHECKOUT (PAYSTACK + WHATSAPP) ================= */
+    const KASH_WHATSAPP_NUMBER = '233240118846';
+    const KASH_PAYSTACK_PUBLIC_KEY = 'pk_live_9c28803a2f8cab58a2cdd7929766d243b91c86d9';
+    const KASH_PAYSTACK_VERIFY_URL = 'https://kash-paystack-verify.mstaokyere.workers.dev';
+    const KASH_PAYSTACK_INLINE_SRC = 'https://js.paystack.co/v2/inline.js';
+    const KASH_CART_STORAGE_KEY = 'kash_option_cart_v1';
+
+    let kashCartItems = [];
+    let kashCartDrawerOpen = false;
+    let kashCartView = 'cart';
+    let kashPaystackScriptPromise = null;
+    let kashCheckoutBusy = false;
+    let kashPendingVerification = null;
+    let kashVerifiedReceipt = null;
+    let kashLastDecodedVin = '';
+    let kashVinLookupSeq = 0;
+    let kashCartToastTimer = 0;
+
+    function getCartCatalogPlug(plugId) {
+      if (!plugId || typeof plugDetailCatalog === 'undefined' || !Array.isArray(plugDetailCatalog)) return null;
+      return plugDetailCatalog.find(p => p && p.id === plugId) || null;
+    }
+
+    function formatCartGhs(amount) {
+      const n = Number(amount) || 0;
+      const rounded = Math.round(n * 100) / 100;
+      const formatted = Number.isInteger(rounded) ? rounded.toLocaleString('en-GH') : rounded.toLocaleString('en-GH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `GH\u00A2${formatted}`;
+    }
+
+    function loadCartFromStorage() {
+      try {
+        const raw = localStorage.getItem(KASH_CART_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return [];
+        const seen = new Set();
+        const valid = [];
+        parsed.forEach(entry => {
+          if (!entry || typeof entry.plugId !== 'string') return;
+          if (seen.has(entry.plugId)) return;
+          const plug = getCartCatalogPlug(entry.plugId);
+          if (!plug) return;
+          const qty = Math.max(1, Math.min(99, Math.floor(Number(entry.qty) || 1)));
+          seen.add(entry.plugId);
+          valid.push({ plugId: plug.id, qty });
+        });
+        return valid;
+      } catch (_err) {
+        return [];
+      }
+    }
+
+    function persistCartToStorage() {
+      try {
+        localStorage.setItem(KASH_CART_STORAGE_KEY, JSON.stringify(kashCartItems));
+      } catch (_err) {
+        // Ignore storage quota or private-mode restrictions
+      }
+    }
+
+    function getCartLineItems() {
+      return kashCartItems
+        .map(entry => {
+          const plug = getCartCatalogPlug(entry.plugId);
+          if (!plug) return null;
+          const qty = Math.max(1, Math.min(99, Math.floor(Number(entry.qty) || 1)));
+          const unitGhs = Number(plug.priceGhs) || 0;
+          const rawImgs = Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : ['https://iili.io/oHVNlFS.png'];
+          const img = String(plug.brand || '').toLowerCase() === 'honda' && rawImgs[2] ? rawImgs[2] : rawImgs[0];
+          return {
+            plugId: plug.id,
+            title: plug.cardTitle || plug.title || `${plug.brand} OEM Spark Plugs`,
+            brand: plug.brand || 'OEM',
+            oemNumber: plug.oemNumber || plug.partCode || '',
+            sku: plug.sku || plug.partCode || '',
+            packLabel: plug.packLabel || '4 PIECES',
+            image: img,
+            unitGhs,
+            qty,
+            lineGhs: Math.round(unitGhs * qty * 100) / 100
+          };
+        })
+        .filter(Boolean);
+    }
+
+    function getCartTotalQty() {
+      return getCartLineItems().reduce((sum, item) => sum + item.qty, 0);
+    }
+
+    function getCartSubtotalGhs() {
+      const total = getCartLineItems().reduce((sum, item) => sum + item.lineGhs, 0);
+      return Math.round(total * 100) / 100;
+    }
+
+    function syncCartBadge() {
+      const badge = document.getElementById('headerCartBadge');
+      const count = getCartTotalQty();
+      if (badge) {
+        badge.textContent = count > 99 ? '99+' : String(count);
+        badge.hidden = count <= 0;
+      }
+      const btn = document.getElementById('headerCartBtn');
+      if (btn) {
+        btn.setAttribute('aria-label', count > 0 ? `Open shopping cart (${count} item${count === 1 ? '' : 's'})` : 'Open shopping cart');
+      }
+    }
+
+    function showCartToast(message) {
+      const toast = document.getElementById('kashCartToast');
+      if (!toast) return;
+      toast.innerHTML = '';
+      const dot = document.createElement('span');
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-[#DC143C] shrink-0';
+      const txt = document.createElement('span');
+      txt.textContent = message;
+      toast.appendChild(dot);
+      toast.appendChild(txt);
+      toast.classList.add('is-open');
+      if (kashCartToastTimer) window.clearTimeout(kashCartToastTimer);
+      kashCartToastTimer = window.setTimeout(() => {
+        toast.classList.remove('is-open');
+      }, 2400);
+    }
+
+    function addToCart(plugId, qty = 1, openDrawerAfter = false) {
+      const plug = getCartCatalogPlug(plugId);
+      if (!plug) return;
+      if (typeof playLuxuryMicroTap === 'function') playLuxuryMicroTap();
+      const addQty = Math.max(1, Math.min(99, Math.floor(Number(qty) || 1)));
+      const existing = kashCartItems.find(item => item.plugId === plug.id);
+      if (existing) {
+        existing.qty = Math.min(99, existing.qty + addQty);
+      } else {
+        kashCartItems.push({ plugId: plug.id, qty: addQty });
+      }
+      persistCartToStorage();
+      syncCartBadge();
+      if (kashCartDrawerOpen) {
+        renderCartDrawer();
+      }
+      if (openDrawerAfter) {
+        openCartDrawer('cart');
+      } else {
+        showCartToast(`Added ${plug.partCode || plug.brand} to cart`);
+      }
+    }
+
+    function updateCartItemQty(plugId, delta) {
+      const idx = kashCartItems.findIndex(item => item.plugId === plugId);
+      if (idx === -1) return;
+      if (typeof playLuxuryMicroTap === 'function') playLuxuryMicroTap();
+      const next = kashCartItems[idx].qty + delta;
+      if (next <= 0) {
+        kashCartItems.splice(idx, 1);
+      } else {
+        kashCartItems[idx].qty = Math.min(99, next);
+      }
+      persistCartToStorage();
+      syncCartBadge();
+      renderCartDrawer();
+    }
+
+    function removeCartItem(plugId) {
+      const idx = kashCartItems.findIndex(item => item.plugId === plugId);
+      if (idx === -1) return;
+      if (typeof playLuxuryMicroTap === 'function') playLuxuryMicroTap();
+      kashCartItems.splice(idx, 1);
+      persistCartToStorage();
+      syncCartBadge();
+      renderCartDrawer();
+    }
+
+    function clearCart() {
+      kashCartItems = [];
+      persistCartToStorage();
+      syncCartBadge();
+      renderCartDrawer();
+    }
+
+    let kashCheckoutOverlayOpen = false;
+    let kashCheckoutView = 'checkout';
+
+    function syncBodyOverlayScrollLock() {
+      document.body.classList.toggle('kash-cart-open', kashCartDrawerOpen || kashCheckoutOverlayOpen);
+    }
+
+    function openCartDrawer() {
+      if (typeof closeMenu === 'function') closeMenu();
+      if (typeof closeHeaderSearch === 'function') closeHeaderSearch();
+      if (typeof closeSalesChat === 'function') closeSalesChat();
+      if (kashCheckoutOverlayOpen) closeCheckoutOverlay();
+      const drawer = document.getElementById('kashCartDrawer');
+      const backdrop = document.getElementById('kashCartBackdrop');
+      if (!drawer || !backdrop) return;
+      kashCartDrawerOpen = true;
+      syncBodyOverlayScrollLock();
+      backdrop.classList.add('is-open');
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      const btn = document.getElementById('headerCartBtn');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      renderCartItemsView();
+      window.setTimeout(() => drawer.focus({ preventScroll: true }), 40);
+    }
+
+    function closeCartDrawer() {
+      const drawer = document.getElementById('kashCartDrawer');
+      const backdrop = document.getElementById('kashCartBackdrop');
+      kashCartDrawerOpen = false;
+      syncBodyOverlayScrollLock();
+      if (backdrop) backdrop.classList.remove('is-open');
+      if (drawer) {
+        drawer.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+      const btn = document.getElementById('headerCartBtn');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openCheckoutOverlay(view = 'checkout') {
+      if (typeof closeMenu === 'function') closeMenu();
+      if (typeof closeHeaderSearch === 'function') closeHeaderSearch();
+      if (typeof closeSalesChat === 'function') closeSalesChat();
+      if (kashCartDrawerOpen) closeCartDrawer();
+      const target = view === 'thankyou' && kashVerifiedReceipt ? 'thankyou' : 'checkout';
+      if (target === 'checkout' && getCartLineItems().length === 0) {
+        openCartDrawer();
+        return;
+      }
+      const overlay = document.getElementById('kashCheckoutOverlay');
+      const backdrop = document.getElementById('kashCheckoutBackdrop');
+      if (!overlay || !backdrop) return;
+      kashCheckoutOverlayOpen = true;
+      syncBodyOverlayScrollLock();
+      backdrop.classList.add('is-open');
+      overlay.classList.add('is-open');
+      overlay.setAttribute('aria-hidden', 'false');
+      setCheckoutOverlayView(target);
+      window.setTimeout(() => overlay.focus({ preventScroll: true }), 40);
+    }
+
+    function closeCheckoutOverlay() {
+      const overlay = document.getElementById('kashCheckoutOverlay');
+      const backdrop = document.getElementById('kashCheckoutBackdrop');
+      kashCheckoutOverlayOpen = false;
+      syncBodyOverlayScrollLock();
+      if (backdrop) backdrop.classList.remove('is-open');
+      if (overlay) {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function backToCartFromCheckout() {
+      closeCheckoutOverlay();
+      openCartDrawer();
+    }
+
+    function orderPlugNow(plugId) {
+      const plug = getCartCatalogPlug(plugId);
+      if (!plug) {
+        openCartDrawer();
+        return;
+      }
+      if (typeof playLuxuryMicroTap === 'function') playLuxuryMicroTap();
+      const existing = kashCartItems.find(item => item.plugId === plug.id);
+      if (!existing) {
+        kashCartItems.push({ plugId: plug.id, qty: 1 });
+        persistCartToStorage();
+        syncCartBadge();
+      }
+      openCheckoutOverlay('checkout');
+    }
+
+    function setCheckoutOverlayView(view) {
+      kashCheckoutView = view === 'thankyou' && kashVerifiedReceipt ? 'thankyou' : 'checkout';
+      const vForm = document.getElementById('checkoutViewForm');
+      const vDone = document.getElementById('checkoutViewThankYou');
+      const backBtn = document.getElementById('checkoutBackToCartBtn');
+      const titleEl = document.getElementById('checkoutOverlayTitle');
+      const stepForm = document.getElementById('checkoutStepForm');
+      const stepDone = document.getElementById('checkoutStepDone');
+
+      if (vForm) vForm.hidden = kashCheckoutView !== 'checkout';
+      if (vDone) vDone.hidden = kashCheckoutView !== 'thankyou';
+      if (backBtn) backBtn.hidden = kashCheckoutView !== 'checkout';
+      if (titleEl) titleEl.textContent = kashCheckoutView === 'thankyou' ? 'Order Confirmed' : 'Checkout';
+      if (stepForm) stepForm.className = kashCheckoutView === 'checkout' ? 'text-white' : 'text-zinc-500';
+      if (stepDone) stepDone.className = kashCheckoutView === 'thankyou' ? 'text-[#DC143C]' : 'text-zinc-500';
+
+      if (kashCheckoutView === 'thankyou' && kashVerifiedReceipt) {
+        renderCartThankYouView(kashVerifiedReceipt);
+      } else {
+        renderCartCheckoutSummary();
+      }
+    }
+
+    function setCartDrawerView(view) {
+      if (view === 'checkout' || view === 'thankyou') {
+        openCheckoutOverlay(view);
+      } else {
+        openCartDrawer();
+      }
+    }
+
+    function renderCartDrawer() {
+      renderCartItemsView();
+      renderCartCheckoutSummary();
+      if (kashCheckoutView === 'thankyou' && kashVerifiedReceipt) {
+        renderCartThankYouView(kashVerifiedReceipt);
+      }
+    }
+
+    function renderCartItemsView() {
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartViewCartFooter');
+      const countEl = document.getElementById('cartFooterItemCount');
+      const subtotalEl = document.getElementById('cartFooterSubtotal');
+      if (!container) return;
+
+      const items = getCartLineItems();
+      const totalQty = items.reduce((s, i) => s + i.qty, 0);
+      const subtotal = Math.round(items.reduce((s, i) => s + i.lineGhs, 0) * 100) / 100;
+
+      if (items.length === 0) {
+        if (footer) footer.hidden = true;
+        container.innerHTML = '';
+        const empty = document.createElement('div');
+        empty.className = 'py-14 text-center space-y-4';
+        empty.innerHTML = `
+          <div class="w-12 h-12 mx-auto border border-white/[0.12] flex items-center justify-center text-zinc-500">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+          </div>
+          <div class="space-y-1.5">
+            <p class="text-sm font-extrabold uppercase tracking-[0.08em] text-white">Your cart is empty</p>
+            <p class="text-xs text-zinc-500 max-w-[240px] mx-auto leading-relaxed">Select any genuine OEM spark plug set to begin checkout.</p>
+          </div>
+          <button type="button" onclick="closeCartDrawer(); if (typeof showPage === 'function') showPage('products', null, true);" class="kash-btn-outline-sharp px-5 py-2.5 min-h-[42px] text-[10px] font-extrabold uppercase tracking-[0.14em]">
+            Browse Spark Plugs
+          </button>
+        `;
+        container.appendChild(empty);
+        return;
+      }
+
+      if (footer) footer.hidden = false;
+      if (countEl) countEl.textContent = String(totalQty);
+      if (subtotalEl) subtotalEl.textContent = formatCartGhs(subtotal);
+
+      container.innerHTML = '';
+      items.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex gap-3.5 pb-4 border-b border-white/[0.08] last:border-b-0 last:pb-0';
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'w-20 h-20 bg-[#121418] border border-white/[0.08] shrink-0 overflow-hidden flex items-center justify-center';
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.title;
+        img.width = 80;
+        img.height = 80;
+        img.loading = 'lazy';
+        img.referrerPolicy = 'no-referrer';
+        img.className = 'w-full h-full object-cover';
+        imgWrap.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'flex-1 min-w-0 flex flex-col justify-between gap-2';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-start justify-between gap-2';
+        const info = document.createElement('div');
+        info.className = 'min-w-0';
+        const title = document.createElement('div');
+        title.className = 'text-xs sm:text-[13px] font-extrabold uppercase text-white leading-snug break-words';
+        title.textContent = item.title;
+        const meta = document.createElement('div');
+        meta.className = 'text-[10px] font-mono uppercase tracking-[0.06em] text-zinc-400 mt-0.5 break-words';
+        meta.textContent = `${item.oemNumber} \u2022 ${item.packLabel}`;
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const rmBtn = document.createElement('button');
+        rmBtn.type = 'button';
+        rmBtn.className = 'text-zinc-500 hover:text-[#DC143C] p-1 -mt-1 -mr-1 transition-colors shrink-0';
+        rmBtn.setAttribute('aria-label', `Remove ${item.title} from cart`);
+        rmBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+        rmBtn.addEventListener('click', () => removeCartItem(item.plugId));
+
+        top.appendChild(info);
+        top.appendChild(rmBtn);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'flex items-center justify-between gap-2';
+
+        const qtyWrap = document.createElement('div');
+        qtyWrap.className = 'inline-flex items-center';
+        const decBtn = document.createElement('button');
+        decBtn.type = 'button';
+        decBtn.className = 'kash-cart-qty-btn';
+        decBtn.setAttribute('aria-label', `Decrease quantity of ${item.title}`);
+        decBtn.textContent = '\u2212';
+        decBtn.addEventListener('click', () => updateCartItemQty(item.plugId, -1));
+
+        const qtyVal = document.createElement('span');
+        qtyVal.className = 'w-8 h-[30px] inline-flex items-center justify-center border-y border-white/[0.14] text-xs font-bold text-white tabular-nums';
+        qtyVal.textContent = String(item.qty);
+
+        const incBtn = document.createElement('button');
+        incBtn.type = 'button';
+        incBtn.className = 'kash-cart-qty-btn';
+        incBtn.setAttribute('aria-label', `Increase quantity of ${item.title}`);
+        incBtn.textContent = '+';
+        incBtn.disabled = item.qty >= 99;
+        incBtn.addEventListener('click', () => updateCartItemQty(item.plugId, 1));
+
+        qtyWrap.appendChild(decBtn);
+        qtyWrap.appendChild(qtyVal);
+        qtyWrap.appendChild(incBtn);
+
+        const priceCol = document.createElement('div');
+        priceCol.className = 'text-right tabular-nums';
+        const linePrice = document.createElement('div');
+        linePrice.className = 'text-xs sm:text-sm font-black text-white';
+        linePrice.textContent = formatCartGhs(item.lineGhs);
+        priceCol.appendChild(linePrice);
+        if (item.qty > 1) {
+          const each = document.createElement('div');
+          each.className = 'text-[10px] text-zinc-500';
+          each.textContent = `${formatCartGhs(item.unitGhs)} ea`;
+          priceCol.appendChild(each);
+        }
+
+        bottom.appendChild(qtyWrap);
+        bottom.appendChild(priceCol);
+
+        body.appendChild(top);
+        body.appendChild(bottom);
+        row.appendChild(imgWrap);
+        row.appendChild(body);
+        container.appendChild(row);
+      });
+    }
+
+    function renderCartCheckoutSummary() {
+      const wrap = document.getElementById('cartCheckoutSummaryItems');
+      const totalEl = document.getElementById('cartCheckoutSubtotal');
+      if (!wrap) return;
+      const items = getCartLineItems();
+      const subtotal = getCartSubtotalGhs();
+      wrap.innerHTML = '';
+      items.forEach(item => {
+        const line = document.createElement('div');
+        line.className = 'flex items-start justify-between gap-3';
+        const left = document.createElement('span');
+        left.className = 'text-zinc-300 leading-snug';
+        left.textContent = `${item.qty}\u00D7 ${item.title}`;
+        const right = document.createElement('span');
+        right.className = 'font-bold text-white tabular-nums shrink-0';
+        right.textContent = formatCartGhs(item.lineGhs);
+        line.appendChild(left);
+        line.appendChild(right);
+        wrap.appendChild(line);
+      });
+      if (totalEl) totalEl.textContent = formatCartGhs(subtotal);
+    }
+
+    function normalizeCheckoutVin(raw) {
+      return String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    }
+
+    function isValidCheckoutVin(vin) {
+      return /^[A-HJ-NPR-Z0-9]{17}$/.test(vin);
+    }
+
+    function setCartVinStatus(message, tone = 'muted') {
+      const el = document.getElementById('cartVinStatus');
+      if (!el) return;
+      el.textContent = message;
+      el.className = 'mt-1.5 text-[11px] leading-snug ' + (
+        tone === 'error' ? 'text-[#F87171]'
+        : tone === 'success' ? 'text-[#4ADE80]'
+        : tone === 'warn' ? 'text-[#FBBF24]'
+        : 'text-zinc-500'
+      );
+    }
+
+    function handleCheckoutVinInput(rawVal) {
+      const clean = normalizeCheckoutVin(rawVal);
+      const input = document.getElementById('cartCheckoutVin');
+      if (input && input.value !== clean) {
+        input.value = clean;
+      }
+      if (!clean) {
+        kashLastDecodedVin = '';
+        setCartVinStatus('Optional — enter a 17-character VIN to auto-fill Year, Make, Model, and Engine/Trim.', 'muted');
+        return;
+      }
+      if (clean.length === 17 && /[IOQ]/.test(clean)) {
+        setCartVinStatus('VIN cannot contain letters I, O, or Q. Double-check your chassis number.', 'error');
+        return;
+      }
+      if (clean.length < 17) {
+        setCartVinStatus(`${clean.length}/17 characters entered — keep typing or skip VIN.`, 'muted');
+        return;
+      }
+      if (clean.length === 17 && clean !== kashLastDecodedVin && isValidCheckoutVin(clean)) {
+        lookupCheckoutVin();
+      }
+    }
+
+    async function lookupCheckoutVin() {
+      const input = document.getElementById('cartCheckoutVin');
+      const btn = document.getElementById('cartVinLookupBtn');
+      const vin = normalizeCheckoutVin(input ? input.value : '');
+      if (input) input.value = vin;
+
+      if (!vin) {
+        setCartVinStatus('Enter a 17-character VIN or leave blank to fill vehicle details manually.', 'warn');
+        return;
+      }
+      if (vin.length !== 17 || !isValidCheckoutVin(vin)) {
+        setCartVinStatus('Please enter a valid 17-character VIN (letters I, O, and Q are not used).', 'error');
+        return;
+      }
+
+      const seq = ++kashVinLookupSeq;
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Looking up...';
+      }
+      setCartVinStatus('Decoding VIN via NHTSA vPIC...', 'muted');
+
+      try {
+        const res = await fetch(`https://vpic.nhtsa.dot.gov/api/vehicles/decodevinvaluesextended/${encodeURIComponent(vin)}?format=json`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (seq !== kashVinLookupSeq) return;
+
+        const row = data && Array.isArray(data.Results) ? data.Results[0] : null;
+        if (!row) throw new Error('No VIN record returned.');
+
+        const year = String(row.ModelYear || '').trim();
+        const make = String(row.Make || '').trim();
+        const model = String(row.Model || '').trim();
+        const disp = String(row.DisplacementL || '').trim();
+        const dispFmt = disp && !isNaN(Number(disp)) ? `${Number(disp).toFixed(1)}L` : disp;
+        const cyl = String(row.EngineCylinders || '').trim();
+        const trim = String(row.Trim || '').trim();
+        const engineCode = String(row.EngineModel || '').trim();
+        const engineTrimParts = [dispFmt, cyl ? `${cyl}cyl` : '', engineCode, trim].filter(Boolean);
+        const engineTrim = engineTrimParts.join(' ');
+
+        const yearEl = document.getElementById('cartVehicleYear');
+        const makeEl = document.getElementById('cartVehicleMake');
+        const modelEl = document.getElementById('cartVehicleModel');
+        const engEl = document.getElementById('cartVehicleEngine');
+
+        if (yearEl && year) yearEl.value = year;
+        if (makeEl && make) makeEl.value = make;
+        if (modelEl && model) modelEl.value = model;
+        if (engEl && engineTrim) engEl.value = engineTrim;
+
+        const filledCount = [year, make, model, engineTrim].filter(Boolean).length;
+        if (filledCount === 0) {
+          kashLastDecodedVin = '';
+          setCartVinStatus('VIN not found in NHTSA database. Please enter vehicle details manually below.', 'warn');
+        } else if (filledCount < 3) {
+          kashLastDecodedVin = vin;
+          setCartVinStatus('Partial vehicle details decoded — please review or complete missing fields manually.', 'warn');
+        } else {
+          kashLastDecodedVin = vin;
+          setCartVinStatus('Vehicle details auto-filled. All fields remain editable before checkout.', 'success');
+        }
+      } catch (_err) {
+        if (seq !== kashVinLookupSeq) return;
+        kashLastDecodedVin = '';
+        setCartVinStatus('Unable to reach VIN lookup right now. You can enter vehicle details manually and continue.', 'error');
+      } finally {
+        if (seq === kashVinLookupSeq && btn) {
+          btn.disabled = false;
+          btn.textContent = 'Lookup VIN';
+        }
+      }
+    }
+
+    function readCartCheckoutForm() {
+      const val = id => {
+        const el = document.getElementById(id);
+        return el ? String(el.value || '').trim() : '';
+      };
+      return {
+        vin: normalizeCheckoutVin(val('cartCheckoutVin')),
+        year: val('cartVehicleYear'),
+        make: val('cartVehicleMake'),
+        model: val('cartVehicleModel'),
+        engine: val('cartVehicleEngine'),
+        name: val('cartCustomerName'),
+        phone: val('cartCustomerPhone'),
+        email: val('cartCustomerEmail'),
+        note: val('cartCustomerNote')
+      };
+    }
+
+    function formatVehicleSummaryLine(form) {
+      const parts = [form.year, form.make, form.model, form.engine].filter(Boolean);
+      return parts.join(' ').trim();
+    }
+
+    function setCheckoutFeedback(options) {
+      const box = document.getElementById('cartCheckoutFeedback');
+      if (!box) return;
+      if (!options) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+      }
+      const { tone = 'error', title = '', message = '', reference = '', showRetry = false } = options;
+      box.hidden = false;
+      box.className = 'p-3.5 border text-xs leading-relaxed space-y-2.5 ' + (
+        tone === 'info'
+          ? 'bg-[#111317] border-white/[0.16] text-zinc-200'
+          : 'bg-[#1A0D10] border-[#DC143C]/50 text-zinc-100'
+      );
+      box.innerHTML = '';
+
+      if (title) {
+        const h = document.createElement('div');
+        h.className = 'font-extrabold uppercase tracking-[0.1em] text-[10px] ' + (tone === 'info' ? 'text-white' : 'text-[#F87171]');
+        h.textContent = title;
+        box.appendChild(h);
+      }
+      if (message) {
+        const p = document.createElement('p');
+        p.className = 'text-zinc-200';
+        p.textContent = message;
+        box.appendChild(p);
+      }
+      if (reference) {
+        const refRow = document.createElement('div');
+        refRow.className = 'font-mono text-[11px] text-white bg-black/40 border border-white/[0.1] px-2.5 py-1.5 break-all';
+        refRow.textContent = `Reference: ${reference}`;
+        box.appendChild(refRow);
+      }
+      if (showRetry) {
+        const actions = document.createElement('div');
+        actions.className = 'flex flex-wrap gap-2 pt-0.5';
+        const retryBtn = document.createElement('button');
+        retryBtn.type = 'button';
+        retryBtn.className = 'bg-[#DC143C] hover:bg-[#B81032] text-white px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em]';
+        retryBtn.textContent = 'Retry Verification';
+        retryBtn.addEventListener('click', () => {
+          if (kashPendingVerification) {
+            verifyPaystackReference(
+              kashPendingVerification.reference,
+              kashPendingVerification.expectedPesewas,
+              kashPendingVerification.snapshot
+            );
+          }
+        });
+        const supBtn = document.createElement('button');
+        supBtn.type = 'button';
+        supBtn.className = 'kash-btn-outline-sharp px-3.5 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em]';
+        supBtn.textContent = 'Contact Support';
+        supBtn.addEventListener('click', () => {
+          const msg = [
+            'Hello KASH OPTION, I completed a Paystack payment and need help verifying it.',
+            reference ? `Reference: ${reference}` : '',
+            kashPendingVerification && kashPendingVerification.snapshot
+              ? `Expected Amount: ${formatCartGhs(kashPendingVerification.snapshot.totalGhs)}`
+              : ''
+          ].filter(Boolean).join('\n');
+          const url = `https://wa.me/${KASH_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+          if (typeof openWhatsAppUrl === 'function') openWhatsAppUrl(url);
+        });
+        actions.appendChild(retryBtn);
+        actions.appendChild(supBtn);
+        box.appendChild(actions);
+      }
+    }
+
+    function setCheckoutBusy(isBusy, labelText) {
+      kashCheckoutBusy = isBusy;
+      const payBtn = document.getElementById('cartPaystackBtn');
+      const waBtn = document.getElementById('cartWhatsAppBtn');
+      const label = document.getElementById('cartPaystackBtnLabel');
+      if (payBtn) payBtn.disabled = isBusy;
+      if (waBtn) waBtn.disabled = isBusy;
+      if (label) label.textContent = labelText || (isBusy ? 'Processing...' : 'Pay Online (Paystack)');
+    }
+
+    function loadPaystackInlineScript() {
+      if (typeof window.PaystackPop === 'function') {
+        return Promise.resolve(window.PaystackPop);
+      }
+      if (kashPaystackScriptPromise) {
+        return kashPaystackScriptPromise;
+      }
+      kashPaystackScriptPromise = new Promise((resolve, reject) => {
+        const existing = document.querySelector(`script[src="${KASH_PAYSTACK_INLINE_SRC}"]`);
+        if (existing) {
+          existing.addEventListener('load', () => {
+            if (typeof window.PaystackPop === 'function') resolve(window.PaystackPop);
+            else reject(new Error('Paystack InlineJS loaded without PaystackPop.'));
+          });
+          existing.addEventListener('error', () => {
+            kashPaystackScriptPromise = null;
+            reject(new Error('Failed to load Paystack checkout script.'));
+          });
+          return;
+        }
+        const s = document.createElement('script');
+        s.src = KASH_PAYSTACK_INLINE_SRC;
+        s.async = true;
+        s.onload = () => {
+          if (typeof window.PaystackPop === 'function') resolve(window.PaystackPop);
+          else {
+            kashPaystackScriptPromise = null;
+            reject(new Error('Paystack InlineJS loaded without PaystackPop.'));
+          }
+        };
+        s.onerror = () => {
+          kashPaystackScriptPromise = null;
+          reject(new Error('Failed to load Paystack checkout script.'));
+        };
+        document.body.appendChild(s);
+      });
+      return kashPaystackScriptPromise;
+    }
+
+    async function verifyPaystackReference(reference, expectedPesewas, snapshot) {
+      if (!reference) {
+        setCheckoutBusy(false);
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Verification Incomplete',
+          message: 'Paystack did not return a payment reference. Please contact support before retrying payment.'
+        });
+        return;
+      }
+
+      kashPendingVerification = { reference, expectedPesewas, snapshot };
+      setCheckoutBusy(true, 'Verifying Payment...');
+      setCheckoutFeedback({
+        tone: 'info',
+        title: 'Verifying Transaction',
+        message: 'Confirming your GHS payment with KASH OPTION verification server...',
+        reference
+      });
+
+      try {
+        const res = await fetch(KASH_PAYSTACK_VERIFY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ reference })
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+
+        const isVerified = Boolean(
+          data &&
+          data.verified === true &&
+          data.currency === 'GHS' &&
+          Number(data.amountPesewas) === expectedPesewas
+        );
+
+        if (!isVerified) {
+          setCheckoutBusy(false);
+          setCheckoutFeedback({
+            tone: 'error',
+            title: 'Payment Not Yet Verified',
+            message: 'Your payment could not be verified as a matching GHS total. Your cart has been preserved. Please retry verification or contact support with this reference.',
+            reference,
+            showRetry: true
+          });
+          return;
+        }
+
+        // Strict verification passed: save receipt snapshot, clear cart, transition to Thank You view
+        kashPendingVerification = null;
+        kashVerifiedReceipt = {
+          reference,
+          verifiedAmountGhs: Number(data.amountPesewas) / 100,
+          currency: data.currency,
+          paidAt: new Date().toLocaleString('en-GH'),
+          items: snapshot.items,
+          customer: snapshot.customer,
+          vehicle: snapshot.vehicle,
+          vin: snapshot.vin
+        };
+        setCheckoutFeedback(null);
+        setCheckoutBusy(false);
+        clearCart();
+        setCartDrawerView('thankyou');
+      } catch (_err) {
+        setCheckoutBusy(false);
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Verification Connection Issue',
+          message: 'We could not reach the payment verification server right now. Your cart has NOT been cleared. Tap Retry Verification or share this reference with our team.',
+          reference,
+          showRetry: true
+        });
+      }
+    }
+
+    async function startPaystackCheckout() {
+      if (kashCheckoutBusy) return;
+      const items = getCartLineItems();
+      if (items.length === 0) {
+        setCartDrawerView('cart');
+        return;
+      }
+
+      const form = readCartCheckoutForm();
+      if (!form.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Email Required for Paystack',
+          message: 'Please enter a valid email address so Paystack can send your receipt.'
+        });
+        const emailEl = document.getElementById('cartCustomerEmail');
+        if (emailEl) emailEl.focus();
+        return;
+      }
+
+      const totalGhs = getCartSubtotalGhs();
+      const expectedPesewas = Math.round(totalGhs * 100);
+      if (expectedPesewas <= 0) {
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Invalid Order Total',
+          message: 'Please review your cart items before paying online.'
+        });
+        return;
+      }
+
+      const vehicleSummary = formatVehicleSummaryLine(form);
+      const snapshot = {
+        items: items.map(i => ({ ...i })),
+        totalGhs,
+        expectedPesewas,
+        customer: { name: form.name, phone: form.phone, email: form.email, note: form.note },
+        vin: form.vin,
+        vehicle: vehicleSummary
+      };
+
+      setCheckoutFeedback(null);
+      setCheckoutBusy(true, 'Loading Paystack...');
+
+      try {
+        const PaystackPopCtor = await loadPaystackInlineScript();
+        const paystack = new PaystackPopCtor();
+        const customFields = [
+          { display_name: 'Items', variable_name: 'items', value: items.map(i => `${i.qty}x ${i.sku || i.title}`).join(', ').slice(0, 200) }
+        ];
+        if (form.name) customFields.push({ display_name: 'Customer', variable_name: 'customer_name', value: form.name });
+        if (form.phone) customFields.push({ display_name: 'Phone', variable_name: 'customer_phone', value: form.phone });
+        if (form.vin) customFields.push({ display_name: 'VIN', variable_name: 'vin', value: form.vin });
+        if (vehicleSummary) customFields.push({ display_name: 'Vehicle', variable_name: 'vehicle', value: vehicleSummary });
+        if (form.note) customFields.push({ display_name: 'Delivery Note', variable_name: 'delivery_note', value: form.note.slice(0, 180) });
+
+        let triedFallbackChannels = false;
+        const launchPaystack = channels => {
+          setCheckoutBusy(true, 'Awaiting Payment...');
+          paystack.newTransaction({
+            key: KASH_PAYSTACK_PUBLIC_KEY,
+            email: form.email,
+            amount: expectedPesewas,
+            currency: 'GHS',
+            channels,
+            metadata: { custom_fields: customFields },
+            onSuccess: transaction => {
+              const ref = transaction && transaction.reference ? String(transaction.reference) : '';
+              verifyPaystackReference(ref, expectedPesewas, snapshot);
+            },
+            onCancel: () => {
+              setCheckoutBusy(false);
+              setCheckoutFeedback({
+                tone: 'info',
+                title: 'Payment Cancelled',
+                message: 'No charge was completed. Your items remain in your cart.'
+              });
+            },
+            onError: err => {
+              const errMsg = err && err.message ? String(err.message) : '';
+              const isChannelIssue = !triedFallbackChannels && /apple[_\s-]?pay|channel/i.test(errMsg);
+              if (isChannelIssue) {
+                triedFallbackChannels = true;
+                try {
+                  launchPaystack(['card', 'mobile_money']);
+                  return;
+                } catch (_retryErr) {
+                  // Fall through to error banner below
+                }
+              }
+              setCheckoutBusy(false);
+              setCheckoutFeedback({
+                tone: 'error',
+                title: 'Paystack Checkout Error',
+                message: errMsg || 'Unable to start Paystack payment. You can try again or confirm your order on WhatsApp.'
+              });
+            }
+          });
+        };
+
+        try {
+          launchPaystack(['card', 'mobile_money', 'apple_pay']);
+        } catch (_applePayInitErr) {
+          triedFallbackChannels = true;
+          launchPaystack(['card', 'mobile_money']);
+        }
+      } catch (_err) {
+        setCheckoutBusy(false);
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Could Not Load Paystack',
+          message: 'Please check your connection and try again, or confirm your order directly on WhatsApp.'
+        });
+      }
+    }
+
+    function submitWhatsAppCartOrder() {
+      const items = getCartLineItems();
+      if (items.length === 0) {
+        setCartDrawerView('cart');
+        return;
+      }
+      const form = readCartCheckoutForm();
+      const subtotal = getCartSubtotalGhs();
+      const vehicleSummary = formatVehicleSummaryLine(form);
+
+      const lines = [
+        'Hello KASH OPTION, I would like to place an order:',
+        ''
+      ];
+      items.forEach(item => {
+        lines.push(`• ${item.qty}x ${item.title} (${item.oemNumber}) — ${formatCartGhs(item.lineGhs)}`);
+      });
+      lines.push('');
+      lines.push(`Subtotal: ${formatCartGhs(subtotal)}`);
+      if (form.name) lines.push(`Name: ${form.name}`);
+      if (form.phone) lines.push(`Phone: ${form.phone}`);
+      if (form.email) lines.push(`Email: ${form.email}`);
+      if (vehicleSummary) lines.push(`Vehicle: ${vehicleSummary}`);
+      if (form.vin) lines.push(`VIN: ${form.vin}`);
+      if (form.note) lines.push(`Delivery / Note: ${form.note}`);
+
+      const waUrl = `https://wa.me/${KASH_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (typeof openWhatsAppUrl === 'function') {
+        openWhatsAppUrl(waUrl);
+      } else {
+        window.location.href = waUrl;
+      }
+    }
+
+    function renderCartThankYouView(receipt) {
+      const container = document.getElementById('cartThankYouContent');
+      if (!container || !receipt) return;
+
+      container.innerHTML = '';
+
+      const hero = document.createElement('div');
+      hero.className = 'text-center py-4 space-y-3 border-b border-white/[0.08]';
+      hero.innerHTML = `
+        <div class="w-12 h-12 mx-auto border border-[#DC143C] bg-[#DC143C]/10 flex items-center justify-center text-[#DC143C]">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+        <div>
+          <p class="text-[10px] font-mono font-bold uppercase tracking-[0.2em] text-[#4ADE80]">Payment Verified</p>
+          <h3 class="text-xl font-black uppercase tracking-tight text-white mt-1">Thank You</h3>
+          <p class="text-xs text-zinc-400 mt-1">Your order has been verified and confirmed.</p>
+        </div>
+      `;
+      container.appendChild(hero);
+
+      const metaCard = document.createElement('div');
+      metaCard.className = 'bg-[#111317] border border-white/[0.08] p-4 space-y-2.5 text-xs';
+      const addMetaRow = (label, value, isMono) => {
+        const r = document.createElement('div');
+        r.className = 'flex items-start justify-between gap-3';
+        const l = document.createElement('span');
+        l.className = 'text-zinc-500 uppercase tracking-[0.1em] text-[10px] font-bold shrink-0';
+        l.textContent = label;
+        const v = document.createElement('span');
+        v.className = `text-right break-all ${isMono ? 'font-mono text-white' : 'font-bold text-white tabular-nums'}`;
+        v.textContent = value;
+        r.appendChild(l);
+        r.appendChild(v);
+        metaCard.appendChild(r);
+      };
+      addMetaRow('Reference', receipt.reference, true);
+      addMetaRow('Amount Paid', formatCartGhs(receipt.verifiedAmountGhs), false);
+      if (receipt.vehicle) addMetaRow('Vehicle', receipt.vehicle, false);
+      if (receipt.vin) addMetaRow('VIN', receipt.vin, true);
+      if (receipt.customer && receipt.customer.name) addMetaRow('Customer', receipt.customer.name, false);
+      if (receipt.customer && receipt.customer.phone) addMetaRow('Phone', receipt.customer.phone, false);
+      container.appendChild(metaCard);
+
+      const itemsCard = document.createElement('div');
+      itemsCard.className = 'space-y-2';
+      const itemsLabel = document.createElement('div');
+      itemsLabel.className = 'text-[10px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400';
+      itemsLabel.textContent = 'Items Ordered';
+      itemsCard.appendChild(itemsLabel);
+
+      (receipt.items || []).forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'flex items-start justify-between gap-3 py-2 border-b border-white/[0.06] text-xs';
+        const left = document.createElement('div');
+        left.className = 'min-w-0';
+        const t = document.createElement('div');
+        t.className = 'font-bold text-white leading-snug';
+        t.textContent = `${item.qty}\u00D7 ${item.title}`;
+        const m = document.createElement('div');
+        m.className = 'font-mono text-[10px] text-zinc-500 uppercase mt-0.5';
+        m.textContent = item.oemNumber || '';
+        left.appendChild(t);
+        if (item.oemNumber) left.appendChild(m);
+        const right = document.createElement('span');
+        right.className = 'font-bold text-white tabular-nums shrink-0';
+        right.textContent = formatCartGhs(item.lineGhs);
+        row.appendChild(left);
+        row.appendChild(right);
+        itemsCard.appendChild(row);
+      });
+      container.appendChild(itemsCard);
+    }
+
+    function sendVerifiedReceiptToWhatsApp() {
+      if (!kashVerifiedReceipt) return;
+      const r = kashVerifiedReceipt;
+      const lines = [
+        'Hello KASH OPTION, here is my verified Paystack order receipt:',
+        `Reference: ${r.reference}`,
+        `Amount Paid: ${formatCartGhs(r.verifiedAmountGhs)} (${r.currency})`,
+        ''
+      ];
+      (r.items || []).forEach(item => {
+        lines.push(`• ${item.qty}x ${item.title} (${item.oemNumber}) — ${formatCartGhs(item.lineGhs)}`);
+      });
+      if (r.vehicle) lines.push('', `Vehicle: ${r.vehicle}`);
+      if (r.vin) lines.push(`VIN: ${r.vin}`);
+      if (r.customer && r.customer.name) lines.push(`Name: ${r.customer.name}`);
+      if (r.customer && r.customer.phone) lines.push(`Phone: ${r.customer.phone}`);
+      if (r.customer && r.customer.note) lines.push(`Delivery / Note: ${r.customer.note}`);
+      const url = `https://wa.me/${KASH_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
+      if (typeof openWhatsAppUrl === 'function') openWhatsAppUrl(url);
+    }
+
+    function initCartSystem() {
+      kashCartItems = loadCartFromStorage();
+      syncCartBadge();
+    }
+
     // Close lightbox, cart drawer, menu, quick search, and sales chat with Escape / Arrow keys
     document.addEventListener('keydown', function(e) {
       const lb = document.getElementById('kashLightboxModal');
@@ -18352,6 +19909,14 @@
         }
       }
       if (e.key === 'Escape') {
+        if (kashCheckoutOverlayOpen) {
+          closeCheckoutOverlay();
+          return;
+        }
+        if (kashCartDrawerOpen) {
+          closeCartDrawer();
+          return;
+        }
         const wasChatOpen = typeof salesChatState !== 'undefined' && Boolean(salesChatState.isOpen);
         closeMenu();
         closeHeaderSearch();
@@ -18366,6 +19931,9 @@
     (function initRouter() {
       if (typeof ensureRootShowcaseImagesLoaded === 'function') {
         ensureRootShowcaseImagesLoaded();
+      }
+      if (typeof initCartSystem === 'function') {
+        initCartSystem();
       }
       const pathRoute = typeof resolvePathnameRoute === 'function' ? resolvePathnameRoute(location.pathname, location.search) : null;
       const initialKey = pathRoute ? pathRoute.key : (location.hash || '#home').slice(1).toLowerCase();
