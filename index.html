@@ -5968,6 +5968,13 @@
             </div>
           </div>
 
+          <!-- Dedicated Paystack Express Wallet Container (shown only when onElementsMount reports elements.applePay === true) -->
+          <div id="paystackApplePayWrap" hidden class="p-3.5 bg-[#111317] border border-white/[0.10] space-y-2.5">
+            <div class="text-[9px] font-mono font-bold uppercase tracking-[0.16em] text-zinc-400">Express Checkout</div>
+            <div id="paystackPaymentRequestContainer" class="min-h-[44px] w-full"></div>
+            <button id="paystackMoreOptionsBtn" type="button" onclick="launchPaystackPopupCheckout()" class="w-full kash-btn-outline-sharp min-h-[42px] px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.12em]">More payment options</button>
+          </div>
+
           <!-- Inline Error / Verification Retry Banner -->
           <div id="cartCheckoutFeedback" hidden class="p-3.5 border text-xs leading-relaxed space-y-2.5"></div>
         </div>
@@ -19085,6 +19092,9 @@
     let kashCartDrawerOpen = false;
     let kashCartView = 'cart';
     let kashPaystackScriptPromise = null;
+    let kashActivePaystackCtx = null;
+    let kashPaystackMountSeq = 0;
+    let kashPaystackMountTimer = 0;
     let kashCheckoutBusy = false;
     let kashPendingVerification = null;
     let kashVerifiedReceipt = null;
@@ -19374,6 +19384,7 @@
       const overlay = document.getElementById('kashCheckoutOverlay');
       const backdrop = document.getElementById('kashCheckoutBackdrop');
       kashCheckoutOverlayOpen = false;
+      if (typeof resetPaystackApplePayContainer === 'function') resetPaystackApplePayContainer();
       if (typeof closeAllCheckoutPickers === 'function') closeAllCheckoutPickers();
       syncBodyOverlayScrollLock();
       syncCheckoutViewportBounds();
@@ -19441,6 +19452,7 @@
         renderCartCheckoutSummary();
         if (s2Scroll) s2Scroll.scrollTop = 0;
       } else {
+        if (typeof resetPaystackApplePayContainer === 'function') resetPaystackApplePayContainer();
         if (typeof syncCheckoutFitmentLock === 'function') syncCheckoutFitmentLock();
         renderCartCheckoutSummary();
         if (s1Scroll) s1Scroll.scrollTop = 0;
@@ -20375,6 +20387,23 @@
       if (label) label.textContent = labelText || (isBusy ? 'Processing...' : 'Pay Online (Paystack)');
     }
 
+    function clearPaystackMountTimer() {
+      if (kashPaystackMountTimer) {
+        window.clearTimeout(kashPaystackMountTimer);
+        kashPaystackMountTimer = 0;
+      }
+    }
+
+    function resetPaystackApplePayContainer() {
+      kashPaystackMountSeq += 1;
+      clearPaystackMountTimer();
+      kashActivePaystackCtx = null;
+      const wrap = document.getElementById('paystackApplePayWrap');
+      const container = document.getElementById('paystackPaymentRequestContainer');
+      if (wrap) wrap.hidden = true;
+      if (container) container.innerHTML = '';
+    }
+
     function loadPaystackInlineScript() {
       if (typeof window.PaystackPop === 'function') {
         return Promise.resolve(window.PaystackPop);
@@ -20387,11 +20416,18 @@
         if (existing) {
           existing.addEventListener('load', () => {
             if (typeof window.PaystackPop === 'function') resolve(window.PaystackPop);
-            else reject(new Error('Paystack InlineJS loaded without PaystackPop.'));
+            else {
+              kashPaystackScriptPromise = null;
+              const err = new Error('Paystack InlineJS loaded without PaystackPop.');
+              console.error('[KASH Paystack] Script load error:', err);
+              reject(err);
+            }
           });
-          existing.addEventListener('error', () => {
+          existing.addEventListener('error', evt => {
             kashPaystackScriptPromise = null;
-            reject(new Error('Failed to load Paystack checkout script.'));
+            const err = new Error('Failed to load Paystack checkout script.');
+            console.error('[KASH Paystack] Script network error:', evt);
+            reject(err);
           });
           return;
         }
@@ -20402,12 +20438,16 @@
           if (typeof window.PaystackPop === 'function') resolve(window.PaystackPop);
           else {
             kashPaystackScriptPromise = null;
-            reject(new Error('Paystack InlineJS loaded without PaystackPop.'));
+            const err = new Error('Paystack InlineJS loaded without PaystackPop.');
+            console.error('[KASH Paystack] Script load error:', err);
+            reject(err);
           }
         };
-        s.onerror = () => {
+        s.onerror = evt => {
           kashPaystackScriptPromise = null;
-          reject(new Error('Failed to load Paystack checkout script.'));
+          const err = new Error('Failed to load Paystack checkout script.');
+          console.error('[KASH Paystack] Script network error:', evt);
+          reject(err);
         };
         document.body.appendChild(s);
       });
@@ -20416,6 +20456,7 @@
 
     async function verifyPaystackReference(reference, expectedPesewas, snapshot) {
       if (!reference) {
+        console.error('[KASH Paystack] Missing payment reference in onSuccess.');
         setCheckoutBusy(false);
         setCheckoutFeedback({
           tone: 'error',
@@ -20440,7 +20481,10 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ reference })
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          console.error('[KASH Paystack] Verify Worker returned non-OK status:', res.status, { reference });
+          throw new Error(`HTTP ${res.status}`);
+        }
         const data = await res.json();
 
         const isVerified = Boolean(
@@ -20451,6 +20495,13 @@
         );
 
         if (!isVerified) {
+          console.error('[KASH Paystack] Verification gate rejected transaction:', {
+            reference,
+            verified: data ? data.verified : undefined,
+            currency: data ? data.currency : undefined,
+            amountPesewas: data ? Number(data.amountPesewas) : undefined,
+            expectedPesewas
+          });
           setCheckoutBusy(false);
           setCheckoutFeedback({
             tone: 'error',
@@ -20479,11 +20530,13 @@
           oemLine: snapshot.oemLine,
           vin: snapshot.vin
         };
+        resetPaystackApplePayContainer();
         setCheckoutFeedback(null);
         setCheckoutBusy(false);
         clearCart();
         setCartDrawerView('thankyou');
-      } catch (_err) {
+      } catch (err) {
+        console.error('[KASH Paystack] Verify Worker request error:', err, { reference });
         setCheckoutBusy(false);
         setCheckoutFeedback({
           tone: 'error',
@@ -20492,6 +20545,103 @@
           reference,
           showRetry: true
         });
+      }
+    }
+
+    function launchPaystackPopupCheckout(providedCtx) {
+      const ctx = providedCtx || kashActivePaystackCtx;
+      if (!ctx || !ctx.popup) {
+        startPaystackCheckout();
+        return;
+      }
+
+      clearPaystackMountTimer();
+      kashPaystackMountSeq += 1;
+      const wrap = document.getElementById('paystackApplePayWrap');
+      const container = document.getElementById('paystackPaymentRequestContainer');
+      if (wrap) wrap.hidden = true;
+      if (container) container.innerHTML = '';
+
+      const { popup, email, expectedPesewas, customFields, snapshot } = ctx;
+      let triedFallbackChannels = false;
+
+      const openPopup = channels => {
+        setCheckoutFeedback(null);
+        setCheckoutBusy(true, 'Awaiting Payment...');
+        const options = {
+          key: KASH_PAYSTACK_PUBLIC_KEY,
+          email,
+          amount: expectedPesewas,
+          currency: 'GHS',
+          channels,
+          metadata: { custom_fields: customFields },
+          onElementsMount: elements => {
+            console.info('[KASH Paystack] onElementsMount (popup.checkout):', elements);
+          },
+          onSuccess: transaction => {
+            const ref = transaction && transaction.reference ? String(transaction.reference) : '';
+            verifyPaystackReference(ref, expectedPesewas, snapshot);
+          },
+          onCancel: () => {
+            console.info('[KASH Paystack] popup.checkout cancelled by user.');
+            resetPaystackApplePayContainer();
+            setCheckoutBusy(false);
+            setCheckoutFeedback({
+              tone: 'info',
+              title: 'Payment Cancelled',
+              message: 'No charge was completed. Your items remain in your cart.'
+            });
+          },
+          onError: err => {
+            console.error('[KASH Paystack] popup.checkout error:', err, { channels });
+            const errMsg = err && err.message ? String(err.message) : '';
+            const isChannelIssue = !triedFallbackChannels && /apple[_\s-]?pay|channel/i.test(errMsg);
+            if (isChannelIssue) {
+              triedFallbackChannels = true;
+              console.warn('[KASH Paystack] Retrying popup.checkout without apple_pay channel:', errMsg);
+              try {
+                openPopup(['card', 'mobile_money']);
+                return;
+              } catch (retryErr) {
+                console.error('[KASH Paystack] popup.checkout fallback threw:', retryErr);
+              }
+            }
+            setCheckoutBusy(false);
+            setCheckoutFeedback({
+              tone: 'error',
+              title: 'Paystack Checkout Error',
+              message: errMsg || 'Unable to start Paystack payment. You can try again or confirm your order on WhatsApp.'
+            });
+          }
+        };
+
+        if (typeof popup.checkout === 'function') {
+          console.info('[KASH Paystack] Launching popup.checkout with channels:', channels);
+          popup.checkout(options);
+        } else if (typeof popup.newTransaction === 'function') {
+          console.info('[KASH Paystack] popup.checkout unavailable; falling back to newTransaction with channels:', channels);
+          popup.newTransaction(options);
+        } else {
+          throw new Error('PaystackPop instance exposes neither checkout nor newTransaction.');
+        }
+      };
+
+      try {
+        openPopup(['card', 'mobile_money', 'apple_pay']);
+      } catch (applePayInitErr) {
+        console.error('[KASH Paystack] Initial popup.checkout threw (retrying without apple_pay):', applePayInitErr);
+        triedFallbackChannels = true;
+        try {
+          openPopup(['card', 'mobile_money']);
+        } catch (fallbackErr) {
+          console.error('[KASH Paystack] Fallback popup.checkout threw:', fallbackErr);
+          setCheckoutBusy(false);
+          setCheckoutFeedback({
+            tone: 'error',
+            title: 'Paystack Checkout Error',
+            message: (fallbackErr && fallbackErr.message) ? String(fallbackErr.message) : 'Unable to start Paystack payment. You can try again or confirm your order on WhatsApp.'
+          });
+        }
       }
     }
 
@@ -20547,12 +20697,13 @@
         vehicle: vehicleSummary
       };
 
+      resetPaystackApplePayContainer();
       setCheckoutFeedback(null);
       setCheckoutBusy(true, 'Loading Paystack...');
 
       try {
         const PaystackPopCtor = await loadPaystackInlineScript();
-        const paystack = new PaystackPopCtor();
+        const popup = new PaystackPopCtor();
         const customFields = [
           { display_name: 'Items', variable_name: 'items', value: items.map(i => `${i.qty}x ${i.sku || i.title}`).join(', ').slice(0, 200) }
         ];
@@ -20567,57 +20718,129 @@
         if (form.phone) customFields.push({ display_name: 'Phone', variable_name: 'customer_phone', value: form.phone });
         if (form.note) customFields.push({ display_name: 'Delivery Note', variable_name: 'delivery_note', value: form.note.slice(0, 180) });
 
-        let triedFallbackChannels = false;
-        const launchPaystack = channels => {
-          setCheckoutBusy(true, 'Awaiting Payment...');
-          paystack.newTransaction({
-            key: KASH_PAYSTACK_PUBLIC_KEY,
-            email: form.email,
-            amount: expectedPesewas,
-            currency: 'GHS',
-            channels,
-            metadata: { custom_fields: customFields },
-            onSuccess: transaction => {
-              const ref = transaction && transaction.reference ? String(transaction.reference) : '';
-              verifyPaystackReference(ref, expectedPesewas, snapshot);
-            },
-            onCancel: () => {
-              setCheckoutBusy(false);
-              setCheckoutFeedback({
-                tone: 'info',
-                title: 'Payment Cancelled',
-                message: 'No charge was completed. Your items remain in your cart.'
-              });
-            },
-            onError: err => {
-              const errMsg = err && err.message ? String(err.message) : '';
-              const isChannelIssue = !triedFallbackChannels && /apple[_\s-]?pay|channel/i.test(errMsg);
-              if (isChannelIssue) {
-                triedFallbackChannels = true;
-                try {
-                  launchPaystack(['card', 'mobile_money']);
-                  return;
-                } catch (_retryErr) {
-                  // Fall through to error banner below
+        const ctx = {
+          popup,
+          email: form.email,
+          expectedPesewas,
+          customFields,
+          snapshot
+        };
+        kashActivePaystackCtx = ctx;
+
+        const applePayWrap = document.getElementById('paystackApplePayWrap');
+        const applePayContainer = document.getElementById('paystackPaymentRequestContainer');
+
+        if (typeof popup.paymentRequest === 'function' && applePayWrap && applePayContainer) {
+          const mountSeq = kashPaystackMountSeq + 1;
+          kashPaystackMountSeq = mountSeq;
+          let handledMount = false;
+          let applePayMounted = false;
+          applePayContainer.innerHTML = '';
+          applePayWrap.hidden = true;
+
+          setCheckoutBusy(true, 'Checking Payment Options...');
+          kashPaystackMountTimer = window.setTimeout(() => {
+            if (handledMount || mountSeq !== kashPaystackMountSeq) return;
+            handledMount = true;
+            console.warn('[KASH Paystack] paymentRequest onElementsMount timed out — opening popup.checkout.');
+            launchPaystackPopupCheckout(ctx);
+          }, 3500);
+
+          try {
+            console.info('[KASH Paystack] Attempting paymentRequest mount into #paystackPaymentRequestContainer.');
+            const maybePromise = popup.paymentRequest({
+              key: KASH_PAYSTACK_PUBLIC_KEY,
+              email: form.email,
+              amount: expectedPesewas,
+              currency: 'GHS',
+              container: 'paystackPaymentRequestContainer',
+              style: {
+                theme: 'dark',
+                applePay: {
+                  margin: '0px',
+                  padding: '0px',
+                  width: '100%',
+                  borderRadius: '0px',
+                  type: 'pay',
+                  locale: 'en'
                 }
+              },
+              metadata: { custom_fields: customFields },
+              onElementsMount: elements => {
+                if (mountSeq !== kashPaystackMountSeq) return;
+                handledMount = true;
+                clearPaystackMountTimer();
+                console.info('[KASH Paystack] onElementsMount:', elements);
+                if (elements && elements.applePay === true) {
+                  applePayMounted = true;
+                  applePayWrap.hidden = false;
+                  setCheckoutBusy(false);
+                  if (typeof applePayWrap.scrollIntoView === 'function') {
+                    applePayWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                  }
+                } else {
+                  applePayWrap.hidden = true;
+                  applePayContainer.innerHTML = '';
+                  console.info('[KASH Paystack] Apple Pay unavailable on this device/browser/account — launching popup.checkout.');
+                  launchPaystackPopupCheckout(ctx);
+                }
+              },
+              onSuccess: transaction => {
+                clearPaystackMountTimer();
+                const ref = transaction && transaction.reference ? String(transaction.reference) : '';
+                verifyPaystackReference(ref, expectedPesewas, snapshot);
+              },
+              onCancel: () => {
+                clearPaystackMountTimer();
+                console.info('[KASH Paystack] paymentRequest cancelled by user.');
+                if (!applePayMounted) resetPaystackApplePayContainer();
+                setCheckoutBusy(false);
+                setCheckoutFeedback({
+                  tone: 'info',
+                  title: 'Payment Cancelled',
+                  message: 'No charge was completed. Your items remain in your cart.'
+                });
+              },
+              onError: err => {
+                clearPaystackMountTimer();
+                console.error('[KASH Paystack] paymentRequest error:', err);
+                if (!applePayMounted) {
+                  handledMount = true;
+                  launchPaystackPopupCheckout(ctx);
+                  return;
+                }
+                setCheckoutBusy(false);
+                setCheckoutFeedback({
+                  tone: 'error',
+                  title: 'Apple Pay Error',
+                  message: (err && err.message) ? String(err.message) : 'Apple Pay could not complete. Use "More payment options" for Card or Mobile Money.'
+                });
               }
-              setCheckoutBusy(false);
-              setCheckoutFeedback({
-                tone: 'error',
-                title: 'Paystack Checkout Error',
-                message: errMsg || 'Unable to start Paystack payment. You can try again or confirm your order on WhatsApp.'
+            });
+            if (maybePromise && typeof maybePromise.catch === 'function') {
+              maybePromise.catch(err => {
+                if (mountSeq !== kashPaystackMountSeq) return;
+                clearPaystackMountTimer();
+                console.error('[KASH Paystack] paymentRequest rejected:', err);
+                if (!handledMount) {
+                  handledMount = true;
+                  launchPaystackPopupCheckout(ctx);
+                }
               });
             }
-          });
-        };
-
-        try {
-          launchPaystack(['card', 'mobile_money', 'apple_pay']);
-        } catch (_applePayInitErr) {
-          triedFallbackChannels = true;
-          launchPaystack(['card', 'mobile_money']);
+            return;
+          } catch (prErr) {
+            clearPaystackMountTimer();
+            handledMount = true;
+            console.error('[KASH Paystack] paymentRequest threw synchronously:', prErr);
+          }
+        } else {
+          console.info('[KASH Paystack] popup.paymentRequest unavailable; launching popup.checkout directly.');
         }
-      } catch (_err) {
+
+        launchPaystackPopupCheckout(ctx);
+      } catch (err) {
+        console.error('[KASH Paystack] Failed to load/initialize Paystack InlineJS v2:', err);
         setCheckoutBusy(false);
         setCheckoutFeedback({
           tone: 'error',
