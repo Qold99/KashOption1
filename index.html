@@ -4214,15 +4214,11 @@
     <!-- ================= FIXED EDITORIAL OVERLAY: PRODUCT SPECIFICATION VIEW ================= -->
     <section id="product-detail" data-page="product-detail" class="kash-pd-overlay" role="dialog" aria-modal="true" aria-label="Product Details" hidden>
       <div class="kash-pd-overlay-inner">
-        <div class="kash-pd-topbar flex flex-wrap items-center justify-between gap-2">
+        <div class="kash-pd-topbar flex items-center justify-start gap-2">
           <button type="button" id="productBackBtn" onclick="backToCatalogueFromProduct()" class="text-white hover:text-porscheRed px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
             <span aria-hidden="true">&larr;</span>
             <span>BACK TO CATALOGUE</span>
           </button>
-          <a href="#plugDetailMoreSection" onclick="event.preventDefault(); const o = document.getElementById('product-detail'); const m = document.getElementById('plugDetailMoreSection'); if (o && m) { const tb = o.querySelector('.kash-pd-topbar'); const offset = tb ? tb.offsetHeight + 8 : 68; const top = m.getBoundingClientRect().top - o.getBoundingClientRect().top + o.scrollTop - offset; o.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); }" class="text-silverMuted hover:text-white px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
-            <span>Related OEM Plugs</span>
-            <span aria-hidden="true">&darr;</span>
-          </a>
         </div>
 
         <div id="plugDetailBody" class="space-y-6"></div>
@@ -4231,14 +4227,10 @@
 
     <!-- ================= DISCRETE PAGE: STANDALONE KNOWLEDGE ARTICLE VIEW ================= -->
     <section id="guide-detail" data-page="guide-detail" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto" hidden>
-      <div class="mb-7 flex flex-wrap items-center justify-between gap-2">
+      <div class="mb-7 flex items-center justify-start gap-2">
         <a href="/#knowledge" onclick="event.preventDefault(); showPage('knowledge', null, true);" class="text-white hover:text-porscheRed px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
           <span aria-hidden="true">&larr;</span>
           <span>Back to Knowledge Centre</span>
-        </a>
-        <a href="/#catalogue" onclick="event.preventDefault(); showPage('catalogue', null, true);" class="text-silverMuted hover:text-white px-1 py-1.5 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
-          <span>Shop OEM Catalog</span>
-          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
 
@@ -5089,14 +5081,10 @@
 
     <!-- ================= DISCRETE PAGE: GHANA SEO CAR MODEL & LOCATION LANDING VIEW ================= -->
     <section id="seo-hub" data-page="seo-hub" class="page-view pt-28 sm:pt-32 pb-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto" hidden>
-      <div class="mb-7 flex flex-wrap items-center justify-between gap-2">
+      <div class="mb-7 flex items-center justify-start gap-2">
         <a href="/" class="text-white hover:text-porscheRed py-1 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
           <span aria-hidden="true">&larr;</span>
           <span>Back to Home</span>
-        </a>
-        <a href="/#catalogue" onclick="event.preventDefault(); showPage('catalogue', null, true);" class="text-white hover:text-porscheRed py-1 text-[11px] font-semibold uppercase tracking-wider inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1F1F]">
-          <span>Full Spark Plug Catalogue</span>
-          <span aria-hidden="true">&rarr;</span>
         </a>
       </div>
       <div id="seoHubBody" class="space-y-8"></div>
@@ -5476,9 +5464,7 @@
       bottom: 0;
       z-index: 10053;
       width: min(100vw, 560px);
-      height: 100vh;
-      height: 100dvh;
-      max-height: 100vh;
+      height: auto;
       max-height: 100dvh;
       overflow: hidden;
       background: #0A0B0D;
@@ -5491,6 +5477,7 @@
       pointer-events: none;
       transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms ease;
       padding-top: env(safe-area-inset-top);
+      --kash-kb-inset: 0px;
     }
     #kashCheckoutOverlay.is-open {
       transform: translate3d(0, 0, 0);
@@ -5505,6 +5492,11 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
       touch-action: pan-y;
+      scroll-padding-top: 16px;
+      scroll-padding-bottom: 160px;
+    }
+    #kashCheckoutOverlay .kash-cart-scroll {
+      padding-bottom: calc(28px + var(--kash-kb-inset, 0px));
     }
     .kash-cart-footer {
       flex: 0 0 auto;
@@ -5519,12 +5511,18 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 0px;
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 16px;
       line-height: 1.35;
       padding: 10px 12px;
-      scroll-margin: 18px 0;
+      scroll-margin-top: 16px;
+      scroll-margin-bottom: 24px;
       outline: none;
       transition: border-color 180ms ease, background-color 180ms ease;
+    }
+    @media (min-width: 640px) {
+      .kash-cart-input {
+        font-size: 14px;
+      }
     }
     .kash-cart-input::placeholder {
       color: #6B7280;
@@ -5735,6 +5733,189 @@
       font-size: 12px;
       color: #71717A;
       text-align: center;
+    }
+
+    /* ================= UI POLISH: TYPOGRAPHY, NEGATIVE SPACE & CLEAN PRODUCT CARDS ================= */
+    #homeCatalogueSection h1,
+    #plugDetailTitle,
+    #seo-hub h1 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+    #homeCatalogueSection h2,
+    #homeShopByPlugBrand h2,
+    #homeWholesaleEngines h2,
+    #homeTrustDelivery h2,
+    #homeFaqs h2,
+    #catalogue h2,
+    #seo-hub h2,
+    #plugDetailMoreSection h2 {
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      line-height: 1.22;
+      margin-top: 6px;
+      margin-bottom: 10px;
+    }
+    #homeShopByPlugBrand h3,
+    #homeWholesaleEngines h3,
+    #homeTrustDelivery h3 {
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.26;
+      margin-bottom: 6px;
+    }
+    @media (max-width: 639px) {
+      /* Hero slide display headings: lighter weight & tuned scale so mobile frames breathe */
+      #home .headline-editorial {
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      #home section:first-child h2.headline-editorial {
+        font-size: clamp(26px, 7.6vw, 36px);
+        line-height: 1.02;
+      }
+      /* Keep semantic H1/H2/H3 crisp, single-line where reasonable, with zero clipping */
+      #homeCatalogueSection h1 {
+        font-size: clamp(16px, 4.5vw, 20px);
+        line-height: 1.2;
+      }
+      #plugDetailTitle,
+      #seo-hub h1 {
+        font-size: clamp(18px, 5vw, 22px);
+        line-height: 1.2;
+      }
+      #homeCatalogueSection h2,
+      #homeShopByPlugBrand h2,
+      #homeWholesaleEngines h2,
+      #homeTrustDelivery h2,
+      #homeFaqs h2,
+      #catalogue h2,
+      #seo-hub h2 {
+        font-size: clamp(16px, 4.5vw, 20px);
+        line-height: 1.24;
+      }
+      #homeShopByPlugBrand h3 {
+        font-size: clamp(17px, 4.8vw, 20px);
+        line-height: 1.22;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      #homeWholesaleEngines h3,
+      #homeTrustDelivery h3 {
+        font-size: 15px;
+        line-height: 1.28;
+      }
+      /* Moderate section padding & deliberate vertical spacing between heading blocks */
+      #homeCatalogueSection {
+        padding-top: 3.25rem;
+        padding-bottom: 3.5rem;
+      }
+      #homeWholesaleEngines,
+      #homeTrustDelivery,
+      #homeFaqs {
+        padding-top: 2.75rem;
+        padding-bottom: 2.75rem;
+      }
+    }
+
+    /* Clean single-line card titles + top compat fitment + subtle inline part spec */
+    .kash-card-compat {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.3;
+      color: #A1A1AA;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .kash-card-title-single {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      font-weight: 600 !important;
+      letter-spacing: -0.015em;
+    }
+    .kash-card-oem-row {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      color: #BFC3C7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      text-transform: uppercase;
+    }
+    .kash-card-spec-inline {
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #8E95A2;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .kash-editorial-row-copy {
+      overflow: hidden;
+      gap: 7px;
+    }
+    .kash-editorial-row-compat {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.3;
+      color: #A1A1AA;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .kash-editorial-row-title {
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      word-break: normal;
+    }
+    .kash-editorial-row-oem {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #BFC3C7;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      word-break: normal;
+    }
+    @media (min-width: 640px) {
+      .kash-card-oem-row,
+      .kash-editorial-row-oem {
+        font-size: 11px;
+      }
+      .kash-card-spec-inline {
+        font-size: 10px;
+      }
+      .kash-editorial-row-title {
+        font-size: 17px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .kash-editorial-row-title {
+        font-size: 19px;
+      }
     }
   </style>
 
@@ -5963,8 +6144,8 @@
               </div>
             </div>
             <div>
-              <label for="cartCustomerNote" class="kash-cart-label">Accra / Delivery Zone &amp; Notes <span class="text-zinc-500 font-normal">(Optional)</span></label>
-              <textarea id="cartCustomerNote" rows="2" maxlength="280" placeholder="e.g. East Legon, Airport, Spintex, pickup, or landmark..." class="kash-cart-input resize-none"></textarea>
+              <label for="cartCustomerNote" class="kash-cart-label">Delivery Address <span class="text-[#DC143C] font-bold">*</span></label>
+              <textarea id="cartCustomerNote" rows="2" maxlength="280" required autocomplete="street-address" placeholder="e.g. House/landmark, East Legon, Accra, Spintex, Kumasi..." class="kash-cart-input resize-none"></textarea>
             </div>
           </div>
 
@@ -12575,6 +12756,12 @@
       return getPlugSeoSlug(plug);
     }
 
+    function getPlugUniqueSkuKey(plug) {
+      if (!plug) return '';
+      const raw = String(plug.sku || plug.partCode || plug.oemNumber || plug.id || '').trim().toLowerCase();
+      return raw.replace(/\([a-z0-9]+\)$/i, '').replace(/[^a-z0-9]/g, '');
+    }
+
     function getMechanicThreadLabel(plug) {
       if (!plug) return '';
       if (plug.mechanicThreadLabel) return String(plug.mechanicThreadLabel);
@@ -13587,11 +13774,14 @@
 
     function formatEditorialRowOem(plug) {
       if (!plug) return '';
-      const base = String(plug.oemNumber || plug.cardPartLabel || plug.partCode || plug.sku || '').trim();
+      const rawOem = String(plug.cardPartLabel || plug.oemNumber || plug.partCode || plug.sku || '').trim();
+      const base = rawOem.replace(/\s*[•·/]\s*/g, ' \u00B7 ').trim();
       const sku = String(plug.sku || '').trim();
       if (!base) return sku ? `SKU ${sku}` : '';
-      if (sku && !base.toUpperCase().includes(sku.toUpperCase())) {
-        return `${base} \u2022 ${sku}`;
+      const normBase = base.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const normSku = sku.toLowerCase().replace(/[^a-z0-9]/g, '');
+      if (normSku && !normBase.includes(normSku)) {
+        return `${base} \u00B7 ${sku}`;
       }
       return base;
     }
@@ -13610,7 +13800,7 @@
       const car = hubData.carPage || null;
       const loc = hubData.locationPage || null;
       const catalogList = typeof plugDetailCatalog !== 'undefined' && Array.isArray(plugDetailCatalog) ? plugDetailCatalog : [];
-      const targetPlugs = brand
+      const rawTargetPlugs = brand
         ? (Array.isArray(brand.plugIds)
             ? brand.plugIds.map(id => catalogList.find(p => p.id === id)).filter(Boolean)
             : catalogList.filter(p => typeof getPlugFilterTags === 'function' && getPlugFilterTags(p).includes(brand.filterBrand)))
@@ -13619,18 +13809,27 @@
               .map(id => catalogList.find(p => p.id === id))
               .filter(p => p && (typeof isPlugExcludedForVehicle !== 'function' || !isPlugExcludedForVehicle(p, car.make, car.model)))
           : catalogList.slice(0, 6);
+      const seenHubSkus = new Set();
+      const targetPlugs = rawTargetPlugs.filter(p => {
+        const skuKey = getPlugUniqueSkuKey(p);
+        if (skuKey && seenHubSkus.has(skuKey)) return false;
+        if (skuKey) seenHubSkus.add(skuKey);
+        return true;
+      });
 
       const cardsHtml = targetPlugs.map((plug, idx) => {
         const label = getMechanicThreadLabel(plug);
         const oemLine = formatEditorialRowOem(plug);
+        const compatCars = plug.cardCompatCars || (Array.isArray(plug.models) ? plug.models.slice(0, 4).join(', ') : plug.brand);
         const href = getPlugHref(plug);
         const rawImgs = Array.isArray(plug.images) && plug.images.length > 0 ? plug.images : ['https://iili.io/oHVNlFS.png'];
         const isHondaPlug = String(plug.brand || '').toLowerCase() === 'honda';
         const imgSrc = isHondaPlug && rawImgs[2] ? rawImgs[2] : rawImgs[0];
         const imgAlt = typeof buildPlugSeoImageAlt === 'function' ? buildPlugSeoImageAlt(plug) : `${plug.brand} ${plug.partCode} Spark Plug`;
         const isPriority = idx < 4;
-        const badgeHtml = label ? `<span class="kash-editorial-row-badge">${escSeo(label)}</span>` : '';
-        const oemHtml = oemLine ? `<span class="kash-editorial-row-oem">${escSeo(oemLine)}</span>` : '';
+        const compatHtml = compatCars ? `<span class="kash-editorial-row-compat">${escSeo(compatCars)}</span>` : '';
+        const specInline = label ? ` <span class="kash-card-spec-inline">\u00B7 ${escSeo(label)}</span>` : '';
+        const oemHtml = (oemLine || label) ? `<span class="kash-editorial-row-oem">${escSeo(oemLine)}${specInline}</span>` : '';
         const reverseClass = idx % 2 === 1 ? ' kash-editorial-row--reverse' : '';
         return `
           <a href="${escSeo(href)}" class="kash-editorial-row${reverseClass} scroll-reveal group" data-reveal="fade-up" data-reveal-delay="${Math.min(270, (idx % 4) * 90)}">
@@ -13638,7 +13837,7 @@
               <img src="${escSeo(imgSrc)}" width="480" height="480" alt="${escSeo(imgAlt)}" loading="${isPriority ? 'eager' : 'lazy'}" decoding="async" draggable="false" referrerpolicy="no-referrer" class="kash-editorial-row-img">
             </div>
             <div class="kash-editorial-row-copy">
-              ${badgeHtml}
+              ${compatHtml}
               <h3 class="kash-editorial-row-title">${escSeo(plug.cardTitle || plug.title)}</h3>
               ${oemHtml}
               <span class="kash-editorial-row-price">${escSeo(plug.priceLabel)}</span>
@@ -14801,41 +15000,51 @@
       const shuffled = fisherYatesShuffle(plugDetailCatalog);
       const pickedBrands = new Set();
       const pickedMakers = new Set();
+      const pickedSkus = new Set();
 
-      // Pass 1: Guarantee representation across all OEM maker lines (DENSO, NGK, MOBIS) with distinct brands
+      // Pass 1: Guarantee representation across all OEM maker lines (DENSO, NGK, MOBIS) with distinct brands & unique SKUs
       for (let i = 0; i < shuffled.length; i++) {
         const plug = shuffled[i];
         if (!plug || !plug.id) continue;
+        const skuKey = getPlugUniqueSkuKey(plug);
+        if (skuKey && pickedSkus.has(skuKey)) continue;
         const brandKey = String(plug.brand || plug.oemMaker || plug.id).trim().toLowerCase();
         const makerKey = String(plug.makerTag || plug.oemMaker || '').trim().toLowerCase();
         if (makerKey && !pickedMakers.has(makerKey) && !pickedBrands.has(brandKey)) {
           pickedMakers.add(makerKey);
           pickedBrands.add(brandKey);
+          if (skuKey) pickedSkus.add(skuKey);
           HOME_FEATURED_PLUG_IDS.add(plug.id);
           if (HOME_FEATURED_PLUG_IDS.size >= targetCount) break;
         }
       }
 
-      // Pass 2: Fill up to 8 items across remaining distinct car brands/manufacturers (Toyota, Honda, Hyundai, Kia, DENSO, NGK)
+      // Pass 2: Fill up to 8 items across remaining distinct car brands/manufacturers with unique SKUs
       if (HOME_FEATURED_PLUG_IDS.size < targetCount) {
         for (let i = 0; i < shuffled.length; i++) {
           const plug = shuffled[i];
           if (!plug || !plug.id || HOME_FEATURED_PLUG_IDS.has(plug.id)) continue;
+          const skuKey = getPlugUniqueSkuKey(plug);
+          if (skuKey && pickedSkus.has(skuKey)) continue;
           const brandKey = String(plug.brand || plug.oemMaker || plug.id).trim().toLowerCase();
           if (!pickedBrands.has(brandKey)) {
             pickedBrands.add(brandKey);
+            if (skuKey) pickedSkus.add(skuKey);
             HOME_FEATURED_PLUG_IDS.add(plug.id);
             if (HOME_FEATURED_PLUG_IDS.size >= targetCount) break;
           }
         }
       }
 
-      // Pass 3: Fallback fill with shuffled OEM SKUs to reach exact 8-item showcase
+      // Pass 3: Fallback fill with shuffled unique-SKU OEM items to reach exact 8-item showcase
       if (HOME_FEATURED_PLUG_IDS.size < targetCount) {
         for (let i = 0; i < shuffled.length && HOME_FEATURED_PLUG_IDS.size < targetCount; i++) {
-          if (shuffled[i] && shuffled[i].id) {
-            HOME_FEATURED_PLUG_IDS.add(shuffled[i].id);
-          }
+          const plug = shuffled[i];
+          if (!plug || !plug.id || HOME_FEATURED_PLUG_IDS.has(plug.id)) continue;
+          const skuKey = getPlugUniqueSkuKey(plug);
+          if (skuKey && pickedSkus.has(skuKey)) continue;
+          if (skuKey) pickedSkus.add(skuKey);
+          HOME_FEATURED_PLUG_IDS.add(plug.id);
         }
       }
     }
@@ -14878,11 +15087,13 @@
         const cards = gridEl.querySelectorAll('.product-item');
         if (cards.length === 0) return;
         const isDefaultHomeView = gridId === 'homeProductGrid' && activeBrandFilter === 'all' && !query;
+        const seenHomeSkus = isDefaultHomeView ? new Set() : null;
         let visibleCount = 0;
 
         cards.forEach(card => {
           const isFeatured = card.getAttribute('data-featured') === 'true';
-          const matchesHomeCap = !isDefaultHomeView || isFeatured;
+          const skuKey = card.getAttribute('data-sku-key') || '';
+          const matchesHomeCap = !isDefaultHomeView || (isFeatured && (!skuKey || !seenHomeSkus.has(skuKey)));
           let matchesBrand = true;
           if (activeBrandFilter !== 'all') {
             const brand = (card.getAttribute('data-brand') || '').toLowerCase();
@@ -14919,6 +15130,7 @@
           }
 
           if (matchesQuery && matchesBrand && matchesHomeCap) {
+            if (seenHomeSkus && skuKey) seenHomeSkus.add(skuKey);
             card.style.display = '';
             if (gridId === 'productGrid') {
               card.classList.toggle('is-row-reverse', visibleCount % 2 === 1);
@@ -16660,6 +16872,7 @@
       card.setAttribute('role', 'button');
       card.setAttribute('aria-label', `${plug.brand} ${plug.oemNumber} \u2014 ${plug.priceLabel}`);
       card.setAttribute('data-plug-id', plug.id);
+      card.setAttribute('data-sku-key', getPlugUniqueSkuKey(plug));
       card.setAttribute('data-featured', HOME_FEATURED_PLUG_IDS.has(plug.id) ? 'true' : 'false');
       card.setAttribute('data-brand', getPlugFilterTags(plug).join(' '));
       card.setAttribute('data-mechanic-size', mechanicLabel.toLowerCase());
@@ -16716,11 +16929,12 @@
         const copyWrap = document.createElement('div');
         copyWrap.className = 'kash-editorial-row-copy';
 
-        if (mechanicLabel) {
-          const badgeEl = document.createElement('span');
-          badgeEl.className = 'kash-editorial-row-badge';
-          badgeEl.textContent = mechanicLabel;
-          copyWrap.appendChild(badgeEl);
+        const compatText = plug.cardCompatCars || (Array.isArray(plug.models) ? plug.models.slice(0, 4).join(', ') : plug.brand);
+        if (compatText) {
+          const compatEl = document.createElement('span');
+          compatEl.className = 'kash-editorial-row-compat';
+          compatEl.textContent = compatText;
+          copyWrap.appendChild(compatEl);
         }
 
         const titleEl = document.createElement('h3');
@@ -16739,10 +16953,18 @@
         copyWrap.appendChild(titleEl);
 
         const oemLineText = formatEditorialRowOem(plug);
-        if (oemLineText) {
+        if (oemLineText || mechanicLabel) {
           const oemEl = document.createElement('span');
           oemEl.className = 'kash-editorial-row-oem';
-          oemEl.textContent = oemLineText;
+          if (oemLineText) {
+            oemEl.appendChild(document.createTextNode(oemLineText));
+          }
+          if (mechanicLabel) {
+            const specSpan = document.createElement('span');
+            specSpan.className = 'kash-card-spec-inline';
+            specSpan.textContent = `${oemLineText ? ' \u00B7 ' : ''}${mechanicLabel}`;
+            oemEl.appendChild(specSpan);
+          }
           copyWrap.appendChild(oemEl);
         }
 
@@ -16799,15 +17021,15 @@
       topBlock.appendChild(galleryEl);
 
       const content = document.createElement('div');
-      content.className = 'pt-5 px-5 pb-3 sm:pt-6 sm:px-7 sm:pb-4 space-y-2 min-w-0';
+      content.className = 'pt-5 px-5 pb-3 sm:pt-6 sm:px-7 sm:pb-4 space-y-1.5 min-w-0';
 
-      const kickerText = `${String(plug.brand || 'OEM').toUpperCase()} OEM${mechanicLabel ? ` \u2022 ${mechanicLabel.toUpperCase()}` : ''}`;
+      const compatCarsText = plug.cardCompatCars || (Array.isArray(plug.models) ? plug.models.slice(0, 4).join(', ') : plug.brand);
       const eyebrow = document.createElement('div');
-      eyebrow.className = 'font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-zinc-400 leading-tight break-words';
-      eyebrow.textContent = kickerText;
+      eyebrow.className = 'kash-card-compat';
+      eyebrow.textContent = compatCarsText;
 
       const partTitle = document.createElement('h3');
-      partTitle.className = 'text-lg sm:text-xl font-black uppercase text-white leading-tight tracking-tight break-words';
+      partTitle.className = 'kash-card-title-single text-[15px] sm:text-[17px] uppercase text-white leading-tight';
       const partTitleLink = document.createElement('a');
       partTitleLink.href = skuPath;
       partTitleLink.className = 'hover:text-white focus:outline-none';
@@ -16820,9 +17042,18 @@
       });
       partTitle.appendChild(partTitleLink);
 
+      const basePartLine = formatEditorialRowOem(plug);
       const oemLine = document.createElement('div');
-      oemLine.className = 'font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-silverMuted leading-tight break-words';
-      oemLine.textContent = plug.cardPartLabel || String(plug.oemNumber || plug.partCode || '').replace(/\s*\/\s*/g, ' \u2022 ');
+      oemLine.className = 'kash-card-oem-row';
+      if (basePartLine) {
+        oemLine.appendChild(document.createTextNode(basePartLine));
+      }
+      if (mechanicLabel) {
+        const specSpan = document.createElement('span');
+        specSpan.className = 'kash-card-spec-inline';
+        specSpan.textContent = `${basePartLine ? ' \u00B7 ' : ''}${mechanicLabel}`;
+        oemLine.appendChild(specSpan);
+      }
 
       content.appendChild(eyebrow);
       content.appendChild(partTitle);
@@ -17116,14 +17347,15 @@
       topBlock.appendChild(thumbWrap);
 
       const content = document.createElement('div');
-      content.className = 'pt-3 px-3.5 pb-3 sm:pt-3.5 sm:px-4 sm:pb-3.5 space-y-1.5 min-w-0';
+      content.className = 'pt-3 px-3.5 pb-3 sm:pt-3.5 sm:px-4 sm:pb-3.5 space-y-1 min-w-0';
 
+      const itemCompat = item.cardCompatCars || (Array.isArray(item.models) ? item.models.slice(0, 3).join(', ') : item.brand);
       const eyebrow = document.createElement('div');
-      eyebrow.className = 'font-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-porscheRed break-words leading-tight';
-      eyebrow.textContent = item.cardPartLabel || String(item.oemNumber || '').replace(/\s*\/\s*/g, ' \u2022 ');
+      eyebrow.className = 'kash-card-compat text-[10px]';
+      eyebrow.textContent = itemCompat;
 
       const partTitle = document.createElement('h3');
-      partTitle.className = 'text-xs sm:text-sm font-extrabold uppercase text-white leading-snug tracking-tight break-words';
+      partTitle.className = 'kash-card-title-single text-xs sm:text-[13px] uppercase text-white leading-snug';
       const titleLink = document.createElement('a');
       titleLink.href = skuPath;
       titleLink.className = 'hover:text-white focus:outline-none';
@@ -17136,8 +17368,21 @@
       });
       partTitle.appendChild(titleLink);
 
+      const itemMechLabel = typeof getMechanicThreadLabel === 'function' ? getMechanicThreadLabel(item) : '';
+      const itemPartBase = formatEditorialRowOem(item);
+      const itemOemRow = document.createElement('div');
+      itemOemRow.className = 'kash-card-oem-row text-[9.5px]';
+      if (itemPartBase) itemOemRow.appendChild(document.createTextNode(itemPartBase));
+      if (itemMechLabel) {
+        const specSpan = document.createElement('span');
+        specSpan.className = 'kash-card-spec-inline text-[9px]';
+        specSpan.textContent = `${itemPartBase ? ' \u00B7 ' : ''}${itemMechLabel}`;
+        itemOemRow.appendChild(specSpan);
+      }
+
       content.appendChild(eyebrow);
       content.appendChild(partTitle);
+      content.appendChild(itemOemRow);
       topBlock.appendChild(content);
 
       const footer = document.createElement('div');
@@ -17378,20 +17623,32 @@
 
       sheetWrap.appendChild(accordionsWrap);
 
-      // Horizontal Swipeable Suggested OEM Spark Plugs Carousel (6 Diverse Random OEM Plugs Across Brands/Categories)
-      const otherPlugsShuffled = fisherYatesShuffle(plugDetailCatalog.filter(p => p.id !== plug.id));
+      // Horizontal Swipeable Suggested OEM Spark Plugs Carousel (6 Diverse Unique-SKU OEM Plugs Excluding Active SKU)
+      const activeSkuKey = getPlugUniqueSkuKey(plug);
+      const otherPlugsShuffled = fisherYatesShuffle(
+        plugDetailCatalog.filter(p => p.id !== plug.id && (!activeSkuKey || getPlugUniqueSkuKey(p) !== activeSkuKey))
+      );
       const diversePicked = [];
       const seenBrands = new Set();
+      const seenRelatedSkus = new Set();
+      if (activeSkuKey) seenRelatedSkus.add(activeSkuKey);
       otherPlugsShuffled.forEach(p => {
         if (diversePicked.length >= 6) return;
+        const pSku = getPlugUniqueSkuKey(p);
+        if (pSku && seenRelatedSkus.has(pSku)) return;
         const brandKey = String(p.brand || p.makerTag || p.id).trim().toLowerCase();
         if (!seenBrands.has(brandKey)) {
           seenBrands.add(brandKey);
+          if (pSku) seenRelatedSkus.add(pSku);
           diversePicked.push(p);
         }
       });
       otherPlugsShuffled.forEach(p => {
-        if (diversePicked.length < 6 && !diversePicked.some(x => x.id === p.id)) {
+        if (diversePicked.length >= 6) return;
+        const pSku = getPlugUniqueSkuKey(p);
+        if (pSku && seenRelatedSkus.has(pSku)) return;
+        if (!diversePicked.some(x => x.id === p.id)) {
+          if (pSku) seenRelatedSkus.add(pSku);
           diversePicked.push(p);
         }
       });
@@ -18190,7 +18447,7 @@
         if (!allValid && firstInvalid) {
           showGatewayStatus('Please complete the highlighted required fields above before continuing.', true);
           if (typeof firstInvalid.scrollIntoView === 'function') {
-            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
           if (typeof firstInvalid.focus === 'function') {
             firstInvalid.focus({ preventScroll: true });
@@ -19274,19 +19531,12 @@
       const overlay = document.getElementById('kashCheckoutOverlay');
       if (!overlay) return;
       if (!kashCheckoutOverlayOpen || !window.visualViewport) {
-        overlay.style.height = '';
-        overlay.style.maxHeight = '';
-        overlay.style.top = '';
-        overlay.style.bottom = '';
+        overlay.style.setProperty('--kash-kb-inset', '0px');
         return;
       }
       const vv = window.visualViewport;
-      const vpHeight = Math.max(320, Math.round(vv.height));
-      const vpTop = Math.max(0, Math.round(vv.offsetTop));
-      overlay.style.top = `${vpTop}px`;
-      overlay.style.bottom = 'auto';
-      overlay.style.height = `${vpHeight}px`;
-      overlay.style.maxHeight = `${vpHeight}px`;
+      const kbInset = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      overlay.style.setProperty('--kash-kb-inset', kbInset > 60 ? `${kbInset}px` : '0px');
     }
 
     function bindCheckoutViewportListeners() {
@@ -19294,9 +19544,6 @@
       kashCheckoutViewportBound = true;
       if (window.visualViewport) {
         window.visualViewport.addEventListener('resize', () => {
-          if (kashCheckoutOverlayOpen) syncCheckoutViewportBounds();
-        });
-        window.visualViewport.addEventListener('scroll', () => {
           if (kashCheckoutOverlayOpen) syncCheckoutViewportBounds();
         });
       }
@@ -19309,9 +19556,14 @@
             if (!kashCheckoutOverlayOpen) return;
             syncCheckoutViewportBounds();
             if (typeof target.scrollIntoView === 'function') {
-              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
-          }, 260);
+          }, 220);
+        });
+        overlay.addEventListener('focusout', () => {
+          window.setTimeout(() => {
+            if (kashCheckoutOverlayOpen) syncCheckoutViewportBounds();
+          }, 120);
         });
       }
     }
@@ -20665,7 +20917,23 @@
         if (emailEl) {
           emailEl.focus();
           if (typeof emailEl.scrollIntoView === 'function') {
-            emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            emailEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+        return;
+      }
+      if (!form.note) {
+        if (kashCheckoutStep !== 'delivery') setCheckoutStep('delivery');
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Delivery Address Required',
+          message: 'Please enter your delivery address or landmark before completing payment.'
+        });
+        const addrEl = document.getElementById('cartCustomerNote');
+        if (addrEl) {
+          addrEl.focus();
+          if (typeof addrEl.scrollIntoView === 'function') {
+            addrEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
         }
         return;
@@ -20716,7 +20984,7 @@
         if (form.vin) customFields.push({ display_name: 'VIN', variable_name: 'vin', value: form.vin });
         if (form.name) customFields.push({ display_name: 'Customer', variable_name: 'customer_name', value: form.name });
         if (form.phone) customFields.push({ display_name: 'Phone', variable_name: 'customer_phone', value: form.phone });
-        if (form.note) customFields.push({ display_name: 'Delivery Note', variable_name: 'delivery_note', value: form.note.slice(0, 180) });
+        if (form.note) customFields.push({ display_name: 'Delivery Address', variable_name: 'delivery_address', value: form.note.slice(0, 180) });
 
         const ctx = {
           popup,
@@ -20857,6 +21125,22 @@
         return;
       }
       const form = readCartCheckoutForm();
+      if (!form.note) {
+        if (kashCheckoutStep !== 'delivery') setCheckoutStep('delivery');
+        setCheckoutFeedback({
+          tone: 'error',
+          title: 'Delivery Address Required',
+          message: 'Please enter your delivery address or landmark before confirming your order.'
+        });
+        const addrEl = document.getElementById('cartCustomerNote');
+        if (addrEl) {
+          addrEl.focus();
+          if (typeof addrEl.scrollIntoView === 'function') {
+            addrEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+        return;
+      }
       const subtotal = getCartSubtotalGhs();
       const vehicleSummary = formatVehicleSummaryLine(form);
 
@@ -20879,7 +21163,7 @@
       if (form.engine) lines.push(`Engine Capacity: ${form.engine}`);
       if (vehicleSummary) lines.push(`Vehicle: ${vehicleSummary}`);
       if (form.vin) lines.push(`VIN: ${form.vin}`);
-      if (form.note) lines.push(`Delivery / Note: ${form.note}`);
+      if (form.note) lines.push(`Delivery Address: ${form.note}`);
 
       const waUrl = `https://wa.me/${KASH_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
       if (typeof openWhatsAppUrl === 'function') {
@@ -20986,7 +21270,7 @@
       if (r.vin) lines.push(`VIN: ${r.vin}`);
       if (r.customer && r.customer.name) lines.push(`Name: ${r.customer.name}`);
       if (r.customer && r.customer.phone) lines.push(`Phone: ${r.customer.phone}`);
-      if (r.customer && r.customer.note) lines.push(`Delivery / Note: ${r.customer.note}`);
+      if (r.customer && r.customer.note) lines.push(`Delivery Address: ${r.customer.note}`);
       const url = `https://wa.me/${KASH_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
       if (typeof openWhatsAppUrl === 'function') openWhatsAppUrl(url);
     }
